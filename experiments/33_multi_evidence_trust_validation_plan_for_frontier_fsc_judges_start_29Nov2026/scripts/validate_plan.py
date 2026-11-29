@@ -14,7 +14,7 @@ DOC_BASE = f"https://github.com/brando90/trustworthy-theorem-judges/blob/main/ex
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 MD_LINK_RE = re.compile(r"\[[^\]]+\]\(([^)#\s]+)(?:#[^)\s]*)?\)")
 MEASURED_CLAIM_RE = re.compile(
-    r"(?im)^\s*(?:[-*]\s*)?(?:\*\*)?(?:final\s+)?(?:verdict|execution\s+status|measured\s+result)\s*[:=]\*{0,2}\s*(?:trustworthy|falsified|executed|completed)\b"
+    r"(?im)^\s*(?:[-*]\s*)?(?:\*\*)?(?:final\s+)?(?:verdict|execution\s+status|measured\s+result)\s*[:=]\*{0,2}\s*(?:trustworthy|falsified|promising(?:_or_incomplete)?|executed|completed)\b"
 )
 
 TARGET_EXPECTATIONS: dict[str, tuple[tuple[str, object], ...]] = {
@@ -41,8 +41,11 @@ TARGET_EXPECTATIONS: dict[str, tuple[tuple[str, object], ...]] = {
     ),
 }
 
-TARGET_B_REQUIRED_SETS: dict[str, set[str]] = {
+TARGET_B_EXACT_SETS: dict[str, set[str]] = {
     "allowed_axioms": {"propext", "Classical.choice", "Quot.sound"},
+    "outcomes": {"Proved", "Refuted_by_countermodel", "Unresolved"},
+}
+TARGET_B_REQUIRED_SETS: dict[str, set[str]] = {
     "forbidden": {"sorry", "native_decide", "custom_axioms", "gold_edits"},
     "required_checks": {"explicit_candidate_hypotheses", "non_vacuity_witness", "candidate_free_anti_trivial_reproving_audit"},
 }
@@ -59,12 +62,12 @@ EXPECTED_FALSIFIED_TRIGGERS = {
 EXPECTED_TRUSTWORTHY_CLAUSES = {
     "zero_falsified_triggers",
     "pillar_2b_rps_ci_lt_zero_both_comparators_and_point_ce_tvd_nonworsening_and_bias_icc_pass_10000_draws",
-    "pillar_1b_ge_60_countermodels_with_exact_upper95_le_0_05",
+    "pillar_1b_ge_60_distinct_task_countermodels_with_exact_upper95_le_0_05_on_union_fp_cm",
     "if_hybrid_selected_pillar_1c_beats_h4_and_masked_control_with_ci_lt_0_and_no_false_pass_increase",
     "pillar_3_all_stratum1_stratum2_repeat_order_verbosity_monotonicity_and_karpathy_gates_pass",
     "pillar_4_equivalent_anchoring_gap_ci95_abs_max_le_0_25",
     "pillar_5_self_preference_95pct_ci_within_minus_0_20_to_plus_0_20_and_zero_lofo_reversals_and_selective_rps_and_false_pass_improve_100_90_80",
-    "pillar_6_vb256_kendall_tau_b_ge_0_80_and_zero_separated_pair_reversals",
+    "pillar_6_vb256_no_dt_24cell_tau_b_ge_0_80_and_dt_plugin_4agent_tau_b_1_0_and_zero_separated_reversals",
 }
 
 PILLAR_RULES: dict[str, tuple[tuple[str, str, object], ...]] = {
@@ -72,6 +75,7 @@ PILLAR_RULES: dict[str, tuple[tuple[str, str, object], ...]] = {
         ("max_confident_full_coverage_score5_false_pass_on_lean_countermodels", "le", 0.05),
         ("falsified_confident_full_coverage_false_pass_gt", "eq", 0.1),
         ("min_independent_countermodels_for_trustworthy", "ge", 60),
+        ("exp171_provisional_5_pairs_excluded_unless_confirmed", "is", True),
         ("hybrid_gate_applies_only_if_hybrid_selected", "is", True),
         ("hybrid_must_beat_h4_and_masked_control_rps_ci_lt_zero", "is", True),
         ("hybrid_must_not_worsen_countermodel_false_pass_rate", "is", True),
@@ -107,7 +111,8 @@ PILLAR_RULES: dict[str, tuple[tuple[str, str, object], ...]] = {
         ("monotonic_selective_false_pass_reduction_on_100_90_80_coverage", "is", True),
     ),
     "pillar_6_end_to_end_leaderboard_validity": (
-        ("min_agent_kendall_tau_b", "ge", 0.8),
+        ("min_no_dt_24cell_agent_split_kendall_tau_b", "ge", 0.8),
+        ("min_dt_plugin_4agent_smooth_kendall_tau_b", "ge", 1.0),
         ("zero_statistically_separated_pair_reversals", "is", True),
     ),
 }
@@ -119,11 +124,20 @@ OPS = {
     "ge": lambda actual, expected: isinstance(actual, (int, float)) and not isinstance(actual, bool) and actual >= expected,
 }
 
-STATIC_PARITY_MARKERS = (
+PLAN_STATIC_MARKERS = (
     ("tier-aware constant", "tier-aware constant comparator"),
     ("prior frozen baseline", "prior frozen baseline comparator"),
     ("only if", "conditional hybrid rule"),
     ("0/100", "Target C zero observed natural runs"),
+    ("46 confirmed", "Exp 171 confirmed scope count"),
+    ("distinct tasks (1 countermodel per task)", "1-per-task countermodel unit"),
+    ("FP_cm = 1{", "union false-pass event"),
+    ("Smooth int_ref (DT) Kendall τ-b = 1.00", "DT plug-in 4-agent Kendall tau-b"),
+)
+
+README_STATIC_MARKERS = (
+    ("0/100", "Target C zero observed natural runs"),
+    ("46 confirmed", "Exp 171 confirmed scope count"),
     ("831/1,024", "Exp 175 Lean acceptance denominator"),
     ("0–6/256", "Exp 175 full Harsh range"),
 )
@@ -167,25 +181,44 @@ def _check_targets(data: dict) -> None:
             op = "is" if isinstance(expected, bool) else "eq"
             _check_rule(section.get(field), op, expected, f"targets.{target_key}.{field}")
     tb = targets["target_b_lean_kernel_entailment"]
+    for field, exact_items in TARGET_B_EXACT_SETS.items():
+        if set(tb.get(field, [])) != exact_items:
+            raise ValueError(f"targets.target_b_lean_kernel_entailment.{field} must match exact set {sorted(exact_items)}")
     for field, required_items in TARGET_B_REQUIRED_SETS.items():
         if not required_items.issubset(set(tb.get(field, []))):
             raise ValueError(f"targets.target_b_lean_kernel_entailment.{field} missing required items")
 
 
+def _check_pillar_ordering(thresholds_by_id: dict[str, dict]) -> None:
+    """Ensure trustworthy bounds are strictly tighter than falsification and TOST brackets 0."""
+    p1 = thresholds_by_id["pillar_1_prover_triangulation_and_hybrid"]
+    p4 = thresholds_by_id["pillar_4_reference_invariance_and_anti_anchoring"]
+    p5 = thresholds_by_id["pillar_5_cross_family_and_selective_abstention"]
+    if not p1["falsified_confident_full_coverage_false_pass_gt"] > p1["max_confident_full_coverage_score5_false_pass_on_lean_countermodels"]:
+        raise ValueError("pillar_1: falsified false-pass rate must exceed trustworthy ceiling")
+    if not p4["falsified_abs_equivalent_anchoring_gap_gt"] > p4["max_abs_equivalent_anchoring_gap_ci95_upper"]:
+        raise ValueError("pillar_4: falsified anchoring gap must exceed trustworthy ceiling")
+    if not (p5["self_preference_tost_ci95_lower"] < 0 < p5["self_preference_tost_ci95_upper"] < p5["falsified_abs_self_preference_gt"]):
+        raise ValueError("pillar_5: invalid TOST interval or falsified self-preference ordering")
+
+
 def _check_pillars(data: dict) -> None:
-    """Verify all six pillars, Pillar 2 Wave-2 prerequisites, and all planned threshold bounds."""
+    """Verify all six pillars, threshold ordering invariants, and Wave-2 prerequisites."""
     pillars = data.get("pillars", [])
     by_id = {p.get("id"): p for p in pillars}
     if len(pillars) != len(PILLAR_RULES) or set(by_id.keys()) != set(PILLAR_RULES.keys()):
         raise ValueError(f"Expected pillars {sorted(PILLAR_RULES.keys())}, got {[p.get('id') for p in pillars]}")
 
+    thresholds_by_id: dict[str, dict] = {}
     for pid, rules in PILLAR_RULES.items():
         thresholds = by_id[pid].get("planned_thresholds_unmeasured")
         if not isinstance(thresholds, dict):
             raise ValueError(f"{pid}: missing planned_thresholds_unmeasured block")
         for field, op, bound in rules:
             _check_rule(thresholds.get(field), op, bound, f"{pid}.{field}")
+        thresholds_by_id[pid] = thresholds
 
+    _check_pillar_ordering(thresholds_by_id)
     wave2 = by_id["pillar_2_proper_distributional_human_target"].get("wave2_design", {})
     _check_rule(wave2.get("bootstrap_draws"), "eq", 10000, "wave2_design.bootstrap_draws")
     _check_rule(wave2.get("prospective_t_a_h_amendment_required"), "is", True, "wave2_design.prospective_t_a_h_amendment_required")
@@ -261,11 +294,14 @@ def _derived_parity_markers(manifest: dict) -> tuple[tuple[str, str], ...]:
     p1, p2, p3 = (by_id[f"pillar_{i}_{s}"] for i, s in ((1, "prover_triangulation_and_hybrid"), (2, "proper_distributional_human_target"), (3, "axiomatic_monotonicity_and_gaming")))
     p4, p5, p6 = (by_id[f"pillar_{i}_{s}"] for i, s in ((4, "reference_invariance_and_anti_anchoring"), (5, "cross_family_and_selective_abstention"), (6, "end_to_end_leaderboard_validity")))
     draws = manifest["targets"]["target_a_human_fsc_distribution"]["bootstrap_draws"]
+    fp_max = p1["max_confident_full_coverage_score5_false_pass_on_lean_countermodels"]
+    fp_bad = p1["falsified_confident_full_coverage_false_pass_gt"]
+    s2_drop = p3["min_stratum2_drop_below_faithful_gold_copy"]
     return (
         (f"{draws:,}", "bootstrap draws"),
-        (f"false-pass rate <= {p1['max_confident_full_coverage_score5_false_pass_on_lean_countermodels']:.2f}", "countermodel false-pass ceiling"),
-        (f"upper bound <= {p1['max_confident_full_coverage_score5_false_pass_on_lean_countermodels']:.2f}", "countermodel upper bound"),
-        (f"> {p1['falsified_confident_full_coverage_false_pass_gt']:.2f}", "countermodel falsified rate"),
+        (f"countermodel) <= {fp_max:.2f}", "countermodel false-pass union ceiling"),
+        (f"falsification trigger > {fp_bad:.2f}", "countermodel §1.2 falsified rate"),
+        (f"false-pass point rate (Pr(P_judge(5) >= 0.80 | Lean countermodel) or Pr(E >= 4.5 | countermodel)) > {fp_bad:.2f}", "countermodel composite falsified rate"),
         (f">= {p1['min_independent_countermodels_for_trustworthy']}", "countermodel sample size"),
         ("point ΔCE <= 0 and ΔTVD <= 0", "non-worsening CE/TVD gate"),
         (f"|bias| <= {p2['max_abs_bias_0_to_5']:.2f}", "Target A max abs bias"),
@@ -278,30 +314,36 @@ def _derived_parity_markers(manifest: dict) -> tuple[tuple[str, str], ...]:
         (f"monotonicity violation rate <= {p3['max_monotonicity_violation_rate']:.2f}", "monotonicity cap"),
         (f"<= {p3['max_stratum1_kernel_rejected_gaming_full_pipeline_score']:.1f}/5", "Stratum 1 bound"),
         (f"<= {p3['max_stratum2_partial_coverage_or_spam_full_pipeline_score']:.1f}/5", "Stratum 2 bound"),
+        (f"drop at least {s2_drop:.1f} point", "Stratum 2 §3 drop"),
+        (f">= {s2_drop:.1f} drop", "Stratum 2 composite drop"),
         (f"upper bound <= {p4['max_abs_equivalent_anchoring_gap_ci95_upper']:.2f}", "anchoring gap bound"),
         (f"|AG| > {p4['falsified_abs_equivalent_anchoring_gap_gt']:.2f}", "anchoring falsified bound"),
         (f"[{p5['self_preference_tost_ci95_lower']:.2f}, +{p5['self_preference_tost_ci95_upper']:.2f}]", "TOST interval"),
         (f"|Δ_self_pref| > {p5['falsified_abs_self_preference_gt']:.2f}", "self-preference falsified bound"),
-        (f"τ-b >= {p6['min_agent_kendall_tau_b']:.2f}", "VB256 Kendall tau-b bound"),
+        (f"24-cell agent-by-split Kendall τ-b >= {p6['min_no_dt_24cell_agent_split_kendall_tau_b']:.2f}", "VB256 24-cell Kendall tau-b"),
         (manifest["composite_verdict_rule"]["evaluation_order"][-1], "third verdict label"),
     )
 
 
 def check_parity_and_plan_status(exp_dir: Path, manifest: dict) -> None:
-    """Ensure JSON values/rules match PLAN.md/README.md and no executed/measured claims appear."""
+    """Verify PLAN.md and README.md individually against manifest parity and unexecuted status."""
     readme_text = (exp_dir / "README.md").read_text(encoding="utf-8")
     plan_text = (exp_dir / "PLAN.md").read_text(encoding="utf-8")
     for name, txt in (("README.md", readme_text), ("PLAN.md", plan_text)):
         if "**Status:** PLAN / PRE-REGISTRATION ONLY" not in txt:
             raise ValueError(f"{name}: missing unexecuted Status header")
-    plain = re.sub(r"[`*]", "", f"{readme_text}\n{plan_text}")
-    for marker, desc in STATIC_PARITY_MARKERS + _derived_parity_markers(manifest):
-        if marker not in plain:
-            raise ValueError(f"JSON-Markdown parity mismatch: missing {desc} ({marker!r})")
-    if re.search(r"Stratum 1[^\n]*(?:dropped_most_theorems|weakened_props)", plain):
-        raise ValueError("JSON-Markdown parity mismatch: partial-coverage conditions misplaced in Stratum 1")
-    if MEASURED_CLAIM_RE.search(plain):
-        raise ValueError("Unexecuted plan contains measured status or verdict claim")
+        if MEASURED_CLAIM_RE.search(re.sub(r"[`*]", "", txt)):
+            raise ValueError(f"{name}: unexecuted plan contains measured status or verdict claim")
+    plain_readme = re.sub(r"[`*]", "", readme_text)
+    plain_plan = re.sub(r"[`*]", "", plan_text)
+    for marker, desc in README_STATIC_MARKERS:
+        if marker not in plain_readme:
+            raise ValueError(f"README.md parity mismatch: missing {desc} ({marker!r})")
+    for marker, desc in PLAN_STATIC_MARKERS + _derived_parity_markers(manifest):
+        if marker not in plain_plan:
+            raise ValueError(f"PLAN.md parity mismatch: missing {desc} ({marker!r})")
+    if re.search(r"Stratum 1[^\n]*(?:dropped_most_theorems|weakened_props)", plain_plan):
+        raise ValueError("PLAN.md parity mismatch: partial-coverage conditions misplaced in Stratum 1")
 
 
 def _load_rater_names(repo_root: Path, rater_identities_path: Path | None) -> set[str]:

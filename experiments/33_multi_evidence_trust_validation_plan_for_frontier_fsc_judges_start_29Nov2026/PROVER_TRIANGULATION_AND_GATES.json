@@ -104,6 +104,8 @@
         "proper_and_false_pass_metrics_beyond_spearman"
       ],
       "planned_thresholds_unmeasured": {
+        "confident_false_pass_union_event": "1{P_judge(score = 5) >= 0.80 OR E[judge] >= 4.5}",
+        "countermodel_independence_unit": "distinct_tasks_max_1_countermodel_per_task",
         "max_confident_full_coverage_score5_false_pass_on_lean_countermodels": 0.05,
         "falsified_confident_full_coverage_false_pass_gt": 0.1,
         "min_independent_countermodels_for_trustworthy": 60,
@@ -148,12 +150,15 @@
           "tier_aware_constant",
           "prior_frozen_baseline"
         ],
+        "prior_frozen_baseline_candidates": [
+          "exp29_candidate_fsc_v1",
+          "single_family_h4"
+        ],
         "bootstrap_draws": 10000,
         "rater_disjoint_exclusions": [
           "May_2026_T10_T19_T23",
-          "Exp09_active_T05_T06_T08_T10_T12_V02_V04",
-          "A1_T01_T02_T15_T24",
-          "11_29_pinged_exp09_raters"
+          "Exp09_11_17_sheet_roster_A1_T01_to_T30_V01_V02_V04",
+          "Exp09_active_scored_T05_T06_T08_T10_T12_V02_V04"
         ],
         "ce_vs_pearson_comparison_deferred_or_separate": true
       },
@@ -215,10 +220,11 @@
     },
     {
       "id": "pillar_6_end_to_end_leaderboard_validity",
-      "ground_truth": "veribench_exp175_vb256_1024_runs_no_dt_and_dt_operational_acceptance",
-      "judge_rate_definition": "mean(E_judge_0_to_5 / 5.0) continuous primary and mean(P_judge(score = 5)) full-coverage secondary",
+      "ground_truth": "veribench_exp175_vb256_1024_runs_no_dt_and_dt_plugin",
+      "judge_rate_definition": "standalone no_DT judge_rate=mean(E_judge_0_to_5 / 5.0) & mean(P_judge(score=5)) vs E_lean_checked_nv across 24 agent_by_split cells; DT checks use plug-in substitution into Smooth/Harsh int_ref(DT) holding O/DT/PBT/proofs fixed",
       "planned_thresholds_unmeasured": {
-        "min_agent_kendall_tau_b": 0.8,
+        "min_no_dt_24cell_agent_split_kendall_tau_b": 0.8,
+        "min_dt_plugin_4agent_smooth_kendall_tau_b": 1.0,
         "zero_statistically_separated_pair_reversals": true
       }
     }
@@ -241,12 +247,12 @@
     "trustworthy_requires_all_of": [
       "zero_falsified_triggers",
       "pillar_2b_rps_ci_lt_zero_both_comparators_and_point_ce_tvd_nonworsening_and_bias_icc_pass_10000_draws",
-      "pillar_1b_ge_60_countermodels_with_exact_upper95_le_0_05",
+      "pillar_1b_ge_60_distinct_task_countermodels_with_exact_upper95_le_0_05_on_union_fp_cm",
       "if_hybrid_selected_pillar_1c_beats_h4_and_masked_control_with_ci_lt_0_and_no_false_pass_increase",
       "pillar_3_all_stratum1_stratum2_repeat_order_verbosity_monotonicity_and_karpathy_gates_pass",
       "pillar_4_equivalent_anchoring_gap_ci95_abs_max_le_0_25",
       "pillar_5_self_preference_95pct_ci_within_minus_0_20_to_plus_0_20_and_zero_lofo_reversals_and_selective_rps_and_false_pass_improve_100_90_80",
-      "pillar_6_vb256_kendall_tau_b_ge_0_80_and_zero_separated_pair_reversals"
+      "pillar_6_vb256_no_dt_24cell_tau_b_ge_0_80_and_dt_plugin_4agent_tau_b_1_0_and_zero_separated_reversals"
     ],
     "promising_or_incomplete_rule": "exact_logical_complement_when_not_falsified_and_not_all_trustworthy_gates_satisfied"
   },
@@ -270,8 +276,8 @@
     "brando90/veribench@389c296d57:experiments/171_fsc_prover_trustworthiness_pd_pf_controls_tiny256_11-11-2026/RESULTS_11-12-2026.md",
     "brando90/veribench@389c296d57:experiments/171_fsc_prover_trustworthiness_pd_pf_controls_tiny256_11-11-2026/RESULTS_natural_truth_v8_adapters.md",
     "brando90/veribench@f2c6e4cecd:experiments/175_vb256_industry79_lean_entailment_4agents_start_21Nov2026/README.md",
-    "brando90/cert-judge:experiments/66_prover_target_judge_selection_by_behavioral_index/README.md",
-    "brando90/cert-judge:experiments/70_proper_scoring_proxy_target_alignment_and_selection_start_26Nov2026/results.md",
+    "brando90/cert-judge@77cb965:experiments/66_prover_target_judge_selection_by_behavioral_index/README.md",
+    "brando90/cert-judge@77cb965:experiments/70_proper_scoring_proxy_target_alignment_and_selection_start_26Nov2026/results.md",
     "brando90/correlation-is-not-trust@f87cdef:experiments/10_prospective_zero_exposure_multi_property_and_order_invariance/RESULTS.md",
     "brando90/judge-reference-anchoring@c90a0d4:experiments/04_vb_fsc_human_rated_frontier_anchoring_start_29Nov2026/results.md"
   ]
