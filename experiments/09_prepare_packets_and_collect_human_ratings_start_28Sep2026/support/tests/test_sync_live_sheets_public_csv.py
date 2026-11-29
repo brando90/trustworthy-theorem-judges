@@ -227,15 +227,37 @@ class SyncLiveSheetsTests(unittest.TestCase):
             tables["sid_t05"][1][score_idx] = "5"
             MOD.run_sync(fetcher=tables.__getitem__, experiment_dir=root, backup_dir=backup)
             previous = (root / "ratings/Sri__native_main_T05.csv").read_bytes()
-            first_receipt = (backup / "MANIFEST.json").read_bytes()
+            first_receipt_bytes = (backup / "MANIFEST.json").read_bytes()
+            first_receipt = json.loads(first_receipt_bytes)
+            self.assertTrue(first_receipt["zero_observations_overwritten"])
+            self.assertEqual(first_receipt["files"][0]["previous_numeric_ratings"], 0)
+            self.assertEqual(first_receipt["files"][0]["new_numeric_ratings"], 1)
+            self.assertEqual(
+                first_receipt["files"][0]["previous_sha256"],
+                hashlib.sha256((backup / first_receipt["files"][0]["archived_snapshot"]).read_bytes()).hexdigest(),
+            )
             tables["sid_t05"][1][score_idx] = "4"
             MOD.run_sync(fetcher=tables.__getitem__, experiment_dir=root, backup_dir=backup)
-            self.assertEqual((backup / "MANIFEST.json").read_bytes(), first_receipt)
+            self.assertEqual((backup / "MANIFEST.json").read_bytes(), first_receipt_bytes)
             revisions = list(backup.glob("*_revision_*/MANIFEST.json"))
             self.assertEqual(len(revisions), 1)
             receipt = json.loads(revisions[0].read_text())
             self.assertFalse(receipt["zero_observations_overwritten"])
+            self.assertEqual(receipt["files"][0]["previous_numeric_ratings"], 1)
+            self.assertEqual(receipt["files"][0]["new_numeric_ratings"], 1)
+            self.assertEqual(receipt["files"][0]["previous_sha256"], hashlib.sha256(previous).hexdigest())
             self.assertEqual((revisions[0].parent / receipt["files"][0]["archived_snapshot"]).read_bytes(), previous)
+            # A later revision touching an unscored rater must also record pre-sync sha256 and 0 prior ratings.
+            t25_before = (root / "ratings/John__native_main_T25.csv").read_bytes()
+            tables["sid_t25"][1][score_idx] = "5"
+            MOD.run_sync(fetcher=tables.__getitem__, experiment_dir=root, backup_dir=backup)
+            revisions = sorted(backup.glob("*_revision_*/MANIFEST.json"), key=lambda p: p.stat().st_mtime)
+            self.assertEqual(len(revisions), 2)
+            rev2 = next(json.loads(p.read_text()) for p in revisions if json.loads(p.read_text())["files"][0]["rater_id"] == "T25")
+            self.assertTrue(rev2["zero_observations_overwritten"])
+            self.assertEqual(rev2["files"][0]["previous_numeric_ratings"], 0)
+            self.assertEqual(rev2["files"][0]["new_numeric_ratings"], 1)
+            self.assertEqual(rev2["files"][0]["previous_sha256"], hashlib.sha256(t25_before).hexdigest())
             self.assertIn("Rater data policy (details).", (root / "README.md").read_text())
 
     def test_cleared_responses_are_preserved_as_blank_with_revision_history(self):

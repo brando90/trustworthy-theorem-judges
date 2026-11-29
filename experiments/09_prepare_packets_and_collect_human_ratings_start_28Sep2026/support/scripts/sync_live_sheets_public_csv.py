@@ -481,6 +481,8 @@ def _apply_sync_outputs(
 ) -> None:
     """Persist backup, synced CSVs, RAW_MANIFEST.json, SUMMARY.json, and collection READMEs."""
     ratings_dir = experiment_dir / "ratings"
+    # Snapshot pre-sync manifest metadata before mutating `entry` dicts in place.
+    pre_sync_entries = [(dict(entry), old_bytes, st) for entry, old_bytes, st in changed_entries]
     outputs: dict[Path, bytes] = {}
     for entry, _, new_bytes, table, st in pending_writes:
         outputs[experiment_dir / entry["path"]] = new_bytes
@@ -578,7 +580,7 @@ def _apply_sync_outputs(
             ).encode()
 
     # Validate and render every dependent output before replacing any raw responses.
-    write_pre_sync_backup(backup_dir, manifest_bytes, summary_bytes, changed_entries, today_str)
+    write_pre_sync_backup(backup_dir, manifest_bytes, summary_bytes, pre_sync_entries, today_str)
     for path, data in outputs.items():
         path.write_bytes(data)
 
