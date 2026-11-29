@@ -27,7 +27,7 @@ In an authorized VeriBench checkout, use detached revision `3f62146ef7dbbec57afc
 python3 experiments/117_fsc_judge_vs_prover_entailment_correlation_75_human_rated_items/scripts/phase0_slim_archive_reanalysis.py
 ```
 
-The script writes its Markdown report next to the historical experiment. The underlying archive is [Experiment 24][archive]. Keep written outputs in a disposable worktree if reproducing it locally; do not change its pinned inputs. The original emails, report PDF and shared abstract are archived separately and are not redistributed here.
+The script writes its Markdown report next to the historical experiment. The underlying archive is [Experiment 24][archive]. Keep written outputs in a disposable worktree if reproducing it locally; do not change its pinned inputs. The [source archive](sources/README.md) includes the original report PDF, the shared abstract export, and the email correspondence.
 
 ## 2. Frontier study: separate three questions
 
