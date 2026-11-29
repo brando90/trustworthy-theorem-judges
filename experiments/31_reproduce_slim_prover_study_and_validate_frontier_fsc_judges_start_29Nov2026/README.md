@@ -1,6 +1,6 @@
 # Reproduce Slim Barkallah’s prover study and validate frontier FSC judges
 
-**Status:** 11-29-2026. The report PDF was re-extracted. The file-level correlation table below was not recomputed here. No new frontier, prover or Lean call. The human-rating proper-score candidate is experiment 29's `candidate-fsc-v1`, a different target. Full record: [results.md](results.md).
+**Status:** 11-29-2026. Archived single-run plot numerically reproduced. No new frontier-judge, prover, or Lean calls. Experiment 29's `candidate-fsc-v1` predicts human ratings, a different target. Full record: [results.md](results.md).
 
 **TLDR:** Reproduce the old theorem-equivalence result on its own terms. Then test whether checked directional coverage improves a frontier judge’s prediction of human FSC ratings. Neither a prover timeout nor correlation with a prover is a human ground-truth label.
 
@@ -8,16 +8,16 @@
 
 Slim Barkallah’s *Prover-Based Equivalence Analysis of Lean Theorems* (autumn 2025 independent study, Sections 2–3 and Appendix A) compared theorems using proofs in both directions: for a candidate proposition A and a reference proposition B, try to prove A ↔ B. The report describes the fraction of reference theorems with a match; the archived numerical score used in the replay divides proved equivalences by the number of candidate × reference theorem pairs. These denominators answer different questions. Do not silently substitute one for the other.
 
-The archive contains 41 historical EasySet files. The PDF states that DeepSeek-Prover-V2-7B pass@8 gave a nonzero score on 17/41 files and Aesop on 8/41, and that Spearman correlation with Claude Sonnet 4.5 was 0.7 after excluding Lean errors. Those three statements were re-read from the PDF on 11-29-2026. The file-level table below was **not** recomputed in this environment: `brando90/veribench` at the cited revision returned HTTP 404, and the per-file scores are not in this repository. The table remains the note from commit `e589ea3`. It is not a new measurement, and it is not a falsification of the PDF's 0.7. A nonzero score does not establish that all intended obligations were covered. The 11/41 compile count in that earlier note was also not recomputed here.
+The archive contains 41 historical EasySet files. DeepSeek-Prover-V2-7B pass@8 gave a nonzero score on 17/41 files and Aesop on 8/41, as reported in the PDF. Using the [plot script's exact inputs](https://github.com/brando90/veribench/blob/3f62146ef7dbbec57afcee8307fe7a51b6ce2e36/research_archive/experiments/24_correctness_simple_atp/generate_comparaison_plot.py), the [single-run judge CSV](https://github.com/brando90/veribench/blob/3f62146ef7dbbec57afcee8307fe7a51b6ce2e36/research_archive/experiments/24_correctness_simple_atp/plots/veribench_eval_easy_set_run1.csv) gives:
 
-| Archived judge | Slice | Files | Pearson | Spearman |
-| --- | --- | ---: | ---: | ---: |
-| Claude Sonnet 4.5 | all | 41 | 0.026 | -0.022 |
-| Claude Sonnet 4.5 | compile and positive | 11 | 0.308 | 0.019 |
-| Brando-prompt archive | all | 41 | -0.098 | -0.251 |
-| Brando-prompt archive | compile and positive | 11 | 0.688 | 0.718 |
+| Archived plot input | Files | Pearson | Spearman |
+| --- | ---: | ---: | ---: |
+| All joined files | 41 | 0.325 | 0.269 |
+| Compile pass and nonzero prover score | 11 | 0.694 | 0.707 |
 
-**Do not read the paragraph that used to follow this table as a result of this run.** Commit `e589ea3` said the ~0.7 figure matched the Brando-prompt folder on the compile-and-positive subset (Spearman 0.718) and not the Sonnet 4.5 folder or the all-41 slice. That claim was not rerun on 11-29-2026. Until the script below is run again, the PDF's Spearman 0.7 stays an unreplicated report statement, and the table stays an unreplicated note.
+All 11 compile-pass files had positive prover scores, so the compile-only slice gives the same result. The [archived plot](https://github.com/brando90/veribench/blob/3f62146ef7dbbec57afcee8307fe7a51b6ce2e36/research_archive/experiments/24_correctness_simple_atp/plots/final_plot.png) shows the same subset values. The [judge script](https://github.com/brando90/veribench/blob/3f62146ef7dbbec57afcee8307fe7a51b6ce2e36/research_archive/experiments/24_correctness_simple_atp/llm_judge.py) specifies Claude Sonnet 4.5 and temperature zero; the CSV itself does not include an invocation receipt. The archived plot reproduces the PDF's **numerical** claim, but its exact visual identity with the PDF's Figure 7 has not been verified.
+
+The [ten-run reanalysis][reanalysis] changes the input series: Sonnet 4.5 ten-run mean Spearman is −0.022 on all 41 and +0.019 on the selected 11; the Brando-prompt ten-run mean is −0.251 and +0.718, respectively. These are sensitivity checks, not a replay of the plot. Neither the filtered correlation nor the full-sample correlation measures agreement with human FSC ratings.
 
 ### Replay instructions
 
@@ -27,7 +27,7 @@ In an authorized VeriBench checkout, use detached revision `3f62146ef7dbbec57afc
 python3 experiments/117_fsc_judge_vs_prover_entailment_correlation_75_human_rated_items/scripts/phase0_slim_archive_reanalysis.py
 ```
 
-The script writes its Markdown report next to the historical experiment. The underlying archive is [Experiment 24][archive]. Keep written outputs in a disposable worktree if reproducing it locally; do not change its pinned inputs. The [source archive](sources/README.md) includes the original report PDF, the shared abstract export, and the email correspondence.
+The command above replays the ten-run sensitivity, **not** the single-run plot. To replay the plot, run `python3 generate_comparaison_plot.py` from the pinned Experiment 24 archive directory with pandas, NumPy, SciPy, scikit-learn and Matplotlib available. The sensitivity script writes its Markdown report next to the historical experiment. The underlying archive is [Experiment 24][archive]. Keep written outputs in a disposable worktree if reproducing it locally; do not change its pinned inputs. The [source archive](sources/README.md) includes the original report PDF, the shared abstract export, and the email correspondence.
 
 ## 2. Frontier study: separate three questions
 
