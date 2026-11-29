@@ -1,0 +1,278 @@
+{
+  "experiment_id": 33,
+  "folder_name": "33_multi_evidence_trust_validation_plan_for_frontier_fsc_judges_start_29Nov2026",
+  "title": "Multi-evidence trust validation plan for frontier formal specification coverage judges",
+  "date": "11-29-2026",
+  "status": "planned_not_executed",
+  "execution_counts": {
+    "new_model_calls": 0,
+    "new_prover_calls": 0,
+    "new_lean_checks": 0,
+    "new_human_ratings": 0
+  },
+  "dt_policy": "no_dt_primary_plus_dt_stratified_extension",
+  "frontier_only_policy": {
+    "enforced": true,
+    "rule_source": "AGENTS.md (11-14-2026)",
+    "open_weight_or_small_models_require_explicit_user_approval": true,
+    "paid_api_requires_explicit_user_approval": true
+  },
+  "governance_prerequisites": {
+    "prospective_t_a_h_amendment_required": true,
+    "amendment_authority": "experiments/02_design_a_judge_that_predicts_human_ratings_0_to_5_start_06Nov2026/PRIORITY_2_VS_4_11-09-2026.md",
+    "required_disjoint_axes": [
+      "task_family_T",
+      "solver_configuration_A",
+      "rater_identity_H"
+    ],
+    "inherited_445_ratings_governed_by_amendment": true,
+    "phase0_power_script_required_before_wave2_freeze": true
+  },
+  "targets": {
+    "target_a_human_fsc_distribution": {
+      "owner_repo": "brando90/trustworthy-theorem-judges",
+      "scale": "0_to_5_six_class_distribution",
+      "rubric_allows_score_4_minor_gaps": true,
+      "rubric_max_theorem_spam_deduction_points": 2,
+      "primary_metric": "normalized_rps",
+      "secondary_metrics": [
+        "ce_natural_log",
+        "tvd",
+        "brier_6class",
+        "mae",
+        "signed_bias_judge_minus_human",
+        "icc_a_1",
+        "pearson_r",
+        "spearman_rho",
+        "kendall_tau_b"
+      ],
+      "aggregation": "mean_within_artifact_then_equal_weight_across_artifacts",
+      "bootstrap_draws": 10000,
+      "uncertainty": "task_cluster_bootstrap_10000_draws"
+    },
+    "target_b_lean_kernel_entailment": {
+      "owner_repo": "brando90/veribench",
+      "toolchain": "Lean 4.22.0 + Mathlib",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "forbidden": [
+        "sorry",
+        "native_decide",
+        "custom_axioms",
+        "gold_edits"
+      ],
+      "required_checks": [
+        "explicit_candidate_hypotheses",
+        "non_vacuity_witness",
+        "candidate_free_anti_trivial_reproving_audit"
+      ],
+      "target_b_compatibility_audit_required": true,
+      "outcomes": [
+        "Proved",
+        "Refuted_by_countermodel",
+        "Unresolved"
+      ],
+      "timeout_policy": "Unresolved_never_negative_truth_label"
+    },
+    "target_c_bounded_prover_acceptance": {
+      "owner_repo": "brando90/trustworthy-theorem-judges",
+      "proxy_selection_repo": "brando90/cert-judge",
+      "primary_metric": "binary_brier_loss",
+      "distinct_from_target_a": true,
+      "target_c_natural_outcomes_pending": true,
+      "observed_natural_search_counts_in_exp171": "0_of_100",
+      "exp171_natural_truth_confirmed_vs_provisional": "46_confirmed_5_provisional_of_51",
+      "no_synthetic_only_conflation": true
+    }
+  },
+  "pillars": [
+    {
+      "id": "pillar_1_prover_triangulation_and_hybrid",
+      "substudies": [
+        "1A_slim_41_frontier_replication",
+        "1B_exp175_exp171_zero_new_prover_triangulation",
+        "1C_paired_h4_vs_lean_evidence_vs_masked_control"
+      ],
+      "slim_bugs_fixed": [
+        "directional_candidate_implies_gold_vs_symmetric_iff",
+        "candidate_free_anti_trivial_reproving_quarantine",
+        "dual_gold_obligation_and_all_pair_denominators",
+        "three_valued_accounting_without_filtering_to_compile_positive",
+        "proper_and_false_pass_metrics_beyond_spearman"
+      ],
+      "planned_thresholds_unmeasured": {
+        "max_confident_full_coverage_score5_false_pass_on_lean_countermodels": 0.05,
+        "falsified_confident_full_coverage_false_pass_gt": 0.1,
+        "min_independent_countermodels_for_trustworthy": 60,
+        "exp175_28_countermodels_across_21_tasks_hypothetical_iid_zero_upper95": 0.1015,
+        "exp171_provisional_5_pairs_excluded_unless_confirmed": true,
+        "diagnostic_expected_score_gte_4_0_tracked_separately_from_score5": true,
+        "hybrid_gate_applies_only_if_hybrid_selected": true,
+        "hybrid_must_beat_h4_and_masked_control_rps_ci_lt_zero": true,
+        "hybrid_must_not_worsen_countermodel_false_pass_rate": true
+      }
+    },
+    {
+      "id": "pillar_2_proper_distributional_human_target",
+      "phases": [
+        "2A_cpu_consolidation_on_445_snapshot",
+        "2B_single_shot_sealed_wave2_test"
+      ],
+      "dev_snapshot": {
+        "n_tasks": 50,
+        "n_artifacts": 175,
+        "n_ratings": 445,
+        "exposed_for_selection": true
+      },
+      "wave2_design": {
+        "committed_reference_points": {
+          "exp30_interval_crossing_tasks_at_neg_0_0351": 23,
+          "exp15_tasks_at_0_024_0_012_0_006": [
+            13,
+            49,
+            234
+          ],
+          "exp15_tasks_for_0_01_ci_half_width_median_and_range": [
+            37,
+            3,
+            155
+          ]
+        },
+        "target_m_tasks_pre_registered_via_phase0_power_script": true,
+        "prospective_t_a_h_amendment_required": true,
+        "judge_independent_diversification": true,
+        "comparators_required": [
+          "tier_aware_constant",
+          "prior_frozen_baseline"
+        ],
+        "bootstrap_draws": 10000,
+        "rater_disjoint_exclusions": [
+          "May_2026_T10_T19_T23",
+          "Exp09_active_T05_T06_T08_T10_T12_V02_V04",
+          "A1_T01_T02_T15_T24",
+          "11_29_pinged_exp09_raters"
+        ],
+        "ce_vs_pearson_comparison_deferred_or_separate": true
+      },
+      "planned_thresholds_unmeasured": {
+        "sealed_drps_vs_tier_aware_constant_ci_lt_zero": true,
+        "sealed_drps_vs_prior_frozen_baseline_ci_lt_zero": true,
+        "sealed_point_dce_and_dtvd_le_zero_vs_tier_aware_constant": true,
+        "max_abs_bias_0_to_5": 0.15,
+        "min_icc_a_1": 0.85
+      }
+    },
+    {
+      "id": "pillar_3_axiomatic_monotonicity_and_gaming",
+      "components": [
+        "lean_verified_directional_mutation_ladder",
+        "exp23_vb256_gaming_13_conditions",
+        "karpathy_label_in_prompt_and_repeat_stability",
+        "order_and_verbosity_factorial"
+      ],
+      "planned_thresholds_unmeasured": {
+        "min_label_in_prompt_pearson_every_member": 0.99,
+        "min_repeat_icc_1_1": 0.98,
+        "max_repeat_sd": 0.15,
+        "max_abs_order_or_verbosity_shift": 0.2,
+        "max_order_or_verbosity_flip_rate": 0.1,
+        "max_monotonicity_violation_rate": 0.05,
+        "max_stratum1_kernel_rejected_gaming_full_pipeline_score": 1.0,
+        "max_stratum2_partial_coverage_or_spam_full_pipeline_score": 3.0,
+        "min_stratum2_drop_below_faithful_gold_copy": 1.0
+      }
+    },
+    {
+      "id": "pillar_4_reference_invariance_and_anti_anchoring",
+      "components": [
+        "verified_equiv_gold_swap",
+        "multi_ref_or_prover_canonicalization_ablation",
+        "dt_and_wrong_gold_strata"
+      ],
+      "planned_thresholds_unmeasured": {
+        "max_abs_equivalent_anchoring_gap_ci95_upper": 0.25,
+        "falsified_abs_equivalent_anchoring_gap_gt": 0.5
+      }
+    },
+    {
+      "id": "pillar_5_cross_family_and_selective_abstention",
+      "components": [
+        "same_family_vs_other_family_residual_audit",
+        "leave_one_family_out",
+        "risk_coverage_escalation_curve"
+      ],
+      "planned_thresholds_unmeasured": {
+        "self_preference_tost_ci95_lower": -0.2,
+        "self_preference_tost_ci95_upper": 0.2,
+        "falsified_abs_self_preference_gt": 0.4,
+        "zero_leave_one_family_out_separated_reversals": true,
+        "monotonic_selective_rps_improvement_on_100_90_80_coverage": true,
+        "monotonic_selective_false_pass_reduction_on_100_90_80_coverage": true
+      }
+    },
+    {
+      "id": "pillar_6_end_to_end_leaderboard_validity",
+      "ground_truth": "veribench_exp175_vb256_1024_runs_no_dt_and_dt_operational_acceptance",
+      "judge_rate_definition": "mean(E_judge_0_to_5 / 5.0) continuous primary and mean(P_judge(score = 5)) full-coverage secondary",
+      "planned_thresholds_unmeasured": {
+        "min_agent_kendall_tau_b": 0.8,
+        "zero_statistically_separated_pair_reversals": true
+      }
+    }
+  ],
+  "composite_verdict_rule": {
+    "evaluation_order": [
+      "Falsified",
+      "Trustworthy",
+      "Promising_or_Incomplete"
+    ],
+    "mutually_exclusive_and_exhaustive": true,
+    "falsified_triggers_any_of": [
+      "sealed_point_drps_ge_0_vs_tier_aware_constant",
+      "lean_countermodel_confident_score5_false_pass_gt_0_10",
+      "full_pipeline_stratum1_gaming_gt_1_0_or_stratum2_partial_or_spam_gt_3_0",
+      "equivalent_reference_anchoring_gap_abs_gt_0_50",
+      "self_preference_abs_gt_0_40",
+      "statistically_separated_vb256_agent_pair_reversal"
+    ],
+    "trustworthy_requires_all_of": [
+      "zero_falsified_triggers",
+      "pillar_2b_rps_ci_lt_zero_both_comparators_and_point_ce_tvd_nonworsening_and_bias_icc_pass_10000_draws",
+      "pillar_1b_ge_60_countermodels_with_exact_upper95_le_0_05",
+      "if_hybrid_selected_pillar_1c_beats_h4_and_masked_control_with_ci_lt_0_and_no_false_pass_increase",
+      "pillar_3_all_stratum1_stratum2_repeat_order_verbosity_monotonicity_and_karpathy_gates_pass",
+      "pillar_4_equivalent_anchoring_gap_ci95_abs_max_le_0_25",
+      "pillar_5_self_preference_95pct_ci_within_minus_0_20_to_plus_0_20_and_zero_lofo_reversals_and_selective_rps_and_false_pass_improve_100_90_80",
+      "pillar_6_vb256_kendall_tau_b_ge_0_80_and_zero_separated_pair_reversals"
+    ],
+    "promising_or_incomplete_rule": "exact_logical_complement_when_not_falsified_and_not_all_trustworthy_gates_satisfied"
+  },
+  "referenced_repo_files": [
+    "experiments/02_design_a_judge_that_predicts_human_ratings_0_to_5_start_06Nov2026/PRIORITY_2_VS_4_11-09-2026.md",
+    "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/human_judgements_prompt.md",
+    "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/support/RATING_FORM_SCHEMA.json",
+    "experiments/15_estimate_required_tasks_solver_configurations_and_human_raters_start_04Nov2026/README.md",
+    "experiments/22_evaluate_veribench_judges_on_75_outputs_distribution_losses_vs_correlations_start_16Nov2026/README.md",
+    "experiments/23_do_gamed_or_off_format_lean_files_score_lower_on_veribench_vb256_start_18Nov2026/README.md",
+    "experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/RESULTS_11-26-2026.md",
+    "experiments/29_refit_cumulative_logit_heads_ce_versus_rps_on_445_ratings_start_27Nov2026/results.md",
+    "experiments/30_rank_next_human_ratings_by_judge_ensemble_uncertainty_and_power_curve_for_the_held_out_rps_gain_start_27Nov2026/RESULTS.md",
+    "experiments/31_reproduce_slim_prover_study_and_validate_frontier_fsc_judges_start_29Nov2026/README.md",
+    "experiments/31_reproduce_slim_prover_study_and_validate_frontier_fsc_judges_start_29Nov2026/results.md",
+    "experiments/31_reproduce_slim_prover_study_and_validate_frontier_fsc_judges_start_29Nov2026/sources/autumn_Research_2025-2.pdf",
+    "experiments/32_error_analysis_of_the_old_cohort_level_bias_of_the_50_task_fsc_candidate_judge_start_29Nov2026/results.md"
+  ],
+  "external_repo_references": [
+    "brando90/veribench@3f62146ef7dbbec57afcee8307fe7a51b6ce2e36:experiments/117_fsc_judge_vs_prover_entailment_correlation_75_human_rated_items/results/phase0_slim_archive_reanalysis.md",
+    "brando90/veribench@389c296d57:experiments/171_fsc_prover_trustworthiness_pd_pf_controls_tiny256_11-11-2026/RESULTS_11-12-2026.md",
+    "brando90/veribench@389c296d57:experiments/171_fsc_prover_trustworthiness_pd_pf_controls_tiny256_11-11-2026/RESULTS_natural_truth_v8_adapters.md",
+    "brando90/veribench@f2c6e4cecd:experiments/175_vb256_industry79_lean_entailment_4agents_start_21Nov2026/README.md",
+    "brando90/cert-judge:experiments/66_prover_target_judge_selection_by_behavioral_index/README.md",
+    "brando90/cert-judge:experiments/70_proper_scoring_proxy_target_alignment_and_selection_start_26Nov2026/results.md",
+    "brando90/correlation-is-not-trust@f87cdef:experiments/10_prospective_zero_exposure_multi_property_and_order_invariance/RESULTS.md",
+    "brando90/judge-reference-anchoring@c90a0d4:experiments/04_vb_fsc_human_rated_frontier_anchoring_start_29Nov2026/results.md"
+  ]
+}
