@@ -3,23 +3,38 @@
 \section{Limitations}
 \label{sec:limits}
 \begin{itemize}
-\item \textbf{Small, early data.} 247 of 3{,}300 new rating rows are back, from 5 raters; 55 of 100 new artifacts have exactly two ratings, so per-artifact human distributions are noisy. Later rating waves need a re-run of every number in \cref{sec:exp25,sec:exp27}.
-\item \textbf{Ceiling effect.} $73\%$ of new ratings are 5s. New-set RPS looks small because the constant is nearly ``all 5s'', and rank correlation is unstable.
-\item \textbf{Different sets, different harnesses.} Old and new tasks differ, and two judges were run in different harnesses on old and new artifacts (\cref{app:harness}); Opus ran at a lower effort on the new set. Pooled rows mix harnesses; we did not correct for it.
-\item \textbf{Prior exposure.} The old set is one older generation distribution, and the earlier H2 judge, its prompts and demonstrations were developed on it. The old test tasks are not fresh.
+\item \textbf{Small, early data.} 247 of 3{,}300 new rating rows are back, from 5 raters; 55 of 100 new artifacts have exactly two ratings, so per-artifact human distributions are noisy.
+Later rating waves need a re-run of every number in \cref{sec:exp25,sec:exp27}.
+\item \textbf{Ceiling effect.} $73\%$ of new ratings are 5s.
+New-set RPS looks small because the constant is nearly ``all 5s'', and rank correlation is unstable.
+\item \textbf{Different sets, different harnesses.} Old and new tasks differ, and two judges were run in different harnesses on old and new artifacts (\cref{app:harness}); Opus ran at a lower effort on the new set.
+Pooled rows mix harnesses; we did not correct for it.
+\item \textbf{Prior exposure.} The old set is one older generation distribution, and the earlier H2 judge, its prompts and demonstrations were developed on it.
+The old test tasks are not fresh.
 \item \textbf{Judge forecasts are sampled histograms}, not native six-probability forecasts, with only three calls per artifact; CE depends on the probability floor (\cref{app:floor}).
 \item \textbf{Trained mixtures are not compared with the constant.} The cross-entropy- and Pearson-trained mixtures are compared with each other over $1{,}000$ splits, not paired with the constant forecast, so we make no claim about them against it.
 \item \textbf{Fixed-prediction intervals.} Intervals on the single canonical split condition on the fitted mixture weights; the $1{,}000$-split result is the one to trust for the training objective.
 \item \textbf{Earlier panel.} Judges there carry little signal on the corrected labels, and for 17 of 24 scored tasks the reference file shown to the judge differs from the one the raters saw (\cref{sec:cert}); that count covers 24 scored tasks while the corrected-label set has 20, and we did not reconcile the two.
 \item \textbf{Not tested.} No Lean proof check, no differential testing, no human-versus-judge comparison by task family, and no second model family reproducing the pooled numbers: the independent recomputation of \cref{sec:exp25} ran on one model family.
-\item \textbf{The judge of \cref{sec:exp27} rests on little.} Twenty test tasks (70 artifacts), selection among 125 candidates on 35 validation artifacts, old test tasks that the earlier H2 judge had already seen, and a new prompt whose own value is not separated from the calibrated H2 scores. The pipeline was run once. Two models each wrote an independent script that recomputed every held-out number in \cref{tab:exp27} from the anonymized data: Claude Opus 5.5 (Claude Code, read-only session) matched to four decimals, and Grok 4.7 (Grok CLI) to three decimals (63 comparisons); each script was run by us, not by its model. Neither check covers the raw data, the freeze order, or the baseline on edit distance, and Opus 5.5 is also one of the two models that produced the H2 scores being recomputed from.
+\item \textbf{The judge of \cref{sec:exp27} rests on little.} Twenty test tasks (70 artifacts), selection among 125 candidates on 35 validation artifacts, old test tasks that the earlier H2 judge had already seen, and a new prompt whose own value is not separated from the calibrated H2 scores.
+The pipeline was run once.
+Two models each wrote an independent script that recomputed every held-out number in \cref{tab:exp27} from the anonymized data: Claude Opus 5.5 (Claude Code, read-only session) matched to four decimals, and Grok 4.7 (Grok CLI) to three decimals (63 comparisons); each script was run by us, not by its model.
+Neither check covers the raw data, the freeze order, or the baseline on edit distance, and Opus 5.5 is also one of the two models that produced the H2 scores being recomputed from.
+\item \textbf{The 50-task candidate reuses opened folds.} The nested head in \cref{sec:candidate} beats the set-aware constant on folds that experiments 27 and 28 had already scored.
+That is not trustworthiness.
+The old-cohort bias of $+0.186$ has a task-bootstrap interval that includes 0.
+No new Lean proof and no new frontier call on the 41-file equivalence set were run for this draft.
 \item \textbf{Negative results stay negative.} Where a judge does not beat the constant we say so, and we did not change the decision rule after seeing the numbers.
 \end{itemize}
 
 \section{Conclusion}
 \label{sec:conclusion}
 A judge validated by correlation can still be worse than guessing the average human rating distribution, because correlation cannot see leniency, scale and base rate.
-On formal specification coverage, we found no judge that beats the constant on held-out tasks with an interval excluding zero: not the judge chosen for its correlations, not the frontier judges on pooled old and new ratings against a set-aware constant, not an earlier panel on the corrected-label set. The exceptions we report are against a constant that mixes the two sets, and Opus on the new set alone, where the constant is nearly all 5s; the judge built for the question comes closest (below).
+On formal specification coverage, the judge chosen for its correlations, the frontier judges against a set-aware constant, and an earlier panel on the corrected-label set do not beat the constant with an interval excluding zero.
+The hypothesis that the pre-registered 20-task judge works is false under the written rule: the paired RPS interval includes zero.
+The hypothesis that \texttt{candidate-fsc-v1} beats the set-aware constant on the opened 50-task panel is true, and the hypothesis that this makes it a trustworthy judge is false (\cref{sec:candidate}).
+The hypothesis that a frontier rerun reproduced the archived prover-equivalence correlation is false: that rerun was not executed.
+The hypothesis that the old cohort has a stable level bias of $+0.186$ that explains the remaining error is false: the interval includes zero, and removing the shift barely changes RPS.
 More human ratings made the evaluation tighter, not the judge better, and pooling sets of different rating levels created an apparent gain that a set-aware constant removes.
 We recommend reporting RPS, CE and TVD against a constant forecast, with task-cluster bootstrap intervals, before any correlation.
 A judge built on the pooled ratings, with CE-fitted calibration of frontier-judge scores and a new prompt, is promising but not shown to work: on 20 held-out tasks it beats the set-aware constant on RPS ($0.075$ against $0.110$), CE ($0.97$ against $1.19$) and TVD ($0.35$ against $0.48$), but the paired RPS interval $[-0.076,+0.002]$ includes zero, and the evidence is small.

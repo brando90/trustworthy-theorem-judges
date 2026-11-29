@@ -9,6 +9,8 @@
 5 & 11-26-2026 & 28 & Promising on 20 held-out test tasks (Global G9 RPS 0.0729 vs. 0.1088 constant, paired -0.0360 [-0.0746, +0.0011]); on H3-free 50-task nested OOF, Global reaches 0.0704 and post-hoc all-frontier reaches 0.0685 vs. 0.1186 (0/10,000 draws >= 0; p=0.0214 vs. F8); LoRA CE beats Pearson on both splits (p=0.0002), while matched (M+K) head CE beats Pearson on CE/TVD with RPS crossing zero (p=0.0786). \\
 6 & 11-27-2026 & 29 & The 20-task primary does not clear the bar (CE worse than the set-aware constant). The H3-free 50-task nested head does: RPS 0.0684 vs 0.1186, paired -0.0502 [-0.0726, -0.0290]. \\
 7 & 11-27-2026 & 30 & Top 25 new artifacts are 21/61 fives against 66/70 in the bottom 25. Extra ratings on the same 20 tasks leave the RPS upper bound at +0.002. A planning extrapolation crosses at 23 tasks. \\
+8 & 11-29-2026 & 31 & Frontier reproduction is false: not run. PDF states Aesop 8/41, DeepSeek-Prover-V2-7B pass@8 17/41, Spearman 0.7 vs Claude Sonnet 4.5 after dropping Lean errors. That 0.7 was not recomputed. \\
+9 & 11-29-2026 & 32 & The stable +0.186 level-bias hypothesis is false. Point estimate +0.186 [-0.096, +0.442] includes 0. A shared shift changes RPS only from 0.1031 to 0.1007 and raises CE from 1.460 to 1.494. \\
 \bottomrule
 \end{longtable}
 
@@ -46,3 +48,13 @@
 \section{Next human ratings by judge-ensemble uncertainty, and the power curve for the held-out RPS gain (11-27-2026)}
 \ResultMeta{7}{30}{11-27-2026 11:23}{30_rank_next_human_ratings_by_judge_ensemble_uncertainty_and_power_curve_for_the_held_out_rps_gain_start_27Nov2026}
 \input{results/30_rank_next_human_ratings_and_rps_power}
+
+\clearpage
+\section{Slim's prover-equivalence report was re-read and not reproduced with frontier models (11-29-2026)}
+\ResultMeta{8}{31}{11-29-2026 14:10}{31_reproduce_slim_prover_study_and_validate_frontier_fsc_judges_start_29Nov2026}
+\input{results/31_slim_prover_equivalence_not_reproduced}
+
+\clearpage
+\section{The old-cohort +0.186 level bias of candidate-fsc-v1 is not a stable shift (11-29-2026)}
+\ResultMeta{9}{32}{11-29-2026 14:20}{32_error_analysis_of_the_old_cohort_level_bias_of_the_50_task_fsc_candidate_judge_start_29Nov2026}
+\input{results/32_old_cohort_level_bias_is_not_stable}

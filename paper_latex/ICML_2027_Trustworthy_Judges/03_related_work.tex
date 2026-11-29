@@ -16,6 +16,14 @@ We use it as the primary metric and cross-entropy and total variation distance a
 A concurrent study (cited anonymously for review) argues, on other judge panels, that judges should be fitted by cross-entropy rather than correlation and reports lower held-out RPS for cross-entropy-fitted calibration in all 35 judge-by-budget cells~\citep{anon2026corrce}.
 That work is about the fitting objective on general judge panels; this paper is about the verdict on a specific judge family (FSC) against a constant forecast, with a new human-rating collection, and it reports where the earlier direction holds only weakly (\cref{sec:cert}).
 
+\paragraph{Prover equivalence is a different target.}
+An archived autumn 2025 report, stored with experiment 31, scores theorem equivalence on 41 EasySet files by whether both directions of an implication are proved.
+Aesop returned a nonzero file score on 8 of 41 files, and DeepSeek-Prover-V2-7B at pass@8 on 17 of 41.
+Against Claude Sonnet 4.5, that report states a Spearman correlation of 0.7 after files with Lean errors are excluded.
+The comparison is between a bounded prover and an LLM judge.
+It is not a forecast of the human rating distribution, and this paper does not treat it as evidence that a coverage judge is trustworthy.
+A fresh frontier rerun of those 41 proofs was not executed: the per-file score table is not in this repository, and this run had no prover binary and no frontier API credential for that step.
+
 \paragraph{Autoformalization and specification coverage.}
 Autoformalization benchmarks translate informal mathematics into formal statements and face the same question, whether a statement faithfully covers what was meant~\citep{wu2022autoformalization,azerbayev2023proofnet,zheng2022minif2f}; Lean~4~\citep{moura2021lean4} checks proofs but not coverage.
 We take the VeriBench benchmark~\citep{veribench2026} as the source of tasks and use its human-rating study to evaluate judges.

@@ -12,6 +12,9 @@ A judge that is a full rating point too lenient on every artifact has correlatio
 Our question is therefore one that correlation cannot answer: \emph{given a new task, does the judge predict the distribution of ratings human experts give to its artifacts better than a constant forecast that ignores the artifact?}
 The constant is the average human rating distribution of the training tasks.
 It is the cheapest honest baseline, and any claim that a judge ``works'' on held-out tasks should beat it.
+The aim is a trustworthy judge of formal specification coverage: a forecast of the human rating distribution, selected without the test tasks, that is honest about level and shape as well as rank.
+Beating the set-aware constant on RPS, CE and TVD is the minimum validity bar for keeping a candidate, not the whole of that aim.
+A candidate can clear the bar and still be too high on weak artifacts and too low on strong ones, and a correlation between a bounded prover and an LLM judge is a different question from either one.
 
 We score each judge's forecast of the human rating distribution with the ranked probability score (RPS), cross-entropy (CE) and total variation distance (TVD; \cref{sec:setup}); RPS and CE are strictly proper, so they are minimized in expectation only by the true distribution, and we put all three first in every table.
 Spearman and Pearson correlation are secondary columns.
@@ -25,5 +28,10 @@ Each is a result from a pre-registered or dated experiment and stays negative wh
 \item \textbf{Training objective (\cref{sec:exp22}).} Across 1{,}000 random task splits, mixtures of judges fitted by cross-entropy beat mixtures fitted by Pearson correlation on cross-entropy and total variation distance, tie on RPS, and lose on correlation.
 \item \textbf{More human ratings (\cref{sec:exp25}).} Doubling the tasks to 50 narrows the absolute width of the RPS interval to $0.60\times$ to $0.64\times$ of the old-only width, but it measures the judge better; it does not make the judge better: against the set-aware constant neither frontier judge is clearly better (both intervals contain $0$), and pooling two sets with different rating levels manufactures an apparent gain.
 \item \textbf{An earlier panel (\cref{sec:cert}).} On the corrected-label set none of three headline judge series beats the constant (raw RPS $0.217$ to $0.271$ against $0.174$), their Spearman point estimates are negative ($-0.21$ to $-0.35$; the interval excludes $0$ only for Qwen3-Coder), and after calibration none of 24 series is significantly better than the constant.
-\item \textbf{A judge that works (\cref{sec:exp27}).} We pre-registered, before any run, what ``works'' means and how a judge is built on old and new ratings with fixed task splits. On 20 held-out tasks (70 artifacts) the frozen judge has RPS $0.075$ against $0.110$ for the set-aware constant, CE $0.97$ against $1.19$ and TVD $0.35$ against $0.48$; the paired RPS difference is $-0.035$ with 95\% interval $[-0.076,+0.002]$, which includes zero by $0.002$. The verdict is promising, not works.
+\item \textbf{A judge that works (\cref{sec:exp27}).} We pre-registered, before any run, what ``works'' means and how a judge is built on old and new ratings with fixed task splits.
+On 20 held-out tasks (70 artifacts) the frozen judge has RPS $0.075$ against $0.110$ for the set-aware constant, CE $0.97$ against $1.19$ and TVD $0.35$ against $0.48$; the paired RPS difference is $-0.035$ with 95\% interval $[-0.076,+0.002]$, which includes zero by $0.002$.
+The verdict is promising, not works.
+\item \textbf{Three hypotheses fail (\cref{sec:candidate}).} A frontier rerun of the archived prover-equivalence result was not executed.
+Beating the set-aware constant on the opened 50-task panel is true for \texttt{candidate-fsc-v1} (RPS $0.0684$ against $0.1186$, paired $-0.0502$ $[-0.0726,-0.0290]$) and does not make the judge trustworthy.
+The old-cohort mean residual is $+0.186$, but the hypothesis of a stable level bias that explains the remaining error is false: the interval includes $0$, and removing the shift barely changes RPS.
 \end{enumerate}

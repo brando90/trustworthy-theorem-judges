@@ -1,6 +1,6 @@
 # Reproduce Slim Barkallah’s prover study and validate frontier FSC judges
 
-**Status:** Historical numerical replay complete. Frontier protocol proposed, not launched. No new model, prover or Lean calls.
+**Status:** 11-29-2026. The report PDF was re-extracted. The file-level correlation table below was not recomputed here. No new frontier, prover or Lean call. The human-rating proper-score candidate is experiment 29's `candidate-fsc-v1`, a different target. Full record: [results.md](results.md).
 
 **TLDR:** Reproduce the old theorem-equivalence result on its own terms. Then test whether checked directional coverage improves a frontier judge’s prediction of human FSC ratings. Neither a prover timeout nor correlation with a prover is a human ground-truth label.
 
@@ -8,7 +8,7 @@
 
 Slim Barkallah’s *Prover-Based Equivalence Analysis of Lean Theorems* (autumn 2025 independent study, Sections 2–3 and Appendix A) compared theorems using proofs in both directions: for a candidate proposition A and a reference proposition B, try to prove A ↔ B. The report describes the fraction of reference theorems with a match; the archived numerical score used in the replay divides proved equivalences by the number of candidate × reference theorem pairs. These denominators answer different questions. Do not silently substitute one for the other.
 
-The archive contains 41 historical EasySet files. DeepSeek-Prover-V2-7B pass@8 gave a nonzero score on 17/41 files, Aesop on 8/41; 11/41 passed the archived equivalence-statement compile check. A nonzero score does not establish that all intended obligations were covered. The original report states Spearman ≈ 0.7 after excluding Lean errors. A zero-call replay joined the pass@8 scores and two archived ten-run judge folders by filename:
+The archive contains 41 historical EasySet files. The PDF states that DeepSeek-Prover-V2-7B pass@8 gave a nonzero score on 17/41 files and Aesop on 8/41, and that Spearman correlation with Claude Sonnet 4.5 was 0.7 after excluding Lean errors. Those three statements were re-read from the PDF on 11-29-2026. The file-level table below was **not** recomputed in this environment: `brando90/veribench` at the cited revision returned HTTP 404, and the per-file scores are not in this repository. The table remains the note from commit `e589ea3`. It is not a new measurement, and it is not a falsification of the PDF's 0.7. A nonzero score does not establish that all intended obligations were covered. The 11/41 compile count in that earlier note was also not recomputed here.
 
 | Archived judge | Slice | Files | Pearson | Spearman |
 | --- | --- | ---: | ---: | ---: |
@@ -17,7 +17,7 @@ The archive contains 41 historical EasySet files. DeepSeek-Prover-V2-7B pass@8 g
 | Brando-prompt archive | all | 41 | -0.098 | -0.251 |
 | Brando-prompt archive | compile and positive | 11 | 0.688 | 0.718 |
 
-The ~0.7 result is reproducible for the Brando-prompt folder on the **compile-and-positive** subset, not for the archived Sonnet 4.5 folder on that same subset or either judge on all 41. This does not settle which exact artifact/series produced the report’s figure. Reconcile the plot inputs and caption before attributing a statistic to a model. The filter conditions on successful prover output and is descriptive, not the primary sample. The [archived reanalysis][reanalysis] reports file-bootstrap intervals (e.g. Spearman −0.02 [−0.32, +0.27] on all 41 for Sonnet 4.5, and +0.72 [+0.15, +0.96] on the selected 11 for the Brando prompt).
+**Do not read the paragraph that used to follow this table as a result of this run.** Commit `e589ea3` said the ~0.7 figure matched the Brando-prompt folder on the compile-and-positive subset (Spearman 0.718) and not the Sonnet 4.5 folder or the all-41 slice. That claim was not rerun on 11-29-2026. Until the script below is run again, the PDF's Spearman 0.7 stays an unreplicated report statement, and the table stays an unreplicated note.
 
 ### Replay instructions
 
@@ -54,4 +54,4 @@ The script writes its Markdown report next to the historical experiment. The und
 [exp28]: ../28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/README.md
 [anchoring]: https://github.com/brando90/judge-reference-anchoring/blob/c90a0d45c10c543950438d79350e5063871831fe/experiments/04_vb_fsc_human_rated_frontier_anchoring_start_29Nov2026/results.md
 
-**TLDR-end:** The archived ~0.7 association does not survive the all-file comparison. Frontier judges should be validated against held-out human FSC ratings with checked Lean coverage as an input, not certified by a correlation with a bounded prover.
+**TLDR-end:** [ttj: slim frontier reproduction] The frontier reproduction is false because it was not run. The PDF's 8/41, 17/41, and Spearman 0.7 were re-read and not recomputed. The older file-level table was not rerun, so it does not falsify that 0.7.

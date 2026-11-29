@@ -1,0 +1,52 @@
+%% title: The old-cohort +0.186 level bias of candidate-fsc-v1 is not a stable shift (11-29-2026)
+%% result-date: 11-29-2026
+%% result-time: 14:20
+%% experiment: 32_error_analysis_of_the_old_cohort_level_bias_of_the_50_task_fsc_candidate_judge_start_29Nov2026
+%% headline: The stable +0.186 level-bias hypothesis is false. Point estimate +0.186 [-0.096, +0.442] includes 0. A shared shift changes RPS only from 0.1031 to 0.1007 and raises CE from 1.460 to 1.494.
+% Source: experiments/32_error_analysis_of_the_old_cohort_level_bias_of_the_50_task_fsc_candidate_judge_start_29Nov2026/results.md
+
+\subsection*{Bottom line}
+The hypothesis that the old cohort is a stable $+0.186$ too high, and that this level bias is the remaining error, is false.
+The mean residual on 75 old artifacts (25 tasks) is $+0.186$ (judge mean 2.813, human mean 2.627).
+A 10{,}000-draw task bootstrap, seed 20261127, gives $[-0.096,+0.442]$, which includes 0 ($p(\mathrm{bias}\le 0)=0.088$).
+Squared bias is 0.048 of the mean squared error of expected scores.
+An exponential tilt that removes $+0.186$ from every old forecast changes ranked probability score (RPS) from 0.1031 to 0.1007 and cross-entropy (CE) from 1.460 to 1.494.
+
+\subsection*{What is true}
+The residual correlates $-0.596$ with the human mean on these 75 artifacts.
+Mean residual is $+0.583$ on 44 artifacts with human mean below 3 and $-0.376$ on 31 at or above 3.
+The candidate is too high on weak old artifacts and too low on strong ones.
+That association was not pre-registered.
+The new-cohort bias $-0.100$ has interval $[-0.218,+0.033]$, which also includes 0.
+
+\subsection*{Proper scores, old cohort (lower is better for RPS, CE, TVD)}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}
+\FitWidth{\begin{tabular}{@{}l l l l@{}}
+\toprule
+Forecast & RPS & CE & TVD \\ \midrule
+candidate-fsc-v1 & 0.1031 & 1.460 & 0.427 \\
+Shared shift of $-0.186$ & 0.1007 & 1.494 & 0.415 \\
+Oracle per-artifact mean match & 0.0600 & 0.999 & 0.292 \\
+RPS floor (histogram vs itself) & 0.0455 & n/a & n/a \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+The oracle uses each artifact's own human mean.
+It is not a judge.
+RPS stays above the floor of 0.0455, so matching the mean does not finish the error.
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item The 50-task folds were already used in experiments 27 and 28.
+  \item Beating the set-aware constant on that panel is true and does not make the judge trustworthy.
+  \item 56 of 75 old residuals are positive, and one task has mean residual $-2.03$. The mean is sensitive to a few tasks.
+  \item No rater names in this fragment.
+\end{itemize}
+
+\subsection*{Appendix: method}
+Reads the frozen per-artifact forecasts of \texttt{candidate-fsc-v1}.
+Does not refit.
+NumPy 2.5.5, SciPy 1.18.1, \$0, no new model call.
+Full bins and task rows are in the experiment \texttt{results.md}.
+Google Doc: \url{https://docs.google.com/document/d/1021Vo_gBNvf2vl6ZmQxPc7P4KChwTjAQ3HCieWeVtK8/edit}.

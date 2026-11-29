@@ -25,4 +25,9 @@ python3 -m unittest tests/test_heads_and_join.py
 python3 scripts/run_experiment.py --stage select
 python3 scripts/run_experiment.py --stage eval
 python3 scripts/run_experiment.py --stage nested
+python3 scripts/freeze_candidate_v1.py
 ```
+
+## Designated candidate, 11-29-2026
+
+`candidate-fsc-v1` is this experiment's H3-free 50-task nested head, with the five fold specifications frozen from `results/nested_oof_11-27-2026.json`. A refit on NumPy 2.5.5 and SciPy 1.18.1 reproduces that receipt with maximum absolute difference 0. The package is [candidate_judge_v1/CANDIDATE.json](candidate_judge_v1/CANDIDATE.json): parameters, per-artifact forecasts, and a uniform-spec sensitivity. The uniform spec (cross-entropy, mixture 0.25, temperature 1 in every fold) also beats the set-aware constant, and it worsens the old-cohort bias from $+0.186$ to $+0.225$, so it is not the designated candidate. Four recorded folds minimize cross-entropy and fold 1 minimizes ranked probability score. This is not a sealed-test judge. The old-cohort residual analysis is [experiment 32](../32_error_analysis_of_the_old_cohort_level_bias_of_the_50_task_fsc_candidate_judge_start_29Nov2026/results.md).

@@ -13,7 +13,9 @@ On the 24 ordinary test artifacts (two test tasks have placeholder references) t
 Cross-entropy of the judge is far above the constant on every split, but it is floor-dependent (\cref{app:floor}); the judge's test TVD ($0.628$) is below the constant's ($0.665$), but the paired difference ($-0.037$, $[-0.209,+0.126]$) includes $0$.
 
 \begin{table*}[t]
-\caption{The selected judge (GPT-6 Sol and Claude Opus 5.5, H2 prompt, 6 calls) by split on the old set. RPS has the task-cluster bootstrap 95\% interval; the constant is the training-task distribution. RPS, CE and TVD first, correlations last.}
+\caption{The selected judge (GPT-6 Sol and Claude Opus 5.5, H2 prompt, 6 calls) by split on the old set.
+RPS has the task-cluster bootstrap 95\% interval; the constant is the training-task distribution.
+RPS, CE and TVD first, correlations last.}
 \label{tab:exp22}
 \centering\small
 \begin{tabular}{lrccccrr}
@@ -36,7 +38,8 @@ The judge overscores the test artifacts by $+0.18$ on the $[0,1]$ scale ($0.653$
 On the 8-judge frontier pool the single judge with the lowest test RPS (GPT-6 Sol with the H0 prompt, $0.191$) has lower correlations ($0.66$ Pearson, $0.59$ Spearman) than the H2 judges, which have higher RPS ($0.84$ to $0.87$ Pearson), and none of the single judges beats the constant ($0.184$); all three frontier judges added later share the $+0.17$ bias of the H2 prompt.
 
 \begin{table}[t]
-\caption{Split of the mean squared error (MSE) of the selected judge's mean score on the $[0,1]$ scale. Correlation sees only the last column.}
+\caption{Split of the mean squared error (MSE) of the selected judge's mean score on the $[0,1]$ scale.
+Correlation sees only the last column.}
 \label{tab:mse}
 \centering\small
 \begin{tabular}{lcccc}
@@ -65,7 +68,9 @@ The absolute width of the RPS interval of the pooled set is $0.60\times$ (Astra)
 All three pre-registered checks of a better \emph{evaluation} are met.
 
 \begin{table*}[t]
-\caption{Old, new and pooled sets (task-cluster bootstrap 95\% intervals, $10{,}000$ draws). Constant = pooled human distribution (leave-one-task-out); on the pooled row it is computed over both sets together. RPS, CE and TVD first.}
+\caption{Old, new and pooled sets (task-cluster bootstrap 95\% intervals, $10{,}000$ draws).
+Constant = pooled human distribution (leave-one-task-out); on the pooled row it is computed over both sets together.
+RPS, CE and TVD first.}
 \label{tab:exp25}
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
 \resizebox{\linewidth}{!}{\begin{tabular}{llcccccrr}
@@ -85,14 +90,18 @@ Claude Opus 5.5 & old & 0.179 [0.135, 0.223] & 0.183 & 8.10 [6.63, 9.49] & 0.600
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/learning_curve_exp25.png}
-\caption{Interval width and spread of the RPS estimate against the number of tasks $k$ (GPT-6 Astra, H2 prompt; 40 random task subsets per $k$, 200 bootstrap draws each). The spread is zero at the full set by construction. The width keeps falling past 25 tasks but slowly after about 30.}
+\caption{Interval width and spread of the RPS estimate against the number of tasks $k$ (GPT-6 Astra, H2 prompt; 40 random task subsets per $k$, 200 bootstrap draws each).
+The spread is zero at the full set by construction.
+The width keeps falling past 25 tasks but slowly after about 30.}
 \label{fig:lc}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.8\textwidth]{figures/scatter_judge_vs_human.png}
-\caption{Mean judge score (three calls, H2 prompt) against mean human rating for each of the 75 old and 100 new artifacts; dashed line is equality. The mean offset (judge minus human) is $+0.51$ and $+0.56$ on the old set but $+0.06$ and $+0.13$ on the new set, where human ratings are mostly 5s. Points are jittered by up to $0.04$ in $x$.}
+\caption{Mean judge score (three calls, H2 prompt) against mean human rating for each of the 75 old and 100 new artifacts; dashed line is equality.
+The mean offset (judge minus human) is $+0.51$ and $+0.56$ on the old set but $+0.06$ and $+0.13$ on the new set, where human ratings are mostly 5s.
+Points are jittered by up to $0.04$ in $x$.}
 \label{fig:scatter}
 \end{figure*}
 
@@ -122,7 +131,9 @@ The earlier direction of cross-entropy over correlation~\citep{anon2026corrce} t
 A caveat covers the whole section: for only 7 of the 24 scored tasks is the reference file the judge saw the one the raters saw, so part of the negative numbers may come from that mismatch (untested).
 
 \begin{table*}[t]
-\caption{Headline judge series (prompt P8\_STRICT\_B) against the corrected labels, and the constant forecast (training marginal, leave-one-task-out). Task-cluster bootstrap 95\% intervals ($2{,}000$ draws). RPS, CE and TVD first.}
+\caption{Headline judge series (prompt P8\_STRICT\_B) against the corrected labels, and the constant forecast (training marginal, leave-one-task-out).
+Task-cluster bootstrap 95\% intervals ($2{,}000$ draws).
+RPS, CE and TVD first.}
 \label{tab:cert}
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
 \resizebox{\linewidth}{!}{\begin{tabular}{lccccc}
@@ -152,7 +163,8 @@ The selected configuration (lowest validation RPS among 125 candidates, on 35 va
 On the 20 test tasks (70 artifacts) the judge has RPS $0.075$ $[0.047,0.109]$ against $0.110$ $[0.074,0.151]$ for the set-aware constant, CE $0.97$ against $1.19$ and TVD $0.35$ against $0.48$.
 The paired RPS difference to the set-aware constant is $-0.035$ $[-0.076,+0.002]$; for CE it is $-0.22$ $[-0.46,+0.01]$ and for TVD $-0.124$ $[-0.205,-0.055]$.
 Against the H2 judge on raw scores the paired RPS difference is $-0.025$ $[-0.049,-0.005]$.
-Independent recomputations by two further model families (Claude Opus 5.5 and Grok 4.7, each writing its own script from the anonymized data) reproduce all of these numbers, to four decimals for Opus and three for Grok. The RPS interval against the constant includes $0$ by $0.002$, so under the rule above the verdict is \emph{promising, not works}; the pre-registered guess was about $25\%$ that ``works'' would be met.
+Independent recomputations by two further model families (Claude Opus 5.5 and Grok 4.7, each writing its own script from the anonymized data) reproduce all of these numbers, to four decimals for Opus and three for Grok.
+The RPS interval against the constant includes $0$ by $0.002$, so under the rule above the verdict is \emph{promising, not works}; the pre-registered guess was about $25\%$ that ``works'' would be met.
 We do not call the result a trustworthy judge.
 The calibration does what it was built for: the raw H2 scores have a low TVD ($0.33$) but a CE of $4.12$ because their histograms are too sharp, and the CE-fitted calibration of the same scores lowers CE to $0.97$ and RPS from $0.100$ to $0.075$.
 On the new set (10 tasks) the judge beats the set-aware constant on all three scores with intervals below zero; on the old set (10 tasks) the point estimates are also better, but the RPS and CE intervals include zero (\cref{tab:exp27old,tab:exp27new}).
@@ -160,7 +172,9 @@ Spearman and Pearson are $0.89$ and $0.91$ for the judge, secondary only; a fore
 \emph{Limits of this result.} Twenty test tasks and 70 artifacts with two to four ratings each (35 have two, 34 have three, one has four); $73\%$ of the new ratings are 5s, so the new set is easy for a forecast that says ``5''; selection among 125 candidates used 35 validation artifacts; and the value of the new prompt is not separated from the calibrated H2 scores (on validation, H2 means alone give RPS $0.062$ against $0.056$ with the new prompt added).
 
 \begin{table*}[t]
-\caption{Held-out test of the judge built in this section: 20 tasks, 70 artifacts, task-bootstrap 95\% intervals ($10{,}000$ draws, seed 20261124); the test set was scored once. Lower is better in the first three columns. Spearman and Pearson are secondary.
+\caption{Held-out test of the judge built in this section: 20 tasks, 70 artifacts, task-bootstrap 95\% intervals ($10{,}000$ draws, seed 20261124); the test set was scored once.
+Lower is better in the first three columns.
+Spearman and Pearson are secondary.
 $^\ast$A forecast that only knows which set an artifact comes from already reaches Spearman $0.75$: most of the pooled correlation is set identity.}
 \label{tab:exp27}
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
@@ -183,3 +197,33 @@ H2 judge, raw & $-$0.025 [$-$0.049, $-$0.005] & $-$3.15 [$-$4.97, $-$1.58] & +0.
 \bottomrule
 \end{tabular}
 \end{table*}
+
+\subsection{Verdicts: frontier reproduction, the constant bar, and the old-cohort bias}
+\label{sec:candidate}
+The hypothesis that a frontier-model rerun reproduced the archived prover-equivalence result is false.
+No frontier judge was called on the 41 EasySet files, no Lean prover was run, and the per-file score table is not in this repository.
+The archived report states that Aesop was nonzero on 8 of 41 files, DeepSeek-Prover-V2-7B at pass@8 was nonzero on 17 of 41, and Spearman correlation with Claude Sonnet 4.5 was 0.7 after files with Lean errors were excluded.
+That wording was re-read from the PDF.
+It was not recomputed, and it is not a forecast of human ratings.
+
+The hypothesis that beating the set-aware constant on a proper score makes a trustworthy judge of formal specification coverage is false.
+What is true is narrower.
+\texttt{candidate-fsc-v1} is five recorded out-of-fold cumulative-logit fits on cached scores: H2 means from GPT-6 Astra and Claude Opus 5.5, H4 expected scores from those two models and from Gemini 4 Argon, and four structural counts.
+H3 is excluded because its labeled demonstrations cross these folds.
+A refit matches the published receipt with maximum absolute difference 0.
+Pooled RPS is $0.0684$ against $0.1186$ for the fold-wise set-aware constant, CE is $1.003$ against $1.308$, and TVD is $0.345$ against $0.492$.
+The paired RPS difference is $-0.0502$ $[-0.0726,-0.0290]$, and the paired CE and TVD intervals also lie entirely below 0 (10{,}000 task resamples, seed 20261127).
+The pre-registered 20-task primary fails its own rule: cross-entropy is worse than the constant and the ranked-probability-score fit did not converge.
+These 50-task folds were already scored in experiments 27 and 28.
+An opened panel is not a sealed test.
+
+The hypothesis that the old cohort is a stable $+0.186$ too high, and that this level bias is the remaining error, is false.
+The point estimate is the published mean residual, judge mean $2.813$ minus human mean $2.627$.
+A task bootstrap gives $+0.186$ $[-0.096,+0.442]$, which includes 0.
+Squared bias is $4.8\%$ of the mean squared error of the expected scores.
+An exponential tilt that subtracts $0.186$ from every old forecast mean moves RPS only from $0.1031$ to $0.1007$ and raises CE from $1.460$ to $1.494$.
+The residual correlates $-0.596$ with the human mean: $+0.583$ on the 44 artifacts with human mean below 3, and $-0.376$ on the 31 at or above 3.
+The candidate is too high on weak old artifacts and too low on strong ones.
+A shared shift does not account for the proper-score error.
+Four folds minimize cross-entropy and one minimizes ranked probability score.
+Putting that modal cross-entropy specification in every fold still beats the constant and increases the absolute cohort biases from $+0.186$ to $+0.225$ (old) and from $-0.100$ to $-0.212$ (new), so that single specification is not the candidate.

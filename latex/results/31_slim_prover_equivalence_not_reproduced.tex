@@ -1,0 +1,35 @@
+%% title: Slim's prover-equivalence report was re-read and not reproduced with frontier models (11-29-2026)
+%% result-date: 11-29-2026
+%% result-time: 14:10
+%% experiment: 31_reproduce_slim_prover_study_and_validate_frontier_fsc_judges_start_29Nov2026
+%% headline: Frontier reproduction is false: not run. PDF states Aesop 8/41, DeepSeek-Prover-V2-7B pass@8 17/41, Spearman 0.7 vs Claude Sonnet 4.5 after dropping Lean errors. That 0.7 was not recomputed.
+% Source: experiments/31_reproduce_slim_prover_study_and_validate_frontier_fsc_judges_start_29Nov2026/results.md
+
+\subsection*{Bottom line}
+The hypothesis that a frontier-model rerun reproduced the archived prover-equivalence result is false.
+No frontier judge was called, no Lean prover was run, and the per-file score table is not in this repository.
+The PDF states Aesop nonzero on 8 of 41 EasySet files, DeepSeek-Prover-V2-7B at pass@8 nonzero on 17 of 41, and Spearman correlation 0.7 with Claude Sonnet 4.5 after files with Lean errors are excluded.
+Those sentences were re-extracted.
+They were not recomputed.
+The file-level correlation table already on \texttt{main} was not rerun, so it does not falsify the PDF's 0.7.
+
+\subsection*{What this is not}
+\texttt{candidate-fsc-v1} forecasts human ratings.
+Its pooled ranked probability score is 0.0684 against 0.1186 for the set-aware constant, paired $-0.0502$ $[-0.0726,-0.0290]$.
+That line is experiment 29.
+It is not a match to DeepSeek equivalence scores, and beating the constant does not make the judge trustworthy.
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item The PDF's score formula (share of theorems in file A) and its judge prompt (share of gold theorems) are not the same denominator. This run does not choose one.
+  \item The PDF gives no interval and no count of the Lean-error slice.
+  \item VeriBench revision \texttt{3f62146e} returned HTTP 404 from this environment.
+  \item No rater names in this fragment.
+\end{itemize}
+
+\subsection*{Appendix: method}
+Text extraction used pypdf 7.2.0 on \texttt{sources/autumn\_Research\_2025-2.pdf}.
+\$0.
+No model call.
+The receipt is the experiment \texttt{results.md}.
+Google Doc: \url{https://docs.google.com/document/d/1021Vo_gBNvf2vl6ZmQxPc7P4KChwTjAQ3HCieWeVtK8/edit}.

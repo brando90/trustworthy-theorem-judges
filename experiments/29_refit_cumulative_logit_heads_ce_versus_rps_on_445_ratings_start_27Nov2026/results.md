@@ -98,7 +98,15 @@ The set-aware constant on the 20 test tasks is 0.1088, matching experiment 28 wi
 
 The 20-task primary fails because an unpenalized RPS fit saturates the cumulative logit and spends its RPS gain on a worse CE. Requiring a converged fit, or selecting on CE among heads that already have a good validation RPS, avoids that head. It does not, by itself, beat F8 by a clear interval on 20 tasks.
 
-On the 50-task nested head the pooled level is close (bias \(+0.023\)). The old cohort is still about 0.19 too high, and its RPS of 0.103 is well above its floor of 0.046. The new cohort's RPS of 0.042 is close to its floor of 0.018, because most new ratings are 5s. Another penalty grid will not move that. The next gain has to come from the old cohort's remaining error, or from ratings that are not piled on 5, scored on a split that these heads have not already seen.
+## Designated candidate, 11-29-2026
+
+**Verdict, 11-29-2026.** The hypothesis that this head is a trustworthy judge is **false**. One additional numeric rating landed in experiment 09 after this snapshot (commit `10b4535`). It is not in `candidate-fsc-v1`. The forecasts stay on the 445-rating table frozen on 11-27-2026. "Works" in the nested section means only that RPS, CE, and TVD beat the fold-wise set-aware constant on an already opened panel. The pre-registered 20-task primary remains a failure. The old-cohort stable-bias hypothesis is false (experiment 32).
+
+`candidate-fsc-v1` is the 50-task nested head above, not a new fit. `scripts/freeze_candidate_v1.py` refits the five recorded fold specifications and reproduces `results/nested_oof_11-27-2026.json` with maximum absolute difference 0 (NumPy 2.5.5, SciPy 1.18.1, L-BFGS-B). Weight norms are 4.046, 3.814, 5.456, 2.866 and 5.823, and every fit reports optimizer success. Folds 0, 2 and 4 use cross-entropy with mixture 0.25. Fold 3 uses cross-entropy with mixture 0. Fold 1 uses ranked probability score with mixture 0. Temperature is 1 and the L2 penalty is 0 in every fold.
+
+A uniform specification (cross-entropy, mixture 0.25, temperature 1 in every fold) has pooled RPS 0.0682 and paired RPS \(-0.0504\) \([-0.0727, -0.0293]\). Its old-cohort bias is \(+0.225\) and its new-cohort bias is \(-0.212\), both worse than the recorded head, so it is a sensitivity and not the candidate. Parameters and per-artifact forecasts are in `candidate_judge_v1/`. The old-cohort residual analysis is experiment 32. No new model call.
+
+On the 50-task nested head the pooled level is close (bias \(+0.023\)). The old cohort is still about 0.19 too high, and its RPS of 0.1031 is well above its floor of 0.0455. The new cohort's RPS of 0.042 is close to its floor of 0.018, because most new ratings are 5s. Another penalty grid will not move that. The next gain has to come from the old cohort's remaining error, or from ratings that are not piled on 5, scored on a split that these heads have not already seen.
 
 ## How to rerun
 
