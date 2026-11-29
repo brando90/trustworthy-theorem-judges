@@ -8,6 +8,10 @@
 
 Google Doc: <https://docs.google.com/document/d/1021Vo_gBNvf2vl6ZmQxPc7P4KChwTjAQ3HCieWeVtK8/edit>
 
+## Later check: exact archived plot series recovered
+
+The limitations below describe the earlier environment, not the archive. A later repository-connector read recovered the literal judge CSV used by the archived plotting script and recomputed **Spearman 0.707 / Pearson 0.694** for the 11 compile-pass, positive-score files, and **Spearman 0.269 / Pearson 0.325** for all 41. This resolves the numerical replay of the archived plot, not the original API receipt, visual identity with PDF Figure 7, or the new frontier run. The ten-run sensitivity tables are different judge series. See the [updated provenance and replay instructions](https://github.com/brando90/trustworthy-theorem-judges/blob/009a49226ed096706c8c73c29607fe751a3abd03/experiments/31_reproduce_slim_prover_study_and_validate_frontier_fsc_judges_start_29Nov2026/README.md).
+
 ## Verdicts
 
 | Hypothesis | Verdict | Why |
