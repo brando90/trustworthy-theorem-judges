@@ -1,0 +1,52 @@
+{
+  "deck": "Toward a Trustworthy Judge of Formal Specification Coverage — PhD Defense Slides (11-29-2026)",
+  "repo": "brando90/trustworthy-theorem-judges",
+  "source_commit": "ca7e98f04d91a79cea1589baebf35d5c5a75b29d",
+  "generated_at": "2026-11-29T16:21:29-08:00",
+  "slide_count": 17,
+  "google_slides_upload_status": "blocked_gdrive_auth_required",
+  "google_slides_url": null,
+  "files": {
+    "trustworthy-theorem-judges-slides.pptx": {
+      "sha256": "c60a4893a9cbbe09d18dbab403dc4a231abb578eb41c3bed7380ebb7f6aea94b",
+      "bytes": 985011
+    },
+    "trustworthy-theorem-judges-slides.pptx.pdf": {
+      "sha256": "26e84f8fecf37c045c75db473155a434622176a81c09a76101b3141df99b1b57",
+      "bytes": 1911558
+    },
+    "trustworthy-theorem-judges-slides.pptx.md": {
+      "sha256": "ca5c5d43a6ead74b244717baf2d9ee92733684ae450770976dc011acb0ac300d",
+      "bytes": 56360
+    }
+  },
+  "qa": {
+    "mode": "mid_qa",
+    "stage_1": {
+      "harness": "agy CLI",
+      "model": "gemini-pro-orchestrator",
+      "findings": "4 Critical, 11 Major, 10 Minor (resolved before Stage 2)",
+      "key_fixes": [
+        "Slide 2: updated MSE card hero figure to 57% (55% bias^2 + 2% scale) matching unseen-by-correlation header; fixed note typo.",
+        "Slide 5: regenerated fig_exp25_scatter.png at 300 DPI from data_11-24-2026 CSVs in Stanford crimson/slate palette; named earlier-panel models and expanded LOTO.",
+        "Slide 7: switched fig_exp29_30_nested_power.png bar labels to exact 4-decimal values matching Exp. 29, qualified 0.0685 (post-hoc; reg. strict 0.0704), unified Delta-RPS symbol.",
+        "Slide 10: corrected 13 VB256 attacks -> 13 VB256 conditions (10 attacks + 3 controls); separated point Falsified triggers from 95% CI upper gates.",
+        "Slide 15: separated Exp. 27 (442 ratings) from Exps. 28-30 (445 ratings); clarified 1/sqrt(m) crosses 0 at m=23 total tasks.",
+        "Slides 3, 4, 8, 9, 11, 12, 13, 14, 16, 17, README: replaced banned 'audit' with 'check', clarified baseline pairs, fixed TVD 1/2 L1 and secondary role, expanded acronyms across slide faces."
+      ]
+    },
+    "stage_2": {
+      "harness": "agy CLI",
+      "model": "gemini-pro-orchestrator-neon",
+      "findings": "0 Critical, 2 Major, 6 Minor (all 8 resolved and re-verified)",
+      "key_fixes": [
+        "Slide 7 & Metadata: separated fig_exp29_30_nested_power.png paired bars (x*1.38, left-aligned crimson 4-decimal labels at x+0.06), visually confirmed zero bar/label collision on slide-07.png.",
+        "Slides 7 & 15: made CE - Pearson subtraction order explicit on matched set-aware head (C7) comparisons and expanded Global head G9.",
+        "Slides 4, 7, 9, 10, 16, 17, README: expanded H0/H2/H4/Kendall tau/tau-b/int_ref across faces, clarified FP_cm 95% upper on Slide 16, synced Slide 7 & 14 speaker notes (p(Delta >= 0), Delta_RPS, significantly), formatted figure negative labels with Unicode minus, changed Slide 17 'sets pooling trap' -> 'exposes pooling trap', removed final 'audit' from README."
+      ]
+    },
+    "zip_integrity": "OK",
+    "visual_inspection": "17/17 slides PNG-inspected via LibreOffice 26.8.3.1 + pdftoppm",
+    "numbers_and_citations": "Verified against ICML_2027_Trustworthy_Judges (06_experiments.tex, 03_related_work.tex, 18/18 references.bib entries) and Exps. 28-33 receipts at ca7e98f"
+  }
+}
