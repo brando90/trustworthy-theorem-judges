@@ -37,4 +37,5 @@ python3 -B scripts/check_project.py
 
 ## Google Slides Publication Status
 
-- Pending `gdrive auth login` (`Authentication Status: Not logged in` during execution; blocked on OAuth without bypass).
+- Mid-QA Google Slides version (17 slides, 5 backup): https://docs.google.com/presentation/d/1TaYVENQK3KBjwPGHGYFrZNckVd0abY6YV81G3Sg2alc/edit (text outline and checksums in [`../phd_defense_midqa_backup5/`](../phd_defense_midqa_backup5/README.md)).
+- The `gdrive auth login` upload of this python-pptx build is still pending.

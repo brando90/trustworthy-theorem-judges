@@ -1,0 +1,402 @@
+Trustworthy Theorem Judges — Defense Slides (ICML 2027 + 5 Backup)
+Source repo: brando90/trustworthy-theorem-judges @ d2dc60cd0180d43a215939aca496966ec2d805ed
+17 slides: main talk 1–12, backup 13–17
+
+============================================================
+SLIDE 1
+
+# A Trustworthy Judge of Formal Specification Coverage: The Constant Bar Is Not Enough
+Brando Miranda
+Stanford University · November 29, 2026
+Current ICML 2027 draft title
+“Does the Judge Beat the Constant? Evaluating LLM Judges of Formal Specification Coverage with Proper Scores”
+PhD-defense-style research talk · trustworthy-theorem-judges @ d2dc60cd
+Main talk: slides 1–12 · Backup: slides 13–17
+
+--- Speaker notes ---
+[Title] Proposed title: A Trustworthy Judge of Formal Specification Coverage (FSC): The Constant Bar Is Not Enough.
+Say: This talk asks when an LLM judge of formal specification coverage can be trusted. The current ICML 2027 draft is titled “Does the Judge Beat the Constant? Evaluating LLM Judges of Formal Specification Coverage with Proper Scores.” I will argue that beating the constant is necessary but not enough, and propose the rename.
+Source: paper_latex/ICML_2027_Trustworthy_Judges/00_main.tex (title), repo trustworthy-theorem-judges at commit d2dc60cd0180d43a215939aca496966ec2d805ed, verified 11-29-2026.
+Acronyms used later: FSC = formal specification coverage; RPS = ranked probability score; CE = cross-entropy; TVD = total variation distance.
+
+============================================================
+SLIDE 2
+PROBLEM
+High human correlation does not mean the judge beats a constant forecast
+The judge ranks items like humans do, yet forecasts their ratings no better than a constant.
+Rank agreement with human ratings
+0.83
+Spearman correlation: looks like a strong judge
+RPS forecast error (lower = better)
+0.195  vs  0.184
+paired difference +0.012 [−0.090, +0.109]
+Verdict: “High correlation → beats the constant” is FALSE
+Leniency bias (scoring too high) is 55% of the judge’s squared error.
+Source: ICML 2027 draft abstract, trustworthy-theorem-judges @ d2dc60cd; held-out test split; constant = training-set rating distribution.
+
+--- Speaker notes ---
+[PROBLEM] Correlation is not forecast validity.
+Say: The judge agrees with human rank order, Spearman 0.83. But when we score its forecast of the human rating distribution with the ranked probability score (RPS, a proper score, lower is better), it gets 0.195 versus 0.184 for a constant forecast that predicts the same rating distribution for every item. The paired difference is +0.012 with a 95% interval of −0.090 to +0.109: it did not beat the constant. Say “did not beat”, never “worse than”.
+Why: the judge is lenient. Its systematic upward bias accounts for 55% of its squared error. So the hypothesis “high correlation implies the judge beats the constant” is FALSE.
+Details: experiment 22 test split of 30 outputs from 10 tasks; RPS 0.1954 [0.1246, 0.2669] vs 0.1836; difference +0.0118 [−0.090, +0.109], p = 0.82, paired task bootstrap. Constant = training-set rating distribution (constant_train_marginal). Source: experiments/22_evaluate_veribench_judges_on_75_outputs_distribution_losses_vs_correlations_start_16Nov2026/results.md @ d2dc60cd (test 30/10/78; RPS 0.1954 [0.1246, 0.2669] vs 0.1836; paired +0.0118 [−0.0898, +0.1085], p-val 0.8244).
+Source: paper_latex/ICML_2027_Trustworthy_Judges/01_abstract.tex, repo trustworthy-theorem-judges, commit d2dc60cd0180d43a215939aca496966ec2d805ed (Spearman 0.83; RPS 0.195 vs 0.184; +0.012 [−0.090, +0.109]; 55%), verified 11-29-2026.
+
+============================================================
+SLIDE 3
+Beating the set-aware constant is the minimum validity bar, not trustworthiness
+Minimum bar: under a proper score, the judge must beat the set-aware constant forecast of human ratings.
+Trustworthy: honest level and shape of the rating distribution, shown on a sealed, unseen split.
+Hence the rename: “The Constant Bar Is Not Enough.”
+1 · Minimum validity bar
+Constant: one rating distribution for every item in the set.
+Primary score: ranked probability score (RPS).
+Also cross-entropy (CE), total variation distance (TVD).
+2 · Trustworthiness
+Honest level: no net leniency.
+Right shape: spread matches human ratings.
+Shown on a sealed split no one has scored yet.
+3 · Proposed ICML title
+Now: “Does the Judge Beat the Constant?”
+New: “A Trustworthy Judge of Formal Specification Coverage: The Constant Bar Is Not Enough”
+Source: ICML 2027 draft (00_main.tex, 01_abstract.tex), trustworthy-theorem-judges @ d2dc60cd. Set-aware constant = training-set rating distribution.
+
+--- Speaker notes ---
+[THESIS] Necessary, not sufficient.
+Say: Beating the set-aware constant is the minimum validity check under a proper score: if the judge cannot forecast human ratings better than one fixed distribution, it adds no forecast value. But passing that bar is not trustworthiness. A trustworthy judge must get the level right (no net leniency) and the shape right (the spread of human ratings), and show it on a sealed split that nobody has already scored or tuned on.
+Proposed rename: from “Does the Judge Beat the Constant? Evaluating LLM Judges of Formal Specification Coverage with Proper Scores” to “A Trustworthy Judge of Formal Specification Coverage: The Constant Bar Is Not Enough”.
+Acronyms: RPS = ranked probability score (primary); CE = cross-entropy; TVD = total variation distance; set-aware constant = the training-set rating distribution predicted for every item.
+Source: paper_latex/ICML_2027_Trustworthy_Judges/00_main.tex and 01_abstract.tex, repo trustworthy-theorem-judges, commit d2dc60cd0180d43a215939aca496966ec2d805ed, verified 11-29-2026.
+
+============================================================
+SLIDE 4
+METHOD
+Evaluate a distribution forecast against the set-aware constant with task-cluster CIs
+Four steps, fixed before the test scores were opened; every step uses proper scores.
+1. Forecast
+A distribution over the six rating levels (0–5) per artifact.
+2. Score
+RPS, CE and TVD vs. the fold-wise set-aware constant.
+3. Interval
+Paired task-cluster bootstrap 95% CI, 10,000 draws.
+4. Decide
+Pre-registered: all three improve and RPS CI upper bound < 0.
+
+Proper scores
+Ranked probability score (RPS) is primary: ordinal, lower is better. Cross-entropy (CE) and total variation distance (TVD) are secondary.
+All three must improve.
+Set-aware constant
+Predicts the training-fold rating distribution of each cohort (set) for every artifact in it.
+Beating it is the minimum bar.
+Why task clusters
+Artifacts from one task share a spec, so their ratings are correlated; resampling whole tasks respects that.
+Avoids overconfident intervals.
+Works = RPS, CE and TVD all beat the constant and the RPS 95% CI lies below 0.
+Source: ICML 2027 draft Sec. 4 (04_setup.tex); Exp 29 PREREG.md and results.md; trustworthy-theorem-judges @ d2dc60cd.
+
+--- Speaker notes ---
+[METHOD] The evaluation pipeline.
+Say: The judge does not output a single score; it forecasts the distribution of human ratings over the six levels of the 0-to-5 rubric (04_setup.tex: integer rating r in {0,…,5}). We score that forecast with proper scoring rules: the ranked probability score (RPS), our primary metric because ratings are ordinal, plus cross-entropy (CE) and total variation distance (TVD). The comparison is always against the set-aware constant: the training-fold rating distribution of each cohort, predicted for every artifact in that cohort. Intervals are paired task-cluster bootstraps: whole tasks resampled with replacement, 10,000 draws, because artifacts from the same task are correlated. The pre-registered rule: a head works only if all three point estimates improve and the RPS interval lies entirely below 0.
+Caveat: ideally this is applied on a sealed, never-scored split; the 20-task split used next had already been scored in Exps 27–28.
+Sources: https://github.com/brando90/trustworthy-theorem-judges/blob/d2dc60cd0180d43a215939aca496966ec2d805ed/paper_latex/ICML_2027_Trustworthy_Judges/04_setup.tex (task-cluster bootstrap, 10,000 draws); https://github.com/brando90/trustworthy-theorem-judges/blob/d2dc60cd0180d43a215939aca496966ec2d805ed/experiments/29_refit_cumulative_logit_heads_ce_versus_rps_on_445_ratings_start_27Nov2026/results.md (written rule: all three point estimates improve and the RPS interval entirely below 0; fold-wise set-aware constant). repo brando90/trustworthy-theorem-judges, commit d2dc60cd0180d43a215939aca496966ec2d805ed (verified 11-29-2026 via git fetch).
+
+============================================================
+SLIDE 5
+DATA
+Expanding to 445 human ratings exposes a sharp ceiling: 74% fives in the new cohort
+Old cohort: 75 artifacts, 25 tasks. New main round: 100 files = 25 tasks × 4 frontier agents.
+Human ratings (old → pooled)
+195 → 445
++250 new main-round ratings on 100 files
+New-cohort ratings that are a 5 (top)
+74.0%
+185 of 250 ratings
+Why it matters: a heavy ceiling makes the constant forecast strong (new-cohort RPS already 0.0556), so a judge has little room to add value.
+Source: Exp 30 results.md (445 = 195 + 250; 185/250), Exp 09 README (100 files = 25 × 4), Exp 29 results.md (0.0556); trustworthy-theorem-judges @ d2dc60cd.
+
+--- Speaker notes ---
+[DATA] Data and the ceiling.
+Say: The old cohort is 75 artifacts from 25 tasks with 195 expert ratings. The new main round adds 100 files, 25 different tasks times 4 frontier agents each run in its own vendor harness, and 250 ratings so far, for 445 pooled ratings. In the new cohort 185 of 250 ratings, 74.0%, are the top score of 5. That ceiling matters: when most ratings are 5, the constant forecast is already very good. The new cohort's set-aware constant already has RPS 0.0556, so there is little room for any judge to add value, and the remaining signal sits in the old cohort.
+Caveat: the ICML draft text still reports the earlier frozen wave of 247 new ratings (442 pooled); the 445 = 195 + 250 table is the 11-27-2026 snapshot used in Exps 29–30.
+Sources: https://github.com/brando90/trustworthy-theorem-judges/blob/d2dc60cd0180d43a215939aca496966ec2d805ed/experiments/30_rank_next_human_ratings_by_judge_ensemble_uncertainty_and_power_curve_for_the_held_out_rps_gain_start_27Nov2026/results.md (445 = 195 old + 250 new; 185/250 = 74.0%); https://github.com/brando90/trustworthy-theorem-judges/blob/d2dc60cd0180d43a215939aca496966ec2d805ed/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/README.md (100 files = 25 tasks x 4 frontier agents); Exp 29 results.md (new-cohort constant RPS 0.0556); 02_introduction.tex (75 old artifacts, 25 tasks, 195 ratings). repo brando90/trustworthy-theorem-judges, commit d2dc60cd0180d43a215939aca496966ec2d805ed (verified 11-29-2026 via git fetch).
+
+============================================================
+SLIDE 6
+RESULT
+Pre-registered 20-task primary fails the constant bar: CE is worse, and F8 misses RPS by 0.002
+20 held-out tasks, 70 test artifacts, 445 ratings. Lower is better for RPS, CE and TVD.
+| Head | RPS | Paired RPS vs constant [95% CI] | CE | TVD | Rule |
+| --- | --- | --- | --- | --- | --- |
+| Set-aware constant | 0.1088 | reference | 1.159 | 0.479 | bar |
+| Pre-registered primary (RPS fit, unconverged) | 0.0698 | −0.0390 [−0.0721, −0.0087] | 1.249 | 0.363 | FAIL: CE worse |
+| F8 refit (Exp 27 config, CE fit) | 0.0737 | −0.0351 [−0.0764, +0.0020] | 0.943 | 0.359 | FAIL: CI reaches +0.002 |
++0.002
+F8’s RPS CI upper bound: the rule needs it below 0. The primary instead loses on CE, 1.249 vs 1.159.
+Verdict: “Pre-registered 20-task primary clears the constant bar” is FALSE
+The unpenalized RPS fit did not converge and traded its RPS gain for a worse CE.
+Source: Exp 29 results.md (held-out table), trustworthy-theorem-judges @ d2dc60cd. Task bootstrap, seed 20261127, 10,000 draws. This split was already scored in Exps 27–28: not a sealed first look.
+
+--- Speaker notes ---
+[RESULT] The pre-registered 20-task primary.
+Say: On the 20 held-out tasks, 70 test artifacts, the head selected by validation RPS was a cumulative-logit head fit by RPS with no penalty. Its optimizer did not converge (weight norm about 165). It does lower RPS, 0.0698 vs 0.1088 for the set-aware constant, paired −0.0390 [−0.0721, −0.0087], and TVD, 0.363 vs 0.479, but its cross-entropy is worse: 1.249 vs 1.159. The written rule needs all three to improve, so it fails. The fixed Exp 27 configuration, F8, refit on this snapshot, improves all three point estimates (RPS 0.0737, CE 0.943, TVD 0.359), but its paired RPS interval is −0.0351 [−0.0764, +0.0020]: it includes 0, by 0.002 on this seed. So the hypothesis “the pre-registered 20-task primary clears the constant bar” is FALSE.
+Why: an unpenalized RPS fit saturates the cumulative logit and spends its RPS gain on a worse CE (Exp 29 results.md). Caveat: the split was already scored in Exps 27–28, so neither number is a sealed first look. Task bootstrap seed 20261127, 10,000 draws; F8 p(≥0) = 0.0327, primary p(≥0) = 0.0052.
+Note: the ICML abstract reports the original Exp 27 F8 (RPS 0.075 vs 0.110, CE 0.97 vs 1.19, TVD 0.35 vs 0.48) on the 247-new-rating table; this slide uses the 445-rating refit from Exp 29.
+Source: https://github.com/brando90/trustworthy-theorem-judges/blob/d2dc60cd0180d43a215939aca496966ec2d805ed/experiments/29_refit_cumulative_logit_heads_ce_versus_rps_on_445_ratings_start_27Nov2026/results.md . repo brando90/trustworthy-theorem-judges, commit d2dc60cd0180d43a215939aca496966ec2d805ed (verified 11-29-2026 via git fetch).
+
+============================================================
+SLIDE 7
+RESULT
+On 50-task nested CV, candidate-fsc-v1 beats the constant bar, but is not yet trustworthy
+H3 excluded. 5 outer folds; each head picked by inner validation, refit on the other 40 tasks.
+Paired RPS vs fold-wise set-aware constant
+−0.0502
+[−0.0726, −0.0290] · RPS 0.0684 vs 0.1186
+Paired CE and TVD vs the same constant
+−0.305  /  −0.147
+CE [−0.486, −0.119] · TVD [−0.193, −0.104]
+“Beats fold-wise set-aware constant” = TRUE
+“Trustworthy FSC judge” = FALSE: folds already opened in Exps 27–28; needs a sealed split.
+Source: Exp 29 results.md, 50-task nested pass (175 artifacts, 445 ratings; task bootstrap, 10,000 draws); trustworthy-theorem-judges @ d2dc60cd.
+
+--- Speaker notes ---
+[RESULT] candidate-fsc-v1, the 50-task nested head.
+Say: To use all 50 tasks without fitting a fold on its own labels, we ran a nested pass. H3 is excluded because its prompt used labeled demonstrations from Exp 27 training tasks. In each of 5 outer folds the head was chosen by inner 4-fold validation RPS and refit on the other 40 tasks; every fold picked the same features and all five refits converged. Pooled RPS is 0.0684 vs 0.1186 for the fold-wise set-aware constant, paired −0.0502 [−0.0726, −0.0290]. Cross-entropy (CE): 1.003 vs 1.308, paired −0.305 [−0.486, −0.119]. Total variation distance (TVD): 0.345 vs 0.492, paired −0.147 [−0.193, −0.104]. All three intervals are strictly below 0, and the old and new cohorts each clear it too.
+Verdict: “beats the fold-wise set-aware constant” is TRUE. “Trustworthy FSC (formal specification coverage) judge” is FALSE: the nested pass reuses Exp 28 fold ids on panels already scored in Exps 27–28, so it is not a sealed first look. Pooled Spearman 0.775, Pearson 0.898 on 175 artifacts; pooled bias +0.023.
+Source: https://github.com/brando90/trustworthy-theorem-judges/blob/d2dc60cd0180d43a215939aca496966ec2d805ed/experiments/29_refit_cumulative_logit_heads_ce_versus_rps_on_445_ratings_start_27Nov2026/results.md (50-task nested pass table). repo brando90/trustworthy-theorem-judges, commit d2dc60cd0180d43a215939aca496966ec2d805ed (verified 11-29-2026).
+
+============================================================
+SLIDE 8
+POWER
+More ratings on the same 20 tasks cannot clear the bar; task count and uncertainty targeting matter
+Exp 30: F8 head on the 20 held-out tasks (70 artifacts), paired RPS vs the set-aware constant.
+
+Ratings vs. tasks
+Up to 2,240 extra simulated ratings move the median upper bound by at most 0.0008; with every real rating it is +0.0020.
+Planning extrapolation (not a measured interval): −0.0005 at 23 tasks.
+Top-25 uncertain artifacts: 21/61 fives; bottom-25: 66/70.
+The binding limit is the number of tasks; rate uncertain artifacts next.
+Source: Exp 30 results.md (seed 20261127, 10,000 task draws); trustworthy-theorem-judges @ d2dc60cd. Curve: point −0.0351 held fixed, upper distance scaled by √(20/m).
+
+--- Speaker notes ---
+[POWER] Why more ratings on the same tasks do not help.
+Say: The F8 head misses the bar by 0.002 on the 20 held-out tasks. Could more human ratings fix that? Drawing up to 2,240 further ratings from each test artifact's current histogram, uniformly or by the active rule, moves the median upper bound by at most 0.0008 and it never goes negative. With all 176 real test ratings, both policies sit at +0.0020. The binding limit is the 20 tasks. Holding the point estimate fixed and scaling the upper distance by sqrt(20/m), the extrapolated upper bound is +0.0003 at 22 tasks and −0.0005 at 23 tasks. That is a planning figure, not a measured interval.
+Where to spend ratings: ranking the 100 new artifacts by judge disagreement plus non-five uncertainty, the top 25 already have 21/61 ratings that are fives (34.4%), vs 66/70 (94.3%) in the bottom 25; overall 185/250 (74.0%). Spearman of rank score with five-rate −0.617. Uncertainty targeting surfaces the non-five cases that carry the signal.
+Chart: left = planning extrapolation curve (from the Exp 30 formula; the 20- and 23-task values are the reported ones); right = five-rate by uncertainty rank. Chart source: assets/chart/power.js in the working folder.
+Source: https://github.com/brando90/trustworthy-theorem-judges/blob/d2dc60cd0180d43a215939aca496966ec2d805ed/experiments/30_rank_next_human_ratings_by_judge_ensemble_uncertainty_and_power_curve_for_the_held_out_rps_gain_start_27Nov2026/results.md . repo brando90/trustworthy-theorem-judges, commit d2dc60cd0180d43a215939aca496966ec2d805ed (verified 11-29-2026).
+
+============================================================
+SLIDE 9
+VERDICT
+“+0.186 stable level bias” is FALSE: the real error is compression, not a flat shift
+Old cohort, 75 artifacts, candidate-fsc-v1: mean residual +0.186 (judge 2.813 vs human 2.627).
+| Old cohort | Original | After shared shift (−0.186) | Oracle: match each mean | Floor |
+| --- | --- | --- | --- | --- |
+| RPS | 0.1031 | 0.1007 | 0.0600 | 0.0455 |
+| CE | 1.460 | 1.494 (worse) | 0.999 | — |
+| TVD | 0.427 | 0.415 | 0.292 | — |
+−0.596
+Residual vs. human mean: +0.583 on weak artifacts (mean < 3, n = 44), −0.376 on strong (≥ 3, n = 31).
+“+0.186 stable level bias” is FALSE: 95% CI [−0.096, +0.442] includes 0.
+The judge compresses: too high on weak artifacts, too low on strong ones.
+Source: Exp 32 results.md (task bootstrap; the oracle uses each artifact’s own human mean, not a judge); trustworthy-theorem-judges @ d2dc60cd.
+
+--- Speaker notes ---
+[VERDICT] The old-cohort error is compression, not a level shift.
+Say: On the 75 old artifacts, candidate-fsc-v1's mean residual is +0.186 (judge mean 2.813, human 2.627), but the 95% task-bootstrap interval is [−0.096, +0.442] and includes 0, so “stable level bias” is FALSE. Removing it with a shared shift barely helps: RPS 0.1031 to 0.1007, and cross-entropy gets worse, 1.460 to 1.494. Squared bias is only 0.048 of the mean squared error of expected scores. What is real is compression: the residual correlates −0.596 with the human mean; it is +0.583 on the 44 artifacts with human mean below 3 and −0.376 on the 31 at or above 3. Even an oracle that matches every artifact's mean leaves RPS at 0.0600 against a floor of 0.0455: shape error remains.
+Caveats: descriptive, on the same opened panel that selected the head; not pre-registered, not causal; must not be used to refit and then re-quote this panel. The new cohort shows the same pattern (residual-vs-mean correlation −0.679).
+Source: https://github.com/brando90/trustworthy-theorem-judges/blob/d2dc60cd0180d43a215939aca496966ec2d805ed/experiments/32_error_analysis_of_the_old_cohort_level_bias_of_the_50_task_fsc_candidate_judge_start_29Nov2026/results.md . repo brando90/trustworthy-theorem-judges, commit d2dc60cd0180d43a215939aca496966ec2d805ed (verified 11-29-2026).
+
+============================================================
+SLIDE 10
+VERDICT
+Prover-equivalence frontier rerun was not executed; only Slim's PDF numbers are cited
+Slim Barkallah, autumn 2025 study: prove candidate and reference theorems equivalent, 41 EasySet files.
+Aesop · cited from Slim's PDF
+8/41
+EasySet files with a nonzero equivalence score. Not recomputed.
+DeepSeek-Prover-V2-7B · cited
+17/41
+nonzero at pass@8; Spearman 0.7 vs Claude Sonnet 4.5 after dropping Lean errors. Not recomputed.
+Frontier rerun: not executed
+This run had “no prover binary and no frontier API credential,” and the per-file score table is not in the repository.
+Verdict: “Frontier prover-equivalence rerun reproduced” = FALSE (not executed)
+The 8/41, 17/41 and 0.7 are readings of the PDF, with no slice size or interval given.
+Source: Exp 31 results.md; ICML 2027 draft, 03_related_work.tex; trustworthy-theorem-judges @ d2dc60cd.
+
+--- Speaker notes ---
+[VERDICT] The Slim prover-equivalence reproduction.
+Say: Slim Barkallah's autumn 2025 independent study compared theorems by proving them equivalent in both directions. His PDF states that Aesop gave a nonzero score on 8 of 41 EasySet files, DeepSeek-Prover-V2-7B at pass@8 on 17 of 41, and that the Spearman correlation with Claude Sonnet 4.5 was 0.7 after excluding Lean errors. These are cited from the PDF, re-read on 11-29-2026, and not recomputed. The PDF gives no size for that slice, no interval, no Pearson and no per-file table.
+Verdict: “a frontier-model rerun reproduced Slim's result” is FALSE because it was not executed: in the ICML draft's words, the per-file score table is not in this repository, and this run had no prover binary and no frontier API credential for that step. No frontier judge scored the 41 files, and no Lean, Aesop or DeepSeek-Prover call was made. candidate-fsc-v1 (Exp 29) forecasts human ratings; it is a different target, not a reproduction.
+Sources: https://github.com/brando90/trustworthy-theorem-judges/blob/d2dc60cd0180d43a215939aca496966ec2d805ed/experiments/31_reproduce_slim_prover_study_and_validate_frontier_fsc_judges_start_29Nov2026/results.md ; https://github.com/brando90/trustworthy-theorem-judges/blob/d2dc60cd0180d43a215939aca496966ec2d805ed/paper_latex/ICML_2027_Trustworthy_Judges/03_related_work.tex (line 25 wording). repo brando90/trustworthy-theorem-judges, commit d2dc60cd0180d43a215939aca496966ec2d805ed (verified 11-29-2026).
+
+============================================================
+SLIDE 11
+VERDICT
+Critical hypothesis scorecard: only the opened 50-task nested constant check is TRUE
+Six critical claims at commit d2dc60cd; verdicts from Exps 22, 29, 30, 31 and 32 and the ICML draft.
+Does the judge beat the constant?
+1. High-Spearman (0.83) judge beats the constant: FALSE (RPS 0.195 vs 0.184; +0.012 [−0.090, +0.109])
+2. Pre-registered 20-task primary clears the bar: FALSE (CE 1.249 vs 1.159; F8 RPS CI reaches +0.002)
+3. 50-task nested candidate-fsc-v1 beats the fold-wise constant: TRUE (RPS −0.0502 [−0.0726, −0.0290]; CE, TVD below 0)
+Is it trustworthy?
+4. candidate-fsc-v1 is a trustworthy FSC judge: FALSE (folds opened in Exps 27–28; no sealed split)
+5. “+0.186 stable level bias” explains the old-cohort error: FALSE (CI [−0.096, +0.442]; the error is compression)
+6. Frontier prover-equivalence rerun reproduced: FALSE (not executed; no prover binary or frontier API credential)
+1 of 6 TRUE: beating the constant on an opened panel is the minimum bar, not trust.
+Source: ICML 2027 draft abstract; Exp 29, 31, 32 results.md; trustworthy-theorem-judges @ d2dc60cd.
+
+--- Speaker notes ---
+[VERDICT] Hypothesis scorecard at d2dc60cd.
+1. High-Spearman (0.83) judge beats the constant: FALSE. Test RPS 0.195 vs 0.184, paired +0.012 [−0.090, +0.109]; leniency bias 55% of squared error (Exp 22, ICML abstract).
+2. Pre-registered 20-task primary clears the bar: FALSE. Primary (RPS fit, unconverged) CE 1.249 vs 1.159; F8 refit paired RPS −0.0351 [−0.0764, +0.0020] (Exp 29).
+3. 50-task nested candidate-fsc-v1 beats the fold-wise set-aware constant: TRUE. RPS 0.0684 vs 0.1186, paired −0.0502 [−0.0726, −0.0290]; CE −0.305 [−0.486, −0.119]; TVD −0.147 [−0.193, −0.104] (Exp 29).
+4. candidate-fsc-v1 is a trustworthy FSC (formal specification coverage) judge: FALSE. Folds were already opened in Exps 27–28; no sealed split (ICML abstract, Exp 29 verdict).
+5. “+0.186 stable level bias” explains old-cohort error: FALSE. 95% task-bootstrap CI [−0.096, +0.442]; shared shift RPS 0.1031 to 0.1007, CE worse 1.460 to 1.494; compression corr −0.596 (Exp 32).
+6. Frontier prover-equivalence rerun reproduced: FALSE (not executed); no prover binary and no frontier API credential (Exp 31, 03_related_work.tex).
+Sources: https://github.com/brando90/trustworthy-theorem-judges/blob/d2dc60cd0180d43a215939aca496966ec2d805ed/paper_latex/ICML_2027_Trustworthy_Judges/01_abstract.tex ; experiments/29_*, 31_*, 32_* results.md at the same commit. repo brando90/trustworthy-theorem-judges, commit d2dc60cd0180d43a215939aca496966ec2d805ed (verified 11-29-2026).
+
+============================================================
+SLIDE 12
+NEXT STEPS
+Four concrete steps to earn a trustworthy FSC judge claim
+Seal a fresh test split of ≥ 23 unseen tasks (Exp 30 planning threshold), scored once with task-cluster CIs.
+1
+Target human labels by uncertainty ranking: the top-25 uncertain artifacts are 21/61 fives vs 66/70 in the bottom 25.
+2
+Fix score compression (too high on weak artifacts < 3, too low on strong ≥ 3), not a flat shift.
+3
+Run the Exp 31 frontier prover-equivalence rerun once a prover binary and frontier API credentials are available.
+4
+Until then, report candidate-fsc-v1 as “beats the constant on an opened panel,” not “trustworthy.”
+The constant bar is necessary, not enough: earn trust on a sealed split.
+Thank you · Questions?
+
+--- Speaker notes ---
+[NEXT STEPS] What it takes to claim a trustworthy FSC judge.
+1. Sealed split: collect a fresh, never-scored test split of at least 23 tasks. 23 is Exp 30's planning extrapolation (point estimate held fixed, upper distance scaled by sqrt(20/m)), not a guarantee. Score it once, with paired task-cluster bootstrap CIs and the pre-registered rule.
+2. Uncertainty targeting: rank artifacts by judge disagreement plus non-five uncertainty; top-25 uncertain artifacts are 21/61 fives (34.4%) vs 66/70 (94.3%) in the bottom 25 (Exp 30). Spend new ratings there.
+3. Compression: Exp 32 shows residual +0.583 on old artifacts with human mean < 3 (n = 44) and −0.376 at ≥ 3 (n = 31), correlation −0.596. A shared shift does not help (CE worsens 1.460 to 1.494). Fix the shape, then test on the sealed split, never on the panel used to diagnose it.
+4. Exp 31: run the frontier prover-equivalence replication once a prover binary and frontier API credentials are available; until then Slim's 8/41, 17/41 and 0.7 remain PDF citations.
+Sources: experiments/30_*, 31_*, 32_* results.md at repo brando90/trustworthy-theorem-judges, commit d2dc60cd0180d43a215939aca496966ec2d805ed (verified 11-29-2026).
+
+============================================================
+SLIDE 13
+BACKUP · 1/5
+Executive summary: the constant bar is necessary, not enough, and only 1 of 6 claims holds
+Evidence follows: proper-score table (2/5), error and power (3/5), prover boundary (4/5).
+1 · Correlation only
+Observed: Spearman 0.83 with humans.
+But: RPS 0.195 vs 0.184 for the constant; paired +0.012 [−0.090, +0.109].
+Why: leniency bias is 55% of squared error.
+No forecast gain
+2 · 20-task fails
+Primary: CE 1.249 vs 1.159 (worse); the fit did not converge.
+F8 refit: RPS CI reaches +0.0020, missing 0 by 0.002.
+Rule: all three scores improve and the RPS CI lies below 0.
+Clears the bar: FALSE
+3 · 50-task: opened pass
+candidate-fsc-v1: RPS −0.0502 [−0.0726, −0.0290].
+Also: CE and TVD intervals below 0.
+But: folds were opened in Exps 27–28.
+Bar: TRUE · Trust: FALSE
+Path forward: ≥ 23 sealed unseen tasks, uncertainty-targeted labels, fix compression, run Exp 31.
+
+--- Speaker notes ---
+[BACKUP 1/5] Executive summary.
+1. Correlation is not validity: the Exp 22 judge has Spearman 0.83 with humans but test RPS 0.195 vs 0.184 for the constant, paired +0.012 [−0.090, +0.109]; leniency bias is 55% of squared error (ICML abstract).
+2. The pre-registered 20-task primary fails: CE 1.249 vs 1.159 and the unpenalized RPS fit did not converge; the F8 refit's paired RPS is −0.0351 [−0.0764, +0.0020] (Exp 29).
+3. The 50-task nested candidate-fsc-v1 beats the fold-wise set-aware constant (RPS 0.0684 vs 0.1186, paired −0.0502 [−0.0726, −0.0290]; CE −0.305 [−0.486, −0.119]; TVD −0.147 [−0.193, −0.104]), but the folds were already opened in Exps 27–28, so trustworthy = FALSE.
+4. Path forward: a sealed split of at least 23 unseen tasks (Exp 30 planning extrapolation), uncertainty-targeted labeling (21/61 vs 66/70 fives), fixing compression (Exp 32), and running the Exp 31 frontier rerun once a prover binary and frontier API credential are available.
+Sources: https://github.com/brando90/trustworthy-theorem-judges/blob/d2dc60cd0180d43a215939aca496966ec2d805ed/paper_latex/ICML_2027_Trustworthy_Judges/01_abstract.tex ; https://github.com/brando90/trustworthy-theorem-judges/blob/d2dc60cd0180d43a215939aca496966ec2d805ed/experiments/29_refit_cumulative_logit_heads_ce_versus_rps_on_445_ratings_start_27Nov2026/results.md ; https://github.com/brando90/trustworthy-theorem-judges/blob/d2dc60cd0180d43a215939aca496966ec2d805ed/experiments/30_rank_next_human_ratings_by_judge_ensemble_uncertainty_and_power_curve_for_the_held_out_rps_gain_start_27Nov2026/results.md ; https://github.com/brando90/trustworthy-theorem-judges/blob/d2dc60cd0180d43a215939aca496966ec2d805ed/experiments/32_error_analysis_of_the_old_cohort_level_bias_of_the_50_task_fsc_candidate_judge_start_29Nov2026/results.md . repo brando90/trustworthy-theorem-judges, commit d2dc60cd0180d43a215939aca496966ec2d805ed (verified 11-29-2026).
+
+============================================================
+SLIDE 14
+BACKUP · 2/5
+Proper-score table: 20-task primary vs. F8 refit vs. 50-task nested candidate-fsc-v1
+Lower is better. Paired = forecast minus set-aware constant; 10,000-draw task bootstrap, 95% CI.
+| Forecast | RPS · paired [95% CI] | CE | TVD |
+| --- | --- | --- | --- |
+| 20-task set-aware constant | 0.1088 · reference | 1.159 | 0.479 |
+| 20-task primary (RPS fit, unconverged) | 0.0698 · −0.0390 [−0.0721, −0.0087] | 1.249 (worse) | 0.363 |
+| 20-task F8 refit (CE fit) | 0.0737 · −0.0351 [−0.0764, +0.0020] | 0.943 | 0.359 |
+| 50-task fold-wise constant | 0.1186 · reference | 1.308 | 0.492 |
+| 50-task nested candidate-fsc-v1 | 0.0684 · −0.0502 [−0.0726, −0.0290] | 1.003 · −0.305 [−0.486, −0.119] | 0.345 · −0.147 [−0.193, −0.104] |
+How to read it
+20-task rows: 20 held-out tasks, 70 artifacts. Primary fails on CE; F8's RPS CI reaches +0.0020.
+50-task rows: 175 artifacts; RPS, CE and TVD paired CIs all below 0, on folds opened in Exps 27–28.
+Paired CE and TVD intervals are reported only for the 50-task pass.
+Only the opened 50-task check clears the bar.
+Source: Exp 29 results.md (held-out table; 50-task nested pass); 445 ratings; seed 20261127; trustworthy-theorem-judges @ d2dc60cd.
+
+--- Speaker notes ---
+[BACKUP 2/5] All heads on the three proper scores.
+20-task held-out (20 tasks, 70 artifacts), marginal 95% CIs: constant RPS 0.1088 [0.0725, 0.1503], CE 1.159 [0.866, 1.468], TVD 0.479 [0.402, 0.563]. Primary (RPS fit, penalty 0, mixture 0.25, temperature 2; optimizer did not converge, weight norm ~165): RPS 0.0698 [0.0440, 0.1004], CE 1.249 [0.817, 1.750], TVD 0.363 [0.274, 0.467]; paired RPS −0.0390 [−0.0721, −0.0087], p(≥0) = 0.0052. F8 refit (CE, penalty 0, mixture 0, temperature 1): RPS 0.0737 [0.0462, 0.1062], CE 0.943 [0.665, 1.265], TVD 0.359 [0.292, 0.439]; paired RPS −0.0351 [−0.0764, +0.0020], p(≥0) = 0.0327.
+50-task nested (175 artifacts, H3 excluded): fold-wise constant RPS 0.1186 [0.0924, 0.1458], CE 1.308 [1.089, 1.527], TVD 0.492 [0.435, 0.550]. candidate-fsc-v1 RPS 0.0684 [0.0528, 0.0866], CE 1.003 [0.804, 1.232], TVD 0.345 [0.303, 0.388]; paired RPS −0.0502 [−0.0726, −0.0290], CE −0.305 [−0.486, −0.119], TVD −0.147 [−0.193, −0.104].
+Caveat: the 20-task split and the 50-task folds were already scored in Exps 27–28; neither is a sealed first look. Paired CE/TVD intervals for the 20-task heads are not given in results.md, so they are not shown.
+Source: https://github.com/brando90/trustworthy-theorem-judges/blob/d2dc60cd0180d43a215939aca496966ec2d805ed/experiments/29_refit_cumulative_logit_heads_ce_versus_rps_on_445_ratings_start_27Nov2026/results.md . repo brando90/trustworthy-theorem-judges, commit d2dc60cd0180d43a215939aca496966ec2d805ed (verified 11-29-2026).
+
+============================================================
+SLIDE 15
+BACKUP · 3/5
+Error diagnosis and power: compression dominates level bias, and task count drives power
+Left, Exp 32: “+0.186 stable level bias” is FALSE, CI [−0.096, +0.442]. Right, Exp 30: tasks, not ratings.
+
+A shared shift barely moves RPS (0.1031 → 0.1007) and hurts CE; up to 2,240 extra simulated ratings on the same 20 tasks never push the upper bound below 0.
+Source: Exp 32 results.md (75 old artifacts; oracle = each artifact’s own human mean); Exp 30 results.md (planning curve: −0.0351 + 0.0371·√(20/m)); trustworthy-theorem-judges @ d2dc60cd.
+
+--- Speaker notes ---
+[BACKUP 3/5] Error diagnosis (Exp 32) and power (Exp 30).
+Left (Exp 32, 75 old artifacts, candidate-fsc-v1): mean residual +0.186 (judge 2.813 vs human 2.627), 95% task-bootstrap CI [−0.096, +0.442], so “stable level bias” is FALSE. Squared bias is 0.048 of the MSE of expected scores. Shared shift: RPS 0.1031 to 0.1007, CE 1.460 to 1.494 (worse), TVD 0.427 to 0.415. Residual vs. human mean correlation −0.596: +0.583 on 44 artifacts with human mean < 3, −0.376 on 31 at ≥ 3. Per-artifact mean oracle (not a judge): RPS 0.0600, CE 0.999, TVD 0.292; floor 0.0455.
+Right (Exp 30, F8 head, 20 held-out tasks, 70 artifacts): up to 2,240 further simulated ratings move the median upper bound by at most 0.0008; with all 176 real test ratings it is +0.0020. Planning extrapolation (point −0.0351 fixed, upper distance × sqrt(20/m)): +0.0003 at 22 tasks, −0.0005 at 23. Uncertainty ranking of the 100 new artifacts: top 25 hold 21/61 fives (34.4%), bottom 25 hold 66/70 (94.3%); all new 185/250 (74.0%).
+Caveat: Exp 32 is descriptive on the opened panel; the 23-task figure is a planning number, not a measured interval.
+Sources: https://github.com/brando90/trustworthy-theorem-judges/blob/d2dc60cd0180d43a215939aca496966ec2d805ed/experiments/32_error_analysis_of_the_old_cohort_level_bias_of_the_50_task_fsc_candidate_judge_start_29Nov2026/results.md ; https://github.com/brando90/trustworthy-theorem-judges/blob/d2dc60cd0180d43a215939aca496966ec2d805ed/experiments/30_rank_next_human_ratings_by_judge_ensemble_uncertainty_and_power_curve_for_the_held_out_rps_gain_start_27Nov2026/results.md . repo brando90/trustworthy-theorem-judges, commit d2dc60cd0180d43a215939aca496966ec2d805ed (verified 11-29-2026).
+
+============================================================
+SLIDE 16
+BACKUP · 4/5
+Boundary condition: automated prover equivalence is not a human rating distribution forecast
+A bounded prover vs. an LLM judge is a different target from forecasting human FSC ratings.
+Slim's prover study · cited from Slim's PDF, not recomputed
+Proves candidate and reference theorems equivalent in both directions, 41 EasySet files. Aesop 8/41 nonzero; DeepSeek-Prover-V2-7B pass@8 17/41 nonzero; Spearman 0.7 vs Claude Sonnet 4.5 after dropping Lean errors.
+Frontier prover-equivalence rerun
+FALSE: not executed
+“no prover binary and no frontier API credential”
+This work · trustworthy-theorem-judges
+Forecasts the distribution of human FSC ratings and scores it with proper scores (RPS, CE, TVD) against the set-aware constant, with task-cluster intervals. It credits partial, semantic coverage.
+Complementary: a proof certifies (bi-)implication when the prover succeeds; the forecast scores graded coverage everywhere else.
+Source: Exp 31 results.md; ICML 2027 draft, 03_related_work.tex; trustworthy-theorem-judges @ d2dc60cd.
+
+--- Speaker notes ---
+[BACKUP 4/5] Boundary: prover equivalence is a different target.
+Say: Slim Barkallah's archived autumn 2025 report scores theorem equivalence on 41 EasySet files by whether both directions of an implication are proved. Aesop returned a nonzero file score on 8 of 41 files and DeepSeek-Prover-V2-7B at pass@8 on 17 of 41; against Claude Sonnet 4.5 the report states a Spearman correlation of 0.7 after files with Lean errors are excluded. These are cited from the PDF and not recomputed; the PDF gives no slice size, interval or per-file table.
+That comparison is between a bounded prover and an LLM judge. It is not a forecast of the human rating distribution, and the paper does not treat it as evidence that a coverage judge is trustworthy. The frontier rerun was not executed: the per-file score table is not in the repository, and the run had no prover binary and no frontier API credential.
+Why complementary: when a prover succeeds, it certifies logical (bi-)implication between candidate and reference specs. When it fails or times out, the result is unresolved, not false. The human-rating forecast scores graded, partial and semantic coverage everywhere, under proper scoring rules and against the set-aware constant. Neither a prover timeout nor correlation with a prover is a human ground-truth label (Exp 31 README).
+Sources: https://github.com/brando90/trustworthy-theorem-judges/blob/d2dc60cd0180d43a215939aca496966ec2d805ed/experiments/31_reproduce_slim_prover_study_and_validate_frontier_fsc_judges_start_29Nov2026/results.md ; https://github.com/brando90/trustworthy-theorem-judges/blob/d2dc60cd0180d43a215939aca496966ec2d805ed/paper_latex/ICML_2027_Trustworthy_Judges/03_related_work.tex . repo brando90/trustworthy-theorem-judges, commit d2dc60cd0180d43a215939aca496966ec2d805ed (verified 11-29-2026).
+
+============================================================
+SLIDE 17
+BACKUP · 5/5
+Related work and novelty: proper scoring rules and sealed constant-bar tests for formal-spec judges
+Citations exactly as in the ICML 2027 draft, Section 3 (03_related_work.tex, references.bib).
+| Stream | Prior work (as cited) | What it does · our difference |
+| --- | --- | --- |
+| LLM judges | Zheng et al. 2023; Wang et al. 2023; Gu et al. 2024; Liu et al. 2023 (G-Eval); Kim et al. 2024 (Prometheus) | Agreement with humans, biases. We test held-out performance against a constant forecast. |
+| Proper scores | Brier 1950; Epstein 1969; Murphy 1971; Gneiting & Raftery 2007; Gneiting & Katzfuss 2014 | Strictly proper scores; RPS for ordered categories. We apply them to formal-spec judges. |
+| Fitting judges | Anonymous 2026 (concurrent) | Cross-entropy vs. correlation fitting on general panels. We give a verdict on FSC judges. |
+| Formal math, Lean | Wu et al. 2022; Azerbayev et al. 2023 (ProofNet); Zheng et al. 2022 (miniF2F); de Moura & Ullrich 2021 (Lean 4); VeriBench 2026 | Formal statements; Lean checks proofs, not coverage. We judge coverage. |
+| Selection bias | Cawley & Talbot 2010; Field & Welsh 2007 | Selection bias; cluster bootstrap. We select on validation, score once, resample tasks. |
+What is new here
+1. A set-aware constant bar under proper scores (RPS, CE, TVD).
+2. Paired task-cluster bootstrap; pre-registered rule; select on validation, score once on held-out tasks.
+3. Diagnosis of leniency and compression, with uncertainty-targeted human labels, on VeriBench FSC.
+Novelty: not the scores, but constant forecast + task-cluster intervals + human-rating target.
+Source: ICML 2027 draft, 03_related_work.tex and references.bib; trustworthy-theorem-judges @ d2dc60cd.
+
+--- Speaker notes ---
+[BACKUP 5/5] Related work and novelty.
+LLM judges: Zheng et al. 2023 (Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena, NeurIPS 36 Datasets and Benchmarks) measure agreement with human preferences and document position, verbosity and self-enhancement biases; Wang et al. 2023 (Large Language Models are not Fair Evaluators, arXiv:2305.17926) study position bias; Gu et al. 2024 (A Survey on LLM-as-a-Judge, arXiv:2411.15594) survey the area; Liu et al. 2023 (G-Eval, EMNLP 2023) and Kim et al. 2024 (Prometheus, ICLR 2024) report correlation with human ratings.
+Proper scores: Gneiting & Raftery 2007 (JASA 102(477)); Gneiting & Katzfuss 2014 (Annu. Rev. Stat. Appl. 1); RPS extends the Brier score (Brier 1950, Monthly Weather Review 78(1)) to ordered categories (Epstein 1969, J. Appl. Meteorology 8(6); Murphy 1971, J. Appl. Meteorology 10(1)).
+Fitting judges: Anonymous 2026, Correlation versus Cross-Entropy for Fitting LLM Judges (concurrent; lower held-out RPS for CE-fitted calibration in all 35 judge-by-budget cells).
+Autoformalization and Lean: Wu et al. 2022 (Autoformalization with LLMs, NeurIPS 35); Azerbayev et al. 2023 (ProofNet, arXiv:2302.12433); Zheng et al. 2022 (miniF2F, ICLR 2022); de Moura & Ullrich 2021 (The Lean 4 Theorem Prover and Programming Language, CADE 28); Miranda et al. 2026 (VeriBench).
+Selection bias and clusters: Cawley & Talbot 2010 (JMLR 11); Field & Welsh 2007 (Bootstrapping Clustered Data, JRSS-B 69(3)).
+Novelty in the paper's words: the novelty is not the scores but the combination with a constant forecast, task-cluster bootstrap intervals and the human rating distribution as the target. Contributions 2–3 summarize Sections 4–6 and Exps 29, 30 and 32.
+Sources: https://github.com/brando90/trustworthy-theorem-judges/blob/d2dc60cd0180d43a215939aca496966ec2d805ed/paper_latex/ICML_2027_Trustworthy_Judges/03_related_work.tex ; https://github.com/brando90/trustworthy-theorem-judges/blob/d2dc60cd0180d43a215939aca496966ec2d805ed/paper_latex/ICML_2027_Trustworthy_Judges/references.bib . repo brando90/trustworthy-theorem-judges, commit d2dc60cd0180d43a215939aca496966ec2d805ed (verified 11-29-2026).
