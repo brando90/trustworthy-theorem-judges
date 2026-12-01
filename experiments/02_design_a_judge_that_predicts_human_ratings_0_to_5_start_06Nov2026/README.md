@@ -161,7 +161,9 @@ A fully crossed independent-identities bound or a formula in the product \(TAH\)
 ```text
 02_design_a_judge_that_predicts_human_ratings_0_to_5_start_06Nov2026/
 ├── README.md                  # Design and analysis contract
-├── config.json                # Planned counts and unresolved choices
+├── config.json                # Planned counts and unresolved choices (historical; unchanged by the 11-29-2026 amendment)
+├── PRIORITY_2_VS_4_11-09-2026.md
+├── PROSPECTIVE_T_A_H_SPLIT_AND_DATA_USE_AMENDMENT_11-29-2026.md  # Dated T/A/H amendment; does not overwrite the files above
 ├── scripts/validate_design.py # Deterministic count/consistency check
 └── sources/                   # Byte-exact accepted plan and provenance
 ```
@@ -173,3 +175,5 @@ Coordinate preparation and collection through [`experiments/09_prepare_packets_a
 The adopted plan is preserved verbatim in [sources/gpt_pro_plan_11-06-2026.txt](sources/gpt_pro_plan_11-06-2026.txt), with [hash and source provenance](sources/provenance.json). A dated adoption summary is also in the [Google methodology notes](https://docs.google.com/document/d/1zB-gYk-zU1wToS_E_carGSRGtUcF1NgZ-jWF5t1SJws).
 
 The separate [prover-target study](../archive/03_predict_prover_success_from_saved_judge_scores_1024_outputs_start_06Nov2026_end_06Nov2026/README.md) applies a binary proper loss to acceptance by a specified proof-search procedure. It can proceed without human ratings for that operational target, but does not establish the human-rating agreement studied here.
+
+Dated amendment, 11-29-2026: [PROSPECTIVE_T_A_H_SPLIT_AND_DATA_USE_AMENDMENT_11-29-2026.md](PROSPECTIVE_T_A_H_SPLIT_AND_DATA_USE_AMENDMENT_11-29-2026.md) locks the exposed `445`-rating snapshot as development/diagnostic history and defines disjoint Wave-2 training, validation, and sealed-test *rules* along grouped task families, solver configurations, and rater IDs. It does not rewrite this design contract, `config.json`, or [PRIORITY_2_VS_4_11-09-2026.md](PRIORITY_2_VS_4_11-09-2026.md). Execution receipts live in [Experiment 34](../34_phase0_cpu_consolidation_and_prospective_amendment_start_29Nov2026/README.md).
