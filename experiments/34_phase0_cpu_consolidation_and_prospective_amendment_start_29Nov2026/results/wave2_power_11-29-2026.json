@@ -1,0 +1,282 @@
+{
+  "experiment_id": 34,
+  "date": "11-29-2026",
+  "status": "phase0_cpu_only",
+  "new_model_calls": 0,
+  "new_prover_calls": 0,
+  "new_api_calls": 0,
+  "seed": 20261129,
+  "experiment_30_extrapolation": {
+    "description": "Experiment 30 interval-width extrapolation for the 20-task F8 minus set-aware-constant paired RPS. The point estimate is held fixed; only the distance from that point to the upper 95% endpoint scales as 1/sqrt(m). This is not 80% power and not a certification that m new tasks would pass.",
+    "source": "experiments/30_rank_next_human_ratings_by_judge_ensemble_uncertainty_and_power_curve_for_the_held_out_rps_gain_start_27Nov2026/results/analysis_11-27-2026.json",
+    "seed_of_source_interval": 20261127,
+    "bootstrap_draws_of_source_interval": 10000,
+    "n_tasks_source": 20,
+    "paired_rps_point": -0.03513280111655181,
+    "paired_rps_ci95": [
+      -0.07636605984710658,
+      0.0020095251131641207
+    ],
+    "p_ge0_plus1": 0.0326967303269673,
+    "formula": "upper(m) = point + (hi - point) * sqrt(20 / m)",
+    "upper_at_22": 0.0002810174210376229,
+    "upper_at_23": -0.0004974033181113779,
+    "crossing_task_count": 23,
+    "published_crossing_task_count": 23,
+    "matches_published_crossing": true,
+    "curve_20_to_40": [
+      {
+        "n_tasks": 20,
+        "extrapolated_upper": 0.002009525113164122,
+        "label": "EXTRAPOLATION. Planning only. Not a measured human interval."
+      },
+      {
+        "n_tasks": 21,
+        "extrapolated_upper": 0.0011143977605061889,
+        "label": "EXTRAPOLATION. Planning only. Not a measured human interval."
+      },
+      {
+        "n_tasks": 22,
+        "extrapolated_upper": 0.0002810174210376229,
+        "label": "EXTRAPOLATION. Planning only. Not a measured human interval."
+      },
+      {
+        "n_tasks": 23,
+        "extrapolated_upper": -0.0004974033181113779,
+        "label": "EXTRAPOLATION. Planning only. Not a measured human interval."
+      },
+      {
+        "n_tasks": 24,
+        "extrapolated_upper": -0.001226651259499771,
+        "label": "EXTRAPOLATION. Planning only. Not a measured human interval."
+      },
+      {
+        "n_tasks": 25,
+        "extrapolated_upper": -0.001911694599704493,
+        "label": "EXTRAPOLATION. Planning only. Not a measured human interval."
+      },
+      {
+        "n_tasks": 26,
+        "extrapolated_upper": -0.0025568260410616384,
+        "label": "EXTRAPOLATION. Planning only. Not a measured human interval."
+      },
+      {
+        "n_tasks": 27,
+        "extrapolated_upper": -0.0031657764660867616,
+        "label": "EXTRAPOLATION. Planning only. Not a measured human interval."
+      },
+      {
+        "n_tasks": 28,
+        "extrapolated_upper": -0.0037418060729928065,
+        "label": "EXTRAPOLATION. Planning only. Not a measured human interval."
+      },
+      {
+        "n_tasks": 29,
+        "extrapolated_upper": -0.004287778070242689,
+        "label": "EXTRAPOLATION. Planning only. Not a measured human interval."
+      },
+      {
+        "n_tasks": 30,
+        "extrapolated_upper": -0.004806218742286553,
+        "label": "EXTRAPOLATION. Planning only. Not a measured human interval."
+      },
+      {
+        "n_tasks": 31,
+        "extrapolated_upper": -0.005299366768441699,
+        "label": "EXTRAPOLATION. Planning only. Not a measured human interval."
+      },
+      {
+        "n_tasks": 32,
+        "extrapolated_upper": -0.005769213995822628,
+        "label": "EXTRAPOLATION. Planning only. Not a measured human interval."
+      },
+      {
+        "n_tasks": 33,
+        "extrapolated_upper": -0.006217539363015116,
+        "label": "EXTRAPOLATION. Planning only. Not a measured human interval."
+      },
+      {
+        "n_tasks": 34,
+        "extrapolated_upper": -0.006645937294012336,
+        "label": "EXTRAPOLATION. Planning only. Not a measured human interval."
+      },
+      {
+        "n_tasks": 35,
+        "extrapolated_upper": -0.007055841597049053,
+        "label": "EXTRAPOLATION. Planning only. Not a measured human interval."
+      },
+      {
+        "n_tasks": 36,
+        "extrapolated_upper": -0.007448545685845711,
+        "label": "EXTRAPOLATION. Planning only. Not a measured human interval."
+      },
+      {
+        "n_tasks": 37,
+        "extrapolated_upper": -0.00782521977388629,
+        "label": "EXTRAPOLATION. Planning only. Not a measured human interval."
+      },
+      {
+        "n_tasks": 38,
+        "extrapolated_upper": -0.00818692556305477,
+        "label": "EXTRAPOLATION. Planning only. Not a measured human interval."
+      },
+      {
+        "n_tasks": 39,
+        "extrapolated_upper": -0.008534628847027263,
+        "label": "EXTRAPOLATION. Planning only. Not a measured human interval."
+      },
+      {
+        "n_tasks": 40,
+        "extrapolated_upper": -0.0088692103704767,
+        "label": "EXTRAPOLATION. Planning only. Not a measured human interval."
+      }
+    ],
+    "implied_task_sd_from_20_task_interval": 0.08941650822660509,
+    "power_80_for_this_point_effect": 51,
+    "half_width_at_23": 0.03654280491204982,
+    "half_width_at_37": 0.02881143803897327,
+    "half_width_at_51": 0.024540347565064707,
+    "assumption": "New tasks would have the same mean paired RPS as these 20. Only the task-bootstrap upper distance shrinks as 1/sqrt(m)."
+  },
+  "experiment_15_sizing": {
+    "description": "Experiment 15 approach A: implied task-family standard deviation from a saved 95% interval, then n = ceil(((1.96+0.84) s / delta)^2) for 80% power at a two-sided 5% level, and n = ceil((1.96 s / w)^2) for half-width w. Low / middle / high are one-fit-fixed, split-averaged, and refit-and-reselect variability cases. The gaps are archived CE-vs-Pearson (method 2 vs 4) paired RPS differences, not the Experiment 30 judge-versus-constant contrast.",
+    "source_note": "Recomputed from the Experiment 15 archive sources via costed_allocation.compute().",
+    "z_95_two_sided": 1.959963984540054,
+    "z_80_power": 0.8416212335729143,
+    "gaps": {
+      "observed_gap_at_4_training_tasks": 0.024234,
+      "observed_gap_at_12_training_tasks": 0.012299,
+      "observed_gap_at_20_training_tasks": 0.005626
+    },
+    "prose_gaps_rounded": [
+      0.024,
+      0.012,
+      0.006
+    ],
+    "cases": {
+      "low": {
+        "implied_sd": 0.008247,
+        "units_for_half_width": {
+          "0.02": 1,
+          "0.01": 3,
+          "0.005": 11
+        },
+        "units_for_80_percent_power": {
+          "observed_gap_at_4_training_tasks": 1,
+          "observed_gap_at_12_training_tasks": 4,
+          "observed_gap_at_20_training_tasks": 17
+        },
+        "half_width_at_25": 0.003232764596100365
+      },
+      "middle": {
+        "implied_sd": 0.030659,
+        "units_for_half_width": {
+          "0.02": 10,
+          "0.01": 37,
+          "0.005": 145
+        },
+        "units_for_80_percent_power": {
+          "observed_gap_at_4_training_tasks": 13,
+          "observed_gap_at_12_training_tasks": 49,
+          "observed_gap_at_20_training_tasks": 234
+        },
+        "half_width_at_25": 0.012018107160402702
+      },
+      "high": {
+        "implied_sd": 0.063474,
+        "units_for_half_width": {
+          "0.02": 39,
+          "0.01": 155,
+          "0.005": 620
+        },
+        "units_for_80_percent_power": {
+          "observed_gap_at_4_training_tasks": 54,
+          "observed_gap_at_12_training_tasks": 210,
+          "observed_gap_at_20_training_tasks": 1000
+        },
+        "half_width_at_25": 0.02488135079093908
+      }
+    },
+    "middle_80_percent_power_counts": [
+      13,
+      49,
+      234
+    ],
+    "published_middle_80_percent_power_counts": [
+      13,
+      49,
+      234
+    ],
+    "matches_published_middle_80_percent_power": true,
+    "halfwidth_0.01_middle_low_high": [
+      37,
+      3,
+      155
+    ],
+    "published_halfwidth_0.01_middle_low_high": [
+      37,
+      3,
+      155
+    ],
+    "matches_published_halfwidth_0.01": true
+  },
+  "wave2_planning": {
+    "seed": 20261129,
+    "primary_wave2_contrasts": "Sealed Wave-2 must beat both the tier-aware constant and the frozen prior baseline (candidate-fsc-v1) on normalized RPS with 95% task-cluster CI < 0, and must not worsen point CE or TVD versus the constant. See Experiment 33 PLAN.md \u00a72.2.",
+    "do_not_confuse": [
+      "Experiment 30's m=23 is the first integer where a point-fixed 1/sqrt(m) upper-bound extrapolation crosses 0. It is not an 80% power calculation.",
+      "Experiment 15's 13/49/234 counts are 80% power for archived method-2-versus-method-4 gaps under the middle variability case. Experiment 33 says not to power Wave-2 solely around the -0.005 CE-vs-Pearson residual.",
+      "80% power to detect the Experiment 30 point effect (~0.035) under the SD implied by that same 20-task interval is larger than 23, because the observed interval still includes 0.",
+      "The effect of a new architecture versus candidate-fsc-v1 is unknown and may be much smaller than 0.035. A count powered only for the constant bar can be underpowered for the prior-baseline bar."
+    ],
+    "planning_floor_from_exp30_extrapolation": 23,
+    "n80_for_exp30_point_effect_using_exp30_sd": 51,
+    "n80_table": [
+      {
+        "effect": "exp30_f8_vs_constant_point_0.0351",
+        "delta": 0.03513280111655181,
+        "n80_using_exp30_implied_sd": 51,
+        "n80_using_exp15_middle_sd": 6,
+        "n80_using_exp15_high_sd": 26
+      },
+      {
+        "effect": "exp15_gap_at_4_tasks_0.0242",
+        "delta": 0.024234,
+        "n80_using_exp30_implied_sd": 107,
+        "n80_using_exp15_middle_sd": 13,
+        "n80_using_exp15_high_sd": 54
+      },
+      {
+        "effect": "exp15_gap_at_12_tasks_0.0123",
+        "delta": 0.012299,
+        "n80_using_exp30_implied_sd": 415,
+        "n80_using_exp15_middle_sd": 49,
+        "n80_using_exp15_high_sd": 210
+      },
+      {
+        "effect": "exp15_gap_at_20_tasks_0.0056",
+        "delta": 0.005626,
+        "n80_using_exp30_implied_sd": 1983,
+        "n80_using_exp15_middle_sd": 234,
+        "n80_using_exp15_high_sd": 1000
+      },
+      {
+        "effect": "small_0.010",
+        "delta": 0.01,
+        "n80_using_exp30_implied_sd": 628,
+        "n80_using_exp15_middle_sd": 74,
+        "n80_using_exp15_high_sd": 317
+      },
+      {
+        "effect": "small_0.005",
+        "delta": 0.005,
+        "n80_using_exp30_implied_sd": 2511,
+        "n80_using_exp15_middle_sd": 296,
+        "n80_using_exp15_high_sd": 1265
+      }
+    ],
+    "recommendation": "Treat m=23 as a published extrapolation floor for the constant-bar upper bound, not as a certified Wave-2 size. For an 80% power target against a constant-sized effect of 0.0351 under the Experiment 30 implied SD, plan 51 sealed task families. If the scientifically relevant contrast is a small increment over candidate-fsc-v1, use the Experiment 15 middle/high rows (49-234 or more). Freeze the exact Wave-2 n in the Experiment 02 amendment only after this script's assumptions are accepted; do not guess."
+  },
+  "exp15_live_recompute": true,
+  "exp15_recompute_error": null
+}
