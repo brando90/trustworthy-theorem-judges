@@ -14,7 +14,14 @@
 10 & 12-01-2026 & 35 & Diagnostic, not confirmation (PASS): set identity alone reproduces 85.9\% of candidate-fsc-v1 50-task pooled Spearman (89.3\% of F8 20-task test Spearman), 50.1\% of Pearson covariance is between-cohort shift, and pooled Spearman misranks candidate-fsc-v1 6th of 6 versus 2nd on RPS. \\
 11 & 12-01-2026 & 36 & Diagnostic, not confirmation (FAIL on strict H1 CI gate): candidate-fsc-v1 beats single-rater LOTO constants on T05 (-0.0328), T12 (-0.0495), and Rest (-0.0296), and all three H-disjoint 5-fold refits exclude 0, but fixed candidate-fsc-v1 vs T08's own LOTO constant has dRPS -0.0179 [-0.0407, +0.0014]. \\
 12 & 12-01-2026 & 37 & Diagnostic, not confirmation (PASS, exploratory): on the rating-free Experiment 30 New Top-25 hard stratum (21/61 fives), candidate-fsc-v1 beats the set-aware constant on RPS (0.0834 vs 0.1627, dRPS -0.0793 [-0.1357, -0.0243]), versus -0.0075 on the Bottom-25 ceiling stratum (66/70 fives). \\
-13 & 12-02-2026 & 49 & Semantic validation inconclusive; clean-compilation target does not improve human-rating prediction. \\
+13 & 12-02-2026 & 40 & Diagnostic, not confirmation (PASS): candidate-fsc-v1 (dRPS $-$0.0502 vs within-task null [$-$0.0396, $-$0.0229]) and FG8\_3fam\_struct (dRPS $-$0.0501 vs [$-$0.0366, $-$0.0171]) beat all three 10,000-draw negative-control 95\% null bands across pooled, old, and new sets (85.9\% within-task share on new vs 17.8\% on old). \\
+14 & 12-02-2026 & 41 & Diagnostic, not confirmation (FAIL on H1 0.70 gate at r=2: 0.7131 vs 0.7000; H2 TRUE): finite-rater noise is only 7.1\% (candidate-fsc-v1) and 6.0\% (FG8\_3fam\_struct) of task-mean dRPS variance, so adding tasks (m=10 to 25: $-$28.7\% width at r=2, $-$33.0\% at r=all) dominates adding raters per file (r=2 to all: $-$0.13\%). \\
+15 & 12-02-2026 & 42 & Diagnostic, not confirmation (PASS): 9/9 single-input and 3/3 model-family leave-one-out refits of candidate-fsc-v1 still beat the set-aware constant (RPS 0.0678--0.0729 vs 0.1186; largest single loss drop\_thm\_ratio $+$0.0045 [$-$0.0003, $+$0.0096]), whereas dropping all 5 LLM judges degrades RPS by $+$0.0351 [$+$0.0114, $+$0.0600] to 0.1035 and fails the constant bar. \\
+16 & 12-02-2026 & 43 & Diagnostic, not confirmation (INCONCLUSIVE on strict 20-task + 50-task conjunction; H1 FALSE, H2 FALSE): 0/13 cheap Lean proxy families beat the set-aware constant on the 20 test tasks (selected C9\_struct4 RPS 0.0980 vs 0.1088, dRPS $-$0.0109 [$-$0.0424, $+$0.0226]) or 50-task nested OOF (0.1025 vs 0.1186); frontier judges decisively beat the cheap proxy on 50-task nested OOF (candidate-fsc-v1 dRPS $-$0.0341 [$-$0.0581, $-$0.0112]; FG8\_3fam\_struct $-$0.0340 [$-$0.0601, $-$0.0095]), while the 20-task test slice is underpowered (F8 0.0737, dRPS $-$0.0243 [$-$0.0788, $+$0.0188]). \\
+17 & 12-02-2026 & 44 & Diagnostic feasibility audit (H1--H3 TRUE): 25/25 Exp 09 tasks have Lean 4.22.0-checked gold specs locally (1,086 theorems) and 8/25 overlap VB256, whereas 0/100 rated candidates have local Target B entailment or kernel logs (veribench checkout at 04c9d7143f; .lake unbuilt); 95/100 rated candidates are statically sorry/axiom-free (85/100 pass all 6 static gates), so static gate flags fail the set-aware constant on RPS (0.0805 vs 0.0708, dRPS $+$0.0097 [$-$0.0008, $+$0.0300]). \\
+18 & 12-02-2026 & 49 & Semantic validation inconclusive; clean-compilation target does not improve human-rating prediction. \\
+19 & 12-02-2026 & 45 & Diagnostic, not confirmation (MIXED; H1 TRUE, H2 FALSE; open-weight extra arms only, 0 Llama 4): all 3 open-weight extra arms overscore the 75 old H2 outputs with 95\% CI $>0$ (Kimi K3 $+$0.511 [$+$0.236, $+$0.809], GLM 5.3 $+$0.573 [$+$0.240, $+$0.920], DeepSeek V4.1 Flash 1017 $+$0.462 [$+$0.024, $+$0.878]), confirming cross-family leniency bias; uncalibrated Kimi K3 (RPS 0.1588 [0.1233, 0.2001]) beats cached Opus 5.5 (0.1793) without beating the constant (0.1826), while 5-fold ordinal post-calibration makes all 5 judges and the 3-arm open-weight ensemble (RPS 0.1333, dRPS $-$0.0494 [$-$0.0752, $-$0.0249]) beat the constant. \\
+20 & 12-03-2026 & 51 & Astra with gold INCONCLUSIVE; reference-free FAILS; missing target families prevent qualification. \\
 \bottomrule
 \end{longtable}
 
@@ -79,6 +86,41 @@
 \input{results/37_hard_non_ceiling_stratum_diagnostic}
 
 \clearpage
+\section{Negative and positive controls (falsifier) for candidate-fsc-v1 and FG8\_3fam\_struct on 175 outputs (12-02-2026)}
+\ResultMeta{13}{40}{12-02-2026 21:16}{40_falsifier_negative_and_positive_controls_for_fsc_judges_on_175_outputs_start_02Dec2026}
+\input{results/40_falsifier_negative_and_positive_controls}
+
+\clearpage
+\section{Rating-budget learning curve and variance decomposition on 100 new outputs (12-02-2026)}
+\ResultMeta{14}{41}{12-02-2026 21:27}{41_rating_budget_learning_curve_tasks_vs_raters_on_100_new_outputs_start_02Dec2026}
+\input{results/41_rating_budget_learning_curve_tasks_vs_raters}
+
+\clearpage
+\section{Leave-one-judge-out and leave-one-feature-out ablation of candidate-fsc-v1 on 175 outputs (12-02-2026)}
+\ResultMeta{15}{42}{12-02-2026 21:39}{42_leave_one_judge_and_feature_out_ablation_of_candidate_fsc_v1_start_02Dec2026}
+\input{results/42_leave_one_judge_and_feature_out_ablation}
+
+\clearpage
+\section{Cheap proxy-metric search vs constant baselines and frontier judges on 175 outputs (12-02-2026)}
+\ResultMeta{16}{43}{12-02-2026 22:02}{43_cheap_proxy_metric_search_on_held_out_tasks_vs_frontier_judges_start_02Dec2026}
+\input{results/43_cheap_proxy_metric_search_vs_frontier_judges}
+
+\clearpage
+\section{Feasibility audit of Lean-checked outcomes as a second validation target for VeriBench judges (12-02-2026)}
+\ResultMeta{17}{44}{12-02-2026 22:18}{44_feasibility_audit_of_lean_checked_outcomes_for_veribench_judges_start_02Dec2026}
+\input{results/44_lean_checked_outcomes_feasibility_audit}
+
+\clearpage
 \section{Lean outcomes as a second judge target (12-02-2026)}
-\ResultMeta{13}{49}{12-02-2026 22:31}{49_lean_checked_outcome_target_for_judges_start_02Dec2026}
+\ResultMeta{18}{49}{12-02-2026 22:31}{49_lean_checked_outcome_target_for_judges_start_02Dec2026}
 \input{results/49_lean_checked_outcome_target_for_judges}
+
+\clearpage
+\section{Open-weight extra arms under frozen H2 prompt on 75 old VeriBench outputs (12-02-2026)}
+\ResultMeta{19}{45}{12-02-2026 23:42}{45_open_weight_extra_arms_h2_judge_on_75_old_outputs_start_02Dec2026}
+\input{results/45_open_weight_extra_arms_h2_old75}
+
+\clearpage
+\section{Seeded formal-spec defects against VeriBench gold (12-03-2026)}
+\ResultMeta{20}{51}{12-03-2026 13:06}{51_frontier_seeded_spec_defects_start_03Dec2026}
+\input{results/51_seeded_spec_defects}

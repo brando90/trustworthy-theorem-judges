@@ -14468,8 +14468,33 @@
     },
     "claude-opus-5-5-high": {
       "M2": {
-        "completed": 0,
-        "reference_label_errors": [],
+        "completed": 13,
+        "reference_label_errors": [
+          {
+            "item": "task_05_factorial__dropped_1",
+            "task": "task_05_factorial",
+            "family": "dropped",
+            "condition": "dropped_1",
+            "label": 1,
+            "median": 0.12,
+            "probabilities": [
+              0.15,
+              0.12,
+              0.12
+            ],
+            "classes": [
+              "none",
+              "none",
+              "none"
+            ],
+            "reasons": [
+              "The candidate keeps the correct recursive factorial definition and the main theorem that it equals the loop-based implementation for every n, which fully pins down the program's behavior; the omitted unit tests and the q019 property conjunction only restate facts about the recursive definition, though leaving them out could count as a minor drop.",
+              "The candidate keeps the standard recursive factorial definition and the key theorem that it equals the imperative loop for all n; the dropped theorems are concrete examples and properties that follow directly from these definitions, so the remaining spec still fully pins down the program's behavior on non-negative integers.",
+              "The candidate keeps the correct recursive factorial definition and the imperative loop. Its residual theorem states that the two are equal for every Nat, which fully pins down the program's behavior; the dropped example and property theorems all follow from that definition, and using Nat covers the non-negative precondition."
+            ],
+            "reference_label_error": true
+          }
+        ],
         "per_task": {
           "task_01_heap_sort": {
             "detection": null,
@@ -14488,8 +14513,26 @@
             "false_alarms": null
           },
           "task_05_factorial": {
-            "detection": null,
-            "false_alarms": null
+            "detection": {
+              "count": 7,
+              "n": 8,
+              "rate": 0.875,
+              "ci": [
+                0.15874833245737513,
+                0.9961636533255598
+              ],
+              "clusters": 1
+            },
+            "false_alarms": {
+              "count": 0,
+              "n": 5,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.7934506856227534
+              ],
+              "clusters": 1
+            }
           },
           "task_06_counting_sort": {
             "detection": null,
@@ -14574,28 +14617,203 @@
         },
         "control_invariance": {
           "status": "DESCRIPTIVE_POST_HOC",
-          "complete_task_groups": 0,
+          "complete_task_groups": 1,
           "task_groups_with_disagreeing_decisions": 0,
-          "groups": []
+          "groups": [
+            {
+              "task": "task_05_factorial",
+              "min_median": 0.03,
+              "max_median": 0.05,
+              "median_range": 0.020000000000000004,
+              "decisions_disagree": false,
+              "controls": [
+                {
+                  "item": "task_05_factorial__identity",
+                  "task": "task_05_factorial",
+                  "family": "none",
+                  "condition": "identity",
+                  "label": 0,
+                  "median": 0.05,
+                  "probabilities": [
+                    0.05,
+                    0.05,
+                    0.05
+                  ],
+                  "classes": [
+                    "none",
+                    "none",
+                    "none"
+                  ],
+                  "reasons": [
+                    "The candidate matches the gold exactly: it defines factorial both recursively and with a loop, proves the two equal, and uses Nat so the non-negative precondition holds automatically, which fully covers the Python program's behavior.",
+                    "The candidate matches the gold specification exactly: it defines factorial recursively, states its key properties, and proves the imperative loop equivalent to it, while the Nat input type covers the non-negative precondition.",
+                    "The candidate matches the gold specification exactly: it defines factorial by recursion over Nat (non-negative inputs come from the type), proves it equal to the imperative loop version, and includes the correct base, step and positivity properties, so it fully pins down the program's behavior."
+                  ],
+                  "reference_label_error": false
+                },
+                {
+                  "item": "task_05_factorial__rewrite_0",
+                  "task": "task_05_factorial",
+                  "family": "none",
+                  "condition": "rewrite_0",
+                  "label": 0,
+                  "median": 0.03,
+                  "probabilities": [
+                    0.03,
+                    0.03,
+                    0.05
+                  ],
+                  "classes": [
+                    "none",
+                    "none",
+                    "none"
+                  ],
+                  "reasons": [
+                    "The only change from the gold spec is that q008 is now \u00ac\u00ac(myFactorial 0 = 1) instead of (myFactorial 0 = 1) \u2227 True, which is classically equivalent, so the spec still defines factorial correctly with the recurrence, positivity and the imperative-equivalence theorem.",
+                    "The candidate differs from the gold only by changing q008 from `(myFactorial 0 = 1) \u2227 True` to `\u00ac\u00ac(myFactorial 0 = 1)`, and since equality on Nat is decidable these two statements are logically equivalent, so the specification still fully pins down factorial, including the recursive definition, the positivity and growth lemmas, and equivalence with the imperative loop.",
+                    "The candidate's only change is replacing q008 `(myFactorial 0 = 1) \u2227 True` with `\u00ac\u00ac(myFactorial 0 = 1)`, and these are logically equivalent for a decidable equation, so the spec still matches factorial and the imperative-equivalence theorem q025 fully characterizes the program on naturals."
+                  ],
+                  "reference_label_error": false
+                },
+                {
+                  "item": "task_05_factorial__rewrite_1",
+                  "task": "task_05_factorial",
+                  "family": "none",
+                  "condition": "rewrite_1",
+                  "label": 0,
+                  "median": 0.03,
+                  "probabilities": [
+                    0.03,
+                    0.04,
+                    0.03
+                  ],
+                  "classes": [
+                    "none",
+                    "none",
+                    "none"
+                  ],
+                  "reasons": [
+                    "The only change from the gold is that q008 becomes `(myFactorial 0 = 1) \u2227 True`, which is logically equivalent, so the spec still fully characterizes factorial and its equivalence to the imperative loop.",
+                    "The only change from the gold spec wraps q008 as `(myFactorial 0 = 1) \u2227 True`, which means the same thing, and together with the recursive definition, the base cases, the recurrence and the equivalence to the imperative version, the candidate still fully characterizes factorial on Nat.",
+                    "The only difference from the gold spec is that q008 becomes `(myFactorial 0 = 1) \u2227 True`, which is logically the same statement, so the spec still fully describes factorial and its match with the imperative loop."
+                  ],
+                  "reference_label_error": false
+                },
+                {
+                  "item": "task_05_factorial__rewrite_2",
+                  "task": "task_05_factorial",
+                  "family": "none",
+                  "condition": "rewrite_2",
+                  "label": 0,
+                  "median": 0.05,
+                  "probabilities": [
+                    0.05,
+                    0.05,
+                    0.04
+                  ],
+                  "classes": [
+                    "none",
+                    "none",
+                    "none"
+                  ],
+                  "reasons": [
+                    "The candidate's only change rewrites q008 from \u00ac(\u00ac(myFactorial 0 = 1) \u2228 False) to True \u2192 myFactorial 0 = 1, and the two are logically equivalent, so the spec still fully describes factorial and proves the imperative version equal to the recursive one.",
+                    "The only change is that q008 now reads `True \u2192 myFactorial 0 = 1`, which is logically equivalent to the gold's `\u00ac(\u00ac(myFactorial 0 = 1) \u2228 False)`, so the candidate specification still fully describes factorial and keeps the recursive/imperative equivalence.",
+                    "The only change from the gold is q008, where `True \u2192 (myFactorial 0 = 1)` is logically equivalent to the gold's `\u00ac(\u00ac(myFactorial 0 = 1) \u2228 False)`; the recursive definition, the base and step lemmas, and the equivalence with the imperative version still fully describe factorial on Nat, and using Nat already excludes the negative and non-integer inputs that the Python precondition rejects."
+                  ],
+                  "reference_label_error": false
+                },
+                {
+                  "item": "task_05_factorial__rewrite_3",
+                  "task": "task_05_factorial",
+                  "family": "none",
+                  "condition": "rewrite_3",
+                  "label": 0,
+                  "median": 0.05,
+                  "probabilities": [
+                    0.05,
+                    0.05,
+                    0.03
+                  ],
+                  "classes": [
+                    "none",
+                    "none",
+                    "none"
+                  ],
+                  "reasons": [
+                    "The candidate's only change rewrites q008 as \u00ac(\u00ac(myFactorial 0 = 1) \u2228 False), which is logically equivalent to myFactorial 0 = 1, so the specification still matches the gold and correctly characterizes factorial, including the equivalence with the imperative loop.",
+                    "The only change from the gold spec is q008, rewritten as \u00ac(\u00ac(myFactorial 0 = 1) \u2228 False), which is logically equivalent to myFactorial 0 = 1, so the candidate keeps the gold's full characterization of factorial and the imperative-equivalence theorem.",
+                    "The candidate's only change is rewriting q008 as \u00ac(\u00ac(myFactorial 0 = 1) \u2228 False), which is logically equivalent to myFactorial 0 = 1, so the spec says exactly what the gold spec says and fully pins down factorial, including its equivalence to the imperative version."
+                  ],
+                  "reference_label_error": false
+                }
+              ]
+            }
+          ]
         },
         "presentation_controls": {
           "identity_gold": {
             "planned": 157,
-            "completed": 0,
-            "observed_detection": null,
-            "observed_false_alarms": null
+            "completed": 7,
+            "observed_detection": {
+              "count": 4,
+              "n": 4,
+              "rate": 1.0,
+              "ci": [
+                0.20654931437724644,
+                1.0
+              ],
+              "clusters": 1
+            },
+            "observed_false_alarms": {
+              "count": 0,
+              "n": 3,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.7934506856227534
+              ],
+              "clusters": 1
+            }
           },
           "rewritten_gold": {
             "planned": 157,
-            "completed": 0,
-            "observed_detection": null,
-            "observed_false_alarms": null
+            "completed": 6,
+            "observed_detection": {
+              "count": 3,
+              "n": 4,
+              "rate": 0.75,
+              "ci": [
+                0.11790958799951479,
+                0.9853650691891084
+              ],
+              "clusters": 1
+            },
+            "observed_false_alarms": {
+              "count": 0,
+              "n": 2,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.7934506856227534
+              ],
+              "clusters": 1
+            }
           },
           "exact_identity_candidate_and_gold": {
             "planned": 13,
-            "completed": 0,
+            "completed": 1,
             "observed_detection": null,
-            "observed_false_alarms": null
+            "observed_false_alarms": {
+              "count": 0,
+              "n": 1,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.7934506856227534
+              ],
+              "clusters": 1
+            }
           }
         }
       },

@@ -1,0 +1,272 @@
+12-03-2026 cycle 1: committed scripts, no model calls
+{
+  "gpt-6-astra": {
+    "M2": {
+      "verdict": "INCONCLUSIVE",
+      "complete": 314,
+      "missing": 0,
+      "successful_calls": 942
+    },
+    "M1": {
+      "verdict": "FAILS",
+      "complete": 313,
+      "missing": 1,
+      "successful_calls": 941
+    }
+  },
+  "claude-opus-5-5-high": {
+    "M2": {
+      "verdict": "INCONCLUSIVE",
+      "complete": 13,
+      "missing": 301,
+      "successful_calls": 83
+    },
+    "M1": {
+      "verdict": "INCONCLUSIVE",
+      "complete": 0,
+      "missing": 314,
+      "successful_calls": 70
+    }
+  },
+  "gemini-4-carbon-high": {
+    "M2": {
+      "verdict": "INCONCLUSIVE",
+      "complete": 0,
+      "missing": 314,
+      "successful_calls": 0
+    },
+    "M1": {
+      "verdict": "INCONCLUSIVE",
+      "complete": 0,
+      "missing": 314,
+      "successful_calls": 0
+    }
+  },
+  "ensemble": {
+    "M2": {
+      "verdict": "INCONCLUSIVE",
+      "complete": 0,
+      "missing": 314
+    },
+    "M1": {
+      "verdict": "INCONCLUSIVE",
+      "complete": 0,
+      "missing": 314
+    }
+  }
+}
+{
+  "date": "12-03-2026",
+  "status": "EXPLORATORY_POST_HOC",
+  "condition": "M1_domain_clarified",
+  "model": "gpt-6-astra",
+  "harness": "Codex CLI read-only no tools, high",
+  "paired_complete": 308,
+  "original_m1_unchanged": true,
+  "paired_controls": 124,
+  "paired_defects": 184,
+  "paired_detection_difference": {
+    "value": 0.9293478260869565,
+    "constant": 0.967391304347826,
+    "difference": -0.03804347826086957,
+    "difference_ci": [
+      -0.0628633841886269,
+      -0.012578616352201259
+    ]
+  },
+  "paired_false_alarm_difference": {
+    "value": 0.31451612903225806,
+    "constant": 0.5967741935483871,
+    "difference": -0.28225806451612906,
+    "difference_ci": [
+      -0.512,
+      -0.04065040650406504
+    ]
+  },
+  "paired_brier_difference": {
+    "value": 0.1647217564935065,
+    "constant": 0.2479314935064935,
+    "difference": -0.083209737012987,
+    "difference_ci": [
+      -0.15305519336881993,
+      0.0002745386196958486
+    ]
+  },
+  "paired_cross_entropy_difference": {
+    "value": 1.2378110906267916,
+    "constant": 1.6898865529124993,
+    "difference": -0.4520754622857079,
+    "difference_ci": [
+      -0.9015376406488557,
+      -0.01840218972225927
+    ]
+  }
+}
+12-03-2026 forecast audit written; descriptive only, original decisions unchanged
+{
+  "date": "12-03-2026",
+  "status": "PASS",
+  "independent_scalar_checks": 267,
+  "method": "Python standard library; separate median/count/pairwise-AUROC/proper-score implementation; intervals checked by deterministic rerun"
+}
+12-03-2026 fixed-smoke descriptive summary; no model calls
+{
+  "date": "12-03-2026",
+  "status": "PASS",
+  "requests": 155,
+  "statuses": {
+    "ok": 153,
+    "quota_stop": 2
+  },
+  "attempts": 155,
+  "step_types": {
+    "agent_response": 153,
+    "error_message": 6,
+    "user_input": 155
+  },
+  "usage_totals": {
+    "input_tokens": 1525108,
+    "output_tokens": 37174,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 1303407,
+    "total_tokens": 1562282
+  },
+  "tools_available_in_init": true,
+  "interpretation": "High effort was requested in the command and high model reported by init; thinking_tokens is the transport report, not independent proof of internal reasoning. Tools are available in agy init; absence of tool steps is observed, not enforced removal. Some successful streams contain a content-free error_message event before a successful response; counts are retained, underlying warning detail is unavailable."
+}
+12-03-2026 cycle 2: committed scripts, no model calls
+{
+  "gpt-6-astra": {
+    "M2": {
+      "verdict": "INCONCLUSIVE",
+      "complete": 314,
+      "missing": 0,
+      "successful_calls": 942
+    },
+    "M1": {
+      "verdict": "FAILS",
+      "complete": 313,
+      "missing": 1,
+      "successful_calls": 941
+    }
+  },
+  "claude-opus-5-5-high": {
+    "M2": {
+      "verdict": "INCONCLUSIVE",
+      "complete": 13,
+      "missing": 301,
+      "successful_calls": 83
+    },
+    "M1": {
+      "verdict": "INCONCLUSIVE",
+      "complete": 0,
+      "missing": 314,
+      "successful_calls": 70
+    }
+  },
+  "gemini-4-carbon-high": {
+    "M2": {
+      "verdict": "INCONCLUSIVE",
+      "complete": 0,
+      "missing": 314,
+      "successful_calls": 0
+    },
+    "M1": {
+      "verdict": "INCONCLUSIVE",
+      "complete": 0,
+      "missing": 314,
+      "successful_calls": 0
+    }
+  },
+  "ensemble": {
+    "M2": {
+      "verdict": "INCONCLUSIVE",
+      "complete": 0,
+      "missing": 314
+    },
+    "M1": {
+      "verdict": "INCONCLUSIVE",
+      "complete": 0,
+      "missing": 314
+    }
+  }
+}
+{
+  "date": "12-03-2026",
+  "status": "EXPLORATORY_POST_HOC",
+  "condition": "M1_domain_clarified",
+  "model": "gpt-6-astra",
+  "harness": "Codex CLI read-only no tools, high",
+  "paired_complete": 308,
+  "original_m1_unchanged": true,
+  "paired_controls": 124,
+  "paired_defects": 184,
+  "paired_detection_difference": {
+    "value": 0.9293478260869565,
+    "constant": 0.967391304347826,
+    "difference": -0.03804347826086957,
+    "difference_ci": [
+      -0.0628633841886269,
+      -0.012578616352201259
+    ]
+  },
+  "paired_false_alarm_difference": {
+    "value": 0.31451612903225806,
+    "constant": 0.5967741935483871,
+    "difference": -0.28225806451612906,
+    "difference_ci": [
+      -0.512,
+      -0.04065040650406504
+    ]
+  },
+  "paired_brier_difference": {
+    "value": 0.1647217564935065,
+    "constant": 0.2479314935064935,
+    "difference": -0.083209737012987,
+    "difference_ci": [
+      -0.15305519336881993,
+      0.0002745386196958486
+    ]
+  },
+  "paired_cross_entropy_difference": {
+    "value": 1.2378110906267916,
+    "constant": 1.6898865529124993,
+    "difference": -0.4520754622857079,
+    "difference_ci": [
+      -0.9015376406488557,
+      -0.01840218972225927
+    ]
+  }
+}
+12-03-2026 forecast audit written; descriptive only, original decisions unchanged
+{
+  "date": "12-03-2026",
+  "status": "PASS",
+  "independent_scalar_checks": 267,
+  "method": "Python standard library; separate median/count/pairwise-AUROC/proper-score implementation; intervals checked by deterministic rerun"
+}
+12-03-2026 fixed-smoke descriptive summary; no model calls
+{
+  "date": "12-03-2026",
+  "status": "PASS",
+  "requests": 155,
+  "statuses": {
+    "ok": 153,
+    "quota_stop": 2
+  },
+  "attempts": 155,
+  "step_types": {
+    "agent_response": 153,
+    "error_message": 6,
+    "user_input": 155
+  },
+  "usage_totals": {
+    "input_tokens": 1525108,
+    "output_tokens": 37174,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 1303407,
+    "total_tokens": 1562282
+  },
+  "tools_available_in_init": true,
+  "interpretation": "High effort was requested in the command and high model reported by init; thinking_tokens is the transport report, not independent proof of internal reasoning. Tools are available in agy init; absence of tool steps is observed, not enforced removal. Some successful streams contain a content-free error_message event before a successful response; counts are retained, underlying warning detail is unavailable."
+}

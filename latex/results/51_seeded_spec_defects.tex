@@ -1,0 +1,62 @@
+%% title: Seeded formal-spec defects against VeriBench gold (12-03-2026)
+%% result-date: 12-03-2026
+%% result-time: 13:06
+%% experiment: 51_frontier_seeded_spec_defects_start_03Dec2026
+%% headline: Astra with gold INCONCLUSIVE; reference-free FAILS; missing target families prevent qualification.
+\subsection*{Bottom line}
+Astra high / Codex CLI, read-only with no tools: M2 with gold is \textbf{INCONCLUSIVE}; M1 reference-free is \textbf{FAILS} under the unchanged preregistered rule. These are model readings against Lean/Python semantic label evidence, no DT. The frozen study contains 314 specifications on 25 tasks, with 188 seeded defects and 126 reference controls.
+With gold, observed detection is 186/188 and rewrite false alarms are 0/100; without gold, observed detection is 181/187 and rewrite false alarms are 60/100. Gold is reference-relative, not independently certified complete; the M1 failure therefore does not independently establish semantic judge failure.
+\subsection*{Frontier coverage}
+Astra uses Codex CLI high; Opus and Carbon request agy CLI high. Completed counts below have denominator 314 in each mode. Ensemble requires all three component medians.\par\medskip
+\FitWidth{\begin{tabular}{@{}llll@{}}
+\toprule Judge & M2 verdict & M1 verdict & Completed M2 / M1 \\ \midrule
+Astra & INCONCLUSIVE & FAILS & 314 / 313 \\
+Opus & INCONCLUSIVE & INCONCLUSIVE & 13 / 0 \\
+Carbon & INCONCLUSIVE & INCONCLUSIVE & 0 / 0 \\
+Ensemble & INCONCLUSIVE & INCONCLUSIVE & 0 / 0 \\
+\bottomrule\end{tabular}}\par\medskip
+\subsection*{Opus fixed smoke: descriptive only}
+Opus completed 13/35 M2 and 0/35 M1 specifications on the two preselected tasks. Observed detection: M2 7/8, M1 --; observed control alarms: M2 0/5, M1 --. Both full-bank verdicts remain INCONCLUSIVE. Quota stopped the run after 153 valid responses and two failures; completed medians cover only factorial. This limited sample does not establish a general model ranking.
+\subsection*{Seeded-family results}
+\FitWidth{\begin{tabular}{@{}lrrrr@{}}
+\toprule Family & M2 detection & M2 AUROC & M1 detection & M1 AUROC \\ \midrule
+false & 50/50 & 0.996 & 50/50 & 0.909 \\
+subtle\_false & 26/26 & 0.996 & 25/26 & 0.889 \\
+vacuous & 34/34 & 0.996 & 34/34 & 0.909 \\
+weakened & 31/31 & 0.996 & 31/31 & 0.909 \\
+dropped & 18/20 & 0.994 & 14/20 & 0.572 \\
+buggy\_helper & 2/2 & 0.996 & 2/2 & 0.909 \\
+cross\_theorem & 25/25 & 0.996 & 25/25 & 0.909 \\
+\bottomrule\end{tabular}}\par\medskip
+Per-family AUROC compares each defect family with all correct/equivalent controls. Rate intervals in the figure use task-cluster bootstrap uncertainty with a conservative Wilson envelope. The complete intervals and missing-inclusive denominators are in the linked record.
+\begin{center}
+\includegraphics[width=\linewidth]{../experiments/51_frontier_seeded_spec_defects_start_03Dec2026/results/figures/astra_reference_label_rates.pdf}
+\end{center}
+\subsection*{Proper scores}
+\FitWidth{\begin{tabular}{@{}lrrr@{}}
+\toprule Mode & Brier & Cross-entropy & Completed specifications \\ \midrule
+M2 & 0.009 & 0.071 & 314/314 \\
+M1 & 0.250 & 1.711 & 313/314 \\
+Constant base rate & 0.240 & 0.674 & -- \\
+\bottomrule\end{tabular}}\par\medskip
+\subsection*{Exploratory domain clarification}
+After reading the smoke results, Amendment 03 fixed one extra instruction to use Lean input types as the modeling domain. This post-hoc comparison retains the frozen specifications; it does not replace M1 or establish held-out generalization. Astra completed 309/314 specifications, with observed detection 172/185 and false alarms 39/124.
+Diagnostic minus original M1 detection rate: -0.038, task-clustered 95\% interval [-0.063, -0.013].
+Diagnostic minus original M1 false-alarm rate: -0.282, task-clustered 95\% interval [-0.512, -0.041].
+Diagnostic minus original M1 Brier: -0.083, task-clustered 95\% interval [-0.153, 0.000275].
+Diagnostic minus original M1 cross-entropy: -0.452, task-clustered 95\% interval [-0.902, -0.018].
+Fewer reference-label alarms come with lower dropped-label detection: 14/20 in original M1 versus 7/20 with domain clarification. The paired Brier interval includes zero. The instruction can suppress legitimate source-domain omissions, so this is not an unqualified semantic improvement.
+\subsection*{Rewrite-invariance disagreement}
+For the TPM control, M2 assigns the identity probabilities 0.99, 1.00, 1.00, but all four logically equivalent rewrites have median 0.01. Its reasons switch between Python adequacy and equivalence to gold. This post-hoc consistency finding does not require deciding whether the gold abstraction itself is adequate.
+\subsection*{Caveats and unavailable evidence}
+\begin{itemize}
+\item Missing over-strong and domain-knowledge cases prevent qualification; buggy-helper evidence covers only two tasks. The natural-spec study is NOT\_BUILT: 100 candidates exist, but zero validated replacement-program mappings were built, below the 40-candidate threshold.
+\item Weakening makes every assertion tautological and is also vacuous. Deletion removes assertions or keeps only equivalence. The two equivalence-only witnesses replace both declarative and imperative definitions; a judge treating the declarative definition as fixed can reasonably call the deletion redundant. Those reference-label misses are not unambiguous semantic errors.
+\item Many M1 control disagreements concern Python behavior outside Lean input types. An alarm on a reference control need not be a semantic error. All 25 supplied Python test suites pass, yet an extra mean-absolute-deviation empty-list probe raises ZeroDivisionError where Lean gold gives a value; frozen false mutants use a valid nonempty input. Subtle-false examples alter concrete expected outputs; they are not a broad test of hard quantified errors. Supplied-gold edit similarity alone has AUROC 1.000 on vacuous, weakened and dropped labels, revealing a strong edit-size cue.
+\item Model availability and missing calls remain in denominators; no older model or partial ensemble substitutes for unavailable frontier judges.
+\end{itemize}
+\subsection*{Appendix: harness, provenance and bounded execution}
+Host skampere1, orchestration lane vals-codex. Astra uses the included Codex CLI with high effort, empty read-only working directory and no tools. Opus and Carbon request agy CLI high; availability receipts and actual counts are in the result record. All paid calls and direct spend are zero. No GPU or external message was used.
+Preregistration commit \texttt{b0954381}; frozen-bank commit \texttt{c7d75292}; exploratory amendment commit \texttt{3ec306f9}. Semantic labels use Lean 4.22.0 proofs/evaluation and bounded Python replay; a post-hoc dependency audit checks 1,821 proofs in all 85 wrong-program certificates using only standard axioms; model readings are not Lean proofs. Decision thresholds are provisional screens, not trust boundaries. Task-clustered intervals use 10,000 resamples with seed 20261203.
+\href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/51_frontier_seeded_spec_defects_start_03Dec2026/results.md}{Full result record, literal decisions, costs, scripts and caveats}.
+\href{https://github.com/brando90/trustworthy-theorem-judges/commit/c7d75292}{Frozen evidence commit}. No external document was published.
