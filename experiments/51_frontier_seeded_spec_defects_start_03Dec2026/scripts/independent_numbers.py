@@ -49,6 +49,7 @@ if D.exists():
  d=json.loads(D.read_text());check('gpt-6-astra','M1_domain_clarified',d['summary'])
  original,ov=arrays('gpt-6-astra','M1');diagnostic,dv=arrays('gpt-6-astra','M1_domain_clarified');pairs=[i for i in range(len(bank)) if ov[i] and dv[i]];controls=[i for i in pairs if bank[i]['label']==0]
  close(len(pairs),d['paired_complete']);close(len(controls),d['paired_controls'])
+ positives=[i for i in pairs if bank[i]['label']==1];close(statistics.mean(float(diagnostic[i]>=.5)-float(original[i]>=.5) for i in positives),d['paired_detection_difference']['difference'])
  close(statistics.mean(float(diagnostic[i]>=.5)-float(original[i]>=.5) for i in controls),d['paired_false_alarm_difference']['difference'])
  close(statistics.mean((diagnostic[i]-bank[i]['label'])**2-(original[i]-bank[i]['label'])**2 for i in pairs),d['paired_brier_difference']['difference'])
  def loss(p,y):

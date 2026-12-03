@@ -13,6 +13,7 @@ result={'date':'12-03-2026','status':'EXPLORATORY_POST_HOC','condition':'M1_doma
 result['summary'].pop('verdict');result['summary'].pop('failure_reasons')
 neg=s.y==0
 result['paired_controls']=int((valid&neg).sum());result['paired_defects']=int((valid&~neg).sum())
+result['paired_detection_difference']=s.score((b>=.5).astype(float),(a>=.5).astype(float),valid&~neg)
 result['paired_false_alarm_difference']=s.score((b>=.5).astype(float),(a>=.5).astype(float),valid&neg)
 result['paired_brier_difference']=s.score((b-s.y)**2,(a-s.y)**2,valid)
 def ce(p):

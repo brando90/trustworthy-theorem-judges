@@ -98,7 +98,7 @@ def main():
  out['baselines']=baselines(s)
  (E/'results/analysis.json').write_text(json.dumps(out,indent=2,allow_nan=False)+'\n')
  with (E/'results/family_metrics.csv').open('w') as f:
-  writer=csv.writer(f);writer.writerow(['model','mode','family','complete','planned','detection','lower','upper','auroc','auc_lower','auc_upper'])
+  writer=csv.writer(f,lineterminator="\n");writer.writerow(['model','mode','family','complete','planned','detection','lower','upper','auroc','auc_lower','auc_upper'])
   for model,modes in out['models'].items():
    for mode,d in modes.items():
     for fam,v in d['families'].items():
