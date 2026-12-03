@@ -4,7 +4,7 @@
 
 **Google Doc (dated 12-03-2026, private to Brando's Drive):** <https://docs.google.com/document/d/1aWQdNmsfVbKSpiV0qOd41FUUlrGm9dHAGrdmrPiewX4/edit>
 
-As of 12-03-2026 01:45 PST (Mega QA fixes applied: [../46_.../qa/megaqa_results_12-03-2026.md](../46_validate_frontier_judges_against_lean_checked_admission_on_veribench_files_start_02Dec2026/qa/megaqa_results_12-03-2026.md); all three reviewers PASS-WITH-FIXES). Trustworthy AI Judges For VB (AGI) Grok Bot. Same items, Lean labels, prompt v2, single-sample protocol and API harness as [Exp 46](../46_validate_frontier_judges_against_lean_checked_admission_on_veribench_files_start_02Dec2026/results.md). The calls are shared with Exp 46. 
+As of 12-03-2026 00:50 PST (Mega QA fixes applied: [../46_.../qa/megaqa_results_12-03-2026.md](../46_validate_frontier_judges_against_lean_checked_admission_on_veribench_files_start_02Dec2026/qa/megaqa_results_12-03-2026.md); all three reviewers PASS-WITH-FIXES). Trustworthy AI Judges For VB (AGI) Grok Bot. Same items, Lean labels, prompt v2, single-sample protocol and API harness as [Exp 46](../46_validate_frontier_judges_against_lean_checked_admission_on_veribench_files_start_02Dec2026/results.md). The calls are shared with Exp 46. 
 
 ## Bottom line
 
