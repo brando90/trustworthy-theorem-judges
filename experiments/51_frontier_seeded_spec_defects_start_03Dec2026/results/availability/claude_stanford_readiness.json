@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "started": "2026-12-03T18:41:04.189681+00:00",
+  "finished": "2026-12-03T18:41:07.059363+00:00",
+  "model_requested": "claude-opus-5-5",
+  "harness": "Claude Code Stanford included-plan readiness probe, high",
+  "subscription_evidence": "plan-router current attestation 12-03-2026 07:50 UTC; overageStatus rejected, isUsingOverage false; expires 12-04-2026 15:50 UTC",
+  "result": {
+    "returncode": 1,
+    "text": "You've hit your 5-hour limit \u00b7 resets 12:40pm (America/Los_Angeles)",
+    "usage": {
+      "usage": {
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 0,
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "total_cost_usd_list_price": 0,
+      "modelUsage": []
+    },
+    "model_reported": "<synthetic>",
+    "non_message_items": 0,
+    "stderr_tail": ""
+  },
+  "limit_events": {
+    "five_hour": {
+      "status": "rejected",
+      "resetsAt": 1796330400,
+      "rateLimitType": "five_hour",
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 1,
+          "resetsAt": 1796330400,
+          "status": "rejected",
+          "surpassedThreshold": 1
+        }
+      }
+    }
+  },
+  "gate_blocked": "status rejected (five_hour)"
+}

@@ -30,14 +30,19 @@ def prompt(row,mode,index):
  return s+'\nCANDIDATE:\n```lean\n'+cand+'```\n'
 
 def call_agy(model,prompt_,timeout):
- cmd=['agy','--model',model,'--effort','high','--sandbox','--disable-slash-commands','--output-format','json','--print-timeout',f'{timeout}s','-p',prompt_]
+ cmd=['agy','--model',model,'--effort','high','--sandbox','--disable-slash-commands','--output-format','stream-json','--print-timeout',f'{timeout}s','-p',prompt_]
  with tempfile.TemporaryDirectory(prefix='exp51_empty_') as d:
   r=subprocess.run(cmd,cwd=d,env=CLI.clean_env(),capture_output=True,text=True,timeout=timeout+15)
- raw=r.stdout
- try:
-  o=json.loads(raw);txt=o.get('result') or o.get('response') or o.get('text') or ''; reported=o.get('model');usage=o.get('usage')
- except ValueError:txt=raw;reported=None;usage=None
- return dict(returncode=r.returncode,text=txt,raw_stdout=raw,stderr_tail=r.stderr[-1000:],model_reported=reported,usage=usage,non_message_items=0)
+ txt='';reported=None;usage=None;tool_steps=set();step_types=set();status=None
+ for line in r.stdout.splitlines():
+  try:e=json.loads(line)
+  except ValueError:continue
+  if e.get('event')=='init':reported=e.get('init',{}).get('model')
+  if e.get('event')=='result':
+   result=e.get('result',{});txt=result.get('response','');usage=result.get('usage');status=result.get('status')
+  step=e.get('step_update',{});kind=step.get('step_type','');step_types.add(kind)
+  if re.search(r'tool|command|terminal|file|search|read_file|write|edit|browser',kind.lower()):tool_steps.add(step.get('step_index'))
+ return dict(returncode=r.returncode if status!='ERROR' else (r.returncode or 1),text=txt,raw_stdout=r.stdout,stderr_tail=r.stderr[-1000:],model_reported=reported,usage=usage,non_message_items=len(tool_steps),step_types=sorted(step_types))
 
 def job(args,row,mode,index,repeat):
  if STOP.is_set() or time.time()>DEADLINE:return
@@ -67,7 +72,7 @@ def job(args,row,mode,index,repeat):
   except (ValueError,KeyError) as e:record['parse_error']=str(e);record['status']='parse_failure'
   except subprocess.TimeoutExpired:record['status']='timeout';break
   except Exception as e:record['status']='infrastructure_error';record['error_type']=type(e).__name__;break
- record['finished']=stamp();out.write_text(json.dumps(record,indent=2))
+ record['finished']=stamp();tmp=out.with_suffix('.tmp');tmp.write_text(json.dumps(record,indent=2));tmp.replace(out)
  with LOCK:print(record['finished'],model,row['id'],mode,repeat,record['status'],flush=True)
 
 def main():

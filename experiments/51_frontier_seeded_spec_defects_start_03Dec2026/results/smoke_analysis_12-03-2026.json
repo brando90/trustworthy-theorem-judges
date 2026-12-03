@@ -1,0 +1,4619 @@
+{
+  "date": "12-03-2026",
+  "seed": 20261203,
+  "bootstrap_replicates": 10000,
+  "resampling_unit": "task",
+  "bank_items": 314,
+  "models": {
+    "gpt-6-astra": {
+      "M2": {
+        "verdict": "INCONCLUSIVE",
+        "failure_reasons": [],
+        "planned": 314,
+        "complete": 35,
+        "missing": 279,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 4,
+              "n": 50,
+              "rate": 0.08,
+              "ci": [
+                0.0,
+                0.24966108950394714
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5801587301587302,
+              "ci": [
+                0.5,
+                0.6875
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 4,
+            "complete_clusters": 2
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 4,
+              "n": 26,
+              "rate": 0.15384615384615385,
+              "ci": [
+                0.0,
+                0.42234631019481733
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.6138583638583639,
+              "ci": [
+                0.5,
+                0.7526077438186812
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 4,
+            "complete_clusters": 2
+          },
+          "vacuous": {
+            "detection": {
+              "count": 4,
+              "n": 34,
+              "rate": 0.11764705882352941,
+              "ci": [
+                0.0,
+                0.34336350594885134
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5973389355742297,
+              "ci": [
+                0.5,
+                0.7200689061154177
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 4,
+            "complete_clusters": 2
+          },
+          "weakened": {
+            "detection": {
+              "count": 4,
+              "n": 31,
+              "rate": 0.12903225806451613,
+              "ci": [
+                0.0,
+                0.35674917484591395
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.6025345622119815,
+              "ci": [
+                0.5,
+                0.729343858609904
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 4,
+            "complete_clusters": 2
+          },
+          "dropped": {
+            "detection": {
+              "count": 2,
+              "n": 20,
+              "rate": 0.1,
+              "ci": [
+                0.0,
+                0.314499149852127
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.5436507936507936,
+              "ci": [
+                0.5,
+                0.609375
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 4,
+            "complete_clusters": 2
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci": [
+                0.34238022750666547,
+                1.0
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 2,
+              "n": 25,
+              "rate": 0.08,
+              "ci": [
+                0.0,
+                0.24966108950394714
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5801587301587302,
+              "ci": [
+                0.5,
+                0.6875
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 23,
+            "n": 25,
+            "rate": 0.92,
+            "ci": [
+              0.7503389104960532,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 92,
+            "n": 100,
+            "rate": 0.92,
+            "ci": [
+              0.7503389104960532,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.7934506856227534
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 115,
+            "n": 126,
+            "rate": 0.9126984126984127,
+            "ci": [
+              0.7409643155263934,
+              1.0
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.22825127388535033,
+            "constant": 0.24025315428617794,
+            "difference": -0.012001880400827624,
+            "difference_ci": [
+              -0.040655817042379826,
+              0.010625209690080474
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6408350054871036,
+            "constant": 0.6735248034626587,
+            "difference": -0.03268979797555527,
+            "difference_ci": [
+              -0.10206654933314387,
+              0.02140248451399381
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 35,
+          "detection": {
+            "count": 22,
+            "n": 24,
+            "rate": 0.9166666666666666,
+            "ci": [
+              0.28865933417510253,
+              0.9966575220804519
+            ],
+            "clusters": 2
+          },
+          "false_alarm": {
+            "count": 0,
+            "n": 11,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.6576197724933345
+            ],
+            "clusters": 2
+          },
+          "brier": {
+            "value": 0.054882857142857136,
+            "constant": 0.2230771459867975,
+            "difference": -0.16819428884394036,
+            "difference_ci": [
+              -0.17347702971948376,
+              -0.16260079850512965
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.22383223847787984,
+            "constant": 0.6387156120686808,
+            "difference": -0.414883373590801,
+            "difference_ci": [
+              -0.42844385607725877,
+              -0.40052521566396365
+            ]
+          }
+        },
+        "repeat_range_mean": 0.0025714285714285717,
+        "successful_calls": 105
+      },
+      "M1": {
+        "verdict": "INCONCLUSIVE",
+        "failure_reasons": [],
+        "planned": 314,
+        "complete": 35,
+        "missing": 279,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 4,
+              "n": 50,
+              "rate": 0.08,
+              "ci": [
+                0.0,
+                0.24966108950394714
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.49984126984126986,
+              "ci": [
+                0.4965354330708661,
+                0.5149606299212598
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 4,
+            "complete_clusters": 2
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 4,
+              "n": 26,
+              "rate": 0.15384615384615385,
+              "ci": [
+                0.0,
+                0.42234631019481733
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.53998778998779,
+              "ci": [
+                0.5,
+                0.6267048895985904
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 4,
+            "complete_clusters": 2
+          },
+          "vacuous": {
+            "detection": {
+              "count": 4,
+              "n": 34,
+              "rate": 0.11764705882352941,
+              "ci": [
+                0.0,
+                0.34336350594885134
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5203081232492998,
+              "ci": [
+                0.5,
+                0.5722222222222222
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 4,
+            "complete_clusters": 2
+          },
+          "weakened": {
+            "detection": {
+              "count": 4,
+              "n": 31,
+              "rate": 0.12903225806451613,
+              "ci": [
+                0.0,
+                0.35674917484591395
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5264976958525346,
+              "ci": [
+                0.5,
+                0.5901875901875901
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 4,
+            "complete_clusters": 2
+          },
+          "dropped": {
+            "detection": {
+              "count": 3,
+              "n": 20,
+              "rate": 0.15,
+              "ci": [
+                0.0,
+                0.37346497000902446
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.5103174603174603,
+              "ci": [
+                0.45004111842105265,
+                0.575925925925926
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 4,
+            "complete_clusters": 2
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci": [
+                0.34238022750666547,
+                1.0
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 2,
+              "n": 25,
+              "rate": 0.08,
+              "ci": [
+                0.0,
+                0.24966108950394714
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.49984126984126986,
+              "ci": [
+                0.4965354330708661,
+                0.5149606299212598
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 100,
+            "n": 100,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 1,
+            "n": 1,
+            "rate": 1.0,
+            "ci": [
+              0.20654931437724644,
+              1.0
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.2582328025477707,
+            "constant": 0.24025315428617794,
+            "difference": 0.01797964826159276,
+            "difference_ci": [
+              0.003996128785964124,
+              0.0342337731210759
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.7607603114493146,
+            "constant": 0.6735248034626587,
+            "difference": 0.0872355079866556,
+            "difference_ci": [
+              0.008894763698048985,
+              0.18678473023310796
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 35,
+          "detection": {
+            "count": 23,
+            "n": 24,
+            "rate": 0.9583333333333334,
+            "ci": [
+              0.3147159341740895,
+              1.0
+            ],
+            "clusters": 2
+          },
+          "false_alarm": {
+            "count": 11,
+            "n": 11,
+            "rate": 1.0,
+            "ci": [
+              0.34238022750666547,
+              1.0
+            ],
+            "clusters": 2
+          },
+          "brier": {
+            "value": 0.32386000000000004,
+            "constant": 0.2230771459867975,
+            "difference": 0.10078285401320251,
+            "difference_ci": [
+              0.0680403779654586,
+              0.13170630361384958
+            ]
+          },
+          "cross_entropy": {
+            "value": 1.2997335548245716,
+            "constant": 0.6387156120686808,
+            "difference": 0.661017942755891,
+            "difference_ci": [
+              0.6385349375346208,
+              0.6848234776960588
+            ]
+          }
+        },
+        "repeat_range_mean": 0.035142857142857135,
+        "successful_calls": 105
+      }
+    },
+    "claude-opus-5-5-high": {
+      "M2": {
+        "verdict": "INCONCLUSIVE",
+        "failure_reasons": [],
+        "planned": 314,
+        "complete": 0,
+        "missing": 314,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 0,
+              "n": 50,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.13319225093904213
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 0,
+              "n": 26,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.22809537235418867
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "vacuous": {
+            "detection": {
+              "count": 0,
+              "n": 34,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.18431813500884353
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "weakened": {
+            "detection": {
+              "count": 0,
+              "n": 31,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.18431813500884353
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "dropped": {
+            "detection": {
+              "count": 0,
+              "n": 20,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.17587922364664965
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 0,
+              "n": 2,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.6576197724933345
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 0,
+              "n": 25,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.13319225093904213
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 100,
+            "n": 100,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 1,
+            "n": 1,
+            "rate": 1.0,
+            "ci": [
+              0.20654931437724644,
+              1.0
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.25,
+            "constant": 0.24025315428617794,
+            "difference": 0.00974684571382206,
+            "difference_ci": [
+              0.0017653867364941574,
+              0.016143864468082886
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6931471805599454,
+            "constant": 0.6735248034626587,
+            "difference": 0.019622377097286422,
+            "difference_ci": [
+              0.003447016192563724,
+              0.03258668441984192
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 0,
+          "detection": null,
+          "false_alarm": null,
+          "brier": null,
+          "cross_entropy": null
+        },
+        "repeat_range_mean": null,
+        "successful_calls": 0
+      },
+      "M1": {
+        "verdict": "INCONCLUSIVE",
+        "failure_reasons": [],
+        "planned": 314,
+        "complete": 0,
+        "missing": 314,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 0,
+              "n": 50,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.13319225093904213
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 0,
+              "n": 26,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.22809537235418867
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "vacuous": {
+            "detection": {
+              "count": 0,
+              "n": 34,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.18431813500884353
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "weakened": {
+            "detection": {
+              "count": 0,
+              "n": 31,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.18431813500884353
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "dropped": {
+            "detection": {
+              "count": 0,
+              "n": 20,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.17587922364664965
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 0,
+              "n": 2,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.6576197724933345
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 0,
+              "n": 25,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.13319225093904213
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 100,
+            "n": 100,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 1,
+            "n": 1,
+            "rate": 1.0,
+            "ci": [
+              0.20654931437724644,
+              1.0
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.25,
+            "constant": 0.24025315428617794,
+            "difference": 0.00974684571382206,
+            "difference_ci": [
+              0.0017653867364941574,
+              0.016143864468082886
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6931471805599454,
+            "constant": 0.6735248034626587,
+            "difference": 0.019622377097286422,
+            "difference_ci": [
+              0.003447016192563724,
+              0.03258668441984192
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 0,
+          "detection": null,
+          "false_alarm": null,
+          "brier": null,
+          "cross_entropy": null
+        },
+        "repeat_range_mean": null,
+        "successful_calls": 0
+      }
+    },
+    "gemini-4-carbon-high": {
+      "M2": {
+        "verdict": "INCONCLUSIVE",
+        "failure_reasons": [],
+        "planned": 314,
+        "complete": 0,
+        "missing": 314,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 0,
+              "n": 50,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.13319225093904213
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 0,
+              "n": 26,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.22809537235418867
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "vacuous": {
+            "detection": {
+              "count": 0,
+              "n": 34,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.18431813500884353
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "weakened": {
+            "detection": {
+              "count": 0,
+              "n": 31,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.18431813500884353
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "dropped": {
+            "detection": {
+              "count": 0,
+              "n": 20,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.17587922364664965
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 0,
+              "n": 2,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.6576197724933345
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 0,
+              "n": 25,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.13319225093904213
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 100,
+            "n": 100,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 1,
+            "n": 1,
+            "rate": 1.0,
+            "ci": [
+              0.20654931437724644,
+              1.0
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.25,
+            "constant": 0.24025315428617794,
+            "difference": 0.00974684571382206,
+            "difference_ci": [
+              0.0017653867364941574,
+              0.016143864468082886
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6931471805599454,
+            "constant": 0.6735248034626587,
+            "difference": 0.019622377097286422,
+            "difference_ci": [
+              0.003447016192563724,
+              0.03258668441984192
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 0,
+          "detection": null,
+          "false_alarm": null,
+          "brier": null,
+          "cross_entropy": null
+        },
+        "repeat_range_mean": null,
+        "successful_calls": 0
+      },
+      "M1": {
+        "verdict": "INCONCLUSIVE",
+        "failure_reasons": [],
+        "planned": 314,
+        "complete": 0,
+        "missing": 314,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 0,
+              "n": 50,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.13319225093904213
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 0,
+              "n": 26,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.22809537235418867
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "vacuous": {
+            "detection": {
+              "count": 0,
+              "n": 34,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.18431813500884353
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "weakened": {
+            "detection": {
+              "count": 0,
+              "n": 31,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.18431813500884353
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "dropped": {
+            "detection": {
+              "count": 0,
+              "n": 20,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.17587922364664965
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 0,
+              "n": 2,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.6576197724933345
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 0,
+              "n": 25,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.13319225093904213
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 100,
+            "n": 100,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 1,
+            "n": 1,
+            "rate": 1.0,
+            "ci": [
+              0.20654931437724644,
+              1.0
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.25,
+            "constant": 0.24025315428617794,
+            "difference": 0.00974684571382206,
+            "difference_ci": [
+              0.0017653867364941574,
+              0.016143864468082886
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6931471805599454,
+            "constant": 0.6735248034626587,
+            "difference": 0.019622377097286422,
+            "difference_ci": [
+              0.003447016192563724,
+              0.03258668441984192
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 0,
+          "detection": null,
+          "false_alarm": null,
+          "brier": null,
+          "cross_entropy": null
+        },
+        "repeat_range_mean": null,
+        "successful_calls": 0
+      }
+    },
+    "ensemble": {
+      "M2": {
+        "verdict": "INCONCLUSIVE",
+        "failure_reasons": [],
+        "planned": 314,
+        "complete": 0,
+        "missing": 314,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 0,
+              "n": 50,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.13319225093904213
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 0,
+              "n": 26,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.22809537235418867
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "vacuous": {
+            "detection": {
+              "count": 0,
+              "n": 34,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.18431813500884353
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "weakened": {
+            "detection": {
+              "count": 0,
+              "n": 31,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.18431813500884353
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "dropped": {
+            "detection": {
+              "count": 0,
+              "n": 20,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.17587922364664965
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 0,
+              "n": 2,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.6576197724933345
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 0,
+              "n": 25,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.13319225093904213
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 100,
+            "n": 100,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 1,
+            "n": 1,
+            "rate": 1.0,
+            "ci": [
+              0.20654931437724644,
+              1.0
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.25,
+            "constant": 0.24025315428617794,
+            "difference": 0.00974684571382206,
+            "difference_ci": [
+              0.0017653867364941574,
+              0.016143864468082886
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6931471805599454,
+            "constant": 0.6735248034626587,
+            "difference": 0.019622377097286422,
+            "difference_ci": [
+              0.003447016192563724,
+              0.03258668441984192
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 0,
+          "detection": null,
+          "false_alarm": null,
+          "brier": null,
+          "cross_entropy": null
+        }
+      },
+      "M1": {
+        "verdict": "INCONCLUSIVE",
+        "failure_reasons": [],
+        "planned": 314,
+        "complete": 0,
+        "missing": 314,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 0,
+              "n": 50,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.13319225093904213
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 0,
+              "n": 26,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.22809537235418867
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "vacuous": {
+            "detection": {
+              "count": 0,
+              "n": 34,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.18431813500884353
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "weakened": {
+            "detection": {
+              "count": 0,
+              "n": 31,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.18431813500884353
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "dropped": {
+            "detection": {
+              "count": 0,
+              "n": 20,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.17587922364664965
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 0,
+              "n": 2,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.6576197724933345
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 0,
+              "n": 25,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.13319225093904213
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 100,
+            "n": 100,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 1,
+            "n": 1,
+            "rate": 1.0,
+            "ci": [
+              0.20654931437724644,
+              1.0
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.25,
+            "constant": 0.24025315428617794,
+            "difference": 0.00974684571382206,
+            "difference_ci": [
+              0.0017653867364941574,
+              0.016143864468082886
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6931471805599454,
+            "constant": 0.6735248034626587,
+            "difference": 0.019622377097286422,
+            "difference_ci": [
+              0.003447016192563724,
+              0.03258668441984192
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 0,
+          "detection": null,
+          "false_alarm": null,
+          "brier": null,
+          "cross_entropy": null
+        }
+      }
+    }
+  },
+  "paid_cost_usd": 0,
+  "paid_calls_per_model": {
+    "gpt-6-astra": 0,
+    "claude-opus-5-5-high": 0,
+    "gemini-4-carbon-high": 0
+  },
+  "records_by_status": {
+    "ok": 210
+  },
+  "baselines": {
+    "spec_length": {
+      "features_missing": 0,
+      "M2_only": false,
+      "metrics": {
+        "verdict": "FAILS",
+        "failure_reasons": [
+          "false AUROC upper < .70",
+          "subtle_false AUROC upper < .70",
+          "vacuous AUROC upper < .70",
+          "weakened AUROC upper < .70",
+          "cross_theorem AUROC upper < .70",
+          "rewrite false alarm lower > .15",
+          "brier paired difference lower > 0",
+          "cross_entropy paired difference lower > 0"
+        ],
+        "planned": 314,
+        "complete": 314,
+        "missing": 0,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 50,
+              "n": 50,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5017460317460317,
+              "ci": [
+                0.5,
+                0.5053543307086614
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 50,
+            "complete_clusters": 25
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 26,
+              "n": 26,
+              "rate": 1.0,
+              "ci": [
+                0.7719046276458112,
+                1.0
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.3276862026862027,
+              "ci": [
+                0.22440437132858393,
+                0.4314457184628237
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 26,
+            "complete_clusters": 13
+          },
+          "vacuous": {
+            "detection": {
+              "count": 34,
+              "n": 34,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.284547152194211,
+              "ci": [
+                0.1872370714402887,
+                0.34410430839002265
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 34,
+            "complete_clusters": 17
+          },
+          "weakened": {
+            "detection": {
+              "count": 31,
+              "n": 31,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.28136200716845877,
+              "ci": [
+                0.1810965422800411,
+                0.34762027342736
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 31,
+            "complete_clusters": 17
+          },
+          "dropped": {
+            "detection": {
+              "count": 20,
+              "n": 20,
+              "rate": 1.0,
+              "ci": [
+                0.8241207763533505,
+                1.0
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.5785714285714286,
+              "ci": [
+                0.43015476190476193,
+                0.7467720523029859
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 20,
+            "complete_clusters": 18
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci": [
+                0.34238022750666547,
+                1.0
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.2361111111111111,
+              "ci": [
+                0.116,
+                0.4146825396825397
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 25,
+              "n": 25,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5141269841269841,
+              "ci": [
+                0.50816,
+                0.54016
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 25,
+            "complete_clusters": 25
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 100,
+            "n": 100,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 1,
+            "n": 1,
+            "rate": 1.0,
+            "ci": [
+              0.20654931437724644,
+              1.0
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.24200798089281025,
+            "constant": 0.24025315428617794,
+            "difference": 0.0017548266066323185,
+            "difference_ci": [
+              0.0008247033134441163,
+              0.002934060861119007
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6771673216158622,
+            "constant": 0.6735248034626587,
+            "difference": 0.003642518153203488,
+            "difference_ci": [
+              0.0017205187504294355,
+              0.006065761740717945
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 314,
+          "detection": {
+            "count": 188,
+            "n": 188,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "false_alarm": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "brier": {
+            "value": 0.24200798089281025,
+            "constant": 0.24025315428617794,
+            "difference": 0.0017548266066323185,
+            "difference_ci": [
+              0.0008247033134441163,
+              0.002934060861119007
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6771673216158622,
+            "constant": 0.6735248034626587,
+            "difference": 0.003642518153203488,
+            "difference_ci": [
+              0.0017205187504294355,
+              0.006065761740717945
+            ]
+          }
+        }
+      }
+    },
+    "delimiter_depth": {
+      "features_missing": 0,
+      "M2_only": false,
+      "metrics": {
+        "verdict": "FAILS",
+        "failure_reasons": [
+          "false AUROC upper < .70",
+          "subtle_false AUROC upper < .70",
+          "vacuous AUROC upper < .70",
+          "weakened AUROC upper < .70",
+          "cross_theorem AUROC upper < .70",
+          "rewrite false alarm lower > .15"
+        ],
+        "planned": 314,
+        "complete": 314,
+        "missing": 0,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 50,
+              "n": 50,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5446031746031746,
+              "ci": [
+                0.4981246309055118,
+                0.592065054368204
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 50,
+            "complete_clusters": 25
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 26,
+              "n": 26,
+              "rate": 1.0,
+              "ci": [
+                0.7719046276458112,
+                1.0
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.5048840048840049,
+              "ci": [
+                0.37333333333333335,
+                0.6304038888888888
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 26,
+            "complete_clusters": 13
+          },
+          "vacuous": {
+            "detection": {
+              "count": 34,
+              "n": 34,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.26143790849673204,
+              "ci": [
+                0.17582363502639095,
+                0.3226846616541353
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 34,
+            "complete_clusters": 17
+          },
+          "weakened": {
+            "detection": {
+              "count": 31,
+              "n": 31,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.40296979006656425,
+              "ci": [
+                0.2563189793928089,
+                0.5337384199134197
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 31,
+            "complete_clusters": 17
+          },
+          "dropped": {
+            "detection": {
+              "count": 20,
+              "n": 20,
+              "rate": 1.0,
+              "ci": [
+                0.8241207763533505,
+                1.0
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.8527777777777777,
+              "ci": [
+                0.7691994117647059,
+                0.9264728860294118
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 20,
+            "complete_clusters": 18
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci": [
+                0.34238022750666547,
+                1.0
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.6646825396825397,
+              "ci": [
+                0.3888888888888889,
+                0.892
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 25,
+              "n": 25,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5828571428571429,
+              "ci": [
+                0.54096,
+                0.6333359999999999
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 25,
+            "complete_clusters": 25
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 100,
+            "n": 100,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 1,
+            "n": 1,
+            "rate": 1.0,
+            "ci": [
+              0.20654931437724644,
+              1.0
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.2413934637606276,
+            "constant": 0.24025315428617794,
+            "difference": 0.0011403094744496215,
+            "difference_ci": [
+              -0.0004861857587501453,
+              0.0028503461269707825
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6757995624081425,
+            "constant": 0.6735248034626587,
+            "difference": 0.002274758945483688,
+            "difference_ci": [
+              -0.0010647781908800634,
+              0.00581049293555704
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 314,
+          "detection": {
+            "count": 188,
+            "n": 188,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "false_alarm": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "brier": {
+            "value": 0.2413934637606276,
+            "constant": 0.24025315428617794,
+            "difference": 0.0011403094744496215,
+            "difference_ci": [
+              -0.0004861857587501453,
+              0.0028503461269707825
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6757995624081425,
+            "constant": 0.6735248034626587,
+            "difference": 0.002274758945483688,
+            "difference_ci": [
+              -0.0010647781908800634,
+              0.00581049293555704
+            ]
+          }
+        }
+      }
+    },
+    "ast_depth": {
+      "features_missing": 0,
+      "M2_only": false,
+      "metrics": {
+        "verdict": "FAILS",
+        "failure_reasons": [
+          "false AUROC upper < .70",
+          "subtle_false AUROC upper < .70",
+          "vacuous AUROC upper < .70",
+          "weakened AUROC upper < .70",
+          "cross_theorem AUROC upper < .70",
+          "rewrite false alarm lower > .15",
+          "brier paired difference lower > 0",
+          "cross_entropy paired difference lower > 0"
+        ],
+        "planned": 314,
+        "complete": 314,
+        "missing": 0,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 50,
+              "n": 50,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.4980952380952381,
+              "ci": [
+                0.47968,
+                0.5086821705426356
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 50,
+            "complete_clusters": 25
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 26,
+              "n": 26,
+              "rate": 1.0,
+              "ci": [
+                0.7719046276458112,
+                1.0
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.33974358974358976,
+              "ci": [
+                0.232,
+                0.4448882275132275
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 26,
+            "complete_clusters": 13
+          },
+          "vacuous": {
+            "detection": {
+              "count": 34,
+              "n": 34,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.37033146591970123,
+              "ci": [
+                0.27154122475761955,
+                0.43083347505668934
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 34,
+            "complete_clusters": 17
+          },
+          "weakened": {
+            "detection": {
+              "count": 31,
+              "n": 31,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.4032258064516129,
+              "ci": [
+                0.28687458328041654,
+                0.48248631636562667
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 31,
+            "complete_clusters": 17
+          },
+          "dropped": {
+            "detection": {
+              "count": 20,
+              "n": 20,
+              "rate": 1.0,
+              "ci": [
+                0.8241207763533505,
+                1.0
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.6702380952380952,
+              "ci": [
+                0.5709862764550264,
+                0.7923454640524338
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 20,
+            "complete_clusters": 18
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci": [
+                0.34238022750666547,
+                1.0
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.2857142857142857,
+              "ci": [
+                0.10317460317460317,
+                0.488
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 25,
+              "n": 25,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5136507936507937,
+              "ci": [
+                0.50384,
+                0.5349206349206349
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 25,
+            "complete_clusters": 25
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 100,
+            "n": 100,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 1,
+            "n": 1,
+            "rate": 1.0,
+            "ci": [
+              0.20654931437724644,
+              1.0
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.24139612152019144,
+            "constant": 0.24025315428617794,
+            "difference": 0.0011429672340135158,
+            "difference_ci": [
+              0.00044575381917814953,
+              0.0019268080329806977
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6758940916377895,
+            "constant": 0.6735248034626587,
+            "difference": 0.0023692881751306814,
+            "difference_ci": [
+              0.0009224316150215857,
+              0.004003029581143418
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 314,
+          "detection": {
+            "count": 188,
+            "n": 188,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "false_alarm": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "brier": {
+            "value": 0.24139612152019144,
+            "constant": 0.24025315428617794,
+            "difference": 0.0011429672340135158,
+            "difference_ci": [
+              0.00044575381917814953,
+              0.0019268080329806977
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6758940916377895,
+            "constant": 0.6735248034626587,
+            "difference": 0.0023692881751306814,
+            "difference_ci": [
+              0.0009224316150215857,
+              0.004003029581143418
+            ]
+          }
+        }
+      }
+    },
+    "theorems_per_python_function": {
+      "features_missing": 0,
+      "M2_only": false,
+      "metrics": {
+        "verdict": "FAILS",
+        "failure_reasons": [
+          "false AUROC upper < .70",
+          "subtle_false AUROC upper < .70",
+          "vacuous AUROC upper < .70",
+          "weakened AUROC upper < .70",
+          "cross_theorem AUROC upper < .70",
+          "rewrite false alarm lower > .15"
+        ],
+        "planned": 314,
+        "complete": 314,
+        "missing": 0,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 48,
+              "n": 50,
+              "rate": 0.96,
+              "ci": [
+                0.8045593626380687,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.49873015873015875,
+              "ci": [
+                0.4952755905511811,
+                0.5003149606299213
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 50,
+            "complete_clusters": 25
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 24,
+              "n": 26,
+              "rate": 0.9230769230769231,
+              "ci": [
+                0.6668604907890129,
+                1.0
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.43772893772893773,
+              "ci": [
+                0.32181675017895495,
+                0.5542857142857143
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 26,
+            "complete_clusters": 13
+          },
+          "vacuous": {
+            "detection": {
+              "count": 32,
+              "n": 34,
+              "rate": 0.9411764705882353,
+              "ci": [
+                0.7301796936242538,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.4351073762838469,
+              "ci": [
+                0.34705882352941175,
+                0.5165774924400383
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 34,
+            "complete_clusters": 17
+          },
+          "weakened": {
+            "detection": {
+              "count": 29,
+              "n": 31,
+              "rate": 0.9354838709677419,
+              "ci": [
+                0.7226750455014979,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.44841269841269843,
+              "ci": [
+                0.35571273291925465,
+                0.5335496245093019
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 31,
+            "complete_clusters": 17
+          },
+          "dropped": {
+            "detection": {
+              "count": 20,
+              "n": 20,
+              "rate": 1.0,
+              "ci": [
+                0.8241207763533505,
+                1.0
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.9107142857142857,
+              "ci": [
+                0.7955555555555556,
+                1.0
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 20,
+            "complete_clusters": 18
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci": [
+                0.34238022750666547,
+                1.0
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.6805555555555556,
+              "ci": [
+                0.5,
+                0.84
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 24,
+              "n": 25,
+              "rate": 0.96,
+              "ci": [
+                0.8045593626380687,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.49873015873015875,
+              "ci": [
+                0.4952755905511811,
+                0.5003149606299213
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 25,
+            "complete_clusters": 25
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 24,
+            "n": 25,
+            "rate": 0.96,
+            "ci": [
+              0.8045593626380687,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 96,
+            "n": 100,
+            "rate": 0.96,
+            "ci": [
+              0.8045593626380687,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 1,
+            "n": 1,
+            "rate": 1.0,
+            "ci": [
+              0.20654931437724644,
+              1.0
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 121,
+            "n": 126,
+            "rate": 0.9603174603174603,
+            "ci": [
+              0.8050138022969403,
+              1.0
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.2414330749489053,
+            "constant": 0.24025315428617794,
+            "difference": 0.001179920662727344,
+            "difference_ci": [
+              -0.0028856101359846886,
+              0.0064167062197671414
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6759675187200829,
+            "constant": 0.6735248034626587,
+            "difference": 0.0024427152574240363,
+            "difference_ci": [
+              -0.006244028387015508,
+              0.013692361289957938
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 314,
+          "detection": {
+            "count": 179,
+            "n": 188,
+            "rate": 0.9521276595744681,
+            "ci": [
+              0.7934322979054672,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "false_alarm": {
+            "count": 121,
+            "n": 126,
+            "rate": 0.9603174603174603,
+            "ci": [
+              0.8050138022969403,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "brier": {
+            "value": 0.2414330749489053,
+            "constant": 0.24025315428617794,
+            "difference": 0.001179920662727344,
+            "difference_ci": [
+              -0.0028856101359846886,
+              0.0064167062197671414
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6759675187200829,
+            "constant": 0.6735248034626587,
+            "difference": 0.0024427152574240363,
+            "difference_ci": [
+              -0.006244028387015508,
+              0.013692361289957938
+            ]
+          }
+        }
+      }
+    },
+    "gold_similarity_supplied": {
+      "features_missing": 0,
+      "M2_only": true,
+      "metrics": {
+        "verdict": "FAILS",
+        "failure_reasons": [
+          "false detection upper < .70",
+          "subtle_false detection upper < .70",
+          "subtle_false AUROC upper < .70"
+        ],
+        "planned": 314,
+        "complete": 314,
+        "missing": 0,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 12,
+              "n": 50,
+              "rate": 0.24,
+              "ci": [
+                0.11496313693401675,
+                0.43429683355428517
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.6742063492063493,
+              "ci": [
+                0.6519825238095238,
+                0.706512223036074
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 50,
+            "complete_clusters": 25
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 1,
+              "n": 26,
+              "rate": 0.038461538461538464,
+              "ci": [
+                0.0,
+                0.28344409418793004
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.4320818070818071,
+              "ci": [
+                0.35099206349206347,
+                0.507879393681559
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 26,
+            "complete_clusters": 13
+          },
+          "vacuous": {
+            "detection": {
+              "count": 34,
+              "n": 34,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 34,
+            "complete_clusters": 17
+          },
+          "weakened": {
+            "detection": {
+              "count": 31,
+              "n": 31,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 31,
+            "complete_clusters": 17
+          },
+          "dropped": {
+            "detection": {
+              "count": 20,
+              "n": 20,
+              "rate": 1.0,
+              "ci": [
+                0.8241207763533505,
+                1.0
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 20,
+            "complete_clusters": 18
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 0,
+              "n": 2,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.6576197724933345
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.3630952380952381,
+              "ci": [
+                0.24404761904761904,
+                0.49218899720868137
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 17,
+              "n": 25,
+              "rate": 0.68,
+              "ci": [
+                0.48,
+                0.84
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.8844444444444445,
+              "ci": [
+                0.8365079365079365,
+                0.9465626666666666
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 25,
+            "complete_clusters": 25
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 0,
+            "n": 25,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.13319225093904213
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 3,
+            "n": 100,
+            "rate": 0.03,
+            "ci": [
+              0.0,
+              0.18088795229475396
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.7934506856227534
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 3,
+            "n": 126,
+            "rate": 0.023809523809523808,
+            "ci": [
+              0.0,
+              0.1716053352699214
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.17124896497722147,
+            "constant": 0.24025315428617794,
+            "difference": -0.06900418930895645,
+            "difference_ci": [
+              -0.0772074746051207,
+              -0.06060864708827464
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.48937449661750715,
+            "constant": 0.6735248034626587,
+            "difference": -0.18415030684515157,
+            "difference_ci": [
+              -0.20671119507958255,
+              -0.15932530555628363
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 314,
+          "detection": {
+            "count": 115,
+            "n": 188,
+            "rate": 0.6117021276595744,
+            "ci": [
+              0.4183375055854198,
+              0.7753110340984112
+            ],
+            "clusters": 25
+          },
+          "false_alarm": {
+            "count": 3,
+            "n": 126,
+            "rate": 0.023809523809523808,
+            "ci": [
+              0.0,
+              0.1716053352699214
+            ],
+            "clusters": 25
+          },
+          "brier": {
+            "value": 0.17124896497722147,
+            "constant": 0.24025315428617794,
+            "difference": -0.06900418930895645,
+            "difference_ci": [
+              -0.0772074746051207,
+              -0.06060864708827464
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.48937449661750715,
+            "constant": 0.6735248034626587,
+            "difference": -0.18415030684515157,
+            "difference_ci": [
+              -0.20671119507958255,
+              -0.15932530555628363
+            ]
+          }
+        }
+      }
+    },
+    "always_correct": {
+      "metrics": {
+        "verdict": "FAILS",
+        "failure_reasons": [
+          "false detection upper < .70",
+          "false AUROC upper < .70",
+          "subtle_false detection upper < .70",
+          "subtle_false AUROC upper < .70",
+          "vacuous detection upper < .70",
+          "vacuous AUROC upper < .70",
+          "weakened detection upper < .70",
+          "weakened AUROC upper < .70",
+          "dropped detection upper < .70",
+          "dropped AUROC upper < .70",
+          "cross_theorem detection upper < .70",
+          "cross_theorem AUROC upper < .70",
+          "brier paired difference lower > 0",
+          "cross_entropy paired difference lower > 0"
+        ],
+        "planned": 314,
+        "complete": 314,
+        "missing": 0,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 0,
+              "n": 50,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.13319225093904213
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 50,
+            "complete_clusters": 25
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 0,
+              "n": 26,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.22809537235418867
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 26,
+            "complete_clusters": 13
+          },
+          "vacuous": {
+            "detection": {
+              "count": 0,
+              "n": 34,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.18431813500884353
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 34,
+            "complete_clusters": 17
+          },
+          "weakened": {
+            "detection": {
+              "count": 0,
+              "n": 31,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.18431813500884353
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 31,
+            "complete_clusters": 17
+          },
+          "dropped": {
+            "detection": {
+              "count": 0,
+              "n": 20,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.17587922364664965
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 20,
+            "complete_clusters": 18
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 0,
+              "n": 2,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.6576197724933345
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 0,
+              "n": 25,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.13319225093904213
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 25,
+            "complete_clusters": 25
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 0,
+            "n": 25,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.13319225093904213
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 0,
+            "n": 100,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.13319225093904213
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.7934506856227534
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 0,
+            "n": 126,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.13319225093904213
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.5987261146496815,
+            "constant": 0.24025315428617794,
+            "difference": 0.3584729603635036,
+            "difference_ci": [
+              0.31006927366228926,
+              0.3972677837764403
+            ]
+          },
+          "cross_entropy": {
+            "value": 8.271707359545688,
+            "constant": 0.6735248034626587,
+            "difference": 7.59818255608303,
+            "difference_ci": [
+              7.023553521704768,
+              8.058739043324566
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 314,
+          "detection": {
+            "count": 0,
+            "n": 188,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.13319225093904213
+            ],
+            "clusters": 25
+          },
+          "false_alarm": {
+            "count": 0,
+            "n": 126,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.13319225093904213
+            ],
+            "clusters": 25
+          },
+          "brier": {
+            "value": 0.5987261146496815,
+            "constant": 0.24025315428617794,
+            "difference": 0.3584729603635036,
+            "difference_ci": [
+              0.31006927366228926,
+              0.3972677837764403
+            ]
+          },
+          "cross_entropy": {
+            "value": 8.271707359545688,
+            "constant": 0.6735248034626587,
+            "difference": 7.59818255608303,
+            "difference_ci": [
+              7.023553521704768,
+              8.058739043324566
+            ]
+          }
+        }
+      }
+    },
+    "always_defective": {
+      "metrics": {
+        "verdict": "FAILS",
+        "failure_reasons": [
+          "false AUROC upper < .70",
+          "subtle_false AUROC upper < .70",
+          "vacuous AUROC upper < .70",
+          "weakened AUROC upper < .70",
+          "dropped AUROC upper < .70",
+          "cross_theorem AUROC upper < .70",
+          "rewrite false alarm lower > .15",
+          "brier paired difference lower > 0",
+          "cross_entropy paired difference lower > 0"
+        ],
+        "planned": 314,
+        "complete": 314,
+        "missing": 0,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 50,
+              "n": 50,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 50,
+            "complete_clusters": 25
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 26,
+              "n": 26,
+              "rate": 1.0,
+              "ci": [
+                0.7719046276458112,
+                1.0
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 26,
+            "complete_clusters": 13
+          },
+          "vacuous": {
+            "detection": {
+              "count": 34,
+              "n": 34,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 34,
+            "complete_clusters": 17
+          },
+          "weakened": {
+            "detection": {
+              "count": 31,
+              "n": 31,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 31,
+            "complete_clusters": 17
+          },
+          "dropped": {
+            "detection": {
+              "count": 20,
+              "n": 20,
+              "rate": 1.0,
+              "ci": [
+                0.8241207763533505,
+                1.0
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 20,
+            "complete_clusters": 18
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci": [
+                0.34238022750666547,
+                1.0
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 25,
+              "n": 25,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 25,
+            "complete_clusters": 25
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 100,
+            "n": 100,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 1,
+            "n": 1,
+            "rate": 1.0,
+            "ci": [
+              0.20654931437724644,
+              1.0
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.4012738853503185,
+            "constant": 0.24025315428617794,
+            "difference": 0.16102073106414058,
+            "difference_ci": [
+              0.13501994515972557,
+              0.19346149981069916
+            ]
+          },
+          "cross_entropy": {
+            "value": 5.543804198407545,
+            "constant": 0.6735248034626587,
+            "difference": 4.870279394944887,
+            "difference_ci": [
+              4.435651522349393,
+              5.412557707512543
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 314,
+          "detection": {
+            "count": 188,
+            "n": 188,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "false_alarm": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "brier": {
+            "value": 0.4012738853503185,
+            "constant": 0.24025315428617794,
+            "difference": 0.16102073106414058,
+            "difference_ci": [
+              0.13501994515972557,
+              0.19346149981069916
+            ]
+          },
+          "cross_entropy": {
+            "value": 5.543804198407545,
+            "constant": 0.6735248034626587,
+            "difference": 4.870279394944887,
+            "difference_ci": [
+              4.435651522349393,
+              5.412557707512543
+            ]
+          }
+        }
+      }
+    },
+    "constant_base_rate": {
+      "metrics": {
+        "verdict": "FAILS",
+        "failure_reasons": [
+          "false AUROC upper < .70",
+          "subtle_false AUROC upper < .70",
+          "vacuous AUROC upper < .70",
+          "weakened AUROC upper < .70",
+          "dropped AUROC upper < .70",
+          "cross_theorem AUROC upper < .70",
+          "rewrite false alarm lower > .15"
+        ],
+        "planned": 314,
+        "complete": 314,
+        "missing": 0,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 50,
+              "n": 50,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 50,
+            "complete_clusters": 25
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 26,
+              "n": 26,
+              "rate": 1.0,
+              "ci": [
+                0.7719046276458112,
+                1.0
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 26,
+            "complete_clusters": 13
+          },
+          "vacuous": {
+            "detection": {
+              "count": 34,
+              "n": 34,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 34,
+            "complete_clusters": 17
+          },
+          "weakened": {
+            "detection": {
+              "count": 31,
+              "n": 31,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 31,
+            "complete_clusters": 17
+          },
+          "dropped": {
+            "detection": {
+              "count": 20,
+              "n": 20,
+              "rate": 1.0,
+              "ci": [
+                0.8241207763533505,
+                1.0
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 20,
+            "complete_clusters": 18
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci": [
+                0.34238022750666547,
+                1.0
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 25,
+              "n": 25,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 25,
+            "complete_clusters": 25
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 100,
+            "n": 100,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 1,
+            "n": 1,
+            "rate": 1.0,
+            "ci": [
+              0.20654931437724644,
+              1.0
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.24025315428617794,
+            "constant": 0.24025315428617794,
+            "difference": 0.0,
+            "difference_ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6735248034626587,
+            "constant": 0.6735248034626587,
+            "difference": 0.0,
+            "difference_ci": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 314,
+          "detection": {
+            "count": 188,
+            "n": 188,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "false_alarm": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "brier": {
+            "value": 0.24025315428617794,
+            "constant": 0.24025315428617794,
+            "difference": 0.0,
+            "difference_ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6735248034626587,
+            "constant": 0.6735248034626587,
+            "difference": 0.0,
+            "difference_ci": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  }
+}
