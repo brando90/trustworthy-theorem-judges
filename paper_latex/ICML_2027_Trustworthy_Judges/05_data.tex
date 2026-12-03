@@ -10,7 +10,7 @@ Per-artifact human distributions are noisy: most artifacts have two to three rat
 \paragraph{Data sets.}
 \Cref{tab:data} lists the three sets.
 The \emph{old set} (75 artifacts) was rated earlier by a three-expert subset and its judges were developed on it; it has a fixed split of $10/5/10$ train, validation and test tasks.
-The \emph{new set} (100 artifacts) has four frontier coding agents on each of 25 tasks, each in its vendor's own harness, with no task shared with the old set; its ratings arrive in waves, and the numbers here use the 247 ratings returned by 11-24-2026 (read at 10:38 PST for \cref{sec:exp25} and again at 12:58 PST for \cref{sec:exp27}, 247 ratings each time), from 5 raters, with 73\% of them equal to 5.
+The \emph{new set} (100 artifacts) has four frontier coding agents on each of 25 tasks, each in its vendor's own harness, with no task shared with the old set; its ratings arrived across dated freezes: 247 ratings on 11-24-2026 (5 raters, $73\%$ fives; \cref{sec:exp25,sec:exp27}), 250 ratings on 11-26-2026 (6 raters, $185/250 = 74.0\%$ fives, locked with the 195 old ratings as the 445-rating \texttt{DEV\_HISTORY\_445} diagnostic panel in \cref{sec:candidate}), 251 committed rows on 11-29-2026 (7 active raters, with two raters \texttt{T05} and \texttt{T08} contributing 100 each), and 254 rows on the 11-30-2026 Sheet re-score (\cref{sec:exp27}).
 The \emph{corrected-label set} belongs to an earlier judge panel and has 59 artifacts from 20 tasks, 4.5 ratings each, under a corrected rubric.
 
 \begin{table}[t]
@@ -22,8 +22,8 @@ The \emph{corrected-label set} belongs to an earlier judge panel and has 59 arti
 Set & Tasks & Artifacts & Ratings & Used in\\
 \midrule
 Old & 25 & 75 & 195 & \cref{sec:exp22,sec:exp25}\\
-New & 25 & 100 & 247 & \cref{sec:exp25,sec:exp27}\\
-Pooled & 50 & 175 & 442 & \cref{sec:exp25,sec:exp27}\\
+New (11-24 / 11-26 / 11-30) & 25 & 100 & 247 / 250 / 254 & \cref{sec:exp25,sec:exp27,sec:candidate}\\
+Pooled (11-24 / 11-26 [\texttt{DEV\_HISTORY\_445}] / 11-30) & 50 & 175 & 442 / 445 / 449 & \cref{sec:exp25,sec:exp27,sec:candidate}\\
 Corrected labels & 20 & 59 & 4.5 per artifact & \cref{sec:cert}\\
 \bottomrule
 \end{tabular}}
@@ -32,5 +32,6 @@ Corrected labels & 20 & 59 & 4.5 per artifact & \cref{sec:cert}\\
 \paragraph{Judges.}
 The \emph{H2 judge} prompt gives the rater instructions and four rated demonstrations from other tasks, and asks for one integer score per call.
 We evaluate GPT-6 Sol, GPT-6 Astra, Gemini 4 Argon and Claude Opus 5.5, each with three calls per artifact (the selected judge pairs two models for six calls).
-Harness and model differ between old and new artifacts for two judges (\cref{app:harness}); we say where pooled rows mix harnesses.
+Harness and model differ between old and new artifacts for two H2 judges (\cref{app:harness}); we say where pooled rows mix harnesses.
+In \cref{sec:exp27,sec:candidate}, a zero-demonstration distributional prompt (\emph{H4}) additionally elicits explicit six-category probabilities over $0,\dots,5$ in one pass from GPT-6 Astra, Gemini 4 Argon, and Claude Opus 5.5 across all 175 artifacts.
 The earlier panel has gpt-5.3-codex, claude-opus-4-7 and Qwen3-Coder-30B-A3B-Instruct under four prompts each, gpt-4o-mini under two, and an edit-distance and a random control, counted per family (24 series).
