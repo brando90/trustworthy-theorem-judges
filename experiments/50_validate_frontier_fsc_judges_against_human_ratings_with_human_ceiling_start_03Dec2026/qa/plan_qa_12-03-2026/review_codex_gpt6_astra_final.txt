@@ -1,0 +1,63 @@
+REVIEWER: GPT-6, Codex harness
+
+1. VERDICTS
+
+PLAN A: SOUND-WITH-FIXES — it directly tests spec-defect detection, but its labels, information controls, and decision rules need repair before results can support trustworthiness claims.
+
+PLAN B: SOUND-WITH-FIXES — its interventions target specification quality, but mutation severity, semantic labels, and pass/fail criteria are insufficiently defined.
+
+Neither plan establishes general trustworthiness; both can establish performance on a specified defect distribution.
+
+2. LABEL VALIDITY
+
+A proved gold theorem establishes truth under its definitions, assumptions, and dependencies; it does not establish intended correctness or completeness. Audit those dependencies and separate an adjudicated human reference from a logical certificate.
+
+False: negating a universally valid property produces a false property only when the mutation preserves its scope and assumptions and the relevant input domain is inhabited. Empty types or impossible premises break this argument. A false statement with a sorry proof is not evidence that its statement set is inconsistent. A false theorem does not itself let Lean prove everything unless admitted or assumed in a way that yields contradiction.
+
+Vacuous: True, impossible premises, and premise-assumes-conclusion can remove substantive obligations. But True may duplicate an already trivial property; reflexive equality can be intentional; and replacing one property need not make the whole specification vacuous. Label the obligation and its lost requirement.
+
+Weakened: dropping a conjunct or replacing equality by inequality need not be strictly weaker; remaining constraints may imply the removed content. Added preconditions may already follow from existing assumptions. Require both implication from gold and a witness separating mutant from gold, under the intended background assumptions.
+
+Dropped: deleting a named theorem is not necessarily deleting a requirement. Another theorem may entail it. Deleting its definition may also break dependent statements. Require dependency-safe mutations and evidence of semantic coverage loss.
+
+B4 additionally fails when the natural file never expressed that property or still expresses it elsewhere. Confirm presence before deletion and absence afterward.
+
+3. FALSIFIERS, THRESHOLDS, AND SAMPLE SIZE
+
+A’s H1 leaves a large inconclusive region: failure to establish a lower bound of 0.70 does not establish an upper bound below 0.50. Its overall rule incorrectly merges failure to qualify with demonstrated failure. Use three outcomes: qualifies, fails, inconclusive. Apply this distinction to H2–H4 too.
+
+H3 tests incremental performance, not trustworthiness; beating a weak baseline is insufficient. H4 tests probabilistic quality on the chosen mixture, not safety across defect classes. Freeze ensemble construction, threshold selection, and the base-rate comparator before evaluation.
+
+B’s monotonicity hypotheses require semantically ordered severity. More edits or fewer theorems do not guarantee greater damage. Weak monotonicity permits constant scores; require detection of adjudicated losses plus discrimination from equivalent controls. Ranking reversals do not necessarily imply unacceptable detection. B4’s significance comparison likewise needs an absolute recall requirement and a false-alarm constraint.
+
+The proposed thresholds are policy choices, not justified trust boundaries. Retain them only as explicitly provisional screening criteria.
+
+Approximately 75 mutants per class provide only 25 independent task clusters. More mutations do not create more independent tasks. No defensible replacement sample size follows without target power, anticipated performance, and within-task dependence. Pre-register a clustered power analysis and add tasks as needed. For perspective, zero failures across 25 independent binary task outcomes gives an approximate one-sided 95% upper failure bound of 3/25 = 12%; it cannot establish a 10% bound. Ordinary bootstrap intervals also degenerate with zero observed failures. Address boundary cases and multiple comparisons explicitly.
+
+4. LEAKAGE AND SHORTCUTS
+
+Both plans permit shortcuts through negation, True, theorem counts, length, names, comments, and edit distance. D3 plainly exposes a counting cue.
+
+Apply identical presentation transformations across labels. Include valid negations, legitimate preconditions, equivalent simplifications, redundant-theorem deletions, and defective candidates preserving theorem count and length. Separate tasks and mutation templates used for development from evaluation.
+
+Match baseline information access: a gold-count detector is not reference-free. Add semantic comparison and simple structural baselines; edit similarity alone is inadequate.
+
+Make reference-assisted evaluation primary for the stated gold-comparison goal. Keep reference-free evaluation as a separate deployment question; Python alone may not specify intended requirements.
+
+5. GAPS AND ONE ADDED EXPERIMENT
+
+Both under-test subtle falsehood, joint inconsistency, domain-dependent omissions, and overly restrictive specifications.
+
+Add one held-out, expert-adjudicated semantic challenge set covering these four families, paired with equivalent controls matched for syntax and size. Require independent semantic evidence for labels, using counterexamples or Lean certificates where applicable. Judge against gold and task intent.
+
+6. DRIFT
+
+Lean admission remains appropriately demoted. Use Lean for specific semantic evidence, not acceptance labels. Cut A’s defect-implied FSC targets: defect type does not determine an ordinal human rating. Keep human FSC results secondary. B must audit reused probes for semantic relevance.
+
+7. LAUNCH DECISION
+
+GO-AFTER-FIXES. Priority 1: validate semantic labels and controls. Priority 2: freeze information access and three-way decisions. Priority 3: justify thresholds, uncertainty methods, and task counts. Then launch a bounded pilot.
+
+Snapshot: plan review only; no files, code, or numerical results verified.
+
+TLDR-end: Both plans address the right question, but neither is ready for confirmatory evaluation as written.

@@ -1,0 +1,71 @@
+REVIEWER: Claude (Anthropic), plain chat with no tools. Plan A requires review by two non-Claude models, so this review does not satisfy that gate.
+
+**1. VERDICT**
+- **Plan A: SOUND-WITH-FIXES.** It asks the right question, reference-free, with negative controls and falsifiers. But some by-construction labels can be wrong, the false-alarm arm is underpowered, and surface cues leak.
+- **Plan B: NOT-SOUND as written.** The direction is right, but it has no equivalent-rewrite negatives, no counts, an undefined "level", and a monotonicity assumption that breaks when gold theorems are redundant. A judge that always says "worse" can pass several of its tests.
+
+**2. Label validity**
+- **D2 "drop a conjunct":** this is not weaker if the dropped conjunct is implied by the rest of the gold spec, by other conjuncts or other theorems. Check strictness at the whole-spec level, not per prop.
+- **D2 "add a precondition" or "sub-domain":** this is equivalent if the precondition is always true (e.g. `xs.length ≥ 0` on `Nat`) or the sub-domain is covered by another theorem.
+- **D2 "= to ≤":** this is weaker in isolation, but may be recovered elsewhere in the spec.
+- **D2 check:** a `decide`/`#eval` counterexample on the prop shows prop-level weakness only. It does not show program-level weakness. The goal's own label is "a wrong program that the spec accepts". Require one concrete wrong implementation that satisfies the mutant spec and violates gold.
+- **D3:** VeriBench golds often contain redundant theorems. Dropping an implied one makes nothing missing. Apply the same wrong-program witness, or label it C0-equivalent.
+- **D1f (negation):** valid for a ∀-theorem over an inhabited domain. It breaks if the negated `_prop` is used as a hypothesis in another theorem, because that theorem may become vacuous rather than false. Also, "false" is not "inconsistent": a false `sorry`'d statement does not let you derive `False` unless it is used as an axiom.
+- **D1v:** valid. However, `True`-body vacuity is semantically the same as D3, so merge or separate them deliberately.
+- **C0:** gold is "correct" only relative to itself. Gold incompleteness is unlabelled, so state this.
+
+**3. Falsifiers, thresholds and sample size**
+- **H1:** sound in direction. Between 0.5 and 0.7 is an undecided zone; say so. With 75 mutants in 25 clusters, the effective n is perhaps 30-50. A lower bound ≥0.7 needs an observed rate of about 0.85 or more, which is fine for a strong claim.
+- **H2 is broken.** C0' is about 25 items, one per task. Clopper-Pearson gives:
+  - 0/25 → upper bound 0.137, which passes;
+  - 1/25 → upper bound 0.204, which fails.
+  
+  So H2 is a "zero errors" test. Fix: 4 independent equivalent rewrites per task, about 100 items, including semantics-preserving restatements (De Morgan, `a ≤ b ↔ ¬ b < a`, merged or split theorems), not only renaming. Then about 7/100 or fewer passes 0.15.
+- **Class balance:** 300 defective versus 50 correct (86% defective). This makes "always defective" and the base-rate constant strong, and makes Brier/CE misleading. Balance at evaluation time, or report per-class AUROC as primary.
+- **"3 mutants per class per task":** many tasks lack 3 distinct key props. Report the actual counts per class.
+- **Plan B:** "false-accept >0.10" has no n. With 20 items you cannot show 0.10. State about 100 per family, or use CI bounds.
+
+**4. Leakage and shortcuts**
+- **Comments:** strip comments and rename theorems in all conditions, not only C0'. Otherwise comment presence separates C0' from mutants. Orphan docstrings of deleted props reveal D3.
+- **D1:** detectable by `True`, `¬`, `False →` and `< 0`. Add disguised variants:
+  - an unsatisfiable precondition written as `xs.length + 1 = 0`;
+  - negation pushed inward (`∀` → `∃ ... ≠`);
+  - reflexive `f x = f x`.
+- **Model-written mutants:** they must not come from any judge's family, or a judge may recognise its own style.
+- **Baselines:** b1 is good. Add an "LLM sees diff only" baseline in M2, and edit-similarity (from Plan B). Without C0' rewrites, edit similarity trivially wins on references.
+
+**5. Gaps**
+Not tested:
+- **False specs that are hard to detect:** off-by-one boundaries, wrong index, swapped arguments. Each should be verified false by an `#eval` counterexample on the reference implementation.
+- **Real inconsistency:** an `axiom` or hypothesis set that jointly derives `False` across theorems, needing reasoning to see.
+- **Over-strong or over-constrained specs:** these reject a correct alternative implementation.
+- **Missing properties that need domain knowledge,** where gold itself is thin.
+- **Natural (non-seeded) model specs.**
+
+Single experiment to add: **program-mutant ground truth on natural model-written specs.**
+- Take real model specs for the 25 tasks.
+- Label each spec using a bank of wrong programs (mutated reference implementations) and correct alternative implementations:
+  - "incomplete" if it admits a wrong program (Lean proof or `#eval`/plausible witness);
+  - "false or over-strong" if it rejects a correct implementation.
+- Score judges against these labels.
+
+This is the goal's own definition and avoids seeded-defect artefacts. Plan B item 4 is the seed of this experiment.
+
+**6. Drift**
+- **Plan A:**
+  - Lean-admission is correctly cut.
+  - Demote FSC-RPS against a "defect-implied target" to an appendix. It invents an FSC target nobody rated.
+  - Keep Stage A as context only.
+- **Plan B:**
+  - Verify that E42's "Lean-validated probes" are spec-defect labels, not admission or proof outcomes. Drop any probe that is the latter.
+  - Human ratings as a realism check is fine.
+  - Holding proxy search is right.
+
+**7. LAUNCH DECISION: GO-AFTER-FIXES for A.** Fold B items 3-5 into A; do not run B separately. Fixes, most important first:
+1. **Witness-based labels.** Each D2/D3 mutant needs a wrong program accepted by the mutant and rejected by gold. Mutants without one are relabelled equivalent and used as extra negatives.
+2. **C0' arm.** Grow it to about 100 semantics-preserving rewrites, and restate H2 with that n. Balance classes or make per-class AUROC primary.
+3. **Uniform normalisation.** Strip comments, rename and reformat in every condition. Add disguised D1 variants.
+4. **New classes.** Add D1f-subtle (boundary or off-by-one, refuted by `#eval` on the reference implementation), D4 over-strong, and D5 cross-theorem inconsistency via `axiom` or hypotheses.
+5. **Natural specs.** Add the natural-spec, program-mutant experiment as the external-validity arm.
+6. **Gaming control.** Add B's gaming control (E43-style) against the M1 judge.
+7. **Plan QA gate.** Get the two non-Claude plan reviews before launch, as the plan requires.

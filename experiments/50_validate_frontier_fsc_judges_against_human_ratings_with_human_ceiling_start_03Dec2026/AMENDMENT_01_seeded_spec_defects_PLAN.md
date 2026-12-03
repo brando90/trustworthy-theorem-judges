@@ -85,3 +85,6 @@ So Exp 50 now asks whether the judge catches seeded spec defects, each compared 
 - Reviewer 1 (gpt-6.1-sol or gpt-6-astra via Codex or the gateway): PENDING. The lane is unreachable until Brando's Mac reconnects.
 - Reviewer 2 (gemini-4-argon via the Gemini API): PENDING, for the same reason.
 - Consensus edits: PENDING.
+
+## Plan QA by ub9sc, 12-03-2026 09:05 PT (three reviewers, all GO-AFTER-FIXES)
+Reviewers: gpt-6-astra (Codex CLI), gemini-4-argon (Gemini API), claude-opus-5-5 (Stanford gateway, plain chat). Full texts and the synthesis: `qa/plan_qa_12-03-2026/PLAN_QA_12-03-2026.md`. Before any run, the PREREG must apply: (1) witness-based labels (a wrong program accepted by the mutant and rejected by gold; otherwise relabel equivalent); (2) about 100 semantics-preserving rewrites for the false-alarm arm (25 items cannot pass H2); (3) three-outcome decision rules with no dead zone and a clustered power analysis; (4) uniform normalisation, disguised vacuity, a reference-free b1, class balance or per-class AUROC primary; (5) new classes: subtle false, buggy helper, cross-theorem inconsistency, over-strong; plus a natural-spec program-mutant experiment, and the FSC distribution kept out of the defect prompt.

@@ -1,0 +1,38 @@
+REVIEWER: gemini-4-argon (direct API review harness)
+
+1. VERDICT
+PLAN A: SOUND-WITH-FIXES — It directly tests whether a judge catches seeded formal-spec defects in both reference-free and gold-compared modes, though several mutant constructions, baselines, and sample-size assumptions need tightening.
+PLAN B: SOUND-WITH-FIXES — Its defect ladders target core spec failures, but its reliance on a reference-based edit-similarity baseline and "natural model-written files" mixes evaluation modes and introduces ground-truth ambiguity.
+
+2. VALIDITY OF BY-CONSTRUCTION LABELS
+Several proposed mutations can silently break their intended labels unless filtered:
+- Plan A D1f (False by negating `_prop` body): If a property is universally quantified (`∀ x, P x`) and negated as `¬ (∀ x, P x)`, it asserts `∃ x, ¬ P x` (false, since gold holds for all `x`). However, if the universal quantifiers sit outside `_prop` in the theorem declaration (`theorem t (x) : _prop x`) and you negate `_prop x`, you assert `∀ x, ¬ P x`. While still false if the domain is inhabited, if `_prop` itself contains preconditions (`A → B`), negating it gives `A ∧ ¬ B`, whereas negating only the conclusion gives `A → ¬ B`. Furthermore, if the restricted domain of a precondition is actually uninhabited in edge tasks, the "false" mutant becomes vacuously true. Fix: require a Lean check or `#eval` counterexample proving the mutant is actually false on at least one valid input.
+- Plan A D2 (Weakened): Replacing `=` with `≤` on unsigned types (`Nat`) when comparing against `0` is not weaker (`x = 0` and `x ≤ 0` are equivalent on `Nat`). Dropping a conjunct or theorem in D2/D3 that is logically implied by the remaining theorems does not weaken the spec. Fix: answer the Plan QA question by requiring deterministic rule generation paired with a mandatory `#eval`/`decide` separating witness (a buggy return value that satisfies the mutant spec but violates the gold spec).
+- Plan A C0' (Rewritten correct): If theorems depend on earlier helper theorems or definitions and are arbitrarily reordered, the Lean file becomes ill-typed. Reordering must respect the dependency DAG.
+- Plan B Item 4 ("delete one gold property from the natural agent file"): You cannot delete a gold property from a natural model-written file unless the model actually wrote an exact, cleanly separable match for that gold property—and if the natural file is already incomplete or buggy, the ground-truth label is confounded.
+
+3. FALSIFIERS, THRESHOLDS, AND SAMPLE SIZES
+- Sample size problem (Plan A): With 25 tasks and 3 mutants per class (N=75), a task-clustered bootstrap resamples the 25 tasks. If a judge catches 80% of mutants (60/75), the cluster-robust 95% CI width is roughly ±12% to ±18%, placing the lower bound around 0.62–0.68. Thus, a judge with an 80–82% true catch rate will fail H1 (which demands a lower 95% CI bound ≥ 0.70). Moreover, in H1 there is a dead zone: if the lower bound is 0.60 and the upper bound is 0.80, H1 is neither confirmed (lower ≥ 0.70) nor falsified (upper < 0.50).
+- False-alarm sample size (Plan A H2): C0' has only N=25 items (1 per task). Even 1 false alarm (4%) gives an exact binomial 95% upper bound of ~20.4%; 2 false alarms (8%) gives an upper bound of ~26.4%. It is mathematically impossible to pass H2 (upper 95% CI ≤ 0.15) on N=25 if the judge makes even a single error!
+- Corrected numbers (Plan A): Generate 4 C0' variants per task (N=100 total) and set H2 to fail if the point estimate exceeds 0.10 (or upper 95% CI > 0.20). For H1, remove the dead zone: define a single decision threshold—e.g., point-estimate catch rate ≥ 0.80 with task-cluster lower 95% CI ≥ 0.65 (falsified if lower CI < 0.65).
+- Plan B falsifiers: Item 1 and Item 2 test monotonic score decay across ladders rather than calibrated detection at an operating threshold. A judge could drop its score from 0.99 to 0.94 as theorems are removed, achieving 100% monotonicity while still classifying a half-empty spec as "acceptable." Add a hard detection-threshold falsifier (like Item 3's false-accept ≤ 0.10) to Items 1, 2, and 4.
+
+4. LEAKAGE, SHORTCUTS, AND BASELINES
+- Surface cues in Plan A: In D1v and D1f, literal `True`, `False →`, `xs.length < 0`, or an outer `¬ (...)` are screamingly obvious syntactic tells that never appear in real model errors. A judge can pass D1v/D1f purely via token heuristics. While H3 rightly focuses on D2 and D3, baseline `b1` ("theorem count against the gold count") is illegal in M1 (reference-free mode), because the gold theorem count is unknown at test time. In M1, `b1` must use spec length, AST depth, or ratio of theorems to Python functions/lines.
+- Surface cues in Plan B: Edit similarity is only valid in reference-based mode (M2). Furthermore, on a spec-removal or bug-injection ladder, edit distance to the gold spec decreases monotonically by definition! Thus, comparing against edit similarity on a cumulative removal ladder (Item 2) is almost tautological unless tested on hold-out rewrites (like Plan A's C0').
+
+5. GAPS AND MISSING FAILURE CASES
+- Not tested: (1) Subtle inconsistency/vacuity where two natural-looking preconditions mutually exclude each other without literal `False` or `length < 0` (e.g., off-by-one boundary mismatch `i > n` and `i ≤ n`, or malformed inductive invariants). (2) Helper-definition bugs: the top-level theorem statement looks textbook-perfect, but a helper predicate/function inside the spec has an inverted sign or off-by-one bug.
+- Single experiment to add: Add condition **D4 (Buggy Spec Helper / Semantic Inconsistency)**: mutate an internal spec helper definition or introduce two plausible but mutually contradictory domain preconditions (verified in Lean to prove `False` under the hypotheses, or verified via `#eval` to disagree with the Python code), keeping the top-level theorem signature completely untouched.
+
+6. DRIFT INTO OFF-TARGET HEADLINES
+- Plan A: Demote the "FSC 0-5 distribution" output and its RPS metric in M1/M2 completely out of the prompt and primary evaluation. Asking the judge to output an FSC distribution alongside defect probabilities risks anchoring the prompt on the old human-rating task.
+- Plan B: In Item 1, cut "not only implementation defs"—implementation definitions should not be mutated at all here, only spec statements and spec helper definitions. In Item 4, replace "natural model-written files" with C0' rewritten gold specs so ground truth is 100% clean.
+
+7. LAUNCH DECISION
+GO-AFTER-FIXES.
+1. Fix Plan A C0' sample size (4 rewrites per task, N=100) and recalibrate H1/H2 CI thresholds so 1/25 false alarms does not automatically falsify H2, and eliminate the H1 dead zone.
+2. Require an automated `#eval`/`decide` separating witness for every D2 (weakened) and D1f (false) mutant to guarantee the label by construction.
+3. Add D4 (subtle semantic vacuity / buggy spec-helper definition) so judges are tested on non-obvious false/vacuous specs without syntactic giveaways (`True`, `False`, outer `¬`).
+4. Fix baseline `b1` in Plan A M1 so it does not leak the gold theorem count, and ensure Plan B's edit-similarity baseline is evaluated against rewritten gold specs (C0') so it cannot win by trivial token overlap.
+5. Cut FSC 0-5 distribution outputs from Plan A's defect-judge prompt, and add hard catch-rate thresholds (not just monotonicity) to Plan B Items 1 and 2.
