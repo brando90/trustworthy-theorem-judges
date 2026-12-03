@@ -48,6 +48,13 @@ def call(model, prompt, max_tokens=16000, timeout=900):
                           thinking_tokens=u.get("thoughtsTokenCount"))
     from openai import OpenAI
     c = OpenAI(base_url=GATEWAY, api_key=key("stanford_stair_bm_gateway_key.txt"), timeout=timeout, max_retries=0)
+    if os.environ.get("JUDGE_STREAM") == "1":  # keeps the connection alive past the gateway's ~240 s idle cutoff (RELAUNCH_LOG 22:20)
+        parts, usage = [], None
+        for ch in c.chat.completions.create(model=model, messages=[{"role": "user", "content": prompt}], max_tokens=max_tokens,
+                                            stream=True, stream_options={"include_usage": True}):
+            if ch.choices and ch.choices[0].delta and ch.choices[0].delta.content: parts.append(ch.choices[0].delta.content)
+            if getattr(ch, "usage", None): usage = ch.usage
+        return "".join(parts), dict(prompt_tokens=getattr(usage, "prompt_tokens", None), completion_tokens=getattr(usage, "completion_tokens", None))
     r = c.chat.completions.create(model=model, messages=[{"role": "user", "content": prompt}], max_tokens=max_tokens)
     u = r.usage
     return (r.choices[0].message.content or ""), dict(prompt_tokens=getattr(u, "prompt_tokens", None),
