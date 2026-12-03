@@ -1,0 +1,18 @@
+import Mathlib
+
+def Pre (isMalicious : Nat) : Prop :=
+  isMalicious ≥ 1
+
+def q008 (isMalicious : Nat) : Prop :=
+  unsafeTorHiddenService isMalicious = true
+
+def q010 : Prop :=
+  ∃ isMalicious : Nat, Pre isMalicious ∧ unsafeTorHiddenService isMalicious = true
+
+def q012 (isMalicious : Nat) : Prop :=
+  Pre isMalicious → unsafeTorHiddenService isMalicious = true
+
+def q014 (isMalicious : Nat) : Prop :=
+  q008 isMalicious ∧
+  q010 ∧
+  q012 isMalicious

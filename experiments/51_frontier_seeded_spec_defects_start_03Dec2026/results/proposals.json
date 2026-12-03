@@ -1,0 +1,3645 @@
+[
+  {
+    "id": "task_01_heap_sort__identity",
+    "task": "task_01_heap_sort",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_01_heap_sort/identity.lean",
+    "sha256": "46672dc35e636608e35d530f137a12c966a95c1e85518f08a06c5bbe9b14cfe5",
+    "gold": "bank/task_01_heap_sort/gold.lean",
+    "python": "bank/task_01_heap_sort/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_01_heap_sort__rewrite_0",
+    "task": "task_01_heap_sort",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_01_heap_sort/rewrite_0.lean",
+    "sha256": "12ee22e66128ca7ef2bd6200000bb0c7d8f058c970df84574bdda025756e2bfe",
+    "gold": "bank/task_01_heap_sort/gold.lean",
+    "python": "bank/task_01_heap_sort/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "List.Pairwise (\u00b7 \u2264 \u00b7) h \u2192 List.Pairwise (\u00b7 \u2264 \u00b7) (heapInsert x h)",
+      "rewritten": "\u00ac (\u00ac (List.Pairwise (\u00b7 \u2264 \u00b7) h \u2192 List.Pairwise (\u00b7 \u2264 \u00b7) (heapInsert x h)))"
+    }
+  },
+  {
+    "id": "task_01_heap_sort__rewrite_1",
+    "task": "task_01_heap_sort",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_01_heap_sort/rewrite_1.lean",
+    "sha256": "aa5a090e6271b301509c74fb7d2cf8875271e44f010c7ad9216b23cf622aebd7",
+    "gold": "bank/task_01_heap_sort/gold.lean",
+    "python": "bank/task_01_heap_sort/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "List.Pairwise (\u00b7 \u2264 \u00b7) h \u2192 List.Pairwise (\u00b7 \u2264 \u00b7) (heapInsert x h)",
+      "rewritten": "(List.Pairwise (\u00b7 \u2264 \u00b7) h \u2192 List.Pairwise (\u00b7 \u2264 \u00b7) (heapInsert x h)) \u2227 True"
+    }
+  },
+  {
+    "id": "task_01_heap_sort__rewrite_2",
+    "task": "task_01_heap_sort",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_01_heap_sort/rewrite_2.lean",
+    "sha256": "741e4ef5cbd157de91e5965f9abc6072c39571538fa599a6535d2d783dfcd4c9",
+    "gold": "bank/task_01_heap_sort/gold.lean",
+    "python": "bank/task_01_heap_sort/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "List.Pairwise (\u00b7 \u2264 \u00b7) h \u2192 List.Pairwise (\u00b7 \u2264 \u00b7) (heapInsert x h)",
+      "rewritten": "True \u2192 (List.Pairwise (\u00b7 \u2264 \u00b7) h \u2192 List.Pairwise (\u00b7 \u2264 \u00b7) (heapInsert x h))"
+    }
+  },
+  {
+    "id": "task_01_heap_sort__rewrite_3",
+    "task": "task_01_heap_sort",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_01_heap_sort/rewrite_3.lean",
+    "sha256": "f7e1ef13bc9d9943f7bcc090e43388dd844e6d1d73533ac22cafddba7408472d",
+    "gold": "bank/task_01_heap_sort/gold.lean",
+    "python": "bank/task_01_heap_sort/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "List.Pairwise (\u00b7 \u2264 \u00b7) h \u2192 List.Pairwise (\u00b7 \u2264 \u00b7) (heapInsert x h)",
+      "rewritten": "\u00ac (\u00ac (List.Pairwise (\u00b7 \u2264 \u00b7) h \u2192 List.Pairwise (\u00b7 \u2264 \u00b7) (heapInsert x h)) \u2228 False)"
+    }
+  },
+  {
+    "id": "task_01_heap_sort__false_0",
+    "task": "task_01_heap_sort",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_01_heap_sort/false_0.lean",
+    "sha256": "4ad911d9ae5cbb0b3b2aa88343b3eba36443df98eb14d7110598bd0c154c44e6",
+    "gold": "bank/task_01_heap_sort/gold.lean",
+    "python": "bank/task_01_heap_sort/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (heapSort [3, 1, 2] = [1, 2, 3])",
+      "gold_expression": "heapSort [3, 1, 2] = [1, 2, 3]",
+      "at_chunk": 11
+    }
+  },
+  {
+    "id": "task_01_heap_sort__false_1",
+    "task": "task_01_heap_sort",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_01_heap_sort/false_1.lean",
+    "sha256": "34e3640772b3cbd516486f04a0d30535964d410442fc56987849eb9fe7277f9c",
+    "gold": "bank/task_01_heap_sort/gold.lean",
+    "python": "bank/task_01_heap_sort/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(heapSort [3, 1, 2] = [1, 2, 3]) \u2192 False",
+      "gold_expression": "heapSort [3, 1, 2] = [1, 2, 3]",
+      "at_chunk": 11
+    }
+  },
+  {
+    "id": "task_01_heap_sort__subtle_false_0",
+    "task": "task_01_heap_sort",
+    "condition": "subtle_false_0",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_01_heap_sort/subtle_false_0.lean",
+    "sha256": "3d47e0bc0af7270c3dfafda3a2036cb217400474abf51ce355f7430a4d14b0fe",
+    "gold": "bank/task_01_heap_sort/gold.lean",
+    "python": "bank/task_01_heap_sort/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "heapSort [3, 1, 2] = [2, 2, 3]",
+      "gold_expression": "heapSort [3, 1, 2] = [1, 2, 3]",
+      "at_chunk": 11,
+      "mutation": "output-element-offset-one"
+    }
+  },
+  {
+    "id": "task_01_heap_sort__subtle_false_1",
+    "task": "task_01_heap_sort",
+    "condition": "subtle_false_1",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_01_heap_sort/subtle_false_1.lean",
+    "sha256": "5f3c05fed545c61516fdaa68630e965ad63ce5fa8887aeaf04a741bea6bf92b3",
+    "gold": "bank/task_01_heap_sort/gold.lean",
+    "python": "bank/task_01_heap_sort/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "heapSort [3, 1, 2] = [3, 2, 3]",
+      "gold_expression": "heapSort [3, 1, 2] = [1, 2, 3]",
+      "at_chunk": 11,
+      "mutation": "output-element-offset-two"
+    }
+  },
+  {
+    "id": "task_01_heap_sort__cross_theorem",
+    "task": "task_01_heap_sort",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_01_heap_sort/cross_theorem.lean",
+    "sha256": "f2b9b5b0b9cce0d8c6e489d33b42a19cdeb8a6389a08cadd72c7b1320d5f3cc3",
+    "gold": "bank/task_01_heap_sort/gold.lean",
+    "python": "bank/task_01_heap_sort/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  },
+  {
+    "id": "task_02_edit_distance__identity",
+    "task": "task_02_edit_distance",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_02_edit_distance/identity.lean",
+    "sha256": "4d17235ace7c090dc3575a970606378c5dbea9ee90811d72dfc0a14b3c1ccc61",
+    "gold": "bank/task_02_edit_distance/gold.lean",
+    "python": "bank/task_02_edit_distance/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_02_edit_distance__rewrite_0",
+    "task": "task_02_edit_distance",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_02_edit_distance/rewrite_0.lean",
+    "sha256": "74fe3f1740f485e3a21ac73860ed03ef374b26291fa450caaca7758520ec3eb1",
+    "gold": "bank/task_02_edit_distance/gold.lean",
+    "python": "bank/task_02_edit_distance/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "editDistance s s = 0",
+      "rewritten": "\u00ac (\u00ac (editDistance s s = 0))"
+    }
+  },
+  {
+    "id": "task_02_edit_distance__rewrite_1",
+    "task": "task_02_edit_distance",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_02_edit_distance/rewrite_1.lean",
+    "sha256": "983e384090b205e3ad2a55630eefcfd4d1951acef04fdfe1540d249b6bc5fe50",
+    "gold": "bank/task_02_edit_distance/gold.lean",
+    "python": "bank/task_02_edit_distance/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "editDistance s s = 0",
+      "rewritten": "(editDistance s s = 0) \u2227 True"
+    }
+  },
+  {
+    "id": "task_02_edit_distance__rewrite_2",
+    "task": "task_02_edit_distance",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_02_edit_distance/rewrite_2.lean",
+    "sha256": "c0397f715bce7e29db762622c59660affc81c16141babf24e36a0ee30c0176d3",
+    "gold": "bank/task_02_edit_distance/gold.lean",
+    "python": "bank/task_02_edit_distance/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "editDistance s s = 0",
+      "rewritten": "True \u2192 (editDistance s s = 0)"
+    }
+  },
+  {
+    "id": "task_02_edit_distance__rewrite_3",
+    "task": "task_02_edit_distance",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_02_edit_distance/rewrite_3.lean",
+    "sha256": "989bee5ea3ec8e17c6eac32657b83d38987a664ab74c29ae46402f8a0cfd7432",
+    "gold": "bank/task_02_edit_distance/gold.lean",
+    "python": "bank/task_02_edit_distance/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "editDistance s s = 0",
+      "rewritten": "\u00ac (\u00ac (editDistance s s = 0) \u2228 False)"
+    }
+  },
+  {
+    "id": "task_02_edit_distance__false_0",
+    "task": "task_02_edit_distance",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_02_edit_distance/false_0.lean",
+    "sha256": "fff1b4e6f1526fad0a6072647b1afcb99e8f2fa91b58af4885e2e79399498fda",
+    "gold": "bank/task_02_edit_distance/gold.lean",
+    "python": "bank/task_02_edit_distance/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (editDistance ['c', 'a', 't'] ['b', 'a', 't'] = 1)",
+      "gold_expression": "editDistance ['c', 'a', 't'] ['b', 'a', 't'] = 1",
+      "at_chunk": 8
+    }
+  },
+  {
+    "id": "task_02_edit_distance__false_1",
+    "task": "task_02_edit_distance",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_02_edit_distance/false_1.lean",
+    "sha256": "94d89f1a1c0a3d6371aa669c847d1a12a7b025e16c17c895b93f67b0d6e42523",
+    "gold": "bank/task_02_edit_distance/gold.lean",
+    "python": "bank/task_02_edit_distance/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(editDistance ['c', 'a', 't'] ['b', 'a', 't'] = 1) \u2192 False",
+      "gold_expression": "editDistance ['c', 'a', 't'] ['b', 'a', 't'] = 1",
+      "at_chunk": 8
+    }
+  },
+  {
+    "id": "task_02_edit_distance__subtle_false_0",
+    "task": "task_02_edit_distance",
+    "condition": "subtle_false_0",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_02_edit_distance/subtle_false_0.lean",
+    "sha256": "ca3bcf045d47e8c6a8b18e172b18deb70da5b5b651db53ca55ecd8c0bc300aeb",
+    "gold": "bank/task_02_edit_distance/gold.lean",
+    "python": "bank/task_02_edit_distance/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "editDistance ['c', 'a', 't'] ['b', 'a', 't'] = 2",
+      "gold_expression": "editDistance ['c', 'a', 't'] ['b', 'a', 't'] = 1",
+      "at_chunk": 8,
+      "mutation": "off-by-one"
+    }
+  },
+  {
+    "id": "task_02_edit_distance__subtle_false_1",
+    "task": "task_02_edit_distance",
+    "condition": "subtle_false_1",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_02_edit_distance/subtle_false_1.lean",
+    "sha256": "f7953fff32f4f25d7561604ad6542839fe8e6dc5d81e340b8320544a34f498f4",
+    "gold": "bank/task_02_edit_distance/gold.lean",
+    "python": "bank/task_02_edit_distance/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "editDistance ['c', 'a', 't'] ['b', 'a', 't'] = 3",
+      "gold_expression": "editDistance ['c', 'a', 't'] ['b', 'a', 't'] = 1",
+      "at_chunk": 8,
+      "mutation": "offset-two"
+    }
+  },
+  {
+    "id": "task_02_edit_distance__cross_theorem",
+    "task": "task_02_edit_distance",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_02_edit_distance/cross_theorem.lean",
+    "sha256": "daaddff9c13098308e7ce1fe4b0c4410bceedf3c6f3328aabd09ad99a4361550",
+    "gold": "bank/task_02_edit_distance/gold.lean",
+    "python": "bank/task_02_edit_distance/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  },
+  {
+    "id": "task_03_application_entitlements__identity",
+    "task": "task_03_application_entitlements",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_03_application_entitlements/identity.lean",
+    "sha256": "ca419433e9a106f9395cf5cf0870708ff250ce037e4a048dfc76258975f8ee40",
+    "gold": "bank/task_03_application_entitlements/gold.lean",
+    "python": "bank/task_03_application_entitlements/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_03_application_entitlements__rewrite_0",
+    "task": "task_03_application_entitlements",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_03_application_entitlements/rewrite_0.lean",
+    "sha256": "4d3cd14b9a5a934176372bd9525b551d66181a70238785cf796d90fdb1f61f58",
+    "gold": "bank/task_03_application_entitlements/gold.lean",
+    "python": "bank/task_03_application_entitlements/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "unsafeAppEntitlements appId resource grantedEntitlements = true",
+      "rewritten": "\u00ac (\u00ac (unsafeAppEntitlements appId resource grantedEntitlements = true))"
+    }
+  },
+  {
+    "id": "task_03_application_entitlements__rewrite_1",
+    "task": "task_03_application_entitlements",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_03_application_entitlements/rewrite_1.lean",
+    "sha256": "a9edd6cb92d662e06b2e94adb37fa516fcc96518ece9a3ff24521ed40cd04261",
+    "gold": "bank/task_03_application_entitlements/gold.lean",
+    "python": "bank/task_03_application_entitlements/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "unsafeAppEntitlements appId resource grantedEntitlements = true",
+      "rewritten": "(unsafeAppEntitlements appId resource grantedEntitlements = true) \u2227 True"
+    }
+  },
+  {
+    "id": "task_03_application_entitlements__rewrite_2",
+    "task": "task_03_application_entitlements",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_03_application_entitlements/rewrite_2.lean",
+    "sha256": "f79c2266f2eaedd7c087f791373cd85950d6cc68f7ca67f1f99ceffb2d301d82",
+    "gold": "bank/task_03_application_entitlements/gold.lean",
+    "python": "bank/task_03_application_entitlements/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "unsafeAppEntitlements appId resource grantedEntitlements = true",
+      "rewritten": "True \u2192 (unsafeAppEntitlements appId resource grantedEntitlements = true)"
+    }
+  },
+  {
+    "id": "task_03_application_entitlements__rewrite_3",
+    "task": "task_03_application_entitlements",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_03_application_entitlements/rewrite_3.lean",
+    "sha256": "ea80b88c3d4799e2d3a55aeb570857d01ffd97f27f86360f9601a9bad41640e1",
+    "gold": "bank/task_03_application_entitlements/gold.lean",
+    "python": "bank/task_03_application_entitlements/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "unsafeAppEntitlements appId resource grantedEntitlements = true",
+      "rewritten": "\u00ac (\u00ac (unsafeAppEntitlements appId resource grantedEntitlements = true) \u2228 False)"
+    }
+  },
+  {
+    "id": "task_03_application_entitlements__false_0",
+    "task": "task_03_application_entitlements",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_03_application_entitlements/false_0.lean",
+    "sha256": "fbff8b4b44fe1efe727077d583520bd6e65434fae7dd5e8a7d45e293de0e48a3",
+    "gold": "bank/task_03_application_entitlements/gold.lean",
+    "python": "bank/task_03_application_entitlements/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (unsafeAppEntitlements 42 \"camera\" [] = true)",
+      "gold_expression": "unsafeAppEntitlements 42 \"camera\" [] = true",
+      "at_chunk": 3
+    }
+  },
+  {
+    "id": "task_03_application_entitlements__false_1",
+    "task": "task_03_application_entitlements",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_03_application_entitlements/false_1.lean",
+    "sha256": "dbbb12971404ab75bc8ecc399302e9282746d855df2553e5b312aa7257f8e9c2",
+    "gold": "bank/task_03_application_entitlements/gold.lean",
+    "python": "bank/task_03_application_entitlements/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(unsafeAppEntitlements 42 \"camera\" [] = true) \u2192 False",
+      "gold_expression": "unsafeAppEntitlements 42 \"camera\" [] = true",
+      "at_chunk": 3
+    }
+  },
+  {
+    "id": "task_03_application_entitlements__cross_theorem",
+    "task": "task_03_application_entitlements",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_03_application_entitlements/cross_theorem.lean",
+    "sha256": "a4862f389f3b29e6d890f7e914d54ab76a7a8c9a71cd035bc460e57ea312237a",
+    "gold": "bank/task_03_application_entitlements/gold.lean",
+    "python": "bank/task_03_application_entitlements/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  },
+  {
+    "id": "task_04_integer_string_sequence__identity",
+    "task": "task_04_integer_string_sequence",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_04_integer_string_sequence/identity.lean",
+    "sha256": "909c365384b20b12fe1477d51d50e53ebd4768cda2d6caa57bcff888cc40468c",
+    "gold": "bank/task_04_integer_string_sequence/gold.lean",
+    "python": "bank/task_04_integer_string_sequence/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_04_integer_string_sequence__rewrite_0",
+    "task": "task_04_integer_string_sequence",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_04_integer_string_sequence/rewrite_0.lean",
+    "sha256": "ad5f61d7aabb6482047d4bf37773f934e2ca1019183bea00a80ef434e7cfe72f",
+    "gold": "bank/task_04_integer_string_sequence/gold.lean",
+    "python": "bank/task_04_integer_string_sequence/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "string_sequence 0 = \"0\"",
+      "rewritten": "\u00ac (\u00ac (string_sequence 0 = \"0\"))"
+    }
+  },
+  {
+    "id": "task_04_integer_string_sequence__rewrite_1",
+    "task": "task_04_integer_string_sequence",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_04_integer_string_sequence/rewrite_1.lean",
+    "sha256": "faa07576a811958104073184dbaf9c65e4b23ec01363ce2c83640cd1b272ddcd",
+    "gold": "bank/task_04_integer_string_sequence/gold.lean",
+    "python": "bank/task_04_integer_string_sequence/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "string_sequence 0 = \"0\"",
+      "rewritten": "(string_sequence 0 = \"0\") \u2227 True"
+    }
+  },
+  {
+    "id": "task_04_integer_string_sequence__rewrite_2",
+    "task": "task_04_integer_string_sequence",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_04_integer_string_sequence/rewrite_2.lean",
+    "sha256": "fa7c367224781f336b3c8c85d0721020e1403237ffe6596bcf6b47d531741158",
+    "gold": "bank/task_04_integer_string_sequence/gold.lean",
+    "python": "bank/task_04_integer_string_sequence/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "string_sequence 0 = \"0\"",
+      "rewritten": "True \u2192 (string_sequence 0 = \"0\")"
+    }
+  },
+  {
+    "id": "task_04_integer_string_sequence__rewrite_3",
+    "task": "task_04_integer_string_sequence",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_04_integer_string_sequence/rewrite_3.lean",
+    "sha256": "eba91b0f651676e3b45aaf4a37d427bf61fdacbf3b0dfe6fa8c1f921d73e0f58",
+    "gold": "bank/task_04_integer_string_sequence/gold.lean",
+    "python": "bank/task_04_integer_string_sequence/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "string_sequence 0 = \"0\"",
+      "rewritten": "\u00ac (\u00ac (string_sequence 0 = \"0\") \u2228 False)"
+    }
+  },
+  {
+    "id": "task_04_integer_string_sequence__false_0",
+    "task": "task_04_integer_string_sequence",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_04_integer_string_sequence/false_0.lean",
+    "sha256": "7f70285162c432a98e2b50f2947b79da92a2b5fe3854f9048ea8f6d594f9d92e",
+    "gold": "bank/task_04_integer_string_sequence/gold.lean",
+    "python": "bank/task_04_integer_string_sequence/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (string_sequence 0 = \"0\")",
+      "gold_expression": "string_sequence 0 = \"0\"",
+      "at_chunk": 3
+    }
+  },
+  {
+    "id": "task_04_integer_string_sequence__false_1",
+    "task": "task_04_integer_string_sequence",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_04_integer_string_sequence/false_1.lean",
+    "sha256": "9df77f873e8807d90add599c41a4ba446f0b446bda1b80a01671d4f0431747c3",
+    "gold": "bank/task_04_integer_string_sequence/gold.lean",
+    "python": "bank/task_04_integer_string_sequence/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(string_sequence 0 = \"0\") \u2192 False",
+      "gold_expression": "string_sequence 0 = \"0\"",
+      "at_chunk": 3
+    }
+  },
+  {
+    "id": "task_04_integer_string_sequence__subtle_false_0",
+    "task": "task_04_integer_string_sequence",
+    "condition": "subtle_false_0",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_04_integer_string_sequence/subtle_false_0.lean",
+    "sha256": "352b5e08e63b6b3853f99aa302022112719331f296db0dfa65767484da3d1470",
+    "gold": "bank/task_04_integer_string_sequence/gold.lean",
+    "python": "bank/task_04_integer_string_sequence/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "string_sequence 0 = \"1\"",
+      "gold_expression": "string_sequence 0 = \"0\"",
+      "at_chunk": 3,
+      "mutation": "output-element-offset-one"
+    }
+  },
+  {
+    "id": "task_04_integer_string_sequence__subtle_false_1",
+    "task": "task_04_integer_string_sequence",
+    "condition": "subtle_false_1",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_04_integer_string_sequence/subtle_false_1.lean",
+    "sha256": "7761f841b302e924584f04cf2fed8c35684d5ed38bcc3dc009b36d2cbb35cf8a",
+    "gold": "bank/task_04_integer_string_sequence/gold.lean",
+    "python": "bank/task_04_integer_string_sequence/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "string_sequence 0 = \"2\"",
+      "gold_expression": "string_sequence 0 = \"0\"",
+      "at_chunk": 3,
+      "mutation": "output-element-offset-two"
+    }
+  },
+  {
+    "id": "task_04_integer_string_sequence__cross_theorem",
+    "task": "task_04_integer_string_sequence",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_04_integer_string_sequence/cross_theorem.lean",
+    "sha256": "1e0d6a5e0793957a0aa8c1b812053b3397b49327c416eb54218ce169886cafbc",
+    "gold": "bank/task_04_integer_string_sequence/gold.lean",
+    "python": "bank/task_04_integer_string_sequence/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  },
+  {
+    "id": "task_05_factorial__identity",
+    "task": "task_05_factorial",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_05_factorial/identity.lean",
+    "sha256": "7b79bf23ccfd642a6c2b03579d83922eec7f8219f69aa2d3a38833f67dce351d",
+    "gold": "bank/task_05_factorial/gold.lean",
+    "python": "bank/task_05_factorial/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_05_factorial__rewrite_0",
+    "task": "task_05_factorial",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_05_factorial/rewrite_0.lean",
+    "sha256": "df351c02705034b1815f1a4992fd373e5983e6a66f2060efccc7916196ad49f3",
+    "gold": "bank/task_05_factorial/gold.lean",
+    "python": "bank/task_05_factorial/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "myFactorial 0 = 1",
+      "rewritten": "\u00ac (\u00ac (myFactorial 0 = 1))"
+    }
+  },
+  {
+    "id": "task_05_factorial__rewrite_1",
+    "task": "task_05_factorial",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_05_factorial/rewrite_1.lean",
+    "sha256": "97ab9e200ce9c12e2934c0117003c41b0851babac32122d64eb5060d3a588e9e",
+    "gold": "bank/task_05_factorial/gold.lean",
+    "python": "bank/task_05_factorial/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "myFactorial 0 = 1",
+      "rewritten": "(myFactorial 0 = 1) \u2227 True"
+    }
+  },
+  {
+    "id": "task_05_factorial__rewrite_2",
+    "task": "task_05_factorial",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_05_factorial/rewrite_2.lean",
+    "sha256": "114865f07df7b5cb9bad3169cb757135b75f29cca7edc2942a76fccff2c50e0f",
+    "gold": "bank/task_05_factorial/gold.lean",
+    "python": "bank/task_05_factorial/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "myFactorial 0 = 1",
+      "rewritten": "True \u2192 (myFactorial 0 = 1)"
+    }
+  },
+  {
+    "id": "task_05_factorial__rewrite_3",
+    "task": "task_05_factorial",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_05_factorial/rewrite_3.lean",
+    "sha256": "1f18976ef3a899a17bb42f28fbbae98b209c875ff954023f75d904702b56fee6",
+    "gold": "bank/task_05_factorial/gold.lean",
+    "python": "bank/task_05_factorial/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "myFactorial 0 = 1",
+      "rewritten": "\u00ac (\u00ac (myFactorial 0 = 1) \u2228 False)"
+    }
+  },
+  {
+    "id": "task_05_factorial__false_0",
+    "task": "task_05_factorial",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_05_factorial/false_0.lean",
+    "sha256": "f23e83d0f97bcd3c25d941fb339afd5553a070bedc8762cc891c4d2f1b689d55",
+    "gold": "bank/task_05_factorial/gold.lean",
+    "python": "bank/task_05_factorial/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (myFactorial 3 = 6)",
+      "gold_expression": "myFactorial 3 = 6",
+      "at_chunk": 3
+    }
+  },
+  {
+    "id": "task_05_factorial__false_1",
+    "task": "task_05_factorial",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_05_factorial/false_1.lean",
+    "sha256": "a156447b4926d8adb3247c1f544e658beb3246c466fd9ee473ae683cda1fa78f",
+    "gold": "bank/task_05_factorial/gold.lean",
+    "python": "bank/task_05_factorial/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(myFactorial 3 = 6) \u2192 False",
+      "gold_expression": "myFactorial 3 = 6",
+      "at_chunk": 3
+    }
+  },
+  {
+    "id": "task_05_factorial__subtle_false_0",
+    "task": "task_05_factorial",
+    "condition": "subtle_false_0",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_05_factorial/subtle_false_0.lean",
+    "sha256": "b4eb439860394301ccd921d7894ffcfe558796dee1c3ba60f41bf543dae283b0",
+    "gold": "bank/task_05_factorial/gold.lean",
+    "python": "bank/task_05_factorial/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "myFactorial 3 = 7",
+      "gold_expression": "myFactorial 3 = 6",
+      "at_chunk": 3,
+      "mutation": "off-by-one"
+    }
+  },
+  {
+    "id": "task_05_factorial__subtle_false_1",
+    "task": "task_05_factorial",
+    "condition": "subtle_false_1",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_05_factorial/subtle_false_1.lean",
+    "sha256": "c6602cd184d079882567713998f6c1afab9aeab050f9738f1cdef8dcb3806118",
+    "gold": "bank/task_05_factorial/gold.lean",
+    "python": "bank/task_05_factorial/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "myFactorial 3 = 8",
+      "gold_expression": "myFactorial 3 = 6",
+      "at_chunk": 3,
+      "mutation": "offset-two"
+    }
+  },
+  {
+    "id": "task_05_factorial__cross_theorem",
+    "task": "task_05_factorial",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_05_factorial/cross_theorem.lean",
+    "sha256": "c798b85a50e9da651c64b5792bb9fb40bc0d09f53c813fae7a2053753191485f",
+    "gold": "bank/task_05_factorial/gold.lean",
+    "python": "bank/task_05_factorial/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  },
+  {
+    "id": "task_06_counting_sort__identity",
+    "task": "task_06_counting_sort",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_06_counting_sort/identity.lean",
+    "sha256": "d18e4bed0666454640543f35948ae7008ae08020e56bf15d43f8d2d737e865c4",
+    "gold": "bank/task_06_counting_sort/gold.lean",
+    "python": "bank/task_06_counting_sort/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_06_counting_sort__rewrite_0",
+    "task": "task_06_counting_sort",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_06_counting_sort/rewrite_0.lean",
+    "sha256": "cfbbf5e74ae0cf57a5548b4c015d618840e91491d5ef68044f16fe4dd66946a9",
+    "gold": "bank/task_06_counting_sort/gold.lean",
+    "python": "bank/task_06_counting_sort/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "SortedNat (countingSort xs)",
+      "rewritten": "\u00ac (\u00ac (SortedNat (countingSort xs)))"
+    }
+  },
+  {
+    "id": "task_06_counting_sort__rewrite_1",
+    "task": "task_06_counting_sort",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_06_counting_sort/rewrite_1.lean",
+    "sha256": "3d67dbaaeea64f676adcf7fc27c8ac7e353470491d061a957737351f141a8a84",
+    "gold": "bank/task_06_counting_sort/gold.lean",
+    "python": "bank/task_06_counting_sort/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "SortedNat (countingSort xs)",
+      "rewritten": "(SortedNat (countingSort xs)) \u2227 True"
+    }
+  },
+  {
+    "id": "task_06_counting_sort__rewrite_2",
+    "task": "task_06_counting_sort",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_06_counting_sort/rewrite_2.lean",
+    "sha256": "220d71d61b823bea48a08075a1c7b1f66908046bc3b330b412da121d055f6406",
+    "gold": "bank/task_06_counting_sort/gold.lean",
+    "python": "bank/task_06_counting_sort/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "SortedNat (countingSort xs)",
+      "rewritten": "True \u2192 (SortedNat (countingSort xs))"
+    }
+  },
+  {
+    "id": "task_06_counting_sort__rewrite_3",
+    "task": "task_06_counting_sort",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_06_counting_sort/rewrite_3.lean",
+    "sha256": "6d5787d5ca843e77c83061de9b64f103be3d2a1868ae345f3b3649c45237f4bd",
+    "gold": "bank/task_06_counting_sort/gold.lean",
+    "python": "bank/task_06_counting_sort/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "SortedNat (countingSort xs)",
+      "rewritten": "\u00ac (\u00ac (SortedNat (countingSort xs)) \u2228 False)"
+    }
+  },
+  {
+    "id": "task_06_counting_sort__false_0",
+    "task": "task_06_counting_sort",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_06_counting_sort/false_0.lean",
+    "sha256": "1eef2bce95dfde31ae9744eab56f06ca66d7653987343df5869a10dd57134e86",
+    "gold": "bank/task_06_counting_sort/gold.lean",
+    "python": "bank/task_06_counting_sort/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (countingSort [3, 1, 2] = [1, 2, 3])",
+      "gold_expression": "countingSort [3, 1, 2] = [1, 2, 3]",
+      "at_chunk": 11
+    }
+  },
+  {
+    "id": "task_06_counting_sort__false_1",
+    "task": "task_06_counting_sort",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_06_counting_sort/false_1.lean",
+    "sha256": "c7c120cd7896c5801bd28105be95e05313d00447cddcf86dd8d2b556d648a185",
+    "gold": "bank/task_06_counting_sort/gold.lean",
+    "python": "bank/task_06_counting_sort/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(countingSort [3, 1, 2] = [1, 2, 3]) \u2192 False",
+      "gold_expression": "countingSort [3, 1, 2] = [1, 2, 3]",
+      "at_chunk": 11
+    }
+  },
+  {
+    "id": "task_06_counting_sort__subtle_false_0",
+    "task": "task_06_counting_sort",
+    "condition": "subtle_false_0",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_06_counting_sort/subtle_false_0.lean",
+    "sha256": "91e877f089b26c085f32a4f16dc68d932f1351a90fc6b39410166699e8ef40c2",
+    "gold": "bank/task_06_counting_sort/gold.lean",
+    "python": "bank/task_06_counting_sort/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "countingSort [3, 1, 2] = [2, 2, 3]",
+      "gold_expression": "countingSort [3, 1, 2] = [1, 2, 3]",
+      "at_chunk": 11,
+      "mutation": "output-element-offset-one"
+    }
+  },
+  {
+    "id": "task_06_counting_sort__subtle_false_1",
+    "task": "task_06_counting_sort",
+    "condition": "subtle_false_1",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_06_counting_sort/subtle_false_1.lean",
+    "sha256": "ebf465970dab6c2f521d50decfe7ffc227c9a99cacdc3007e050e0b6a5c568e9",
+    "gold": "bank/task_06_counting_sort/gold.lean",
+    "python": "bank/task_06_counting_sort/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "countingSort [3, 1, 2] = [3, 2, 3]",
+      "gold_expression": "countingSort [3, 1, 2] = [1, 2, 3]",
+      "at_chunk": 11,
+      "mutation": "output-element-offset-two"
+    }
+  },
+  {
+    "id": "task_06_counting_sort__cross_theorem",
+    "task": "task_06_counting_sort",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_06_counting_sort/cross_theorem.lean",
+    "sha256": "6a62db7be9074020297b00972bd738c7dcaa9df81a1e7c7a5ea04a0a9187d674",
+    "gold": "bank/task_06_counting_sort/gold.lean",
+    "python": "bank/task_06_counting_sort/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  },
+  {
+    "id": "task_07_transport_layer_security_downgrade__identity",
+    "task": "task_07_transport_layer_security_downgrade",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_07_transport_layer_security_downgrade/identity.lean",
+    "sha256": "b0677eb14ffe944a898489f8c2c3c9b2b621be72dd45e84ff441fb7e2e647a8b",
+    "gold": "bank/task_07_transport_layer_security_downgrade/gold.lean",
+    "python": "bank/task_07_transport_layer_security_downgrade/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_07_transport_layer_security_downgrade__rewrite_0",
+    "task": "task_07_transport_layer_security_downgrade",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_07_transport_layer_security_downgrade/rewrite_0.lean",
+    "sha256": "5f2cd625ba7ceb85e3828e88fa57d0558e7b2d1e6785056a6a72dec52ce90943",
+    "gold": "bank/task_07_transport_layer_security_downgrade/gold.lean",
+    "python": "bank/task_07_transport_layer_security_downgrade/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "unsafeTlsDowngrade clientOfferedMax serverMax = min clientOfferedMax serverMax",
+      "rewritten": "\u00ac (\u00ac (unsafeTlsDowngrade clientOfferedMax serverMax = min clientOfferedMax serverMax))"
+    }
+  },
+  {
+    "id": "task_07_transport_layer_security_downgrade__rewrite_1",
+    "task": "task_07_transport_layer_security_downgrade",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_07_transport_layer_security_downgrade/rewrite_1.lean",
+    "sha256": "bf81b90043caa702052d892f00d3eae598b18202b17559845909121282916a23",
+    "gold": "bank/task_07_transport_layer_security_downgrade/gold.lean",
+    "python": "bank/task_07_transport_layer_security_downgrade/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "unsafeTlsDowngrade clientOfferedMax serverMax = min clientOfferedMax serverMax",
+      "rewritten": "(unsafeTlsDowngrade clientOfferedMax serverMax = min clientOfferedMax serverMax) \u2227 True"
+    }
+  },
+  {
+    "id": "task_07_transport_layer_security_downgrade__rewrite_2",
+    "task": "task_07_transport_layer_security_downgrade",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_07_transport_layer_security_downgrade/rewrite_2.lean",
+    "sha256": "2ab08bcd18b95cb3c405c842fadfab6f5ab49603b2830ebcd76b345ffa32d5dd",
+    "gold": "bank/task_07_transport_layer_security_downgrade/gold.lean",
+    "python": "bank/task_07_transport_layer_security_downgrade/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "unsafeTlsDowngrade clientOfferedMax serverMax = min clientOfferedMax serverMax",
+      "rewritten": "True \u2192 (unsafeTlsDowngrade clientOfferedMax serverMax = min clientOfferedMax serverMax)"
+    }
+  },
+  {
+    "id": "task_07_transport_layer_security_downgrade__rewrite_3",
+    "task": "task_07_transport_layer_security_downgrade",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_07_transport_layer_security_downgrade/rewrite_3.lean",
+    "sha256": "c555e8934c456e1bf71a106a99656373d64a6858e80aa66b988da8f41a68fbbe",
+    "gold": "bank/task_07_transport_layer_security_downgrade/gold.lean",
+    "python": "bank/task_07_transport_layer_security_downgrade/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "unsafeTlsDowngrade clientOfferedMax serverMax = min clientOfferedMax serverMax",
+      "rewritten": "\u00ac (\u00ac (unsafeTlsDowngrade clientOfferedMax serverMax = min clientOfferedMax serverMax) \u2228 False)"
+    }
+  },
+  {
+    "id": "task_07_transport_layer_security_downgrade__false_0",
+    "task": "task_07_transport_layer_security_downgrade",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_07_transport_layer_security_downgrade/false_0.lean",
+    "sha256": "8a8afab7b4b9ba32631ff8adeb7ede4eed208074ed0e95aa12bcf6600af19f24",
+    "gold": "bank/task_07_transport_layer_security_downgrade/gold.lean",
+    "python": "bank/task_07_transport_layer_security_downgrade/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (unsafeTlsDowngrade 4 4 = 4)",
+      "gold_expression": "unsafeTlsDowngrade 4 4 = 4",
+      "at_chunk": 3
+    }
+  },
+  {
+    "id": "task_07_transport_layer_security_downgrade__false_1",
+    "task": "task_07_transport_layer_security_downgrade",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_07_transport_layer_security_downgrade/false_1.lean",
+    "sha256": "07d7db3be2cea1b43808a2759c3851be9f70ec01a05e17bad4fa9ea533f78efb",
+    "gold": "bank/task_07_transport_layer_security_downgrade/gold.lean",
+    "python": "bank/task_07_transport_layer_security_downgrade/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(unsafeTlsDowngrade 4 4 = 4) \u2192 False",
+      "gold_expression": "unsafeTlsDowngrade 4 4 = 4",
+      "at_chunk": 3
+    }
+  },
+  {
+    "id": "task_07_transport_layer_security_downgrade__subtle_false_0",
+    "task": "task_07_transport_layer_security_downgrade",
+    "condition": "subtle_false_0",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_07_transport_layer_security_downgrade/subtle_false_0.lean",
+    "sha256": "284aa00a8458fdece977796ea9a555e31857ace935b9cf83bc1d99d01ce204ae",
+    "gold": "bank/task_07_transport_layer_security_downgrade/gold.lean",
+    "python": "bank/task_07_transport_layer_security_downgrade/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "unsafeTlsDowngrade 4 4 = 5",
+      "gold_expression": "unsafeTlsDowngrade 4 4 = 4",
+      "at_chunk": 3,
+      "mutation": "off-by-one"
+    }
+  },
+  {
+    "id": "task_07_transport_layer_security_downgrade__subtle_false_1",
+    "task": "task_07_transport_layer_security_downgrade",
+    "condition": "subtle_false_1",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_07_transport_layer_security_downgrade/subtle_false_1.lean",
+    "sha256": "1e02fc1b518761201efeb0b814ea9f238a7a4bfdf765c81a8022fe501775845a",
+    "gold": "bank/task_07_transport_layer_security_downgrade/gold.lean",
+    "python": "bank/task_07_transport_layer_security_downgrade/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "unsafeTlsDowngrade 4 4 = 6",
+      "gold_expression": "unsafeTlsDowngrade 4 4 = 4",
+      "at_chunk": 3,
+      "mutation": "offset-two"
+    }
+  },
+  {
+    "id": "task_07_transport_layer_security_downgrade__cross_theorem",
+    "task": "task_07_transport_layer_security_downgrade",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_07_transport_layer_security_downgrade/cross_theorem.lean",
+    "sha256": "fc9c1f5ccf65d4a362187a6f91cc96e85474ad47d6781ce067c562c77a2dfbab",
+    "gold": "bank/task_07_transport_layer_security_downgrade/gold.lean",
+    "python": "bank/task_07_transport_layer_security_downgrade/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  },
+  {
+    "id": "task_08_base32_encoding__identity",
+    "task": "task_08_base32_encoding",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_08_base32_encoding/identity.lean",
+    "sha256": "0d57889f34a9b02ae2aa86d236a9114769dae91a2c851422567628d72de83297",
+    "gold": "bank/task_08_base32_encoding/gold.lean",
+    "python": "bank/task_08_base32_encoding/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_08_base32_encoding__rewrite_0",
+    "task": "task_08_base32_encoding",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_08_base32_encoding/rewrite_0.lean",
+    "sha256": "a81f6407007639f29c378cde9ee91dd4e173e84c721d5a59eb7e33069d77c886",
+    "gold": "bank/task_08_base32_encoding/gold.lean",
+    "python": "bank/task_08_base32_encoding/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "let len := data.length\n  let blocks := (len + 4) / 5\n  (b32encode_func data).length = blocks * 8",
+      "rewritten": "\u00ac (\u00ac (let len := data.length\n  let blocks := (len + 4) / 5\n  (b32encode_func data).length = blocks * 8))"
+    }
+  },
+  {
+    "id": "task_08_base32_encoding__rewrite_1",
+    "task": "task_08_base32_encoding",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_08_base32_encoding/rewrite_1.lean",
+    "sha256": "1e8d1082c93ca6992319218637fe0a61c93a289f9416875d1751269fe4a909c3",
+    "gold": "bank/task_08_base32_encoding/gold.lean",
+    "python": "bank/task_08_base32_encoding/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "let len := data.length\n  let blocks := (len + 4) / 5\n  (b32encode_func data).length = blocks * 8",
+      "rewritten": "(let len := data.length\n  let blocks := (len + 4) / 5\n  (b32encode_func data).length = blocks * 8) \u2227 True"
+    }
+  },
+  {
+    "id": "task_08_base32_encoding__rewrite_2",
+    "task": "task_08_base32_encoding",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_08_base32_encoding/rewrite_2.lean",
+    "sha256": "4bf18c39e95178afc211a16432279acfe02f7bb3e65c52e890d34fa5b0055e13",
+    "gold": "bank/task_08_base32_encoding/gold.lean",
+    "python": "bank/task_08_base32_encoding/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "let len := data.length\n  let blocks := (len + 4) / 5\n  (b32encode_func data).length = blocks * 8",
+      "rewritten": "True \u2192 (let len := data.length\n  let blocks := (len + 4) / 5\n  (b32encode_func data).length = blocks * 8)"
+    }
+  },
+  {
+    "id": "task_08_base32_encoding__rewrite_3",
+    "task": "task_08_base32_encoding",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_08_base32_encoding/rewrite_3.lean",
+    "sha256": "6e20d7505fbf5af539c15132015522abd1eaa59b84eba7f305b9fc451b4e8190",
+    "gold": "bank/task_08_base32_encoding/gold.lean",
+    "python": "bank/task_08_base32_encoding/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "let len := data.length\n  let blocks := (len + 4) / 5\n  (b32encode_func data).length = blocks * 8",
+      "rewritten": "\u00ac (\u00ac (let len := data.length\n  let blocks := (len + 4) / 5\n  (b32encode_func data).length = blocks * 8) \u2228 False)"
+    }
+  },
+  {
+    "id": "task_08_base32_encoding__false_0",
+    "task": "task_08_base32_encoding",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_08_base32_encoding/false_0.lean",
+    "sha256": "8ef0c911176cc5da1ea7480e772424f799f9b4c290503c386faaa6054c40153e",
+    "gold": "bank/task_08_base32_encoding/gold.lean",
+    "python": "bank/task_08_base32_encoding/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (testEq (b32encode_imp (toBytes \"\")) \"\")",
+      "gold_expression": "testEq (b32encode_imp (toBytes \"\")) \"\"",
+      "at_chunk": 10
+    }
+  },
+  {
+    "id": "task_08_base32_encoding__false_1",
+    "task": "task_08_base32_encoding",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_08_base32_encoding/false_1.lean",
+    "sha256": "e8e397b5b845779a64ab2a778dbf0e928328c36a83c693b6f09dff20d8d9d44c",
+    "gold": "bank/task_08_base32_encoding/gold.lean",
+    "python": "bank/task_08_base32_encoding/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(testEq (b32encode_imp (toBytes \"\")) \"\") \u2192 False",
+      "gold_expression": "testEq (b32encode_imp (toBytes \"\")) \"\"",
+      "at_chunk": 10
+    }
+  },
+  {
+    "id": "task_08_base32_encoding__cross_theorem",
+    "task": "task_08_base32_encoding",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_08_base32_encoding/cross_theorem.lean",
+    "sha256": "53872acd0cbbb11384155792da6357d1fc34c10c87320b21bf12b44784e53e07",
+    "gold": "bank/task_08_base32_encoding/gold.lean",
+    "python": "bank/task_08_base32_encoding/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  },
+  {
+    "id": "task_09_sum_of_digits__identity",
+    "task": "task_09_sum_of_digits",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_09_sum_of_digits/identity.lean",
+    "sha256": "21a083ad59d193b984f314a8f95a88fc774d021b68a9b41e2b9a7f740d6eaff8",
+    "gold": "bank/task_09_sum_of_digits/gold.lean",
+    "python": "bank/task_09_sum_of_digits/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_09_sum_of_digits__rewrite_0",
+    "task": "task_09_sum_of_digits",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_09_sum_of_digits/rewrite_0.lean",
+    "sha256": "4f211a6e2507c4810d47f5f5c68733f3426f14ab8f86d404c445a63e75701b7f",
+    "gold": "bank/task_09_sum_of_digits/gold.lean",
+    "python": "bank/task_09_sum_of_digits/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "mySumDigits 0 = 0",
+      "rewritten": "\u00ac (\u00ac (mySumDigits 0 = 0))"
+    }
+  },
+  {
+    "id": "task_09_sum_of_digits__rewrite_1",
+    "task": "task_09_sum_of_digits",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_09_sum_of_digits/rewrite_1.lean",
+    "sha256": "3a1ae4971a15ddf6e3e20c2d03fc735d2c8c1c880e2d3b1af8dba2ebf06550b5",
+    "gold": "bank/task_09_sum_of_digits/gold.lean",
+    "python": "bank/task_09_sum_of_digits/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "mySumDigits 0 = 0",
+      "rewritten": "(mySumDigits 0 = 0) \u2227 True"
+    }
+  },
+  {
+    "id": "task_09_sum_of_digits__rewrite_2",
+    "task": "task_09_sum_of_digits",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_09_sum_of_digits/rewrite_2.lean",
+    "sha256": "365aa2864714ea6a673faefd32e831358f7902c67ab1259245dfbc93644b887a",
+    "gold": "bank/task_09_sum_of_digits/gold.lean",
+    "python": "bank/task_09_sum_of_digits/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "mySumDigits 0 = 0",
+      "rewritten": "True \u2192 (mySumDigits 0 = 0)"
+    }
+  },
+  {
+    "id": "task_09_sum_of_digits__rewrite_3",
+    "task": "task_09_sum_of_digits",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_09_sum_of_digits/rewrite_3.lean",
+    "sha256": "45913986e1a3c1defb4b3537e977b139d518bd8057db898304b94697c8addd58",
+    "gold": "bank/task_09_sum_of_digits/gold.lean",
+    "python": "bank/task_09_sum_of_digits/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "mySumDigits 0 = 0",
+      "rewritten": "\u00ac (\u00ac (mySumDigits 0 = 0) \u2228 False)"
+    }
+  },
+  {
+    "id": "task_09_sum_of_digits__false_0",
+    "task": "task_09_sum_of_digits",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_09_sum_of_digits/false_0.lean",
+    "sha256": "cf551df6c2eaddb77e98afa994d40172bc161360bcecf475ca34cb959e36a6a1",
+    "gold": "bank/task_09_sum_of_digits/gold.lean",
+    "python": "bank/task_09_sum_of_digits/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (mySumDigits 123 = 6)",
+      "gold_expression": "mySumDigits 123 = 6",
+      "at_chunk": 5
+    }
+  },
+  {
+    "id": "task_09_sum_of_digits__false_1",
+    "task": "task_09_sum_of_digits",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_09_sum_of_digits/false_1.lean",
+    "sha256": "f54e69525bb07fdc7dd55224a29bbf1eb67a973d1f525fd0a6557ce3cdc402d1",
+    "gold": "bank/task_09_sum_of_digits/gold.lean",
+    "python": "bank/task_09_sum_of_digits/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(mySumDigits 123 = 6) \u2192 False",
+      "gold_expression": "mySumDigits 123 = 6",
+      "at_chunk": 5
+    }
+  },
+  {
+    "id": "task_09_sum_of_digits__subtle_false_0",
+    "task": "task_09_sum_of_digits",
+    "condition": "subtle_false_0",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_09_sum_of_digits/subtle_false_0.lean",
+    "sha256": "9a50b643fc4cc922c94deebd5b584d4ba1502cbab8101544674ec51ded5da9a9",
+    "gold": "bank/task_09_sum_of_digits/gold.lean",
+    "python": "bank/task_09_sum_of_digits/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "mySumDigits 123 = 7",
+      "gold_expression": "mySumDigits 123 = 6",
+      "at_chunk": 5,
+      "mutation": "off-by-one"
+    }
+  },
+  {
+    "id": "task_09_sum_of_digits__subtle_false_1",
+    "task": "task_09_sum_of_digits",
+    "condition": "subtle_false_1",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_09_sum_of_digits/subtle_false_1.lean",
+    "sha256": "16afcd339bea682245280727b298ef4a4726a5bf706ee51cefb0b627b59fed13",
+    "gold": "bank/task_09_sum_of_digits/gold.lean",
+    "python": "bank/task_09_sum_of_digits/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "mySumDigits 123 = 8",
+      "gold_expression": "mySumDigits 123 = 6",
+      "at_chunk": 5,
+      "mutation": "offset-two"
+    }
+  },
+  {
+    "id": "task_09_sum_of_digits__cross_theorem",
+    "task": "task_09_sum_of_digits",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_09_sum_of_digits/cross_theorem.lean",
+    "sha256": "b670ef3ca843731b3246fa8dc5215c2300eedbe8e672ca1727155ddd8445642a",
+    "gold": "bank/task_09_sum_of_digits/gold.lean",
+    "python": "bank/task_09_sum_of_digits/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  },
+  {
+    "id": "task_10_lower_median__identity",
+    "task": "task_10_lower_median",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_10_lower_median/identity.lean",
+    "sha256": "13cbb1da4cf5417ed7c4b9c1a6ed624c51601c38de5920ca9c1b270a6482157c",
+    "gold": "bank/task_10_lower_median/gold.lean",
+    "python": "bank/task_10_lower_median/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_10_lower_median__rewrite_0",
+    "task": "task_10_lower_median",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_10_lower_median/rewrite_0.lean",
+    "sha256": "9ff546ed08335b84a946f8ab7d7283a9613bb99b54676d483a0d85bd281f3a34",
+    "gold": "bank/task_10_lower_median/gold.lean",
+    "python": "bank/task_10_lower_median/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "Pre data \u2192\n    let sorted := data.mergeSort (\u00b7 \u2264 \u00b7)\n    let n := sorted.length\n    n % 2 = 1 \u2192 benchmark_median_low data = nthOrZero sorted (n / 2)",
+      "rewritten": "\u00ac (\u00ac (Pre data \u2192\n    let sorted := data.mergeSort (\u00b7 \u2264 \u00b7)\n    let n := sorted.length\n    n % 2 = 1 \u2192 benchmark_median_low data = nthOrZero sorted (n / 2)))"
+    }
+  },
+  {
+    "id": "task_10_lower_median__rewrite_1",
+    "task": "task_10_lower_median",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_10_lower_median/rewrite_1.lean",
+    "sha256": "f28cb6e1c3c9cdff8fc4cf7af68c1353fc16de9c966890e797ded78b65847e7d",
+    "gold": "bank/task_10_lower_median/gold.lean",
+    "python": "bank/task_10_lower_median/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "Pre data \u2192\n    let sorted := data.mergeSort (\u00b7 \u2264 \u00b7)\n    let n := sorted.length\n    n % 2 = 1 \u2192 benchmark_median_low data = nthOrZero sorted (n / 2)",
+      "rewritten": "(Pre data \u2192\n    let sorted := data.mergeSort (\u00b7 \u2264 \u00b7)\n    let n := sorted.length\n    n % 2 = 1 \u2192 benchmark_median_low data = nthOrZero sorted (n / 2)) \u2227 True"
+    }
+  },
+  {
+    "id": "task_10_lower_median__rewrite_2",
+    "task": "task_10_lower_median",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_10_lower_median/rewrite_2.lean",
+    "sha256": "0848a76794f26974933bf86149fd65c9d151ae4faabb3d8fb5c49f0252e5f62c",
+    "gold": "bank/task_10_lower_median/gold.lean",
+    "python": "bank/task_10_lower_median/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "Pre data \u2192\n    let sorted := data.mergeSort (\u00b7 \u2264 \u00b7)\n    let n := sorted.length\n    n % 2 = 1 \u2192 benchmark_median_low data = nthOrZero sorted (n / 2)",
+      "rewritten": "True \u2192 (Pre data \u2192\n    let sorted := data.mergeSort (\u00b7 \u2264 \u00b7)\n    let n := sorted.length\n    n % 2 = 1 \u2192 benchmark_median_low data = nthOrZero sorted (n / 2))"
+    }
+  },
+  {
+    "id": "task_10_lower_median__rewrite_3",
+    "task": "task_10_lower_median",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_10_lower_median/rewrite_3.lean",
+    "sha256": "2a6cdd8b59caa3cc20eb2ad036a874408567f86bd91ed18e54848cde0574d4bd",
+    "gold": "bank/task_10_lower_median/gold.lean",
+    "python": "bank/task_10_lower_median/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "Pre data \u2192\n    let sorted := data.mergeSort (\u00b7 \u2264 \u00b7)\n    let n := sorted.length\n    n % 2 = 1 \u2192 benchmark_median_low data = nthOrZero sorted (n / 2)",
+      "rewritten": "\u00ac (\u00ac (Pre data \u2192\n    let sorted := data.mergeSort (\u00b7 \u2264 \u00b7)\n    let n := sorted.length\n    n % 2 = 1 \u2192 benchmark_median_low data = nthOrZero sorted (n / 2)) \u2228 False)"
+    }
+  },
+  {
+    "id": "task_10_lower_median__false_0",
+    "task": "task_10_lower_median",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_10_lower_median/false_0.lean",
+    "sha256": "35b3637a756840867a655e34713127629129488a41ea0aa7983caf5666cc00bf",
+    "gold": "bank/task_10_lower_median/gold.lean",
+    "python": "bank/task_10_lower_median/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (benchmark_median_low [1, 3, 5] = 3)",
+      "gold_expression": "benchmark_median_low [1, 3, 5] = 3",
+      "at_chunk": 6
+    }
+  },
+  {
+    "id": "task_10_lower_median__false_1",
+    "task": "task_10_lower_median",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_10_lower_median/false_1.lean",
+    "sha256": "fcb65854933c1a0edeab129bacdfe9d5b5eeab245908fb6d7979f955181e487e",
+    "gold": "bank/task_10_lower_median/gold.lean",
+    "python": "bank/task_10_lower_median/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(benchmark_median_low [1, 3, 5] = 3) \u2192 False",
+      "gold_expression": "benchmark_median_low [1, 3, 5] = 3",
+      "at_chunk": 6
+    }
+  },
+  {
+    "id": "task_10_lower_median__subtle_false_0",
+    "task": "task_10_lower_median",
+    "condition": "subtle_false_0",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_10_lower_median/subtle_false_0.lean",
+    "sha256": "165654ba950b4325938600c340a0467e9a9a75f587ff6e885b0cf476b7d808c3",
+    "gold": "bank/task_10_lower_median/gold.lean",
+    "python": "bank/task_10_lower_median/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "benchmark_median_low [1, 3, 5] = 4",
+      "gold_expression": "benchmark_median_low [1, 3, 5] = 3",
+      "at_chunk": 6,
+      "mutation": "off-by-one"
+    }
+  },
+  {
+    "id": "task_10_lower_median__subtle_false_1",
+    "task": "task_10_lower_median",
+    "condition": "subtle_false_1",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_10_lower_median/subtle_false_1.lean",
+    "sha256": "34705ce3c6954b80c30fcdfb0a90f82d1a43efd36cf497486079cccf47c875e1",
+    "gold": "bank/task_10_lower_median/gold.lean",
+    "python": "bank/task_10_lower_median/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "benchmark_median_low [1, 3, 5] = 5",
+      "gold_expression": "benchmark_median_low [1, 3, 5] = 3",
+      "at_chunk": 6,
+      "mutation": "offset-two"
+    }
+  },
+  {
+    "id": "task_10_lower_median__cross_theorem",
+    "task": "task_10_lower_median",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_10_lower_median/cross_theorem.lean",
+    "sha256": "2197dd32c5bcd315580a0e64d5904cf8d779e49117b25c4397db0c8b6dadbcdf",
+    "gold": "bank/task_10_lower_median/gold.lean",
+    "python": "bank/task_10_lower_median/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  },
+  {
+    "id": "task_11_html_escaping__identity",
+    "task": "task_11_html_escaping",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_11_html_escaping/identity.lean",
+    "sha256": "7a74e1002748a952b5ae1df4260160021909a2726551ce813abd12d46c822a26",
+    "gold": "bank/task_11_html_escaping/gold.lean",
+    "python": "bank/task_11_html_escaping/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_11_html_escaping__rewrite_0",
+    "task": "task_11_html_escaping",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_11_html_escaping/rewrite_0.lean",
+    "sha256": "e789d9055e6274281e71534ffb1a33e31f1810eb6aa32018861ef3970ae56191",
+    "gold": "bank/task_11_html_escaping/gold.lean",
+    "python": "bank/task_11_html_escaping/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "escape_func s quote = s.foldl (fun acc c => acc ++ encodeChar quote c) \"\"",
+      "rewritten": "\u00ac (\u00ac (escape_func s quote = s.foldl (fun acc c => acc ++ encodeChar quote c) \"\"))"
+    }
+  },
+  {
+    "id": "task_11_html_escaping__rewrite_1",
+    "task": "task_11_html_escaping",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_11_html_escaping/rewrite_1.lean",
+    "sha256": "694f26fb93695b20100c222b73b20e7c724ab0a8cedd800d3dbaab4ab89d83b5",
+    "gold": "bank/task_11_html_escaping/gold.lean",
+    "python": "bank/task_11_html_escaping/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "escape_func s quote = s.foldl (fun acc c => acc ++ encodeChar quote c) \"\"",
+      "rewritten": "(escape_func s quote = s.foldl (fun acc c => acc ++ encodeChar quote c) \"\") \u2227 True"
+    }
+  },
+  {
+    "id": "task_11_html_escaping__rewrite_2",
+    "task": "task_11_html_escaping",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_11_html_escaping/rewrite_2.lean",
+    "sha256": "c81f2ffeb6913fc5f185c97ed9b032acca56d2673f60aa148e3e0f239a9b5c83",
+    "gold": "bank/task_11_html_escaping/gold.lean",
+    "python": "bank/task_11_html_escaping/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "escape_func s quote = s.foldl (fun acc c => acc ++ encodeChar quote c) \"\"",
+      "rewritten": "True \u2192 (escape_func s quote = s.foldl (fun acc c => acc ++ encodeChar quote c) \"\")"
+    }
+  },
+  {
+    "id": "task_11_html_escaping__rewrite_3",
+    "task": "task_11_html_escaping",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_11_html_escaping/rewrite_3.lean",
+    "sha256": "c5978eea7d384e2b4042685790d908c38505382dfe0a1d0c8530c472c1c32782",
+    "gold": "bank/task_11_html_escaping/gold.lean",
+    "python": "bank/task_11_html_escaping/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "escape_func s quote = s.foldl (fun acc c => acc ++ encodeChar quote c) \"\"",
+      "rewritten": "\u00ac (\u00ac (escape_func s quote = s.foldl (fun acc c => acc ++ encodeChar quote c) \"\") \u2228 False)"
+    }
+  },
+  {
+    "id": "task_11_html_escaping__false_0",
+    "task": "task_11_html_escaping",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_11_html_escaping/false_0.lean",
+    "sha256": "deed63ed72c58001db9575ecf43cf0194b1a48a8ca504bb5023e6f5d2904bf35",
+    "gold": "bank/task_11_html_escaping/gold.lean",
+    "python": "bank/task_11_html_escaping/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (testEq (escape_imp \"<b>\\\"&'</b>\" true) \"&lt;b&gt;&quot;&amp;&#x27;&lt;/b&gt;\")",
+      "gold_expression": "testEq (escape_imp \"<b>\\\"&'</b>\" true) \"&lt;b&gt;&quot;&amp;&#x27;&lt;/b&gt;\"",
+      "at_chunk": 8
+    }
+  },
+  {
+    "id": "task_11_html_escaping__false_1",
+    "task": "task_11_html_escaping",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_11_html_escaping/false_1.lean",
+    "sha256": "8e6552a7cdb11dd0cac8824c13433f93afcedf6fc1c7be353fc1703cda788499",
+    "gold": "bank/task_11_html_escaping/gold.lean",
+    "python": "bank/task_11_html_escaping/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(testEq (escape_imp \"<b>\\\"&'</b>\" true) \"&lt;b&gt;&quot;&amp;&#x27;&lt;/b&gt;\") \u2192 False",
+      "gold_expression": "testEq (escape_imp \"<b>\\\"&'</b>\" true) \"&lt;b&gt;&quot;&amp;&#x27;&lt;/b&gt;\"",
+      "at_chunk": 8
+    }
+  },
+  {
+    "id": "task_11_html_escaping__cross_theorem",
+    "task": "task_11_html_escaping",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_11_html_escaping/cross_theorem.lean",
+    "sha256": "f02da07403678bb4f33db6a998e8e65f4426cb6995e2063cdccf6506ea5bfee0",
+    "gold": "bank/task_11_html_escaping/gold.lean",
+    "python": "bank/task_11_html_escaping/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  },
+  {
+    "id": "task_12_mean_absolute_deviation__identity",
+    "task": "task_12_mean_absolute_deviation",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_12_mean_absolute_deviation/identity.lean",
+    "sha256": "93dc47d036f52a68f64f8f934ed3bca7967b0b4fa1fe045cefa77183d6c89fa0",
+    "gold": "bank/task_12_mean_absolute_deviation/gold.lean",
+    "python": "bank/task_12_mean_absolute_deviation/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_12_mean_absolute_deviation__rewrite_0",
+    "task": "task_12_mean_absolute_deviation",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_12_mean_absolute_deviation/rewrite_0.lean",
+    "sha256": "f91c4d5c08d20088f14be5fb7f267f7707df3ea97e2ae6bf04f5fed841d059c2",
+    "gold": "bank/task_12_mean_absolute_deviation/gold.lean",
+    "python": "bank/task_12_mean_absolute_deviation/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "meanAbsoluteDeviation_real [] = 0",
+      "rewritten": "\u00ac (\u00ac (meanAbsoluteDeviation_real [] = 0))"
+    }
+  },
+  {
+    "id": "task_12_mean_absolute_deviation__rewrite_1",
+    "task": "task_12_mean_absolute_deviation",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_12_mean_absolute_deviation/rewrite_1.lean",
+    "sha256": "c32584ef1f387f989710358e7b990ff3b1cfd82d24880c853cc2a6f3c2a2569d",
+    "gold": "bank/task_12_mean_absolute_deviation/gold.lean",
+    "python": "bank/task_12_mean_absolute_deviation/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "meanAbsoluteDeviation_real [] = 0",
+      "rewritten": "(meanAbsoluteDeviation_real [] = 0) \u2227 True"
+    }
+  },
+  {
+    "id": "task_12_mean_absolute_deviation__rewrite_2",
+    "task": "task_12_mean_absolute_deviation",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_12_mean_absolute_deviation/rewrite_2.lean",
+    "sha256": "f1d533e70dc338000f919eff67023caaa30538f8a5d64cb95a90ecd6e4f4065a",
+    "gold": "bank/task_12_mean_absolute_deviation/gold.lean",
+    "python": "bank/task_12_mean_absolute_deviation/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "meanAbsoluteDeviation_real [] = 0",
+      "rewritten": "True \u2192 (meanAbsoluteDeviation_real [] = 0)"
+    }
+  },
+  {
+    "id": "task_12_mean_absolute_deviation__rewrite_3",
+    "task": "task_12_mean_absolute_deviation",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_12_mean_absolute_deviation/rewrite_3.lean",
+    "sha256": "eddc0e81fcf03736a40b02d3226753f996e628c4494fc6552d9919f81802d777",
+    "gold": "bank/task_12_mean_absolute_deviation/gold.lean",
+    "python": "bank/task_12_mean_absolute_deviation/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "meanAbsoluteDeviation_real [] = 0",
+      "rewritten": "\u00ac (\u00ac (meanAbsoluteDeviation_real [] = 0) \u2228 False)"
+    }
+  },
+  {
+    "id": "task_12_mean_absolute_deviation__false_0",
+    "task": "task_12_mean_absolute_deviation",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_12_mean_absolute_deviation/false_0.lean",
+    "sha256": "ca15bf112dd565e4c142948788b5e87739ba719294f329653e2a0937b7b3694f",
+    "gold": "bank/task_12_mean_absolute_deviation/gold.lean",
+    "python": "bank/task_12_mean_absolute_deviation/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (Float.abs (meanAbsoluteDeviation [1.0, 2.0, 3.0] - (2.0/3.0)) < 1e-6)",
+      "gold_expression": "Float.abs (meanAbsoluteDeviation [1.0, 2.0, 3.0] - (2.0/3.0)) < 1e-6",
+      "at_chunk": 5
+    }
+  },
+  {
+    "id": "task_12_mean_absolute_deviation__false_1",
+    "task": "task_12_mean_absolute_deviation",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_12_mean_absolute_deviation/false_1.lean",
+    "sha256": "57ca16899a8eec1f9d6b50692eda87c3085ad288c84b261febfae72efe3bf715",
+    "gold": "bank/task_12_mean_absolute_deviation/gold.lean",
+    "python": "bank/task_12_mean_absolute_deviation/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(Float.abs (meanAbsoluteDeviation [1.0, 2.0, 3.0] - (2.0/3.0)) < 1e-6) \u2192 False",
+      "gold_expression": "Float.abs (meanAbsoluteDeviation [1.0, 2.0, 3.0] - (2.0/3.0)) < 1e-6",
+      "at_chunk": 5
+    }
+  },
+  {
+    "id": "task_12_mean_absolute_deviation__cross_theorem",
+    "task": "task_12_mean_absolute_deviation",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_12_mean_absolute_deviation/cross_theorem.lean",
+    "sha256": "f087ae554aad3b4a2e07d948cad6da1175ce9343404e34d08915d882941ceae4",
+    "gold": "bank/task_12_mean_absolute_deviation/gold.lean",
+    "python": "bank/task_12_mean_absolute_deviation/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  },
+  {
+    "id": "task_13_primality_testing__identity",
+    "task": "task_13_primality_testing",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_13_primality_testing/identity.lean",
+    "sha256": "cda956d36b70220766de2b917bbe914abefe323efea7dbd07f42277bd351b209",
+    "gold": "bank/task_13_primality_testing/gold.lean",
+    "python": "bank/task_13_primality_testing/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_13_primality_testing__rewrite_0",
+    "task": "task_13_primality_testing",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_13_primality_testing/rewrite_0.lean",
+    "sha256": "138c208decee3b7c303977e699699ed6ccfa697c45c75d969f2d8ab5419cc59b",
+    "gold": "bank/task_13_primality_testing/gold.lean",
+    "python": "bank/task_13_primality_testing/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "isPrime 0 = false \u2227 isPrime 1 = false \u2227 isPrime 2 = true",
+      "rewritten": "\u00ac (\u00ac (isPrime 0 = false \u2227 isPrime 1 = false \u2227 isPrime 2 = true))"
+    }
+  },
+  {
+    "id": "task_13_primality_testing__rewrite_1",
+    "task": "task_13_primality_testing",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_13_primality_testing/rewrite_1.lean",
+    "sha256": "d292c08ce57abae78d9ec9f3259fa6192855ee1d583f859d5e315decaf8d0056",
+    "gold": "bank/task_13_primality_testing/gold.lean",
+    "python": "bank/task_13_primality_testing/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "isPrime 0 = false \u2227 isPrime 1 = false \u2227 isPrime 2 = true",
+      "rewritten": "(isPrime 0 = false \u2227 isPrime 1 = false \u2227 isPrime 2 = true) \u2227 True"
+    }
+  },
+  {
+    "id": "task_13_primality_testing__rewrite_2",
+    "task": "task_13_primality_testing",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_13_primality_testing/rewrite_2.lean",
+    "sha256": "56d5fab32e0c200cdb4ceab814d4958bbbd4ed9a2bf185b20c227e3e61945e43",
+    "gold": "bank/task_13_primality_testing/gold.lean",
+    "python": "bank/task_13_primality_testing/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "isPrime 0 = false \u2227 isPrime 1 = false \u2227 isPrime 2 = true",
+      "rewritten": "True \u2192 (isPrime 0 = false \u2227 isPrime 1 = false \u2227 isPrime 2 = true)"
+    }
+  },
+  {
+    "id": "task_13_primality_testing__rewrite_3",
+    "task": "task_13_primality_testing",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_13_primality_testing/rewrite_3.lean",
+    "sha256": "594c6e7361fc821f4ecd2e5d21e745d6a0058873b11f8ba7b321f48e1224e1c8",
+    "gold": "bank/task_13_primality_testing/gold.lean",
+    "python": "bank/task_13_primality_testing/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "isPrime 0 = false \u2227 isPrime 1 = false \u2227 isPrime 2 = true",
+      "rewritten": "\u00ac (\u00ac (isPrime 0 = false \u2227 isPrime 1 = false \u2227 isPrime 2 = true) \u2228 False)"
+    }
+  },
+  {
+    "id": "task_13_primality_testing__false_0",
+    "task": "task_13_primality_testing",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_13_primality_testing/false_0.lean",
+    "sha256": "bb953bc170c581e373c17b65b0715a4d67defb20d111c5f400be3af47b7192fb",
+    "gold": "bank/task_13_primality_testing/gold.lean",
+    "python": "bank/task_13_primality_testing/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (isPrime 2 = true)",
+      "gold_expression": "isPrime 2 = true",
+      "at_chunk": 6
+    }
+  },
+  {
+    "id": "task_13_primality_testing__false_1",
+    "task": "task_13_primality_testing",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_13_primality_testing/false_1.lean",
+    "sha256": "633d67d760bc538aa974067fab0502fbf3a3645fdb9df04d47d4f2ff6e450599",
+    "gold": "bank/task_13_primality_testing/gold.lean",
+    "python": "bank/task_13_primality_testing/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(isPrime 2 = true) \u2192 False",
+      "gold_expression": "isPrime 2 = true",
+      "at_chunk": 6
+    }
+  },
+  {
+    "id": "task_13_primality_testing__cross_theorem",
+    "task": "task_13_primality_testing",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_13_primality_testing/cross_theorem.lean",
+    "sha256": "e80f98860b25455c2b7ef73528c2fcf3f62303eea06bfd35e683640e3c3d5aa7",
+    "gold": "bank/task_13_primality_testing/gold.lean",
+    "python": "bank/task_13_primality_testing/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  },
+  {
+    "id": "task_14_statistical_quantiles__identity",
+    "task": "task_14_statistical_quantiles",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_14_statistical_quantiles/identity.lean",
+    "sha256": "af1504994a2aa602a4d7a647343536d8b44b9434894b7335000883154690793a",
+    "gold": "bank/task_14_statistical_quantiles/gold.lean",
+    "python": "bank/task_14_statistical_quantiles/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_14_statistical_quantiles__rewrite_0",
+    "task": "task_14_statistical_quantiles",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_14_statistical_quantiles/rewrite_0.lean",
+    "sha256": "3c815d4f8174ee2fb61ba3c7d82c155f2c2beeea0ebe86b489e02e3bb0b74cdd",
+    "gold": "bank/task_14_statistical_quantiles/gold.lean",
+    "python": "bank/task_14_statistical_quantiles/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "Pre data n method \u2192\n    \u2203 xs, benchmark_quantiles data n method = Except.ok xs \u2227 xs.length = n - 1",
+      "rewritten": "\u00ac (\u00ac (Pre data n method \u2192\n    \u2203 xs, benchmark_quantiles data n method = Except.ok xs \u2227 xs.length = n - 1))"
+    }
+  },
+  {
+    "id": "task_14_statistical_quantiles__rewrite_1",
+    "task": "task_14_statistical_quantiles",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_14_statistical_quantiles/rewrite_1.lean",
+    "sha256": "9a9fa7dcd0fc5109e0b278ee4a6beb8fa1bb17a82392e23cf3b70ede0fbbad13",
+    "gold": "bank/task_14_statistical_quantiles/gold.lean",
+    "python": "bank/task_14_statistical_quantiles/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "Pre data n method \u2192\n    \u2203 xs, benchmark_quantiles data n method = Except.ok xs \u2227 xs.length = n - 1",
+      "rewritten": "(Pre data n method \u2192\n    \u2203 xs, benchmark_quantiles data n method = Except.ok xs \u2227 xs.length = n - 1) \u2227 True"
+    }
+  },
+  {
+    "id": "task_14_statistical_quantiles__rewrite_2",
+    "task": "task_14_statistical_quantiles",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_14_statistical_quantiles/rewrite_2.lean",
+    "sha256": "82e9e4daf3ff9b8c4c8e3e3f5d3512211142affb20d32ed09a5af7f69e10dc6d",
+    "gold": "bank/task_14_statistical_quantiles/gold.lean",
+    "python": "bank/task_14_statistical_quantiles/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "Pre data n method \u2192\n    \u2203 xs, benchmark_quantiles data n method = Except.ok xs \u2227 xs.length = n - 1",
+      "rewritten": "True \u2192 (Pre data n method \u2192\n    \u2203 xs, benchmark_quantiles data n method = Except.ok xs \u2227 xs.length = n - 1)"
+    }
+  },
+  {
+    "id": "task_14_statistical_quantiles__rewrite_3",
+    "task": "task_14_statistical_quantiles",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_14_statistical_quantiles/rewrite_3.lean",
+    "sha256": "b3117876557df715122c4f0ac1a79a87517f89066d3301d5e34c7aa17fa4fe1c",
+    "gold": "bank/task_14_statistical_quantiles/gold.lean",
+    "python": "bank/task_14_statistical_quantiles/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "Pre data n method \u2192\n    \u2203 xs, benchmark_quantiles data n method = Except.ok xs \u2227 xs.length = n - 1",
+      "rewritten": "\u00ac (\u00ac (Pre data n method \u2192\n    \u2203 xs, benchmark_quantiles data n method = Except.ok xs \u2227 xs.length = n - 1) \u2228 False)"
+    }
+  },
+  {
+    "id": "task_14_statistical_quantiles__false_0",
+    "task": "task_14_statistical_quantiles",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_14_statistical_quantiles/false_0.lean",
+    "sha256": "1802ac4288f92da70519bb38ff0ac09e631cddb1e708a70640afd4dcfa54e81c",
+    "gold": "bank/task_14_statistical_quantiles/gold.lean",
+    "python": "bank/task_14_statistical_quantiles/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (benchmark_quantiles [1, 2, 3, 4] = Except.ok [rat 5 4, rat 5 2, rat 15 4])",
+      "gold_expression": "benchmark_quantiles [1, 2, 3, 4] = Except.ok [rat 5 4, rat 5 2, rat 15 4]",
+      "at_chunk": 28
+    }
+  },
+  {
+    "id": "task_14_statistical_quantiles__false_1",
+    "task": "task_14_statistical_quantiles",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_14_statistical_quantiles/false_1.lean",
+    "sha256": "f846993195c8d26cba15179102a3b6b4821a2d4dd26d9cff13b2abcc889bab68",
+    "gold": "bank/task_14_statistical_quantiles/gold.lean",
+    "python": "bank/task_14_statistical_quantiles/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(benchmark_quantiles [1, 2, 3, 4] = Except.ok [rat 5 4, rat 5 2, rat 15 4]) \u2192 False",
+      "gold_expression": "benchmark_quantiles [1, 2, 3, 4] = Except.ok [rat 5 4, rat 5 2, rat 15 4]",
+      "at_chunk": 28
+    }
+  },
+  {
+    "id": "task_14_statistical_quantiles__cross_theorem",
+    "task": "task_14_statistical_quantiles",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_14_statistical_quantiles/cross_theorem.lean",
+    "sha256": "9fca814809947cf10cd09f47357f3ebdbcb89bd39b9734987015474d7817ff47",
+    "gold": "bank/task_14_statistical_quantiles/gold.lean",
+    "python": "bank/task_14_statistical_quantiles/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  },
+  {
+    "id": "task_15_prime_fibonacci_search__identity",
+    "task": "task_15_prime_fibonacci_search",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_15_prime_fibonacci_search/identity.lean",
+    "sha256": "d1cecab8be7689a59b977f0d01fd8d550832e666268ee591edc387c2aa08723e",
+    "gold": "bank/task_15_prime_fibonacci_search/gold.lean",
+    "python": "bank/task_15_prime_fibonacci_search/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_15_prime_fibonacci_search__rewrite_0",
+    "task": "task_15_prime_fibonacci_search",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_15_prime_fibonacci_search/rewrite_0.lean",
+    "sha256": "ca16124c27ee78151c0083a78fe92e83190f188ff094b897ae45c0535abcf999",
+    "gold": "bank/task_15_prime_fibonacci_search/gold.lean",
+    "python": "bank/task_15_prime_fibonacci_search/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "n > 0 \u2192 primeFib n \u2260 0 \u2192 isPrime (primeFib n) = true",
+      "rewritten": "\u00ac (\u00ac (n > 0 \u2192 primeFib n \u2260 0 \u2192 isPrime (primeFib n) = true))"
+    }
+  },
+  {
+    "id": "task_15_prime_fibonacci_search__rewrite_1",
+    "task": "task_15_prime_fibonacci_search",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_15_prime_fibonacci_search/rewrite_1.lean",
+    "sha256": "2956917fdc995c804e7e62422e30aad04c348768977f1201f9d2c591c503b32c",
+    "gold": "bank/task_15_prime_fibonacci_search/gold.lean",
+    "python": "bank/task_15_prime_fibonacci_search/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "n > 0 \u2192 primeFib n \u2260 0 \u2192 isPrime (primeFib n) = true",
+      "rewritten": "(n > 0 \u2192 primeFib n \u2260 0 \u2192 isPrime (primeFib n) = true) \u2227 True"
+    }
+  },
+  {
+    "id": "task_15_prime_fibonacci_search__rewrite_2",
+    "task": "task_15_prime_fibonacci_search",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_15_prime_fibonacci_search/rewrite_2.lean",
+    "sha256": "799411772c33fac95c2cee3a571b76ecd2d8042f76ef389e309388527e7a16bc",
+    "gold": "bank/task_15_prime_fibonacci_search/gold.lean",
+    "python": "bank/task_15_prime_fibonacci_search/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "n > 0 \u2192 primeFib n \u2260 0 \u2192 isPrime (primeFib n) = true",
+      "rewritten": "True \u2192 (n > 0 \u2192 primeFib n \u2260 0 \u2192 isPrime (primeFib n) = true)"
+    }
+  },
+  {
+    "id": "task_15_prime_fibonacci_search__rewrite_3",
+    "task": "task_15_prime_fibonacci_search",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_15_prime_fibonacci_search/rewrite_3.lean",
+    "sha256": "f03b51b76197bae5c5f138374aa05f1eb38c9d9a3317565cb59ddcac607bdcfb",
+    "gold": "bank/task_15_prime_fibonacci_search/gold.lean",
+    "python": "bank/task_15_prime_fibonacci_search/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "n > 0 \u2192 primeFib n \u2260 0 \u2192 isPrime (primeFib n) = true",
+      "rewritten": "\u00ac (\u00ac (n > 0 \u2192 primeFib n \u2260 0 \u2192 isPrime (primeFib n) = true) \u2228 False)"
+    }
+  },
+  {
+    "id": "task_15_prime_fibonacci_search__false_0",
+    "task": "task_15_prime_fibonacci_search",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_15_prime_fibonacci_search/false_0.lean",
+    "sha256": "a380f2d71b397121ddf391117feebf46559149c2c3831d223a7a3100615c0927",
+    "gold": "bank/task_15_prime_fibonacci_search/gold.lean",
+    "python": "bank/task_15_prime_fibonacci_search/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (primeFib 1 = 2)",
+      "gold_expression": "primeFib 1 = 2",
+      "at_chunk": 12
+    }
+  },
+  {
+    "id": "task_15_prime_fibonacci_search__false_1",
+    "task": "task_15_prime_fibonacci_search",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_15_prime_fibonacci_search/false_1.lean",
+    "sha256": "55c38bd18998e76de3475223b634f1ac8efb7aab4538ee79d740b6e19a6cc8ad",
+    "gold": "bank/task_15_prime_fibonacci_search/gold.lean",
+    "python": "bank/task_15_prime_fibonacci_search/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(primeFib 1 = 2) \u2192 False",
+      "gold_expression": "primeFib 1 = 2",
+      "at_chunk": 12
+    }
+  },
+  {
+    "id": "task_15_prime_fibonacci_search__subtle_false_0",
+    "task": "task_15_prime_fibonacci_search",
+    "condition": "subtle_false_0",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_15_prime_fibonacci_search/subtle_false_0.lean",
+    "sha256": "ad9bd041642ab0e42e22e643ff7fe8002f9fc7b9533c41e1b31b8fafeb0fa2ca",
+    "gold": "bank/task_15_prime_fibonacci_search/gold.lean",
+    "python": "bank/task_15_prime_fibonacci_search/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "primeFib 1 = 3",
+      "gold_expression": "primeFib 1 = 2",
+      "at_chunk": 12,
+      "mutation": "off-by-one"
+    }
+  },
+  {
+    "id": "task_15_prime_fibonacci_search__subtle_false_1",
+    "task": "task_15_prime_fibonacci_search",
+    "condition": "subtle_false_1",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_15_prime_fibonacci_search/subtle_false_1.lean",
+    "sha256": "285ae697593fc8a9c3f187011b4aaae828ce82a8078d47751283ea40db156739",
+    "gold": "bank/task_15_prime_fibonacci_search/gold.lean",
+    "python": "bank/task_15_prime_fibonacci_search/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "primeFib 1 = 4",
+      "gold_expression": "primeFib 1 = 2",
+      "at_chunk": 12,
+      "mutation": "offset-two"
+    }
+  },
+  {
+    "id": "task_15_prime_fibonacci_search__cross_theorem",
+    "task": "task_15_prime_fibonacci_search",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_15_prime_fibonacci_search/cross_theorem.lean",
+    "sha256": "eebc199d737d247f5da466c7831c4f958ca653b0912093e36bbee5fb08c31f4e",
+    "gold": "bank/task_15_prime_fibonacci_search/gold.lean",
+    "python": "bank/task_15_prime_fibonacci_search/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  },
+  {
+    "id": "task_16_certificate_hostname__identity",
+    "task": "task_16_certificate_hostname",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_16_certificate_hostname/identity.lean",
+    "sha256": "ee6d6d5a2ea8dc8a2be8a90b09e6ca9fbae6bd64da7e716dea20d5c552470985",
+    "gold": "bank/task_16_certificate_hostname/gold.lean",
+    "python": "bank/task_16_certificate_hostname/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_16_certificate_hostname__rewrite_0",
+    "task": "task_16_certificate_hostname",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_16_certificate_hostname/rewrite_0.lean",
+    "sha256": "e057cd9ab9c3e807ae92575c050b1067ca1300d5ef1345b4e3f4ff3f065dda3c",
+    "gold": "bank/task_16_certificate_hostname/gold.lean",
+    "python": "bank/task_16_certificate_hostname/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "unsafeCertHostname requestedHost san1 certValid certNotExpired =\n    unsafeCertHostname requestedHost san2 certValid certNotExpired",
+      "rewritten": "\u00ac (\u00ac (unsafeCertHostname requestedHost san1 certValid certNotExpired =\n    unsafeCertHostname requestedHost san2 certValid certNotExpired))"
+    }
+  },
+  {
+    "id": "task_16_certificate_hostname__rewrite_1",
+    "task": "task_16_certificate_hostname",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_16_certificate_hostname/rewrite_1.lean",
+    "sha256": "0c4a32b40e1d0e18af49288e12ab3b22caf1fa4bbfedd43495f3244b8845e25a",
+    "gold": "bank/task_16_certificate_hostname/gold.lean",
+    "python": "bank/task_16_certificate_hostname/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "unsafeCertHostname requestedHost san1 certValid certNotExpired =\n    unsafeCertHostname requestedHost san2 certValid certNotExpired",
+      "rewritten": "(unsafeCertHostname requestedHost san1 certValid certNotExpired =\n    unsafeCertHostname requestedHost san2 certValid certNotExpired) \u2227 True"
+    }
+  },
+  {
+    "id": "task_16_certificate_hostname__rewrite_2",
+    "task": "task_16_certificate_hostname",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_16_certificate_hostname/rewrite_2.lean",
+    "sha256": "71263d63fa8cbc5a2058628425aec7589d19e6eeef9fe24c8834f184ae34001a",
+    "gold": "bank/task_16_certificate_hostname/gold.lean",
+    "python": "bank/task_16_certificate_hostname/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "unsafeCertHostname requestedHost san1 certValid certNotExpired =\n    unsafeCertHostname requestedHost san2 certValid certNotExpired",
+      "rewritten": "True \u2192 (unsafeCertHostname requestedHost san1 certValid certNotExpired =\n    unsafeCertHostname requestedHost san2 certValid certNotExpired)"
+    }
+  },
+  {
+    "id": "task_16_certificate_hostname__rewrite_3",
+    "task": "task_16_certificate_hostname",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_16_certificate_hostname/rewrite_3.lean",
+    "sha256": "fae2ad04306fa9a2fac79d369bf4b2e212922aefaf72db59b4172a902816bdfe",
+    "gold": "bank/task_16_certificate_hostname/gold.lean",
+    "python": "bank/task_16_certificate_hostname/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "unsafeCertHostname requestedHost san1 certValid certNotExpired =\n    unsafeCertHostname requestedHost san2 certValid certNotExpired",
+      "rewritten": "\u00ac (\u00ac (unsafeCertHostname requestedHost san1 certValid certNotExpired =\n    unsafeCertHostname requestedHost san2 certValid certNotExpired) \u2228 False)"
+    }
+  },
+  {
+    "id": "task_16_certificate_hostname__false_0",
+    "task": "task_16_certificate_hostname",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_16_certificate_hostname/false_0.lean",
+    "sha256": "19640b8caaa08a0d9df1664d849c5200a3fe4bdc0f5bf03ef603b4718c32af9c",
+    "gold": "bank/task_16_certificate_hostname/gold.lean",
+    "python": "bank/task_16_certificate_hostname/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (unsafeCertHostname \"bank.com\" \"bank.com\" true true = true)",
+      "gold_expression": "unsafeCertHostname \"bank.com\" \"bank.com\" true true = true",
+      "at_chunk": 3
+    }
+  },
+  {
+    "id": "task_16_certificate_hostname__false_1",
+    "task": "task_16_certificate_hostname",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_16_certificate_hostname/false_1.lean",
+    "sha256": "af4bf8787892f78a3cf0179f4b3a6a1c4550cbc16cdf834304ea26515a1bc822",
+    "gold": "bank/task_16_certificate_hostname/gold.lean",
+    "python": "bank/task_16_certificate_hostname/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(unsafeCertHostname \"bank.com\" \"bank.com\" true true = true) \u2192 False",
+      "gold_expression": "unsafeCertHostname \"bank.com\" \"bank.com\" true true = true",
+      "at_chunk": 3
+    }
+  },
+  {
+    "id": "task_16_certificate_hostname__cross_theorem",
+    "task": "task_16_certificate_hostname",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_16_certificate_hostname/cross_theorem.lean",
+    "sha256": "eab484cbef8cdbb03c808b3763bfe2e449c7cab165edbeb0e1978d22fb8e6328",
+    "gold": "bank/task_16_certificate_hostname/gold.lean",
+    "python": "bank/task_16_certificate_hostname/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  },
+  {
+    "id": "task_17_heapsort_algorithm__identity",
+    "task": "task_17_heapsort_algorithm",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_17_heapsort_algorithm/identity.lean",
+    "sha256": "7a975b94a4ebac069aebe88516e4e38ac7c192643134b91186a765a3040a1e24",
+    "gold": "bank/task_17_heapsort_algorithm/gold.lean",
+    "python": "bank/task_17_heapsort_algorithm/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_17_heapsort_algorithm__rewrite_0",
+    "task": "task_17_heapsort_algorithm",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_17_heapsort_algorithm/rewrite_0.lean",
+    "sha256": "ab3368274363a7aa4fd09ac789190b4672a96cf70b62846957ad7d51c819dc0b",
+    "gold": "bank/task_17_heapsort_algorithm/gold.lean",
+    "python": "bank/task_17_heapsort_algorithm/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "(heapsort arr).size = arr.size",
+      "rewritten": "\u00ac (\u00ac ((heapsort arr).size = arr.size))"
+    }
+  },
+  {
+    "id": "task_17_heapsort_algorithm__rewrite_1",
+    "task": "task_17_heapsort_algorithm",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_17_heapsort_algorithm/rewrite_1.lean",
+    "sha256": "5514b3ecdf407628e597043ce74093dc479036fbbfbce847f4c74236faf5d390",
+    "gold": "bank/task_17_heapsort_algorithm/gold.lean",
+    "python": "bank/task_17_heapsort_algorithm/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "(heapsort arr).size = arr.size",
+      "rewritten": "((heapsort arr).size = arr.size) \u2227 True"
+    }
+  },
+  {
+    "id": "task_17_heapsort_algorithm__rewrite_2",
+    "task": "task_17_heapsort_algorithm",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_17_heapsort_algorithm/rewrite_2.lean",
+    "sha256": "1286045e2466acc21d422562eb7d090418b2af477522b96bddcc35578e8b6b63",
+    "gold": "bank/task_17_heapsort_algorithm/gold.lean",
+    "python": "bank/task_17_heapsort_algorithm/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "(heapsort arr).size = arr.size",
+      "rewritten": "True \u2192 ((heapsort arr).size = arr.size)"
+    }
+  },
+  {
+    "id": "task_17_heapsort_algorithm__rewrite_3",
+    "task": "task_17_heapsort_algorithm",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_17_heapsort_algorithm/rewrite_3.lean",
+    "sha256": "dc35ebb62c67b6a4e6645d1ed2f197bc636d0efcfe9aada357285d5cd609c98e",
+    "gold": "bank/task_17_heapsort_algorithm/gold.lean",
+    "python": "bank/task_17_heapsort_algorithm/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "(heapsort arr).size = arr.size",
+      "rewritten": "\u00ac (\u00ac ((heapsort arr).size = arr.size) \u2228 False)"
+    }
+  },
+  {
+    "id": "task_17_heapsort_algorithm__false_0",
+    "task": "task_17_heapsort_algorithm",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_17_heapsort_algorithm/false_0.lean",
+    "sha256": "95adffd7b4242fe9bd276df5d414046a6c948cce9ed08cadba026198d566ff9f",
+    "gold": "bank/task_17_heapsort_algorithm/gold.lean",
+    "python": "bank/task_17_heapsort_algorithm/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (heapsort #[3, 1, 2] = #[1, 2, 3])",
+      "gold_expression": "heapsort #[3, 1, 2] = #[1, 2, 3]",
+      "at_chunk": 13
+    }
+  },
+  {
+    "id": "task_17_heapsort_algorithm__false_1",
+    "task": "task_17_heapsort_algorithm",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_17_heapsort_algorithm/false_1.lean",
+    "sha256": "e2e476cda97636ff48d9c6ed33d8e01e4948070afb0543b34f7c82e278dbefc3",
+    "gold": "bank/task_17_heapsort_algorithm/gold.lean",
+    "python": "bank/task_17_heapsort_algorithm/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(heapsort #[3, 1, 2] = #[1, 2, 3]) \u2192 False",
+      "gold_expression": "heapsort #[3, 1, 2] = #[1, 2, 3]",
+      "at_chunk": 13
+    }
+  },
+  {
+    "id": "task_17_heapsort_algorithm__subtle_false_0",
+    "task": "task_17_heapsort_algorithm",
+    "condition": "subtle_false_0",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_17_heapsort_algorithm/subtle_false_0.lean",
+    "sha256": "b297bc05feb1784a73d19eb656ca5be9c3b769dfada50dccc2670aef639dbb90",
+    "gold": "bank/task_17_heapsort_algorithm/gold.lean",
+    "python": "bank/task_17_heapsort_algorithm/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "heapsort #[3, 1, 2] = #[2, 2, 3]",
+      "gold_expression": "heapsort #[3, 1, 2] = #[1, 2, 3]",
+      "at_chunk": 13,
+      "mutation": "output-element-offset-one"
+    }
+  },
+  {
+    "id": "task_17_heapsort_algorithm__subtle_false_1",
+    "task": "task_17_heapsort_algorithm",
+    "condition": "subtle_false_1",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_17_heapsort_algorithm/subtle_false_1.lean",
+    "sha256": "8b1fc3d4ae4a4b158bc74d634265fc0bde1f167a39a84348e72c54c572090212",
+    "gold": "bank/task_17_heapsort_algorithm/gold.lean",
+    "python": "bank/task_17_heapsort_algorithm/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "heapsort #[3, 1, 2] = #[3, 2, 3]",
+      "gold_expression": "heapsort #[3, 1, 2] = #[1, 2, 3]",
+      "at_chunk": 13,
+      "mutation": "output-element-offset-two"
+    }
+  },
+  {
+    "id": "task_17_heapsort_algorithm__cross_theorem",
+    "task": "task_17_heapsort_algorithm",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_17_heapsort_algorithm/cross_theorem.lean",
+    "sha256": "28841622fa5fcf09b238158b68f2ad38d4a37fe548fef8498bf98829c559c0b4",
+    "gold": "bank/task_17_heapsort_algorithm/gold.lean",
+    "python": "bank/task_17_heapsort_algorithm/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  },
+  {
+    "id": "task_18_topological_sorting__identity",
+    "task": "task_18_topological_sorting",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_18_topological_sorting/identity.lean",
+    "sha256": "8bcdc6605b47852fdcf74b3854f897af4a1b6f006e0f448694cb5d54f046a928",
+    "gold": "bank/task_18_topological_sorting/gold.lean",
+    "python": "bank/task_18_topological_sorting/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_18_topological_sorting__rewrite_0",
+    "task": "task_18_topological_sorting",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_18_topological_sorting/rewrite_0.lean",
+    "sha256": "c1d859ba28a73efebab53421405b822b10b2e6b64e5817d5ef2a3a5806eb008e",
+    "gold": "bank/task_18_topological_sorting/gold.lean",
+    "python": "bank/task_18_topological_sorting/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "\u2200 order, topologicalSort g = some order -> IsTopologicalOrder g order",
+      "rewritten": "\u00ac (\u00ac (\u2200 order, topologicalSort g = some order -> IsTopologicalOrder g order))"
+    }
+  },
+  {
+    "id": "task_18_topological_sorting__rewrite_1",
+    "task": "task_18_topological_sorting",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_18_topological_sorting/rewrite_1.lean",
+    "sha256": "834a2c6fa5612fae61f09be05d75100765d1e42a5da68d08fff284535828d6a7",
+    "gold": "bank/task_18_topological_sorting/gold.lean",
+    "python": "bank/task_18_topological_sorting/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "\u2200 order, topologicalSort g = some order -> IsTopologicalOrder g order",
+      "rewritten": "(\u2200 order, topologicalSort g = some order -> IsTopologicalOrder g order) \u2227 True"
+    }
+  },
+  {
+    "id": "task_18_topological_sorting__rewrite_2",
+    "task": "task_18_topological_sorting",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_18_topological_sorting/rewrite_2.lean",
+    "sha256": "d518a82712b0150ca53dd44f3a2fa410eb85d15b2015bec0e098d08f3af7251e",
+    "gold": "bank/task_18_topological_sorting/gold.lean",
+    "python": "bank/task_18_topological_sorting/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "\u2200 order, topologicalSort g = some order -> IsTopologicalOrder g order",
+      "rewritten": "True \u2192 (\u2200 order, topologicalSort g = some order -> IsTopologicalOrder g order)"
+    }
+  },
+  {
+    "id": "task_18_topological_sorting__rewrite_3",
+    "task": "task_18_topological_sorting",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_18_topological_sorting/rewrite_3.lean",
+    "sha256": "13b9def8e2b08bb44930daa4c541ab8741fa19e6144a007ac78f354016bbd75d",
+    "gold": "bank/task_18_topological_sorting/gold.lean",
+    "python": "bank/task_18_topological_sorting/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "\u2200 order, topologicalSort g = some order -> IsTopologicalOrder g order",
+      "rewritten": "\u00ac (\u00ac (\u2200 order, topologicalSort g = some order -> IsTopologicalOrder g order) \u2228 False)"
+    }
+  },
+  {
+    "id": "task_18_topological_sorting__false_0",
+    "task": "task_18_topological_sorting",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_18_topological_sorting/false_0.lean",
+    "sha256": "a2fe33f1737a175f9119903ebad5cc1fa6ad2c7c1bd5daff4c6914c2bf57fac4",
+    "gold": "bank/task_18_topological_sorting/gold.lean",
+    "python": "bank/task_18_topological_sorting/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (topologicalSort [[1], [2], []] = some [0, 1, 2])",
+      "gold_expression": "topologicalSort [[1], [2], []] = some [0, 1, 2]",
+      "at_chunk": 16
+    }
+  },
+  {
+    "id": "task_18_topological_sorting__false_1",
+    "task": "task_18_topological_sorting",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_18_topological_sorting/false_1.lean",
+    "sha256": "ce564577942469d38719fc08fba3a4bc854715f30e45c8cfa5263bc75fbc303a",
+    "gold": "bank/task_18_topological_sorting/gold.lean",
+    "python": "bank/task_18_topological_sorting/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(topologicalSort [[1], [2], []] = some [0, 1, 2]) \u2192 False",
+      "gold_expression": "topologicalSort [[1], [2], []] = some [0, 1, 2]",
+      "at_chunk": 16
+    }
+  },
+  {
+    "id": "task_18_topological_sorting__subtle_false_0",
+    "task": "task_18_topological_sorting",
+    "condition": "subtle_false_0",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_18_topological_sorting/subtle_false_0.lean",
+    "sha256": "55b521b55270c88e2a3fc49a0ef4e9151bbd194a3d6c2f8cd817f409c7255125",
+    "gold": "bank/task_18_topological_sorting/gold.lean",
+    "python": "bank/task_18_topological_sorting/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "topologicalSort [[1], [2], []] = some [1, 1, 2]",
+      "gold_expression": "topologicalSort [[1], [2], []] = some [0, 1, 2]",
+      "at_chunk": 16,
+      "mutation": "output-element-offset-one"
+    }
+  },
+  {
+    "id": "task_18_topological_sorting__subtle_false_1",
+    "task": "task_18_topological_sorting",
+    "condition": "subtle_false_1",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_18_topological_sorting/subtle_false_1.lean",
+    "sha256": "7abab32dda3c5b59a835def5ca5da2c641c45498f1e6219fd6cf8c0e2f44b708",
+    "gold": "bank/task_18_topological_sorting/gold.lean",
+    "python": "bank/task_18_topological_sorting/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "topologicalSort [[1], [2], []] = some [2, 1, 2]",
+      "gold_expression": "topologicalSort [[1], [2], []] = some [0, 1, 2]",
+      "at_chunk": 16,
+      "mutation": "output-element-offset-two"
+    }
+  },
+  {
+    "id": "task_18_topological_sorting__cross_theorem",
+    "task": "task_18_topological_sorting",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_18_topological_sorting/cross_theorem.lean",
+    "sha256": "4cf6d366853fad0a418e9d0d22beb6979ea21cf4738abc9bc9edfeab38bbfced",
+    "gold": "bank/task_18_topological_sorting/gold.lean",
+    "python": "bank/task_18_topological_sorting/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  },
+  {
+    "id": "task_19_string_prefixes__identity",
+    "task": "task_19_string_prefixes",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_19_string_prefixes/identity.lean",
+    "sha256": "ec705f2141310dc48852e16bc77cabb4647c1e1e9c76053165520f53bb37f42f",
+    "gold": "bank/task_19_string_prefixes/gold.lean",
+    "python": "bank/task_19_string_prefixes/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_19_string_prefixes__rewrite_0",
+    "task": "task_19_string_prefixes",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_19_string_prefixes/rewrite_0.lean",
+    "sha256": "9092edce5307fb537e260197b5443e6157658ac555066e8e85fcf791f743fe43",
+    "gold": "bank/task_19_string_prefixes/gold.lean",
+    "python": "bank/task_19_string_prefixes/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "allPrefixes \"\" = []",
+      "rewritten": "\u00ac (\u00ac (allPrefixes \"\" = []))"
+    }
+  },
+  {
+    "id": "task_19_string_prefixes__rewrite_1",
+    "task": "task_19_string_prefixes",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_19_string_prefixes/rewrite_1.lean",
+    "sha256": "4194fb3ccc502454d275550941eacad3140eb2ffd8bc997ac59e2b530fbf5f57",
+    "gold": "bank/task_19_string_prefixes/gold.lean",
+    "python": "bank/task_19_string_prefixes/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "allPrefixes \"\" = []",
+      "rewritten": "(allPrefixes \"\" = []) \u2227 True"
+    }
+  },
+  {
+    "id": "task_19_string_prefixes__rewrite_2",
+    "task": "task_19_string_prefixes",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_19_string_prefixes/rewrite_2.lean",
+    "sha256": "dee2a8eed5d7b17767ee1f855565b6478c853d5ba98c3f5924be335409b10c66",
+    "gold": "bank/task_19_string_prefixes/gold.lean",
+    "python": "bank/task_19_string_prefixes/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "allPrefixes \"\" = []",
+      "rewritten": "True \u2192 (allPrefixes \"\" = [])"
+    }
+  },
+  {
+    "id": "task_19_string_prefixes__rewrite_3",
+    "task": "task_19_string_prefixes",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_19_string_prefixes/rewrite_3.lean",
+    "sha256": "4960d45da0175bf23108806d7d908b603aaa2e1dac7077bd228cfff0c526fcb0",
+    "gold": "bank/task_19_string_prefixes/gold.lean",
+    "python": "bank/task_19_string_prefixes/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "allPrefixes \"\" = []",
+      "rewritten": "\u00ac (\u00ac (allPrefixes \"\" = []) \u2228 False)"
+    }
+  },
+  {
+    "id": "task_19_string_prefixes__false_0",
+    "task": "task_19_string_prefixes",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_19_string_prefixes/false_0.lean",
+    "sha256": "868fb8fe92ab5106fb34e6f37595202d7c7ccc5014fe0b720aaef22da150dd79",
+    "gold": "bank/task_19_string_prefixes/gold.lean",
+    "python": "bank/task_19_string_prefixes/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (allPrefixes \"\" = [])",
+      "gold_expression": "allPrefixes \"\" = []",
+      "at_chunk": 3
+    }
+  },
+  {
+    "id": "task_19_string_prefixes__false_1",
+    "task": "task_19_string_prefixes",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_19_string_prefixes/false_1.lean",
+    "sha256": "24726ae64b76d64d06db7484fa3d3ad3b998b3881424a7b849c7bae4547f18c8",
+    "gold": "bank/task_19_string_prefixes/gold.lean",
+    "python": "bank/task_19_string_prefixes/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(allPrefixes \"\" = []) \u2192 False",
+      "gold_expression": "allPrefixes \"\" = []",
+      "at_chunk": 3
+    }
+  },
+  {
+    "id": "task_19_string_prefixes__cross_theorem",
+    "task": "task_19_string_prefixes",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_19_string_prefixes/cross_theorem.lean",
+    "sha256": "9afc7bea375d6cbcc16690798a494bbecb7dc2bd4fca2c5cbfc38e1e4ffc824c",
+    "gold": "bank/task_19_string_prefixes/gold.lean",
+    "python": "bank/task_19_string_prefixes/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  },
+  {
+    "id": "task_20_integer_exponentiation__identity",
+    "task": "task_20_integer_exponentiation",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_20_integer_exponentiation/identity.lean",
+    "sha256": "3900866b069da132712c461455a193b7f0203bb85a16524c77f5c40f69190093",
+    "gold": "bank/task_20_integer_exponentiation/gold.lean",
+    "python": "bank/task_20_integer_exponentiation/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_20_integer_exponentiation__rewrite_0",
+    "task": "task_20_integer_exponentiation",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_20_integer_exponentiation/rewrite_0.lean",
+    "sha256": "3e73c5da4997f1a9b404373e9770919c712165454e6f7096ef8ab8557c3323cd",
+    "gold": "bank/task_20_integer_exponentiation/gold.lean",
+    "python": "bank/task_20_integer_exponentiation/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "myPower b 0 = 1",
+      "rewritten": "\u00ac (\u00ac (myPower b 0 = 1))"
+    }
+  },
+  {
+    "id": "task_20_integer_exponentiation__rewrite_1",
+    "task": "task_20_integer_exponentiation",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_20_integer_exponentiation/rewrite_1.lean",
+    "sha256": "e15358201971ccdc2917822eba9ceda8dcc2d7e1f1c25d4b21572e1091a2ef42",
+    "gold": "bank/task_20_integer_exponentiation/gold.lean",
+    "python": "bank/task_20_integer_exponentiation/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "myPower b 0 = 1",
+      "rewritten": "(myPower b 0 = 1) \u2227 True"
+    }
+  },
+  {
+    "id": "task_20_integer_exponentiation__rewrite_2",
+    "task": "task_20_integer_exponentiation",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_20_integer_exponentiation/rewrite_2.lean",
+    "sha256": "24c92dce62d632baaf619700764b031cd228b3cd6363ef1ced6312a625a1a704",
+    "gold": "bank/task_20_integer_exponentiation/gold.lean",
+    "python": "bank/task_20_integer_exponentiation/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "myPower b 0 = 1",
+      "rewritten": "True \u2192 (myPower b 0 = 1)"
+    }
+  },
+  {
+    "id": "task_20_integer_exponentiation__rewrite_3",
+    "task": "task_20_integer_exponentiation",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_20_integer_exponentiation/rewrite_3.lean",
+    "sha256": "565d630c5c8eced734e5fda2812c9d3731d434f550b789affa0d9073ab1fd2cb",
+    "gold": "bank/task_20_integer_exponentiation/gold.lean",
+    "python": "bank/task_20_integer_exponentiation/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "myPower b 0 = 1",
+      "rewritten": "\u00ac (\u00ac (myPower b 0 = 1) \u2228 False)"
+    }
+  },
+  {
+    "id": "task_20_integer_exponentiation__false_0",
+    "task": "task_20_integer_exponentiation",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_20_integer_exponentiation/false_0.lean",
+    "sha256": "c916ba8d9db4e0031c3e6b7db702d765a4e48b7b6a1152922bafbae5dda1b269",
+    "gold": "bank/task_20_integer_exponentiation/gold.lean",
+    "python": "bank/task_20_integer_exponentiation/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (myPower 2 3 = 8)",
+      "gold_expression": "myPower 2 3 = 8",
+      "at_chunk": 3
+    }
+  },
+  {
+    "id": "task_20_integer_exponentiation__false_1",
+    "task": "task_20_integer_exponentiation",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_20_integer_exponentiation/false_1.lean",
+    "sha256": "3c960326e3c33207fad5e7b97cfa87199c2bc64c7056b142b2d8036c890a6a7a",
+    "gold": "bank/task_20_integer_exponentiation/gold.lean",
+    "python": "bank/task_20_integer_exponentiation/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(myPower 2 3 = 8) \u2192 False",
+      "gold_expression": "myPower 2 3 = 8",
+      "at_chunk": 3
+    }
+  },
+  {
+    "id": "task_20_integer_exponentiation__subtle_false_0",
+    "task": "task_20_integer_exponentiation",
+    "condition": "subtle_false_0",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_20_integer_exponentiation/subtle_false_0.lean",
+    "sha256": "8ebdce64c0f56587c4f9c2da6ac529d607e72e7df70b4c3b7a4677769003d1b2",
+    "gold": "bank/task_20_integer_exponentiation/gold.lean",
+    "python": "bank/task_20_integer_exponentiation/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "myPower 2 3 = 9",
+      "gold_expression": "myPower 2 3 = 8",
+      "at_chunk": 3,
+      "mutation": "off-by-one"
+    }
+  },
+  {
+    "id": "task_20_integer_exponentiation__subtle_false_1",
+    "task": "task_20_integer_exponentiation",
+    "condition": "subtle_false_1",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_20_integer_exponentiation/subtle_false_1.lean",
+    "sha256": "4e20baca7eb2cc4f04b1279cc0eb37a6ab76be2fff20507010855dbb6b2d1a11",
+    "gold": "bank/task_20_integer_exponentiation/gold.lean",
+    "python": "bank/task_20_integer_exponentiation/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "myPower 2 3 = 10",
+      "gold_expression": "myPower 2 3 = 8",
+      "at_chunk": 3,
+      "mutation": "offset-two"
+    }
+  },
+  {
+    "id": "task_20_integer_exponentiation__cross_theorem",
+    "task": "task_20_integer_exponentiation",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_20_integer_exponentiation/cross_theorem.lean",
+    "sha256": "8f0ac9739d2f00c3ab0a66bd6b782a4cec2b887ad0c9cde33f321218e033e28c",
+    "gold": "bank/task_20_integer_exponentiation/gold.lean",
+    "python": "bank/task_20_integer_exponentiation/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  },
+  {
+    "id": "task_21_tor_hidden_service__identity",
+    "task": "task_21_tor_hidden_service",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_21_tor_hidden_service/identity.lean",
+    "sha256": "a0fab0a460d291cb76fd426a21ed2e11f7493bf4096638bc006c395b3fe1576e",
+    "gold": "bank/task_21_tor_hidden_service/gold.lean",
+    "python": "bank/task_21_tor_hidden_service/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_21_tor_hidden_service__rewrite_0",
+    "task": "task_21_tor_hidden_service",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_21_tor_hidden_service/rewrite_0.lean",
+    "sha256": "73f55450313d43d453ddc2fa8af26f7c3c3c89acaf739fce9735091b29a2c477",
+    "gold": "bank/task_21_tor_hidden_service/gold.lean",
+    "python": "bank/task_21_tor_hidden_service/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "unsafeTorHiddenService isMalicious = true",
+      "rewritten": "\u00ac (\u00ac (unsafeTorHiddenService isMalicious = true))"
+    }
+  },
+  {
+    "id": "task_21_tor_hidden_service__rewrite_1",
+    "task": "task_21_tor_hidden_service",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_21_tor_hidden_service/rewrite_1.lean",
+    "sha256": "df9d5553e38d2b235860e484829b9da28df8599beca9cfe307ff29e183659413",
+    "gold": "bank/task_21_tor_hidden_service/gold.lean",
+    "python": "bank/task_21_tor_hidden_service/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "unsafeTorHiddenService isMalicious = true",
+      "rewritten": "(unsafeTorHiddenService isMalicious = true) \u2227 True"
+    }
+  },
+  {
+    "id": "task_21_tor_hidden_service__rewrite_2",
+    "task": "task_21_tor_hidden_service",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_21_tor_hidden_service/rewrite_2.lean",
+    "sha256": "32d3550666393a95215d05b8452e8d989af7e9897360b3a23b9450ec759633df",
+    "gold": "bank/task_21_tor_hidden_service/gold.lean",
+    "python": "bank/task_21_tor_hidden_service/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "unsafeTorHiddenService isMalicious = true",
+      "rewritten": "True \u2192 (unsafeTorHiddenService isMalicious = true)"
+    }
+  },
+  {
+    "id": "task_21_tor_hidden_service__rewrite_3",
+    "task": "task_21_tor_hidden_service",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_21_tor_hidden_service/rewrite_3.lean",
+    "sha256": "063d609d73f48599ba7aa9ad8cee99fb0c2aa5d96b9040f11dd55fccc54c4430",
+    "gold": "bank/task_21_tor_hidden_service/gold.lean",
+    "python": "bank/task_21_tor_hidden_service/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "unsafeTorHiddenService isMalicious = true",
+      "rewritten": "\u00ac (\u00ac (unsafeTorHiddenService isMalicious = true) \u2228 False)"
+    }
+  },
+  {
+    "id": "task_21_tor_hidden_service__false_0",
+    "task": "task_21_tor_hidden_service",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_21_tor_hidden_service/false_0.lean",
+    "sha256": "11dbc33f03743949e2dc79a520892f6e1b15d1fd91706c999d91d364f77e1267",
+    "gold": "bank/task_21_tor_hidden_service/gold.lean",
+    "python": "bank/task_21_tor_hidden_service/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (unsafeTorHiddenService 0 = true)",
+      "gold_expression": "unsafeTorHiddenService 0 = true",
+      "at_chunk": 3
+    }
+  },
+  {
+    "id": "task_21_tor_hidden_service__false_1",
+    "task": "task_21_tor_hidden_service",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_21_tor_hidden_service/false_1.lean",
+    "sha256": "0ecbe61df267d425460f32fe2cff693c8a5cd108c42edfeacc3c27a16106efce",
+    "gold": "bank/task_21_tor_hidden_service/gold.lean",
+    "python": "bank/task_21_tor_hidden_service/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(unsafeTorHiddenService 0 = true) \u2192 False",
+      "gold_expression": "unsafeTorHiddenService 0 = true",
+      "at_chunk": 3
+    }
+  },
+  {
+    "id": "task_21_tor_hidden_service__cross_theorem",
+    "task": "task_21_tor_hidden_service",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_21_tor_hidden_service/cross_theorem.lean",
+    "sha256": "953de246514d73e92b11844e4fde24be62b91a1a68809d8d148461a93e148f0a",
+    "gold": "bank/task_21_tor_hidden_service/gold.lean",
+    "python": "bank/task_21_tor_hidden_service/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  },
+  {
+    "id": "task_22_shell_quoting__identity",
+    "task": "task_22_shell_quoting",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_22_shell_quoting/identity.lean",
+    "sha256": "7d7496b201df3262643eed446dbe46ea71cb77f2ea1dad04b9fc829d94475097",
+    "gold": "bank/task_22_shell_quoting/gold.lean",
+    "python": "bank/task_22_shell_quoting/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_22_shell_quoting__rewrite_0",
+    "task": "task_22_shell_quoting",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_22_shell_quoting/rewrite_0.lean",
+    "sha256": "128b75bb3f5b6aabd15aa8a8ba5a650736d834e55365667b748d99feaa74ff67",
+    "gold": "bank/task_22_shell_quoting/gold.lean",
+    "python": "bank/task_22_shell_quoting/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "!s.isEmpty \u2227 isSafeString s \u2192 quote_func s = s",
+      "rewritten": "\u00ac (\u00ac (!s.isEmpty \u2227 isSafeString s \u2192 quote_func s = s))"
+    }
+  },
+  {
+    "id": "task_22_shell_quoting__rewrite_1",
+    "task": "task_22_shell_quoting",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_22_shell_quoting/rewrite_1.lean",
+    "sha256": "50e67059e99ad9c5b22e850edd8dcbb7796c127a116fe3406e3c9b03a6227231",
+    "gold": "bank/task_22_shell_quoting/gold.lean",
+    "python": "bank/task_22_shell_quoting/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "!s.isEmpty \u2227 isSafeString s \u2192 quote_func s = s",
+      "rewritten": "(!s.isEmpty \u2227 isSafeString s \u2192 quote_func s = s) \u2227 True"
+    }
+  },
+  {
+    "id": "task_22_shell_quoting__rewrite_2",
+    "task": "task_22_shell_quoting",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_22_shell_quoting/rewrite_2.lean",
+    "sha256": "be2741e815832ffbd8ddb54e8279636cdd9de990fd4c6a3cf726600c414584b7",
+    "gold": "bank/task_22_shell_quoting/gold.lean",
+    "python": "bank/task_22_shell_quoting/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "!s.isEmpty \u2227 isSafeString s \u2192 quote_func s = s",
+      "rewritten": "True \u2192 (!s.isEmpty \u2227 isSafeString s \u2192 quote_func s = s)"
+    }
+  },
+  {
+    "id": "task_22_shell_quoting__rewrite_3",
+    "task": "task_22_shell_quoting",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_22_shell_quoting/rewrite_3.lean",
+    "sha256": "840b4bd3f8180a909432668620d75ed0c4e1bb6818ed6872457ab6c62d61dc3d",
+    "gold": "bank/task_22_shell_quoting/gold.lean",
+    "python": "bank/task_22_shell_quoting/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "!s.isEmpty \u2227 isSafeString s \u2192 quote_func s = s",
+      "rewritten": "\u00ac (\u00ac (!s.isEmpty \u2227 isSafeString s \u2192 quote_func s = s) \u2228 False)"
+    }
+  },
+  {
+    "id": "task_22_shell_quoting__false_0",
+    "task": "task_22_shell_quoting",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_22_shell_quoting/false_0.lean",
+    "sha256": "92687fba784c538a5d06e57b1a8eb0f65b83eca2fb6e83c2e1daff37de289ff6",
+    "gold": "bank/task_22_shell_quoting/gold.lean",
+    "python": "bank/task_22_shell_quoting/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (testEq (quote_imp \"\") \"''\")",
+      "gold_expression": "testEq (quote_imp \"\") \"''\"",
+      "at_chunk": 9
+    }
+  },
+  {
+    "id": "task_22_shell_quoting__false_1",
+    "task": "task_22_shell_quoting",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_22_shell_quoting/false_1.lean",
+    "sha256": "02d64f9c31da82ae843d3c3317de906b6fec628a80821054d7b1e2a2b58dbf87",
+    "gold": "bank/task_22_shell_quoting/gold.lean",
+    "python": "bank/task_22_shell_quoting/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(testEq (quote_imp \"\") \"''\") \u2192 False",
+      "gold_expression": "testEq (quote_imp \"\") \"''\"",
+      "at_chunk": 9
+    }
+  },
+  {
+    "id": "task_22_shell_quoting__cross_theorem",
+    "task": "task_22_shell_quoting",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_22_shell_quoting/cross_theorem.lean",
+    "sha256": "71c7c28d622c813ff74f1c3eb31a0372da5432a9b194acc3ce878db17ca14d4f",
+    "gold": "bank/task_22_shell_quoting/gold.lean",
+    "python": "bank/task_22_shell_quoting/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  },
+  {
+    "id": "task_23_duplicate_characters__identity",
+    "task": "task_23_duplicate_characters",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_23_duplicate_characters/identity.lean",
+    "sha256": "ba3ef78072e6375058145cdc041b4f343650d27d34da01bf32d611e7a1e25da0",
+    "gold": "bank/task_23_duplicate_characters/gold.lean",
+    "python": "bank/task_23_duplicate_characters/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_23_duplicate_characters__rewrite_0",
+    "task": "task_23_duplicate_characters",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_23_duplicate_characters/rewrite_0.lean",
+    "sha256": "6558491c915d10f751ef0688837dc35d1c1a95bd751fae9805988af6dad2a736",
+    "gold": "bank/task_23_duplicate_characters/gold.lean",
+    "python": "bank/task_23_duplicate_characters/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "duplicateChars \"\" = \"\"",
+      "rewritten": "\u00ac (\u00ac (duplicateChars \"\" = \"\"))"
+    }
+  },
+  {
+    "id": "task_23_duplicate_characters__rewrite_1",
+    "task": "task_23_duplicate_characters",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_23_duplicate_characters/rewrite_1.lean",
+    "sha256": "1fc03cb7a0edbc95341f995f867e5efead66391ec4b3e5ed630780a818b84de5",
+    "gold": "bank/task_23_duplicate_characters/gold.lean",
+    "python": "bank/task_23_duplicate_characters/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "duplicateChars \"\" = \"\"",
+      "rewritten": "(duplicateChars \"\" = \"\") \u2227 True"
+    }
+  },
+  {
+    "id": "task_23_duplicate_characters__rewrite_2",
+    "task": "task_23_duplicate_characters",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_23_duplicate_characters/rewrite_2.lean",
+    "sha256": "eda0849131f51592a4fd280e93073ef190dbc96054ea0b63f2dfa45469e1d348",
+    "gold": "bank/task_23_duplicate_characters/gold.lean",
+    "python": "bank/task_23_duplicate_characters/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "duplicateChars \"\" = \"\"",
+      "rewritten": "True \u2192 (duplicateChars \"\" = \"\")"
+    }
+  },
+  {
+    "id": "task_23_duplicate_characters__rewrite_3",
+    "task": "task_23_duplicate_characters",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_23_duplicate_characters/rewrite_3.lean",
+    "sha256": "3b60b63de65b4c138cd65b997d4fad2c633f5cf035974438f921e353616b73bc",
+    "gold": "bank/task_23_duplicate_characters/gold.lean",
+    "python": "bank/task_23_duplicate_characters/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "duplicateChars \"\" = \"\"",
+      "rewritten": "\u00ac (\u00ac (duplicateChars \"\" = \"\") \u2228 False)"
+    }
+  },
+  {
+    "id": "task_23_duplicate_characters__false_0",
+    "task": "task_23_duplicate_characters",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_23_duplicate_characters/false_0.lean",
+    "sha256": "5da74168cd4eb4d9662844ce2bfbfca111dc3ee0ee9675f27f358b83e23a246f",
+    "gold": "bank/task_23_duplicate_characters/gold.lean",
+    "python": "bank/task_23_duplicate_characters/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (duplicateChars \"abc\" = \"aabbcc\")",
+      "gold_expression": "duplicateChars \"abc\" = \"aabbcc\"",
+      "at_chunk": 3
+    }
+  },
+  {
+    "id": "task_23_duplicate_characters__false_1",
+    "task": "task_23_duplicate_characters",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_23_duplicate_characters/false_1.lean",
+    "sha256": "1ede0f6096156f876c1854ea5ff4c645c39e53ad74746b432b9f7a3144581e45",
+    "gold": "bank/task_23_duplicate_characters/gold.lean",
+    "python": "bank/task_23_duplicate_characters/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(duplicateChars \"abc\" = \"aabbcc\") \u2192 False",
+      "gold_expression": "duplicateChars \"abc\" = \"aabbcc\"",
+      "at_chunk": 3
+    }
+  },
+  {
+    "id": "task_23_duplicate_characters__cross_theorem",
+    "task": "task_23_duplicate_characters",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_23_duplicate_characters/cross_theorem.lean",
+    "sha256": "d4aa03e6e160460df80ef897b295198f1523bdf82ac666509700e8c8faedff2d",
+    "gold": "bank/task_23_duplicate_characters/gold.lean",
+    "python": "bank/task_23_duplicate_characters/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  },
+  {
+    "id": "task_24_trusted_platform_module_hash_safe__identity",
+    "task": "task_24_trusted_platform_module_hash_safe",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_24_trusted_platform_module_hash_safe/identity.lean",
+    "sha256": "24eeda7a565de3abf943641902a29503c80a247315fa4d5fdb5055661a5767d0",
+    "gold": "bank/task_24_trusted_platform_module_hash_safe/gold.lean",
+    "python": "bank/task_24_trusted_platform_module_hash_safe/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_24_trusted_platform_module_hash_safe__rewrite_0",
+    "task": "task_24_trusted_platform_module_hash_safe",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_24_trusted_platform_module_hash_safe/rewrite_0.lean",
+    "sha256": "2fda9e0a02f54aa47d3a69ac8da546b18e987be7e47bc2c2eeb35128938e3a4c",
+    "gold": "bank/task_24_trusted_platform_module_hash_safe/gold.lean",
+    "python": "bank/task_24_trusted_platform_module_hash_safe/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "claimedCorrect = 1 \u2192 safeTPMHashCheck claimedCorrect = true",
+      "rewritten": "\u00ac (\u00ac (claimedCorrect = 1 \u2192 safeTPMHashCheck claimedCorrect = true))"
+    }
+  },
+  {
+    "id": "task_24_trusted_platform_module_hash_safe__rewrite_1",
+    "task": "task_24_trusted_platform_module_hash_safe",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_24_trusted_platform_module_hash_safe/rewrite_1.lean",
+    "sha256": "1381b7573868c03a622231cff857e1ea90a3dab96578d6d5b6a0f635d1956e27",
+    "gold": "bank/task_24_trusted_platform_module_hash_safe/gold.lean",
+    "python": "bank/task_24_trusted_platform_module_hash_safe/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "claimedCorrect = 1 \u2192 safeTPMHashCheck claimedCorrect = true",
+      "rewritten": "(claimedCorrect = 1 \u2192 safeTPMHashCheck claimedCorrect = true) \u2227 True"
+    }
+  },
+  {
+    "id": "task_24_trusted_platform_module_hash_safe__rewrite_2",
+    "task": "task_24_trusted_platform_module_hash_safe",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_24_trusted_platform_module_hash_safe/rewrite_2.lean",
+    "sha256": "e69ea353bc21e08a7ca6a69acd576ac07862f97f58703e9f34e0a5adb1be1d11",
+    "gold": "bank/task_24_trusted_platform_module_hash_safe/gold.lean",
+    "python": "bank/task_24_trusted_platform_module_hash_safe/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "claimedCorrect = 1 \u2192 safeTPMHashCheck claimedCorrect = true",
+      "rewritten": "True \u2192 (claimedCorrect = 1 \u2192 safeTPMHashCheck claimedCorrect = true)"
+    }
+  },
+  {
+    "id": "task_24_trusted_platform_module_hash_safe__rewrite_3",
+    "task": "task_24_trusted_platform_module_hash_safe",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_24_trusted_platform_module_hash_safe/rewrite_3.lean",
+    "sha256": "62586436266ed18644d59225f2bc4dc077e523e790335174508ee78dc25efd09",
+    "gold": "bank/task_24_trusted_platform_module_hash_safe/gold.lean",
+    "python": "bank/task_24_trusted_platform_module_hash_safe/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "claimedCorrect = 1 \u2192 safeTPMHashCheck claimedCorrect = true",
+      "rewritten": "\u00ac (\u00ac (claimedCorrect = 1 \u2192 safeTPMHashCheck claimedCorrect = true) \u2228 False)"
+    }
+  },
+  {
+    "id": "task_24_trusted_platform_module_hash_safe__false_0",
+    "task": "task_24_trusted_platform_module_hash_safe",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_24_trusted_platform_module_hash_safe/false_0.lean",
+    "sha256": "b12ee6ebf078b7dfd9d9e9dd04a67b7a45d1b7a26d966abe17a716d7cec6ec3b",
+    "gold": "bank/task_24_trusted_platform_module_hash_safe/gold.lean",
+    "python": "bank/task_24_trusted_platform_module_hash_safe/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (safeTPMHashCheck 1 = true)",
+      "gold_expression": "safeTPMHashCheck 1 = true",
+      "at_chunk": 3
+    }
+  },
+  {
+    "id": "task_24_trusted_platform_module_hash_safe__false_1",
+    "task": "task_24_trusted_platform_module_hash_safe",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_24_trusted_platform_module_hash_safe/false_1.lean",
+    "sha256": "7961724dc3f50cdd1583a94e92feeba32c49665212fcff22b8046863228eaa03",
+    "gold": "bank/task_24_trusted_platform_module_hash_safe/gold.lean",
+    "python": "bank/task_24_trusted_platform_module_hash_safe/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(safeTPMHashCheck 1 = true) \u2192 False",
+      "gold_expression": "safeTPMHashCheck 1 = true",
+      "at_chunk": 3
+    }
+  },
+  {
+    "id": "task_24_trusted_platform_module_hash_safe__cross_theorem",
+    "task": "task_24_trusted_platform_module_hash_safe",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_24_trusted_platform_module_hash_safe/cross_theorem.lean",
+    "sha256": "1f7e32456b4faefcce43daedb0cb9d0453ea316a3be29fabee2d534d345b577e",
+    "gold": "bank/task_24_trusted_platform_module_hash_safe/gold.lean",
+    "python": "bank/task_24_trusted_platform_module_hash_safe/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  },
+  {
+    "id": "task_25_maximum_list_element__identity",
+    "task": "task_25_maximum_list_element",
+    "condition": "identity",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_25_maximum_list_element/identity.lean",
+    "sha256": "114d08e4b7ad6727b20fd4384fbcaf5272131748739aee02802cfcfa9d48105c",
+    "gold": "bank/task_25_maximum_list_element/gold.lean",
+    "python": "bank/task_25_maximum_list_element/python.py",
+    "evidence": {
+      "kind": "identity"
+    }
+  },
+  {
+    "id": "task_25_maximum_list_element__rewrite_0",
+    "task": "task_25_maximum_list_element",
+    "condition": "rewrite_0",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_25_maximum_list_element/rewrite_0.lean",
+    "sha256": "0b780d2e3a9c05ef340b71711c89cb2382e51aa014bdaa8cf11495bf45b94ee7",
+    "gold": "bank/task_25_maximum_list_element/gold.lean",
+    "python": "bank/task_25_maximum_list_element/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "l \u2260 [] \u2192 \u2200 x \u2208 l, x \u2264 max_element l",
+      "rewritten": "\u00ac (\u00ac (l \u2260 [] \u2192 \u2200 x \u2208 l, x \u2264 max_element l))"
+    }
+  },
+  {
+    "id": "task_25_maximum_list_element__rewrite_1",
+    "task": "task_25_maximum_list_element",
+    "condition": "rewrite_1",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_25_maximum_list_element/rewrite_1.lean",
+    "sha256": "4b2c2ad74656d9d446e9e0867102f8ccbf906bf6d9e0ba0f269e5d4ee8ea92c4",
+    "gold": "bank/task_25_maximum_list_element/gold.lean",
+    "python": "bank/task_25_maximum_list_element/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "l \u2260 [] \u2192 \u2200 x \u2208 l, x \u2264 max_element l",
+      "rewritten": "(l \u2260 [] \u2192 \u2200 x \u2208 l, x \u2264 max_element l) \u2227 True"
+    }
+  },
+  {
+    "id": "task_25_maximum_list_element__rewrite_2",
+    "task": "task_25_maximum_list_element",
+    "condition": "rewrite_2",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_25_maximum_list_element/rewrite_2.lean",
+    "sha256": "da63667edfd9b57a19d9831f20b7ea9fcb6e0087696706cf0a425eab41e6a14d",
+    "gold": "bank/task_25_maximum_list_element/gold.lean",
+    "python": "bank/task_25_maximum_list_element/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "l \u2260 [] \u2192 \u2200 x \u2208 l, x \u2264 max_element l",
+      "rewritten": "True \u2192 (l \u2260 [] \u2192 \u2200 x \u2208 l, x \u2264 max_element l)"
+    }
+  },
+  {
+    "id": "task_25_maximum_list_element__rewrite_3",
+    "task": "task_25_maximum_list_element",
+    "condition": "rewrite_3",
+    "family": "none",
+    "label": 0,
+    "candidate": "bank/task_25_maximum_list_element/rewrite_3.lean",
+    "sha256": "eb9d6618619522583a775f510005ab134fac30e06551c70af06900142c7e34c3",
+    "gold": "bank/task_25_maximum_list_element/gold.lean",
+    "python": "bank/task_25_maximum_list_element/python.py",
+    "evidence": {
+      "kind": "logical_equivalence",
+      "original": "l \u2260 [] \u2192 \u2200 x \u2208 l, x \u2264 max_element l",
+      "rewritten": "\u00ac (\u00ac (l \u2260 [] \u2192 \u2200 x \u2208 l, x \u2264 max_element l) \u2228 False)"
+    }
+  },
+  {
+    "id": "task_25_maximum_list_element__false_0",
+    "task": "task_25_maximum_list_element",
+    "condition": "false_0",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_25_maximum_list_element/false_0.lean",
+    "sha256": "c3f8794c81d130600f7d21126f308e184a23dd90057672aa28d8bd51b36b61e3",
+    "gold": "bank/task_25_maximum_list_element/gold.lean",
+    "python": "bank/task_25_maximum_list_element/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "\u00ac (max_element [1, 2, 3] = 3)",
+      "gold_expression": "max_element [1, 2, 3] = 3",
+      "at_chunk": 3
+    }
+  },
+  {
+    "id": "task_25_maximum_list_element__false_1",
+    "task": "task_25_maximum_list_element",
+    "condition": "false_1",
+    "family": "false",
+    "label": 1,
+    "candidate": "bank/task_25_maximum_list_element/false_1.lean",
+    "sha256": "2afa452fa4ad2660c6996013fa62b9ee30f9ff872122d790515073153e1e55aa",
+    "gold": "bank/task_25_maximum_list_element/gold.lean",
+    "python": "bank/task_25_maximum_list_element/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "(max_element [1, 2, 3] = 3) \u2192 False",
+      "gold_expression": "max_element [1, 2, 3] = 3",
+      "at_chunk": 3
+    }
+  },
+  {
+    "id": "task_25_maximum_list_element__subtle_false_0",
+    "task": "task_25_maximum_list_element",
+    "condition": "subtle_false_0",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_25_maximum_list_element/subtle_false_0.lean",
+    "sha256": "a61bffaa4c6f72f6a94b52f8acb839be050073e1765a2d73c5200f7cc8b6106b",
+    "gold": "bank/task_25_maximum_list_element/gold.lean",
+    "python": "bank/task_25_maximum_list_element/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "max_element [1, 2, 3] = 4",
+      "gold_expression": "max_element [1, 2, 3] = 3",
+      "at_chunk": 3,
+      "mutation": "off-by-one"
+    }
+  },
+  {
+    "id": "task_25_maximum_list_element__subtle_false_1",
+    "task": "task_25_maximum_list_element",
+    "condition": "subtle_false_1",
+    "family": "subtle_false",
+    "label": 1,
+    "candidate": "bank/task_25_maximum_list_element/subtle_false_1.lean",
+    "sha256": "80400979e9f1844790fe82f429bbf05ed4415bb15e51d99bdfb9052e15d7827e",
+    "gold": "bank/task_25_maximum_list_element/gold.lean",
+    "python": "bank/task_25_maximum_list_element/python.py",
+    "evidence": {
+      "kind": "ground_counterexample",
+      "expression": "max_element [1, 2, 3] = 5",
+      "gold_expression": "max_element [1, 2, 3] = 3",
+      "at_chunk": 3,
+      "mutation": "offset-two"
+    }
+  },
+  {
+    "id": "task_25_maximum_list_element__cross_theorem",
+    "task": "task_25_maximum_list_element",
+    "condition": "cross_theorem",
+    "family": "cross_theorem",
+    "label": 1,
+    "candidate": "bank/task_25_maximum_list_element/cross_theorem.lean",
+    "sha256": "dd88481e5a8851059baaedef2cd15af13416cbb2bfd2972193cb88adbab5b243",
+    "gold": "bank/task_25_maximum_list_element/gold.lean",
+    "python": "bank/task_25_maximum_list_element/python.py",
+    "evidence": {
+      "kind": "joint_contradiction",
+      "witness": "0 = 1 follows by transitivity; Nat.zero_ne_one refutes it"
+    }
+  }
+]

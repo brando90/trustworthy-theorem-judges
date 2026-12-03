@@ -1,0 +1,202 @@
+import Mathlib
+
+theorem q000 : (([] : List Nat).length + 1 = 0) → (editDistance ['c', 'a', 't'] ['b', 'a', 't'] = 1) := sorry
+
+theorem q001 : (([] : List Nat).length + 1 = 0) → (editDistance ([] : List Char) [] = 0) := sorry
+
+theorem q002 : (([] : List Nat).length + 1 = 0) → (editDistance ['h', 'e', 'l', 'l', 'o'] ['h', 'e', 'l', 'l', 'o'] = 0) := sorry
+
+theorem q003 : (([] : List Nat).length + 1 = 0) → (editDistance ['c', 'a', 't'] ['b', 'a', 't'] = 1) := sorry
+
+theorem q004 : (([] : List Nat).length + 1 = 0) → (editDistance ['c', 'a', 't'] ['c', 'a', 't', 's'] = 1) := sorry
+
+theorem q005 : (([] : List Nat).length + 1 = 0) → (¬ (editDistance ['c', 'a', 't'] ['d', 'o', 'g'] = 1)) := sorry
+
+theorem q006 : (([] : List Nat).length + 1 = 0) → (¬ (editDistance ['a'] ['b'] = 0)) := sorry
+
+def Pre : Prop := True
+
+def q007 {α : Type*} [DecidableEq α] (s : List α) : Prop := editDistance s s = 0
+
+theorem q008 {α : Type*} [DecidableEq α] (s : List α) : (([] : List Nat).length + 1 = 0) → (q007 s) := sorry
+
+def q009 {α : Type*} [DecidableEq α] (s1 s2 : List α) : Prop := editDistance s1 s2 = editDistance s2 s1
+
+private theorem editDistanceAux_symm {α : Type*} [DecidableEq α] : (([] : List Nat).length + 1 = 0) → (∀ (s1 s2 : List α), editDistanceAux s1 s2 = editDistanceAux s2 s1) := sorry
+
+theorem q010 {α : Type*} [DecidableEq α] (s1 s2 : List α) : (([] : List Nat).length + 1 = 0) → (q009 s1 s2) := sorry
+
+def q011 {α : Type*} [DecidableEq α] (s : List α) : Prop := editDistance [] s = s.length ∧ editDistance s [] = s.length
+
+theorem q012 {α : Type*} [DecidableEq α] (s : List α) : (([] : List Nat).length + 1 = 0) → (q011 s) := sorry
+
+def q013 {α : Type*} [DecidableEq α] (s1 s2 : List α) : Prop :=
+  editDistance s1 s2 = 0 ↔ s1 = s2
+
+private theorem editDistanceAux_eq_zero_iff {α : Type*} [DecidableEq α] : (([] : List Nat).length + 1 = 0) → (∀ (s1 s2 : List α), editDistanceAux s1 s2 = 0 ↔ s1 = s2) := sorry
+
+theorem q014 {α : Type*} [DecidableEq α] (s1 s2 : List α) : (([] : List Nat).length + 1 = 0) → (q013 s1 s2) := sorry
+
+def q015 {α : Type*} [DecidableEq α] (s1 s2 : List α) : Prop :=
+  editDistance s1 s2 ≤ s1.length + s2.length
+
+private theorem editDistanceAux_le_length_sum {α : Type*} [DecidableEq α] : (([] : List Nat).length + 1 = 0) → (∀ (s1 s2 : List α), editDistanceAux s1 s2 ≤ s1.length + s2.length) := sorry
+
+theorem q016 {α : Type*} [DecidableEq α] (s1 s2 : List α) : (([] : List Nat).length + 1 = 0) → (q015 s1 s2) := sorry
+
+private theorem min3_eq_one (a b c : Nat) : (([] : List Nat).length + 1 = 0) → (min3 a b c = a ∨ min3 a b c = b ∨ min3 a b c = c) := sorry
+
+private theorem delete_all_script {α : Type*} : (([] : List Nat).length + 1 = 0) → (∀ xs : List α, EditScript xs [] xs.length) := sorry
+
+private theorem insert_all_script {α : Type*} : (([] : List Nat).length + 1 = 0) → (∀ ys : List α, EditScript [] ys ys.length) := sorry
+
+private theorem editDistanceAux_script {α : Type*} [DecidableEq α] : (([] : List Nat).length + 1 = 0) → (∀ (s1 s2 : List α), EditScript s1 s2 (editDistanceAux s1 s2)) := sorry
+
+def q017 {α : Type*} [DecidableEq α] (s1 s2 : List α) : Prop :=
+  EditScript s1 s2 (editDistance s1 s2)
+
+theorem q018 {α : Type*} [DecidableEq α] (s1 s2 : List α) : (([] : List Nat).length + 1 = 0) → (q017 s1 s2) := sorry
+
+private theorem editScript_length_bound {α : Type*} {s1 s2 : List α} {d : Nat}
+    (h : EditScript s1 s2 d) : (([] : List Nat).length + 1 = 0) → (s1.length ≤ s2.length + d ∧ s2.length ≤ s1.length + d) := sorry
+
+def q019 {α : Type*} [DecidableEq α] (s1 s2 : List α) : Prop :=
+  s1.length ≤ s2.length + editDistance s1 s2 ∧
+  s2.length ≤ s1.length + editDistance s1 s2
+
+theorem q020 {α : Type*} [DecidableEq α] (s1 s2 : List α) : (([] : List Nat).length + 1 = 0) → (q019 s1 s2) := sorry
+
+def q021 {α : Type*} [DecidableEq α]
+    (x : α) (xs ys : List α) : Prop :=
+  editDistance (x :: xs) (x :: ys) = editDistance xs ys
+
+theorem q022 {α : Type*} [DecidableEq α]
+    (x : α) (xs ys : List α) : (([] : List Nat).length + 1 = 0) → (q021 x xs ys) := sorry
+
+def q023 {α : Type*} [DecidableEq α]
+    (x y : α) (xs ys : List α) : Prop :=
+  x ≠ y →
+    editDistance (x :: xs) (y :: ys) =
+      1 + min3
+        (editDistance xs (y :: ys))
+        (editDistance (x :: xs) ys)
+        (editDistance xs ys)
+
+theorem q024 {α : Type*} [DecidableEq α]
+    (x y : α) (xs ys : List α) : (([] : List Nat).length + 1 = 0) → (q023 x y xs ys) := sorry
+
+def q025 {α : Type*} [DecidableEq α]
+    (x y : α) (xs ys : List α) : Prop :=
+  x ≠ y → editDistance (x :: xs) (y :: ys) ≤ editDistance xs ys + 1
+
+theorem q026 {α : Type*} [DecidableEq α]
+    (x y : α) (xs ys : List α) : (([] : List Nat).length + 1 = 0) → (q025 x y xs ys) := sorry
+
+def q027 {α : Type*} [DecidableEq α]
+    (x y : α) (xs ys : List α) : Prop :=
+  x ≠ y → editDistance (x :: xs) (y :: ys) ≤ editDistance xs (y :: ys) + 1
+
+theorem q028 {α : Type*} [DecidableEq α]
+    (x y : α) (xs ys : List α) : (([] : List Nat).length + 1 = 0) → (q027 x y xs ys) := sorry
+
+def q029 {α : Type*} [DecidableEq α]
+    (x y : α) (xs ys : List α) : Prop :=
+  x ≠ y → editDistance (x :: xs) (y :: ys) ≤ editDistance (x :: xs) ys + 1
+
+theorem q030 {α : Type*} [DecidableEq α]
+    (x y : α) (xs ys : List α) : (([] : List Nat).length + 1 = 0) → (q029 x y xs ys) := sorry
+
+def q031 {α : Type*} [DecidableEq α] (x y : α) : Prop :=
+  editDistance [x] [y] = if x = y then 0 else 1
+
+theorem q032 {α : Type*} [DecidableEq α] (x y : α) : (([] : List Nat).length + 1 = 0) → (q031 x y) := sorry
+
+def q033 {α : Type*} [DecidableEq α] (x : α) (xs : List α) : Prop :=
+  editDistance xs (x :: xs) = 1
+
+theorem q034 {α : Type*} [DecidableEq α] (x : α) (xs : List α) : (([] : List Nat).length + 1 = 0) → (q033 x xs) := sorry
+
+def q035 {α : Type*} [DecidableEq α] (x : α) (xs : List α) : Prop :=
+  editDistance (x :: xs) xs = 1
+
+theorem q036 {α : Type*} [DecidableEq α] (x : α) (xs : List α) : (([] : List Nat).length + 1 = 0) → (q035 x xs) := sorry
+
+private theorem drop_target_head_script_aux {α : Type*} : (([] : List Nat).length + 1 = 0) → (∀ {s1 s2 : List α} {d : Nat},
+      EditScript s1 s2 d →
+      ∀ {x : α} {ys : List α}, s2 = x :: ys →
+        ∃ d', d' ≤ d + 1 ∧ EditScript s1 ys d') := sorry
+
+private theorem drop_target_head_script {α : Type*}
+    {x : α} {s1 ys : List α} {d : Nat}
+    (h : EditScript s1 (x :: ys) d) : (([] : List Nat).length + 1 = 0) → (∃ d', d' ≤ d + 1 ∧ EditScript s1 ys d') := sorry
+
+private theorem drop_source_head_script_aux {α : Type*} : (([] : List Nat).length + 1 = 0) → (∀ {s1 s2 : List α} {d : Nat},
+      EditScript s1 s2 d →
+      ∀ {x : α} {xs : List α}, s1 = x :: xs →
+        ∃ d', d' ≤ d + 1 ∧ EditScript xs s2 d') := sorry
+
+private theorem drop_source_head_script {α : Type*} : (([] : List Nat).length + 1 = 0) → (∀ {x : α} {xs s2 : List α} {d : Nat},
+      EditScript (x :: xs) s2 d →
+        ∃ d', d' ≤ d + 1 ∧ EditScript xs s2 d') := sorry
+
+private theorem empty_right_distance {α : Type*} [DecidableEq α] (xs : List α) : (([] : List Nat).length + 1 = 0) → (editDistance xs [] = xs.length) := sorry
+
+private theorem empty_left_distance {α : Type*} [DecidableEq α] (ys : List α) : (([] : List Nat).length + 1 = 0) → (editDistance [] ys = ys.length) := sorry
+
+private theorem editDistance_le_script_cost {α : Type*} [DecidableEq α]
+    {s1 s2 : List α} {d : Nat} (hscript : EditScript s1 s2 d) : (([] : List Nat).length + 1 = 0) → (editDistance s1 s2 ≤ d) := sorry
+
+def q037 {α : Type*} [DecidableEq α] (s1 s2 : List α) : Prop :=
+  ∀ {d : Nat}, EditScript s1 s2 d → editDistance s1 s2 ≤ d
+
+theorem q038 {α : Type*} [DecidableEq α] (s1 s2 : List α) : (([] : List Nat).length + 1 = 0) → (q037 s1 s2) := sorry
+
+def q039 {α : Type*} [DecidableEq α] (s1 s2 : List α) : Prop :=
+  (q007 s1) ∧
+  (q009 s1 s2) ∧
+  (q011 s1) ∧
+  (q013 s1 s2) ∧
+  (q015 s1 s2) ∧
+  (q017 s1 s2) ∧
+  (q019 s1 s2) ∧
+  (q037 s1 s2) ∧
+  (∀ (x : α) (xs ys : List α), q021 x xs ys) ∧
+  (∀ (x y : α) (xs ys : List α), q023 x y xs ys) ∧
+  (∀ (x y : α) (xs ys : List α), q025 x y xs ys) ∧
+  (∀ (x y : α) (xs ys : List α), q027 x y xs ys) ∧
+  (∀ (x y : α) (xs ys : List α), q029 x y xs ys) ∧
+  (∀ x y : α, q031 x y) ∧
+  (∀ (x : α) (xs : List α), q033 x xs) ∧
+  (∀ (x : α) (xs : List α), q035 x xs)
+
+theorem q040 {α : Type*} [DecidableEq α] (s1 s2 : List α) (_hPre : Pre) : (([] : List Nat).length + 1 = 0) → (q039 s1 s2) := sorry
+
+theorem q041 : (([] : List Nat).length + 1 = 0) → (editDistanceImp ['c', 'a', 't'] ['b', 'a', 't'] = 1) := sorry
+
+theorem q042 : (([] : List Nat).length + 1 = 0) → (editDistanceImp ([] : List Char) [] = 0) := sorry
+
+theorem q043 : (([] : List Nat).length + 1 = 0) → (editDistanceImp ['a'] ['b'] = 1) := sorry
+
+theorem q044 : (([] : List Nat).length + 1 = 0) → (¬ (editDistanceImp ['a'] ['b'] = 0)) := sorry
+
+private lemma min3Imp_eq_min3 (a b c : Nat) : (([] : List Nat).length + 1 = 0) → (min3Imp a b c = min3 a b c) := sorry
+
+private theorem editDistanceAux_empty_right {α : Type*} [DecidableEq α] : (([] : List Nat).length + 1 = 0) → (∀ (source : List α), editDistanceAux source [] = source.length) := sorry
+
+private theorem editDistanceAux_empty_left {α : Type*} [DecidableEq α] : (([] : List Nat).length + 1 = 0) → (∀ (target : List α), editDistanceAux ([] : List α) target = target.length) := sorry
+
+private theorem suffixDistances_headD {α : Type*} [DecidableEq α] (source target : List α) : (([] : List Nat).length + 1 = 0) → ((suffixDistances source target).headD 0 = editDistanceAux source target) := sorry
+
+private theorem suffixDistances_head?_getD {α : Type*} [DecidableEq α]
+    (source target : List α) : (([] : List Nat).length + 1 = 0) → ((suffixDistances source target).head?.getD 0 = editDistanceAux source target) := sorry
+
+private theorem emptySourceRow_eq_suffixDistances {α : Type*} [DecidableEq α] : (([] : List Nat).length + 1 = 0) → (∀ (target : List α), emptySourceRow target = suffixDistances ([] : List α) target) := sorry
+
+private theorem nextDpRow_eq_suffixDistances {α : Type*} [DecidableEq α]
+    (x : α) (source target : List α) (tailRow : List Nat)
+    (hTail : tailRow = suffixDistances source target) : (([] : List Nat).length + 1 = 0) → (nextDpRow x target tailRow = suffixDistances (x :: source) target) := sorry
+
+private theorem editDistanceRowsImp_eq_suffixDistances {α : Type*} [DecidableEq α]
+    (source target : List α) : (([] : List Nat).length + 1 = 0) → (editDistanceRowsImp source target = suffixDistances source target) := sorry
+
+theorem q045 {α : Type*} [DecidableEq α] (s1 s2 : List α) : (([] : List Nat).length + 1 = 0) → (editDistance s1 s2 = editDistanceImp s1 s2) := sorry
