@@ -2,7 +2,9 @@
 
 **As of:** Thu 12-03-2026 08:32 PT. **Owner:** Trustworthy AI Judges For VB (AGI) Grok Bot. **PREREG:** [PREREG.md](PREREG.md), committed in 6ff4578 before any analysis. **Google Doc:** <https://docs.google.com/document/d/1RESTutskRPcEefBp5U-fLo1LVngXvml54b4N7kaH0RY/edit>. **Status:** Stage A is complete. An independent self-recompute matches every point estimate. The multi-model Mega QA and Stage B (fresh API calls, adding gpt-6.1-sol) are **not run yet**: skampere1, which hosts the model lanes and the keys, is reachable only through Brando's Mac, and the Mac was offline from 08:24 PT.
 
-## Bottom line
+> **Reframed 12-03-2026 08:33 PT (see [AMENDMENT_01_seeded_spec_defects_PLAN.md](AMENDMENT_01_seeded_spec_defects_PLAN.md)):** Brando corrected the question. Exp 50's headline is now whether the judge catches seeded spec defects (false or vacuous, weakened, dropped property). The Stage A numbers below remain valid but are **secondary human-FSC context**, not the Exp 50 headline. The original Stage B is cancelled.
+
+## Bottom line (Stage A, human-FSC context)
 
 - **Do the judges track the human FSC ratings? Yes, for 2 of 3 frontier judges and for the ensemble.** H1 is TRUE for gemini-4-argon-high, claude-opus-5-5-high and the ensemble. Each lowers the proper-score error against the human FSC labels by about 45% relative to the set-aware constant:
   - ΔRPS -0.040 to -0.042, with every CI below 0;
