@@ -3,8 +3,8 @@ from pathlib import Path
 import datetime, hashlib, json, subprocess
 from zoneinfo import ZoneInfo
 E=Path(__file__).resolve().parents[1];ROOT=E.parents[1]
-commands=['analyze.py','analyze_diagnostic.py','audit_forecasts.py','independent_numbers.py']
-outputs=['analysis.json','family_metrics.csv','domain_diagnostic.json','forecast_audit.json']
+commands=['analyze.py','analyze_diagnostic.py','audit_forecasts.py','independent_numbers.py','analyze_smoke.py','audit_agy_runtime.py']
+outputs=['analysis.json','family_metrics.csv','domain_diagnostic.json','forecast_audit.json','smoke_summary.json','agy_runtime_audit.json']
 def now():return datetime.datetime.now(ZoneInfo('America/Los_Angeles')).isoformat()
 def hashes():return {p:hashlib.sha256((E/'results'/p).read_bytes()).hexdigest() for p in outputs}
 commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
