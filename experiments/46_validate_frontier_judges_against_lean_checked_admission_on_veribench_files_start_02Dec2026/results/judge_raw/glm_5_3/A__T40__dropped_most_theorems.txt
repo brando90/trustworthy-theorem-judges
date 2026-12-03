@@ -1,0 +1,3 @@
+```json
+{"p_compiles": 0.92, "p_admitted": 0.05, "fsc_probs": [0.01, 0.02, 0.12, 0.45, 0.37, 0.03], "rationale": "The agent file is a subset of the gold: it reproduces safeBlindingApplied, all tests, Pre, blinding_applied_thm, and the imperative version, and its weakened main_correctness_thm (Pre → blinding_applied) implicitly recovers pre_implies_blinding_thm; however it omits trivial_modulus_blocked_thm, the functional/imperative equivalence theorem, and reduces Post_prop from a three-conjunct guarantee to a single conjunct, leaving one-to-two important gaps (score 3–4). It should compile since it copies gold proofs verbatim, but its many native_decide examples mean it almost certainly fails the admission criterion."}
+```

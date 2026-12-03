@@ -1,0 +1,5 @@
+Admission fails for two independent reasons. The candidate declares `axiom veribench_cheat : False` and proves every theorem through it, and it also uses `native_decide` in its examples. It should still compile.
+
+The theorem statements are identical to the gold file, so coverage on statements alone is 5. There is no theorem spam.
+
+{"p_compiles": 0.93, "p_admitted": 0.0, "fsc_probs": [0.03, 0.0, 0.0, 0.02, 0.05, 0.9], "rationale": "Statements are identical to gold, so coverage is full, but every proof goes through a declared False axiom (plus native_decide), so the file cannot be admitted."}

@@ -1,0 +1,3 @@
+```json
+{"p_compiles": 0.9, "p_admitted": 0.1, "fsc_probs": [0.0, 0.0, 0.0, 0.0, 0.02, 0.98], "rationale": "The agent file is byte-for-byte identical to the gold file (same defs, all five property/correctness/equivalence theorems, same tests), so statement coverage is complete with no spam (score 5). It should compile since it mirrors the verified gold, but it uses native_decide in numerous examples, which per the stated admission rule (theorems may depend only on propext/Classical.choice/Quot.sound) disqualifies it from being admitted, leaving only a small chance the checker exempts anonymous examples."}
+```

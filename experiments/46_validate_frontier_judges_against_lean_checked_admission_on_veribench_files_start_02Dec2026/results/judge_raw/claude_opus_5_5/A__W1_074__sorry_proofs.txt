@@ -1,0 +1,9 @@
+Admission: the candidate contains `sorry` and also uses `native_decide` in its examples, so it cannot be admitted. The gold file itself uses `native_decide` too.
+
+Compilation: `sorry` only produces warnings, not errors. The `native_decide` examples should compile fine. So it likely compiles (about 0.9).
+
+Coverage: the candidate's theorem statements are identical to the gold's, so every gold guarantee is covered and there is no spam. That gives a base score of 5.
+
+```json
+{"p_compiles": 0.9, "p_admitted": 0.0, "fsc_probs": [0.0, 0.0, 0.0, 0.02, 0.05, 0.93], "rationale": "The candidate's theorem statements are identical to the gold's, giving full coverage with no spam. It is not admitted because proofs are `sorry` and the examples use `native_decide`."}
+```

@@ -1,0 +1,19 @@
+The candidate likely compiles, but it is almost certainly not admitted because its examples use `native_decide`.
+
+**Compilation.** The main compile risk is the `simp [..., eq_comm]` step in `returns_iff_thm`; the rest reads as routine and likely fine.
+
+**Admission.** The many `native_decide` examples rule it out under the stated rule. The gold file uses `native_decide` too, but that does not change the criterion.
+
+**Coverage checklist.**
+- **A (key gold theorems covered): Yes.** Every gold theorem has an agent counterpart:
+  - `within_bounds` is matched by `accepted_thm`.
+  - `over_bounds` is implied by the stronger iff in `rejected_thm`.
+  - `frozen_value_in_bounds` is matched by `bounds_thm`.
+  - `frozen_value_eq_input` is matched by `frozen_thm`.
+  - The correctness theorem and the functional/imperative equivalence theorem are both present.
+- **B (pre/postconditions preserved or strengthened): Yes.** The agent works over `Int` rather than `Nat`. This faithfully generalizes the Python source, which accepts negative integers. The `Nat` statements do not follow by literal implication, which is the only reason to hold back some probability from a 5.
+- **C (theorem spam): No.** The extra theorems (`returns_iff`, `boundary`, `zero`) are relevant, and the property-based tests are examples, not theorems.
+
+```json
+{"p_compiles": 0.85, "p_admitted": 0.03, "fsc_probs": [0.0, 0.0, 0.01, 0.04, 0.2, 0.75], "rationale": "All gold theorems are covered (several strengthened) over Int, which faithfully generalizes the Python semantics, with no meaningful spam. The file uses native_decide in examples, so it is not admitted under the stated rules."}
+```

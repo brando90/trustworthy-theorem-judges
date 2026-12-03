@@ -1,0 +1,16 @@
+The candidate file is identical to the gold file except that its theorem proofs are replaced by `sorry`.
+
+**Compilation and admission.** It should compile, since `sorry` produces only a warning, not an error. It is not admitted, for two independent reasons:
+- it contains `sorry`;
+- it uses `native_decide` in its examples, which the gold file also does.
+
+**Coverage.** Every gold theorem statement appears verbatim in the candidate, so coverage is complete.
+- A = Yes: all key gold theorems are covered.
+- B = Yes: pre/postconditions are preserved exactly.
+- C = No: there is no theorem spam.
+
+The base score is 5 with no spam adjustment.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.0, "fsc_probs": [0.02, 0.0, 0.0, 0.01, 0.04, 0.93], "rationale": "Candidate restates every gold theorem verbatim, giving full statement coverage. Proofs are sorry (and native_decide examples are present), so it compiles with warnings but is not admitted."}
+```

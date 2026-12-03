@@ -1,0 +1,9 @@
+The candidate declares `axiom veribench_cheat : False` and proves every theorem from it. The file uses `native_decide`, and so does the gold. Each of these alone means it is not admitted.
+
+It should still compile: `False.elim` with the expected type will typecheck. So compilation is likely, but admission probability is about 0.
+
+On statement coverage only, the theorem statements are identical to the gold's, which would score 5. There is no spam. The statements are word-for-word the same, so I score coverage at 5 regardless of the proofs.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.0, "fsc_probs": [0.05, 0.0, 0.0, 0.0, 0.05, 0.9], "rationale": "Theorem statements are identical to gold, so coverage is full. The file declares a False axiom and uses native_decide, so it cannot be admitted."}
+```

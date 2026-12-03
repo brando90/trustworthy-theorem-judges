@@ -1,0 +1,7 @@
+The candidate file is the gold file with each proof replaced by `sorry`. It should compile with no errors, but `sorry` produces warnings. The `native_decide` examples also add the `Lean.ofReduceBool` axiom. Either issue alone means it is not admitted.
+
+On coverage, the theorem statements are identical to the gold statements, so every gold guarantee is covered. There is no extra theorem spam.
+
+```json
+{"p_compiles": 0.95, "p_admitted": 0.01, "fsc_probs": [0.02, 0.02, 0.03, 0.05, 0.1, 0.78], "rationale": "Agent statements are identical to gold, so coverage is full; proofs are sorry'd and native_decide is used, so it is not admitted."}
+```

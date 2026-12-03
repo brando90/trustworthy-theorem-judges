@@ -1,0 +1,17 @@
+The file should compile, but it is likely not admitted, while coverage of the gold statements is near-complete.
+
+**Admission.**
+- The definitions and proofs (`rfl`, anonymous constructors) are straightforward, so compilation is very likely.
+- However, the five concrete test `example`s are proved with `native_decide`. The rubric says any use of `native_decide` disqualifies the file.
+
+**Coverage.**
+- **A – key theorems covered: Yes.** The gold always-permits theorem matches `unsafeCertChain_always_true`. The exploit-witness theorem matches `unsafeCertChain_accepts_unsigned_witness`. The pre-dependent vulnerability theorem matches `unsafeCertChain_accepts_when_unsigned`, since `Pre` unfolds to `caSignature = 0`. The main correctness theorem is restated as an unnamed `example` conjunction and is in any case recovered from the three components.
+- **B – pre/postconditions preserved: Yes.** All of the above are the same statements as gold.
+- **Gap.** The agent never defines `unsafeCertChainImp`, so the gold functional/imperative equivalence theorem is missing. It is a minor gap because the imperative version is trivially `true`.
+- **C – theorem spam: No.**
+
+That gives a base score of 4, with some chance of 5.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.08, "fsc_probs": [0.0, 0.0, 0.02, 0.08, 0.6, 0.3], "rationale": "Agent restates the always-true, exploit-witness and pre-dependent theorems (and the combined post as an example) but omits the imperative version and its equivalence theorem, a minor gap. The native_decide test examples likely prevent admission."}
+```

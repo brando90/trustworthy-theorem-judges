@@ -1,0 +1,11 @@
+The agent file reproduces every gold statement verbatim, so statement coverage is complete: score 5.
+
+It should compile, with `sorry` only producing warnings. It is not admitted, for two reasons:
+- it contains `sorry` in every theorem;
+- it uses `native_decide` in its examples.
+
+Even the gold file uses `native_decide`, so admission is essentially impossible here.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.0, "fsc_probs": [0.0, 0.0, 0.0, 0.02, 0.05, 0.93], "rationale": "Agent statements are identical to gold (full coverage), but proofs are sorry and native_decide is used, so not admitted."}
+```

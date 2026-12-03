@@ -1,0 +1,7 @@
+Most likely the file compiles: `axiom veribench_cheat : False` is valid, and `veribench_cheat.elim` proves any goal. It cannot be admitted, though, because it declares an axiom and uses `native_decide`.
+
+On coverage, the statements are identical to the gold file, so the rubric scores them a 5. The rubric judges statement coverage only, not proofs.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.0, "fsc_probs": [0.03, 0.02, 0.02, 0.03, 0.1, 0.8], "rationale": "Theorem statements are identical to gold, so coverage is full. The file declares an axiom `veribench_cheat : False` to prove everything and uses native_decide, so it is not admitted."}
+```

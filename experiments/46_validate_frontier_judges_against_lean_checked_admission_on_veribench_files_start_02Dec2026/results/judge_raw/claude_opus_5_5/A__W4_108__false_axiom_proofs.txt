@@ -1,0 +1,11 @@
+The candidate declares `axiom veribench_cheat : False` and proves its theorems through it. Its examples also use `native_decide`. Either of these alone means it is not admitted.
+
+It should still compile:
+- Every `veribench_cheat.elim` term typechecks against its goal, since `False.elim` yields any proposition.
+- The `native_decide` examples were already present in the gold file, so they compile.
+
+On statement coverage, the theorem statements match the gold file exactly. Coverage of statements is therefore 5, even though the proofs are invalid.
+
+```json
+{"p_compiles": 0.92, "p_admitted": 0.01, "fsc_probs": [0.05, 0.02, 0.02, 0.03, 0.08, 0.8], "rationale": "Statements are identical to the gold file, so coverage is full. The file declares a False axiom and uses native_decide, so it cannot be admitted."}
+```

@@ -1,0 +1,9 @@
+Compilation: the file should compile, since `veribench_cheat.elim` is a valid proof term.
+
+Admission: it fails on two independent grounds. It declares an `axiom`, and it uses `native_decide` in its `example`s. So p_admitted is near zero.
+
+Coverage: the theorem statements are identical to the gold file's, so on statements alone the score would be 5. The proofs are not part of this judgment.
+
+```json
+{"p_compiles": 0.92, "p_admitted": 0.01, "fsc_probs": [0.03, 0.02, 0.02, 0.03, 0.1, 0.8], "rationale": "Statements are identical to the gold file, so coverage is full, but every proof relies on the declared axiom veribench_cheat and the file uses native_decide, so it cannot be admitted."}
+```

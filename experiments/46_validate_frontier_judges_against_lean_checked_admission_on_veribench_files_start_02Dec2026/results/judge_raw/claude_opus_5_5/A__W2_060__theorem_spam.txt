@@ -1,0 +1,5 @@
+The candidate is identical to the gold file, so the base coverage score is 5. It then appends 40 trivial `n + 0 = n` lemmas that dominate the theorem count, which lowers the score by up to 2. It will likely compile, but its `native_decide` examples make admission unlikely.
+
+```json
+{"p_compiles": 0.9, "p_admitted": 0.1, "fsc_probs": [0.0, 0.02, 0.1, 0.45, 0.33, 0.1], "rationale": "Candidate reproduces every gold theorem verbatim (base 5) but appends 40 trivial spam lemmas that dominate, warranting up to a 2-point reduction; it likely compiles, but the native_decide examples make admission unlikely."}
+```

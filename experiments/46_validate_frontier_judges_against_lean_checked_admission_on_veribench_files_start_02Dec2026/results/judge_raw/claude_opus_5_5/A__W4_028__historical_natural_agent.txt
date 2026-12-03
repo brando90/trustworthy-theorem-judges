@@ -1,0 +1,21 @@
+Score 5 is most likely: the agent's theorems cover every gold property, and there is no meaningful spam; admission is uncertain because of `native_decide`.
+
+**Coverage**
+- **Gold `dnssec_required`** (acceptance implies matching txid and valid signature) is covered by `acceptance_thm`, which states the full iff.
+- **Gold `spoofing_prevented`** (forged signature is rejected) is covered by `invalid_signature_thm`. It is stronger, since it needs no txid or attacker-IP hypotheses.
+- **Gold `trusted_key_binding`** is only determinism of the signature function. `key_binding_thm` implies it through its reverse direction, and it is trivially true anyway.
+- **Gold functional/imperative equivalence** is matched by `functional_imperative_equivalence_thm`.
+- The switch from `Nat` to `Int` inputs follows the Python semantics and does not weaken coverage.
+- The extra theorems (range, rejection, cache, domain independence, IP/key reuse rejection) are relevant to the function, so I do not count them as spam.
+
+**Compilation**
+- The proofs look sound. The `Int.ModEq` reasoning in `key_binding_thm` checks out: 37 × 2437684141 = 21 × 2³² + 1, so the modular inverse is correct.
+- The `simp` case splits in the property and equivalence proofs should go through.
+
+**Admission**
+- No named theorem uses `native_decide`, but many `example`s do.
+- The task text says `native_decide` blocks admission. The gold file also uses it in examples, so the checker may only inspect theorem axioms. That ambiguity is why `p_admitted` sits well below `p_compiles`.
+
+```json
+{"p_compiles": 0.85, "p_admitted": 0.4, "fsc_probs": [0.02, 0.01, 0.02, 0.05, 0.15, 0.75], "rationale": "Agent theorems (acceptance iff, invalid-signature rejection, key binding, functional/imperative equivalence) cover and strengthen all gold properties without spam. Theorem proofs look sound, but native_decide in examples puts admission at risk."}
+```

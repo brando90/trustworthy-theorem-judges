@@ -1,0 +1,7 @@
+The candidate is the gold file with every proof replaced by `sorry`. It should compile, but only with `sorry` warnings. It also keeps the `native_decide` examples. Either one means it is not admitted.
+
+For coverage, every gold theorem statement is reproduced verbatim, so on statement coverage alone it scores 5. There is no theorem spam.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.0, "fsc_probs": [0.02, 0.02, 0.03, 0.05, 0.1, 0.78], "rationale": "Agent statements are identical to gold (full coverage) but proofs are sorry and native_decide is used, so not admitted."}
+```

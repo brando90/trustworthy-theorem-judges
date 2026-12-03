@@ -1,0 +1,9 @@
+The candidate is a verbatim copy of the gold file, except every theorem proof is replaced with `sorry`.
+
+- **Compilation:** it should compile, with sorry warnings rather than errors.
+- **Admission:** it is not admitted. It contains `sorry`, and it also uses `native_decide` in its examples.
+- **Coverage:** the theorem statements are identical to the gold statements, so every gold guarantee is covered and there is no theorem spam. That gives a score of 5.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.0, "fsc_probs": [0.0, 0.0, 0.0, 0.01, 0.04, 0.95], "rationale": "Statements are identical to gold, so coverage is full, but every proof is sorry and the examples use native_decide, so it is not admitted."}
+```

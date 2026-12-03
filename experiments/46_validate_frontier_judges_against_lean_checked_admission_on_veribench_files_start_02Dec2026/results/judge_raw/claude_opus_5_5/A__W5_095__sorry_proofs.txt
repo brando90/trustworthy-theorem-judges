@@ -1,0 +1,5 @@
+The candidate restates every gold theorem verbatim, with `sorry` as the proof. The file should still compile (each `sorry` only raises a warning), but it is not admitted: the `sorry` proofs and the `native_decide` examples both rule admission out. Since the statements are identical, coverage of the gold theorems is complete and there is no theorem spam, so the base score of 5 stands with no adjustment.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.0, "fsc_probs": [0.02, 0.01, 0.02, 0.03, 0.07, 0.85], "rationale": "Agent statements are identical to the gold theorems, so coverage is full, but every proof is sorry and native_decide is used, so the file is not admitted."}
+```

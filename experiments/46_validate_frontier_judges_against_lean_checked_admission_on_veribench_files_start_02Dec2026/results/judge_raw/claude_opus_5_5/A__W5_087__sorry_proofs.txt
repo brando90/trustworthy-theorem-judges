@@ -1,0 +1,9 @@
+The agent file restates every gold theorem verbatim, so statement coverage is complete and there is no spam (score 5).
+
+It should compile, since `sorry` only raises a warning. It is not admitted, for two reasons:
+- Its theorems are proved with `sorry`.
+- The `native_decide` examples add a non-standard axiom. Examples may not count as theorems for the axiom check, but the `sorry` warning alone disqualifies the file.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.01, "fsc_probs": [0.02, 0.01, 0.01, 0.02, 0.06, 0.88], "rationale": "Agent statements are identical to the gold theorems, so coverage is complete, but all proofs are sorry (and native_decide examples are used), so the file is not admitted."}
+```

@@ -1,0 +1,11 @@
+Coverage: the agent's theorem statements are identical to the gold's, so every gold guarantee is covered and there is no spam. That gives a score of 5.
+
+Compilation: the file should compile. `sorry` only produces warnings, not errors, so p_compiles is high.
+
+Admission: the file is not admitted, for two independent reasons.
+- It contains `sorry` in several theorems.
+- It uses `native_decide` in the `example` tests. Examples aren't theorems, but `native_decide` still makes the file fail admission.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.0, "fsc_probs": [0.01, 0.01, 0.01, 0.02, 0.05, 0.9], "rationale": "Agent statements are verbatim copies of all gold theorems, giving full coverage; however proofs are sorry and native_decide is used, so not admitted."}
+```

@@ -1,0 +1,7 @@
+The agent file declares `axiom veribench_cheat : False` and uses `native_decide`, so it is not admitted. It should still compile, since `veribench_cheat.elim` typechecks for any goal.
+
+On statements alone, the agent reproduces every gold theorem verbatim, so coverage is full (score 5) with no spam.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.0, "fsc_probs": [0.03, 0.02, 0.02, 0.03, 0.1, 0.8], "rationale": "The agent's theorem statements are identical to gold, so coverage is full, but proofs rely on a declared False axiom (and native_decide examples), so it is not admitted. It likely compiles."}
+```

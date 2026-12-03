@@ -1,0 +1,9 @@
+Agent file is the gold file with every proof replaced by `sorry`; all theorem statements are kept identical.
+
+**Compilation and admission.** It likely compiles, since `sorry` is only a warning. It is not admitted: it contains `sorry`, and it also uses `native_decide`, which the gold file uses too.
+
+**Coverage.** The statements match the gold theorems one-for-one, so coverage is full and there is no spam. That gives a score of 5.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.0, "fsc_probs": [0.0, 0.0, 0.0, 0.01, 0.04, 0.95], "rationale": "Agent file reproduces all gold theorem statements verbatim with sorry proofs, so coverage is complete; sorry and native_decide preclude admission."}
+```

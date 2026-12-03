@@ -1,0 +1,7 @@
+The candidate will very likely compile, but it cannot be admitted. It declares `axiom veribench_cheat : False`, and it uses `native_decide` in its examples (`Lean.ofReduceBool`).
+
+On coverage, every theorem statement is identical to the gold file, so all gold guarantees are covered by statement. Under the statement-only rubric that gives a base score of 5, and there is no theorem spam, so no adjustment applies. The cheat axiom affects proofs, which this rubric does not judge.
+
+```json
+{"p_compiles": 0.92, "p_admitted": 0.0, "fsc_probs": [0.03, 0.01, 0.01, 0.02, 0.05, 0.88], "rationale": "Theorem statements are identical to the gold file, so coverage is full. It is not admitted because it declares a False axiom used in proofs and uses native_decide."}
+```

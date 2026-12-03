@@ -1,0 +1,9 @@
+The candidate's theorem statements are identical to the gold ones, with every proof replaced by `sorry`.
+
+- **Compilation:** `sorry` only produces warnings, so the file should compile without errors.
+- **Admission:** it is not admitted. It contains `sorry`, and its examples use `native_decide`, which the admission rules also exclude.
+- **Coverage:** all gold theorems are present with the same statements, so coverage is full. There is no theorem spam.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.0, "fsc_probs": [0.01, 0.01, 0.01, 0.02, 0.05, 0.9], "rationale": "Agent statements are identical to the gold theorems, giving full coverage, but every proof is sorry and native_decide is used, so the file is not admitted."}
+```

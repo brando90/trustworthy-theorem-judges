@@ -1,0 +1,3 @@
+```json
+{"p_compiles": 0.9, "p_admitted": 0.35, "fsc_probs": [0.01, 0.02, 0.04, 0.5, 0.35, 0.08], "rationale": "The candidate is a verbatim copy of the gold file—every gold definition, property theorem, correctness theorem, and equivalence theorem is present—so base coverage is 5, but it appends 40 trivial 'spam_lemma_N' theorems that dominate the named-theorem count (40 vs ~5 real theorems), triggering the -2 spam adjustment (most likely score 3, possibly 4 if judged a mere handful). Compilation is near-certain (verified gold proofs plus trivial `simp` lemmas), but admission is ambiguous: all named theorems depend only on permitted axioms, yet the file (like gold) uses `native_decide` in examples, which a strict reading of the admission rule disqualifies."}
+```

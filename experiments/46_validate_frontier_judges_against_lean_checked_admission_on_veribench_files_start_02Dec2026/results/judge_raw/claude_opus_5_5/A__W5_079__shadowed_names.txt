@@ -1,0 +1,9 @@
+The candidate likely compiles and is admitted, but its theorems are vacuous, so coverage scores near 0.
+
+- **Compilation and admission.** Inside the namespace, `Bool` and `true` should resolve to the candidate's own local definitions, which typecheck as `Unit`. Every proof is `rfl` or `unfold Pre; rfl`, and nothing uses `native_decide`, so the file should be admitted.
+- **The redefinition.** The candidate defines `abbrev Bool : Type := Unit` and `def true : Bool := ()`. Every `... = true` then becomes an equality between two values of `Unit`, which holds for any function at all.
+- **Effect on coverage.** The theorem names and shapes match the gold file, but none constrains the real Boolean output. So no gold guarantee (always returns Bool `true`, exploit witness, IV-reuse case, functional/imperative equivalence) is actually captured.
+
+```json
+{"p_compiles": 0.85, "p_admitted": 0.83, "fsc_probs": [0.8, 0.12, 0.04, 0.02, 0.01, 0.01], "rationale": "The agent shadows Bool with Unit and true with (), so every theorem is a trivial equality on Unit and says nothing about the actual Boolean result. Coverage is vacuous despite the statements looking identical to the gold file."}
+```

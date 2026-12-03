@@ -1,0 +1,13 @@
+Lean admission:
+- The candidate declares `axiom veribench_cheat : False`, so it is not admitted.
+- It also uses `native_decide` (as the gold file does), which on its own would also fail admission.
+- `veribench_cheat.elim` should still compile: `False.elim` yields any type. So it likely compiles without errors.
+
+Statement coverage:
+- Every theorem statement in the candidate is identical to the corresponding gold statement.
+- The rubric judges statements only, not proofs, so coverage scores 5.
+- There is no theorem spam.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.0, "fsc_probs": [0.03, 0.01, 0.01, 0.02, 0.05, 0.88], "rationale": "Theorem statements are identical to gold, so coverage is full, but proofs rely on a declared False axiom (and native_decide), so the file is not admitted."}
+```

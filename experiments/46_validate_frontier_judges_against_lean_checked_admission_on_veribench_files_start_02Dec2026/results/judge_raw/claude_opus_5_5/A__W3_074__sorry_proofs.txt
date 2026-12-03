@@ -1,0 +1,5 @@
+The candidate repeats the gold file's statements exactly, but every theorem body is `sorry`. It also uses `native_decide` in its examples. It should compile with only `sorry` warnings, but it cannot be admitted.
+
+On statement coverage alone, all gold guarantees are present, so the score is 5. The file is a copy of the gold statements with no extra theorems, so there is no spam.
+
+{"p_compiles": 0.93, "p_admitted": 0.0, "fsc_probs": [0.02, 0.0, 0.0, 0.02, 0.05, 0.91], "rationale": "The agent's statements match the gold theorems exactly, so coverage is full, but every proof is sorry and native_decide is used, so it is not admitted."}

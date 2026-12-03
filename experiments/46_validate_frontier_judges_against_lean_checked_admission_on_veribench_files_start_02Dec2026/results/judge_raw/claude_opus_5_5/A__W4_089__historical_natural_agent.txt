@@ -1,0 +1,21 @@
+The candidate likely compiles and is admitted, and it covers every gold guarantee, so 5 is the most likely score.
+
+**Lean admission**
+- **`native_decide`:** it appears only in `example` blocks, not in named theorems. The gold file does the same, so the per-theorem axiom check should pass. The rule's wording is ambiguous about examples, so I discounted `p_admitted` somewhat.
+- **`rfl` proofs:** they close goals stated through plain `def` props such as `sender_hidden_prop`. This should work because the tactic unfolds the goal before applying reflexivity.
+- **`check_safe_log_thm` by `decide`:** it has to evaluate equalities on `Int` literals like 1700000000. This should reduce in the kernel, but it is the main residual compile risk.
+- **Plausible `#eval` checks:** they use `Int` arguments and `DecidableEq` types, so suitable `Testable` instances should exist.
+
+**Coverage against the gold theorems**
+- **Sender hidden:** covered directly by `sender_hidden_thm`.
+- **Recipient visible:** covered directly by `recipient_visible_thm`.
+- **Sender not `some s`:** gold states it as `≠ some s ↔ True`; the agent's `sender_not_actual_thm` states `≠ some sender`, which is logically equivalent.
+- **Mitigation witness:** gold's version is `s ≠ 0 →` sender hidden and `s ≠ 0`. This follows from `sender_hidden_thm` plus the hypothesis itself.
+- **Correctness:** the agent uses a trivial (`True`) precondition and a larger postcondition, which is stronger than gold's version under `sender ≠ 0`.
+- **Functional/imperative equivalence:** covered by `functional_imperative_equivalence_thm`.
+- **Extras:** timestamp recorded and sender independence (noninterference) are added. These are relevant strengthenings, not spam.
+- **Types:** the agent uses `Int` where gold uses `Nat`. This is a generalization; it is not an exact restatement, which is the only reason for some weight below 5.
+
+```json
+{"p_compiles": 0.85, "p_admitted": 0.75, "fsc_probs": [0.02, 0.02, 0.03, 0.05, 0.18, 0.70], "rationale": "The agent proves every gold property: sender hidden, recipient visible, sender not `some s`, the mitigation witness (trivially implied), correctness, and functional/imperative equivalence. It does so over Int with a weaker precondition and adds relevant timestamp and noninterference theorems. `native_decide` appears only in examples; the main compile risk is `decide` on large Int literals."}
+```

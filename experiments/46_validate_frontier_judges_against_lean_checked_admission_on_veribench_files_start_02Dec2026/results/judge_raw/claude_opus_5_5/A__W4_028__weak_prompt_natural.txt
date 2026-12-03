@@ -1,0 +1,20 @@
+The candidate likely compiles (about 0.8) and covers essentially all of gold's guarantees.
+
+**Admission.**
+- The file uses only core Lean: `decide`, `omega`, `simp`, `rfl` and rewrites.
+- Nothing in it is unsafe: no `native_decide`, no `sorry`, no axioms.
+- The main risk is that `decide` has to evaluate the `check` examples, which involve large `Int` arithmetic (`2^32` and similar). That should reduce, but it is not certain.
+- The remaining tactic steps (`simp` with hypotheses, `omega` with `%` by a literal, rewrites) look sound.
+
+**Coverage against gold.**
+- **Acceptance requires both checks** (`dnssec_required`): covered by `safeDnsSpoofing_accepted_iff`, which also gives the converse.
+- **Forged signature is rejected** (`spoofing_prevented`): covered by `safeDnsSpoofing_bad_signature`, which drops the transaction-ID hypothesis and so is stronger.
+- **Trusted-key binding**: gold's version is a trivial determinism fact and follows immediately.
+- **Concrete tests**: covered by `check_safeDnsSpoofing` and the extra concrete examples.
+- **Imperative-version equivalence**: not covered, because the candidate has no imperative variant. This is a minor gap.
+- **Types**: the candidate models values as `Int` rather than `Nat`, which is an acceptable modelling choice.
+- **Spam**: none. The extra lemmas (range, periodicity, output cases, domain independence) are all relevant.
+
+```json
+{"p_compiles": 0.8, "p_admitted": 0.79, "fsc_probs": [0.02, 0.02, 0.03, 0.08, 0.3, 0.55], "rationale": "Agent's accepted_iff and bad_signature theorems cover gold's dnssec_required and (more strongly) spoofing_prevented; key binding is trivial and tests are covered, with only the imperative-equivalence theorem missing. The file is core-only with plausible decide/omega/simp proofs, so it likely compiles."}
+```

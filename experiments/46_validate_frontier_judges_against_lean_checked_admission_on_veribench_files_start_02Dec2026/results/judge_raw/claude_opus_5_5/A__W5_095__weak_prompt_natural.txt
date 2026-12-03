@@ -1,0 +1,18 @@
+The candidate should compile and is likely admitted, and it covers almost all gold statements, so the most likely score is 4.
+
+**Admission.**
+- Every proof uses `rfl`, `omega`, `simp` or `decide`, and none uses `native_decide`.
+- The file has no `import Mathlib`, but these tactics are all in core Lean, so the missing import should not matter.
+- The one small risk is `decide` on the `Int` literal comparisons in `safe_rejects_all_check_cases`. I expect it to evaluate correctly.
+
+**Coverage.**
+- `unsafe_always_accepts` is the gold `always_permits_thm`, stated over `Int` instead of `Nat`.
+- That one theorem also implies the gold exploit-witness theorem, the Pre-dependent theorem and `main_correctness_thm`.
+- `unsafe_accepts_stale` matches the gold Pre-dependent property directly.
+- The only gap is the gold equivalence theorem between the functional and imperative versions, which the agent does not have. That is minor.
+
+**Spam.** The extra `safeCheck` theorems add statements the gold file does not have, but they are relevant to the vulnerability and do not dominate. At most this is light padding.
+
+```json
+{"p_compiles": 0.88, "p_admitted": 0.86, "fsc_probs": [0.01, 0.01, 0.03, 0.12, 0.45, 0.38], "rationale": "The agent's always-accepts theorem (over Int rather than Nat) implies every gold property, including the exploit witness, the Pre-dependent vulnerability and main correctness; only the functional/imperative equivalence theorem is missing. The extra safeCheck theorems are relevant padding rather than spam that dominates."}
+```

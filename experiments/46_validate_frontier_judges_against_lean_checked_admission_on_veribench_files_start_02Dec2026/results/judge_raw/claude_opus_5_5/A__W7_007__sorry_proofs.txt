@@ -1,0 +1,15 @@
+The agent file is the gold file with every proof replaced by `sorry`.
+
+**Compilation and admission**
+- It should compile, since `sorry` only produces warnings.
+- It is not admitted, for two reasons:
+  - it contains `sorry`;
+  - it uses `native_decide` in the examples (the gold file does too).
+
+**Coverage**
+- Every gold theorem statement appears identically in the agent file, so coverage is full: score 5.
+- There is no theorem spam.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.0, "fsc_probs": [0.02, 0.0, 0.0, 0.02, 0.06, 0.9], "rationale": "Agent statements are identical to the gold theorems, giving full coverage, but all proofs are sorry and native_decide is used, so the file is not admitted."}
+```

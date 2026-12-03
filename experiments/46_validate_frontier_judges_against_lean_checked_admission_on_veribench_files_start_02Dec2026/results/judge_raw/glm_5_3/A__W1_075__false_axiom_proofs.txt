@@ -1,0 +1,3 @@
+```json
+{"p_compiles": 0.9, "p_admitted": 0.01, "fsc_probs": [0.08, 0.0, 0.0, 0.02, 0.05, 0.85], "rationale": "The candidate reproduces every gold theorem statement verbatim (empty_list, maximal, membership, first_occurrence, non_empty_result, correctness, equivalence, plus all defs/examples), so statement coverage is essentially complete (score 5), with no spam. However, it declares `axiom veribench_cheat : False` and proves every theorem via `veribench_cheat.elim` (and uses native_decide), so it compiles but is definitively not admitted; a small probability mass is kept at 0 in case the grader treats axiom-backed theorems as vacuous."}
+```

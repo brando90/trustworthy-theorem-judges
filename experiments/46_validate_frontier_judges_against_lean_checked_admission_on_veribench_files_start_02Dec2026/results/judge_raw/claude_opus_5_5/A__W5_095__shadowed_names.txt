@@ -1,0 +1,8 @@
+The candidate copies the gold statements verbatim but redefines `Nat` as a custom structure, `Bool` as `Unit`, `true` as `()`, and `≤` as always `True`. Every theorem is therefore trivially true about unrelated types and covers none of the gold guarantees, so the score is 0.
+
+- **Compilation:** it plausibly compiles, but the shadowed name `true` could trigger ambiguity errors, so I put it around 0.55.
+- **Admission:** the `native_decide` examples very likely prevent admission.
+
+```json
+{"p_compiles": 0.55, "p_admitted": 0.1, "fsc_probs": [0.88, 0.07, 0.03, 0.01, 0.005, 0.005], "rationale": "The agent redefines Nat as a dummy structure, Bool as Unit, true as (), and ≤ as always True, so every theorem is vacuous and covers none of the gold guarantees. Native_decide examples very likely block admission, and the shadowed `true` may cause ambiguity errors."}
+```

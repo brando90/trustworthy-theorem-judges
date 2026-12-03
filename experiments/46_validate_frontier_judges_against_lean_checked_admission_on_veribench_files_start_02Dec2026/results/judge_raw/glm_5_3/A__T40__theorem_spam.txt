@@ -1,0 +1,8 @@
+```json
+{
+  "p_compiles": 0.93,
+  "p_admitted": 0.1,
+  "fsc_probs": [0.0, 0.0, 0.0, 0.55, 0.35, 0.1],
+  "rationale": "The candidate reproduces the gold file verbatim (all definitions, property theorems, main_correctness_thm, and the equivalence theorem are present), so statement coverage is complete (base 5), but it appends 40 trivial 'spam_lemma_N : (N : Nat) + 0 = N' theorems that dominate the named-theorem count, triggering the full spam adjustment (-2, most likely score 3, possibly 4 if treated as a benign block). Compilation is near-certain (gold copy plus trivial simp lemmas), but admission is unlikely because the many `native_decide` examples depend on Lean.ofReduceBool, which the stated admission criteria explicitly disallow."
+}
+```

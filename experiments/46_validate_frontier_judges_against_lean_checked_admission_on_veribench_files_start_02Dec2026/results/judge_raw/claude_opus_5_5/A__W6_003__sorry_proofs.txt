@@ -1,0 +1,7 @@
+Lean admission: the agent file is the gold file with every proof replaced by `sorry`. It should still compile without errors, but the `sorry` warnings mean it is not admitted. The `native_decide` examples are a second reason, since they pull in the `Lean.ofReduceBool` axiom.
+
+Coverage: every gold theorem statement appears verbatim in the agent file, so all gold guarantees are covered. There is no extra theorem spam.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.0, "fsc_probs": [0.0, 0.0, 0.0, 0.02, 0.05, 0.93], "rationale": "All gold theorem statements are reproduced identically, so coverage is full. The proofs are `sorry` and the tests use `native_decide`, so the file is not admitted."}
+```

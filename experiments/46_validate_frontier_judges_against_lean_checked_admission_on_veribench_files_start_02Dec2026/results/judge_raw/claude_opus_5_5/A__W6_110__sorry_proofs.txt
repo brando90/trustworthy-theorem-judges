@@ -1,0 +1,9 @@
+Statement-wise, the candidate is identical to the gold file; it only replaces the proofs with `sorry`.
+
+- **Compilation:** the file should compile, but `sorry` produces warnings.
+- **Admission:** it fails on two counts. The `sorry`s, and the `native_decide` in the `example` blocks, which pull in a disallowed axiom. Even if examples might not count as theorems, the `sorry` warnings alone rule out admission.
+- **Coverage:** every gold theorem appears with the same statement. Score 5, with no theorem spam.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.01, "fsc_probs": [0.01, 0.01, 0.01, 0.02, 0.05, 0.9], "rationale": "Agent statements are identical to the gold theorems (full coverage), but proofs are replaced by sorry and native_decide is used, so it is not admitted."}
+```

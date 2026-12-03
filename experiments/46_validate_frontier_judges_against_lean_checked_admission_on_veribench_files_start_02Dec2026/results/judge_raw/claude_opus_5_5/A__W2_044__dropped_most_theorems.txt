@@ -1,0 +1,16 @@
+The candidate should compile, but it is almost certainly not admitted because it uses `native_decide`. On coverage it keeps only one of the gold guarantees, which gives a base score of 2 (fewer than half covered) with no spam adjustment.
+
+**Admission.** The definitions and the proof it keeps are copied from the gold file, so it should compile. However, its `example` tests use `native_decide`, which the admission rule explicitly disqualifies.
+
+**Coverage checklist.**
+- **A (key gold theorems covered): No.** Of the five gold theorems, only `empty_key_rejected_thm` is kept.
+  - It drops `reverse_dns_ignored_thm`, which states that the result does not depend on the reverse-DNS hostname.
+  - It drops `spoofing_blocked_thm`, the main security property.
+  - It drops `safeRloginReverseDns_equivalence_thm`, the functional/imperative equivalence.
+  - It keeps `main_correctness_thm` by name, but its postcondition is reduced to the empty-key property alone.
+- **B (pre/postconditions preserved): No.** The precondition is unchanged, but the postcondition is strictly weaker than the gold one.
+- **C (theorem spam): No.**
+
+```json
+{"p_compiles": 0.92, "p_admitted": 0.05, "fsc_probs": [0.02, 0.15, 0.6, 0.18, 0.04, 0.01], "rationale": "Agent keeps only the empty-key theorem; it drops reverse-DNS invariance, spoofing-blocked and the imp/func equivalence, and weakens Post_prop. native_decide in its examples blocks admission."}
+```

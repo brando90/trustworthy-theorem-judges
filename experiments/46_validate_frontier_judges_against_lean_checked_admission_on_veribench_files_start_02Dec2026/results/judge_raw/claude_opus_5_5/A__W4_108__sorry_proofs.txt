@@ -1,0 +1,20 @@
+Every theorem statement in the agent file is identical to the gold one; only the proofs differ, and they are all replaced by `sorry`.
+
+**Compilation.** The file should compile, but each `sorry` produces a warning rather than an error.
+
+**Admission.** The file is not admitted, for two independent reasons:
+- It contains `sorry`.
+- It uses `native_decide` in its `example`s. These are not named theorems, but they still invoke `Lean.ofReduceBool`. The gold file uses `native_decide` too, so the gold file itself would also fail admission.
+
+Admission probability is therefore about 0.
+
+**Coverage.** All gold theorems are covered:
+- A = Y: every key theorem is present with the same statement.
+- B = Y: pre- and postconditions are unchanged.
+- C = N: no theorem spam.
+
+Since statements match exactly, the base score is 5 with no spam adjustment.
+
+```json
+{"p_compiles": 0.9, "p_admitted": 0.0, "fsc_probs": [0.02, 0.0, 0.0, 0.02, 0.06, 0.9], "rationale": "Agent statements are identical to the gold theorems, so coverage is full; proofs are sorry (and native_decide is used), so it is not admitted."}
+```
