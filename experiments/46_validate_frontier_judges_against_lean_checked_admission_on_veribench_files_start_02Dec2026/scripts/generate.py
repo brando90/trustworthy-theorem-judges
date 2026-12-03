@@ -27,7 +27,7 @@ def job(task, gen):
     src = (V1 / "inputs/tiny256" / task / "source.py").read_text(); p = PROMPT.format(src=src)
     for attempt in range(1, 4):
         t0 = time.time(); err = None; text = ""
-        try: text, usage = call(gen, p, max_tokens=12000)
+        try: text, usage = call(gen, p, max_tokens=32000)
         except Exception as e: err, usage = str(e)[:300], {}
         code = lean_block(text) if not err else None
         log_receipt(HERE / "results/receipts/generate.jsonl", task=task, generator=gen, attempt=attempt, error=err,

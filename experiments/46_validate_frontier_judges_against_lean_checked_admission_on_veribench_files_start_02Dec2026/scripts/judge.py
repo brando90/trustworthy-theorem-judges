@@ -1,7 +1,7 @@
 """Blind judges for Exp 46/47: same prompt for every arm, one sample per file, no tools.
 Raw replies cached in results/judge_raw/<arm>/<item>.txt (an existing reply is never re-asked);
 receipts in results/receipts/judge.jsonl. Usage: python3 judge.py <arm|all> [workers_per_arm] [limit] [sets=A,B]"""
-import json, re, sys, time, pathlib, concurrent.futures as cf
+import json, os, re, sys, time, pathlib, concurrent.futures as cf
 from common46 import HERE, V1, RUBRIC_PATH, FRONTIER, OPEN_WEIGHT, call, slug, log_receipt, sha
 RUBRIC = RUBRIC_PATH.read_text().split("## Output format")[0]
 TASK = """
@@ -55,7 +55,8 @@ def job(arm, it):
     raw = HERE / "results/judge_raw" / slug(arm) / f"{it['item']}.txt"
     if raw.exists() and parse(raw.read_text()): return arm, it["item"], "cached"
     p = prompt(it)
-    for attempt in range(1, 4):
+    n_att = int(os.environ.get("JUDGE_ATTEMPTS", "3"))  # infrastructure retries (HTTP 503 etc.), logged per attempt
+    for attempt in range(1, n_att + 1):
         t0 = time.time(); err = None; text = ""; usage = {}
         try: text, usage = call(arm, p, max_tokens=16000)
         except Exception as e: err = str(e)[:300]
@@ -65,7 +66,7 @@ def job(arm, it):
         if text or ok:
             raw.parent.mkdir(parents=True, exist_ok=True); raw.write_text(text)
         if ok: return arm, it["item"], "ok"
-        time.sleep(10 * attempt)
+        time.sleep((30 if err else 10) * attempt)
     return arm, it["item"], "UNPARSED"
 
 
