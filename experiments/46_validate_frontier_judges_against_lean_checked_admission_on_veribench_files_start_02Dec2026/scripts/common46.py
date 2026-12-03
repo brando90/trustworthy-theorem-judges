@@ -9,7 +9,7 @@ LEAN_PROJECT = os.environ.get("LEAN_PROJECT", "/lfs/skampere1/0/brando9/vb90_gra
 GATEWAY = "https://aiapi-prod.stanford.edu/v1"
 FRONTIER = ["gpt-6-astra", "gpt-6.1-sol", "claude-opus-5-5", "gemini-4-argon"]
 OPEN_WEIGHT = ["Kimi K3", "GLM 5.3", "DeepSeek V4.1 Flash 1017"]
-GENERATORS = ["GLM 5.3", "DeepSeek V4.1 Flash 1017"]
+GENERATORS = ["DeepSeek V4.1 Flash 1017", "claude-sonnet-5-5"]  # GLM 5.3 replaced 12-02 21:40, see AMENDMENT_01
 _lock = threading.Lock()
 
 
