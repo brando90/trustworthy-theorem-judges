@@ -13,8 +13,21 @@ GENERATORS = ["DeepSeek V4.1 Flash 1017", "claude-sonnet-5-5"]  # GLM 5.3 replac
 _lock = threading.Lock()
 
 
+_KEYS = {}
+
+
 def key(name):
-    return open(os.path.expanduser("~/keys/" + name)).read().strip()
+    """Read a key file once per process (never printed or written). AFS home can lose access mid-run, so fall back to
+    the host-local copy of the same key directory."""
+    if name not in _KEYS:
+        for d in [os.environ.get("KEYS_DIR", ""), os.path.expanduser("~/keys"), "/lfs/skampere1/0/brando9/keys"]:
+            try:
+                _KEYS[name] = open(os.path.join(d, name)).read().strip(); break
+            except OSError:
+                continue
+        else:
+            raise OSError("key file not readable: " + name)
+    return _KEYS[name]
 
 
 def slug(m):
