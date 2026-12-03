@@ -1,0 +1,135 @@
+{
+  "experiment_id": 39,
+  "date": "12-01-2026",
+  "package": "production_candidate_pre_wave2",
+  "status": "PINNED_PRE_WAVE2__NOT_DEPLOYABLE_UNTIL_HYGIENE_GATES_PASS",
+  "fit_pool": "DEV_HISTORY_445: 175 artifacts, 50 tasks, 445 ratings; zero Wave-2 data",
+  "candidates": {
+    "candidate_fsc_v1_full50_modal": {
+      "role": "primary single-vector production candidate (modal candidate-fsc-v1 spec)",
+      "spec": {
+        "family": "ordinal",
+        "features": [
+          "astra",
+          "opus",
+          "h4_astra",
+          "h4_argon",
+          "h4_opus",
+          "thm_ratio",
+          "excess_thm_log",
+          "ident_jaccard",
+          "edit_similarity"
+        ],
+        "objective": "ce",
+        "alpha": 0.0,
+        "mix": 0.25,
+        "temperature": 1.0,
+        "const_mode": "pooled"
+      },
+      "parameter_file": "candidate_fsc_v1_full50_modal_parameters.json",
+      "uses_h2_features": true
+    },
+    "fg8_3fam_struct_full50": {
+      "role": "all-frontier H2-free/H3-free comparator head",
+      "spec": {
+        "dist_keys": [
+          "h4_astra",
+          "h4_argon",
+          "h4_opus"
+        ],
+        "feature_keys": [
+          "e_astra",
+          "e_argon",
+          "e_opus",
+          "judge_std3",
+          "excess_thm_log",
+          "cand_sorry_count",
+          "ident_jaccard",
+          "edit"
+        ],
+        "objective": "ce",
+        "alpha": 0.3,
+        "alpha_a": 0.05,
+        "dirichlet_eta": 0.0,
+        "use_quad": true,
+        "set_aware_prior": false
+      },
+      "parameter_file": "fg8_3fam_struct_full50_parameters.json",
+      "uses_h2_features": false
+    }
+  },
+  "file_sha256": {
+    "candidate_fsc_v1_full50_modal_in_sample_forecasts.csv": "43b49c35701d1e56b40a638661cd39a912ae742ddf176fefb8ea15be5c766785",
+    "candidate_fsc_v1_full50_modal_parameters.json": "0b6cd1a052da5a4f8f4630030802643804d88295537b9acaeb21aa3ca7c86378",
+    "fg8_3fam_struct_full50_in_sample_forecasts.csv": "539a14b5b1f68fbd452dbcd21c2571f74d9337d7e69fccc24ba932edb3324db2",
+    "fg8_3fam_struct_full50_parameters.json": "4dc871fbe773eba5f9b75e5e546397aeb320b46c27524e2633ef0fafd055b219"
+  },
+  "input_sha256": {
+    "artifacts_11-27-2026.csv": {
+      "path": "experiments/29_refit_cumulative_logit_heads_ce_versus_rps_on_445_ratings_start_27Nov2026/data_11-27-2026/artifacts_11-27-2026.csv",
+      "sha256": "4652c33401488c595012ad87430ac4fd3176f34750cf711e290450d2f024b88e",
+      "pinned": "4652c33401488c595012ad87430ac4fd3176f34750cf711e290450d2f024b88e",
+      "match": true
+    },
+    "CANDIDATE.json": {
+      "path": "experiments/29_refit_cumulative_logit_heads_ce_versus_rps_on_445_ratings_start_27Nov2026/candidate_judge_v1/CANDIDATE.json",
+      "sha256": "469777e5e6f2b439dd2701e457886f14c54dc1606e5feb22a61af53a7157389d",
+      "pinned": "469777e5e6f2b439dd2701e457886f14c54dc1606e5feb22a61af53a7157389d",
+      "match": true
+    },
+    "per_artifact_predictions.csv": {
+      "path": "experiments/29_refit_cumulative_logit_heads_ce_versus_rps_on_445_ratings_start_27Nov2026/candidate_judge_v1/per_artifact_predictions.csv",
+      "sha256": "a9df59394b40e5016d123553fecd884d43084340ffc206c569ce8fad1dc406b8",
+      "pinned": "a9df59394b40e5016d123553fecd884d43084340ffc206c569ce8fad1dc406b8",
+      "match": true
+    },
+    "nested_cv_445_per_artifact_forecasts_11-29-2026.csv": {
+      "path": "experiments/34_phase0_cpu_consolidation_and_prospective_amendment_start_29Nov2026/results/nested_cv_445_per_artifact_forecasts_11-29-2026.csv",
+      "sha256": "dd6a7cb36f64e105070cf49473ca5342fe21ebab2b02c8b77b97d55d2074bd98",
+      "pinned": "dd6a7cb36f64e105070cf49473ca5342fe21ebab2b02c8b77b97d55d2074bd98",
+      "match": true
+    }
+  },
+  "upstream_code": {
+    "lib29.py": "231ac88b028e3d75e443bbbe135767f9fee7ce3b535c60a488be3c7cab5edbe9",
+    "distlib.py": "e12cafdd4402ec0b649c7bb47c22d536c39004e2b9d1530500031c8aa952f8f2",
+    "fit_production_candidate.py": "3074684041184e12a495e2d0f8bb7aa96b507d769fcd34fd70a06ecccc6d7e6a"
+  },
+  "G2_pass": true,
+  "remaining_hygiene_gates_before_wave2": [
+    {
+      "gate": "exp33_phase1_opus_harness_unification",
+      "requirement": "Route item091..item100 (claude-opus-5-5) through the same harness as item001..item090 so the h4_opus feature comes from one harness (fixes the Experiment 28 165/10 split).",
+      "status": "OPEN_NOT_DONE",
+      "needs": "new subscription-lane model calls; out of scope for this CPU task",
+      "affects": [
+        "h4_opus feature of both candidates"
+      ]
+    },
+    {
+      "gate": "exp33_phase1_agy_argon_label_in_prompt",
+      "requirement": "agy_argon (Antigravity / Gemini 4 Argon) must pass Karpathy label-in-prompt sanity >= 0.99 (last recorded r = 0.622, MAE = 0.668).",
+      "status": "OPEN_NOT_DONE",
+      "needs": "new subscription-lane model calls; out of scope for this CPU task",
+      "affects": [
+        "h4_argon feature of both candidates"
+      ]
+    }
+  ],
+  "other_blockers_before_wave2": [
+    "Brando Experiment 15 sign-off on m (default 51; see WAVE2_DISJOINT_ROSTER_PLAN_12-01-2026.md)",
+    "N5 Part B rater recruitment/dispatch not before 12-11-2026",
+    "If a hygiene gate changes any h4 feature, this package must be refit and re-pinned in a new dated manifest before Wave-2 opens"
+  ],
+  "what_it_is_not": "Not a sealed-test judge, not a Wave-2 confirmation, not a Lean-checked proof of coverage; no differential testing (DT).",
+  "environment": {
+    "host": "skampere1.stanford.edu",
+    "python": "3.12.3",
+    "numpy": "2.2.6",
+    "scipy": "1.17.1",
+    "note": "no model, python on skampere1.stanford.edu",
+    "runtime_seconds": 20.5
+  },
+  "model_calls": 0,
+  "spend_usd": 0.0
+}

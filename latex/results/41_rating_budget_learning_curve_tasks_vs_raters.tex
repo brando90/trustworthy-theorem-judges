@@ -1,0 +1,42 @@
+%% title: Rating-budget learning curve and variance decomposition on 100 new outputs (12-02-2026)
+%% result-date: 12-02-2026
+%% result-time: 21:27
+%% experiment: 41_rating_budget_learning_curve_tasks_vs_raters_on_100_new_outputs_start_02Dec2026
+%% headline: Diagnostic, not confirmation (FAIL on H1 0.70 gate at r=2: 0.7131 vs 0.7000; H2 TRUE): finite-rater noise is only 7.1\% (candidate-fsc-v1) and 6.0\% (FG8\_3fam\_struct) of task-mean dRPS variance, so adding tasks (m=10 to 25: $-$28.7\% width at r=2, $-$33.0\% at r=all) dominates adding raters per file (r=2 to all: $-$0.13\%).
+% Source: experiments/41_rating_budget_learning_curve_tasks_vs_raters_on_100_new_outputs_start_02Dec2026/results.md
+
+\subsection*{Bottom line (diagnostic, not confirmation)}
+On the 100 new frontier artifacts (25 tasks $\times$ 4 agents, 250 \texttt{DEV\_HISTORY\_445} ratings, 250 subsample replicates $\times$ 10{,}000 task-cluster bootstrap draws, seed 20261127, \texttt{no model, python on skampere1}, Python 3.12.3, NumPy 2.2.6, \$0, no differential testing, not Lean-checked proofs), H2 and H3 hold while H1 Clause A ($\mathrm{width}(m{=}25,r{=}2)/\mathrm{width}(m{=}10,r{=}2)\le 0.70$) lands at $0.7131$ ($0.0406/0.0569$, $-28.7\%$; at $r{=}\text{all}$ it is $0.6697$, $-33.0\%$), triggering the pre-registered \texttt{FAIL} label without retuning.
+Substantively, \textbf{more tasks, not more raters past $r=2$ per file, narrow \texttt{dRPS} uncertainty}: under exact three-level linear-score variance decomposition, finite-rater sampling noise accounts for only $7.07\%$ (\texttt{candidate-fsc-v1}) and $6.02\%$ (\texttt{FG8\_3fam\_struct}) of task-mean \texttt{dRPS} variance, whereas candidate-within-task ($88.75\%, 79.86\%$) and between-task ($4.18\%, 14.13\%$) account for $92.93\%$--$93.98\%$.
+At $m=25$, increasing ratings from $r=1$ (100 ratings) to all 250 ratings shrinks \texttt{dRPS} $95\%$ CI width by $4.76\%$ ($0.0425\to 0.0405$; $r=2\to\text{all}$ by $0.13\%$), and even $r\to\infty$ multiplies width by $0.9640\times$.
+
+\subsection*{Results (RPS, CE, TVD interval widths primary; correlations secondary)}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}
+\FitWidth{\begin{tabular}{@{}l r r r r r r r r@{}}
+\toprule
+Model (New 25t, 100i) & Tasks $m$ & Raters $r$ & Mean dRPS & dRPS 95\% Width & dCE 95\% Width & Mean dTVD (Width) & Spearman & Pearson \\ \midrule
+\texttt{candidate-fsc-v1} & 10 & 2 & $-$0.0269 & 0.0569 & 0.489 & $-$0.0766 (0.1080) & --- & --- \\
+\texttt{candidate-fsc-v1} & 10 & 4 (all) & $-$0.0298 & 0.0605 & 0.515 & $-$0.0769 (0.1075) & --- & --- \\
+\texttt{candidate-fsc-v1} & 15 & 4 (all) & $-$0.0285 & 0.0505 & 0.438 & $-$0.0758 (0.0901) & --- & --- \\
+\texttt{candidate-fsc-v1} & 20 & 4 (all) & $-$0.0286 & 0.0446 & 0.386 & $-$0.0762 (0.0783) & --- & --- \\
+\texttt{candidate-fsc-v1} & 25 & 1 & $-$0.0286 & 0.0425 & 0.395 & $-$0.0656 (0.0687) & --- & --- \\
+\texttt{candidate-fsc-v1} & 25 & 2 & $-$0.0284 & 0.0406 & 0.366 & $-$0.0805 (0.0712) & --- & --- \\
+\texttt{candidate-fsc-v1} & 25 & 4 (all) & $-$0.0283 & 0.0405 & 0.351 & $-$0.0756 (0.0694) & 0.383 & 0.827 \\
+\texttt{FG8\_3fam\_struct} & 10 & 4 (all) & $-$0.0397 & 0.0673 & 0.576 & $-$0.1162 (0.1434) & --- & --- \\
+\texttt{FG8\_3fam\_struct} & 25 & 1 & $-$0.0380 & 0.0464 & 0.421 & $-$0.0888 (0.0713) & --- & --- \\
+\texttt{FG8\_3fam\_struct} & 25 & 4 (all) & $-$0.0379 & 0.0445 & 0.383 & $-$0.1136 (0.0938) & 0.655 & 0.930 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Diagnostic, not confirmation: all 100 new files belong to \texttt{DEV\_HISTORY\_445} ($74.0\%$ fives); no differential testing (\texttt{no DT}); not Lean-checked proofs.
+  \item Full 100/100 file and 250/250 rating denominators retained (52 files at $r{=}2$, 46 at $r{=}3$, 2 at $r{=}4$; standalone $r{=}4$ logged descriptively below the 5-task bootstrap gate; 0 silently dropped entries).
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Harness and model: \texttt{no model, python on skampere1} (Python 3.12.3, NumPy 2.2.6, SciPy 1.17.1, Matplotlib 3.10.8; orchestrated by Gemini 4 Carbon High in Antigravity CLI), \$0.00 spend, 0 model calls.
+  \item Canonical report: \texttt{experiments/41\_rating\_budget\_learning\_curve\_tasks\_vs\_raters\_on\_100\_new\_outputs\_start\_02Dec2026/results.md}.
+\end{itemize}

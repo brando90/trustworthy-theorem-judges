@@ -1,0 +1,47 @@
+%% title: Leave-one-judge-out and leave-one-feature-out ablation of candidate-fsc-v1 on 175 outputs (12-02-2026)
+%% result-date: 12-02-2026
+%% result-time: 21:39
+%% experiment: 42_leave_one_judge_and_feature_out_ablation_of_candidate_fsc_v1_start_02Dec2026
+%% headline: Diagnostic, not confirmation (PASS): 9/9 single-input and 3/3 model-family leave-one-out refits of candidate-fsc-v1 still beat the set-aware constant (RPS 0.0678--0.0729 vs 0.1186; largest single loss drop\_thm\_ratio $+$0.0045 [$-$0.0003, $+$0.0096]), whereas dropping all 5 LLM judges degrades RPS by $+$0.0351 [$+$0.0114, $+$0.0600] to 0.1035 and fails the constant bar.
+% Source: experiments/42_leave_one_judge_and_feature_out_ablation_of_candidate_fsc_v1_start_02Dec2026/results.md
+
+\subsection*{Bottom line (diagnostic, not confirmation)}
+On the opened 50-task (\texttt{DEV\_HISTORY\_445}, 175 artifacts, 445 ratings) panel, refitting \texttt{candidate-fsc-v1} under its recorded 5-fold specifications (70/70 fold refits converged, 10{,}000 task-cluster bootstrap draws, seed 20261127, \texttt{no model, python on skampere1}, Python 3.12.3, NumPy 2.2.6, SciPy 1.17.1, \$0, no differential testing, not Lean-checked proofs) confirms both H1 and H2 (\texttt{PASS --- NO SINGLE INPUT CARRIES THE RESULT (diagnostic)}).
+Every single-input leave-one-out refit (9/9) and every leave-one-judge-family-out refit (3/3: Astra, Opus, Argon) beats \texttt{foldwise\_set\_aware\_constant} with $95\%$ \texttt{dRPS} CI strictly $<0$ (pooled RPS $0.0678$--$0.0729$ vs $0.1186$), and $0/9$ single-input removals have a statistically separated pooled \texttt{dRPS} loss relative to full \texttt{candidate-fsc-v1} (largest point degradations: \texttt{drop\_thm\_ratio} $+0.0045$ $[-0.0003,+0.0096]$, driven by old $+0.0104$ $[+0.0009,+0.0202]$; \texttt{drop\_astra} $+0.0030$ $[-0.0001,+0.0067]$).
+Removing all 4 structural features still beats the constant (\texttt{judges\_only\_5} RPS $0.0758$, $\mathrm{dRPS}=-0.0429$ $[-0.0679,-0.0184]$), whereas removing all 5 LLM judge inputs (\texttt{structural\_only\_4} RPS $0.1035$, $\mathrm{dRPS}$ vs full $+0.0351$ $[+0.0114,+0.0600]$) fails the constant bar ($-0.0152$ $[-0.0378,+0.0058]$; $+0.0006$ on new).
+
+\subsection*{Results (RPS, CE, TVD primary; correlations secondary)}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}
+\FitWidth{\begin{tabular}{@{}l r r r r r r r@{}}
+\toprule
+Refit Condition (50t, 175i) & RPS [95\%] & CE & TVD & dRPS vs Const [95\%] & dRPS vs Full [95\%] & Spearman & Pearson \\ \midrule
+Set-aware constant & 0.1186 [0.0924, 0.1458] & 1.308 & 0.492 & reference & $+$0.0502 [$+$0.0290, $+$0.0726] & 0.430 & 0.625 \\
+Full \texttt{candidate-fsc-v1} (9 inputs) & 0.0684 [0.0528, 0.0866] & 1.003 & 0.345 & $-$0.0502 [$-$0.0726, $-$0.0290] & reference & 0.774 & 0.899 \\
+\texttt{drop\_thm\_ratio} & 0.0729 [0.0561, 0.0931] & 1.028 & 0.357 & $-$0.0457 [$-$0.0684, $-$0.0239] & $+$0.0045 [$-$0.0003, $+$0.0096] & 0.784 & 0.874 \\
+\texttt{drop\_astra} (H2) & 0.0715 [0.0557, 0.0898] & 1.060 & 0.362 & $-$0.0472 [$-$0.0681, $-$0.0273] & $+$0.0030 [$-$0.0001, $+$0.0067] & 0.767 & 0.894 \\
+\texttt{drop\_h4\_argon} (= family Argon) & 0.0693 [0.0538, 0.0869] & 1.007 & 0.353 & $-$0.0493 [$-$0.0714, $-$0.0287] & $+$0.0009 [$-$0.0015, $+$0.0032] & 0.757 & 0.899 \\
+\texttt{drop\_opus} (H2) & 0.0691 [0.0531, 0.0878] & 1.016 & 0.345 & $-$0.0496 [$-$0.0721, $-$0.0280] & $+$0.0006 [$-$0.0004, $+$0.0017] & 0.779 & 0.897 \\
+\texttt{drop\_h4\_opus} & 0.0689 [0.0534, 0.0864] & 1.028 & 0.352 & $-$0.0498 [$-$0.0720, $-$0.0289] & $+$0.0004 [$-$0.0008, $+$0.0016] & 0.768 & 0.902 \\
+\texttt{drop\_edit\_similarity} & 0.0688 [0.0531, 0.0868] & 1.021 & 0.350 & $-$0.0499 [$-$0.0725, $-$0.0286] & $+$0.0003 [$-$0.0008, $+$0.0015] & 0.770 & 0.899 \\
+\texttt{drop\_ident\_jaccard} & 0.0685 [0.0528, 0.0867] & 1.003 & 0.344 & $-$0.0502 [$-$0.0725, $-$0.0292] & $+$0.0001 [$-$0.0005, $+$0.0006] & 0.778 & 0.898 \\
+\texttt{drop\_h4\_astra} & 0.0682 [0.0525, 0.0866] & 1.006 & 0.344 & $-$0.0504 [$-$0.0729, $-$0.0292] & $-$0.0002 [$-$0.0013, $+$0.0008] & 0.780 & 0.899 \\
+\texttt{drop\_excess\_thm\_log} & 0.0678 [0.0524, 0.0856] & 1.010 & 0.344 & $-$0.0509 [$-$0.0735, $-$0.0295] & $-$0.0007 [$-$0.0022, $+$0.0007] & 0.791 & 0.902 \\
+\texttt{drop\_family\_astra} (H2+H4) & 0.0686 [0.0545, 0.0836] & 1.040 & 0.360 & $-$0.0500 [$-$0.0717, $-$0.0299] & $+$0.0002 [$-$0.0054, $+$0.0043] & 0.774 & 0.910 \\
+\texttt{drop\_family\_opus} (H2+H4) & 0.0689 [0.0530, 0.0870] & 1.021 & 0.347 & $-$0.0498 [$-$0.0722, $-$0.0284] & $+$0.0004 [$-$0.0007, $+$0.0015] & 0.776 & 0.900 \\
+\texttt{drop\_all\_4\_structural} (judges only) & 0.0758 [0.0582, 0.0966] & 1.071 & 0.373 & $-$0.0429 [$-$0.0679, $-$0.0184] & $+$0.0073 [$-$0.0014, $+$0.0173] & 0.808 & 0.863 \\
+\texttt{drop\_all\_5\_judges} (structural only) & 0.1035 [0.0795, 0.1295] & 1.251 & 0.458 & $-$0.0152 [$-$0.0378, $+$0.0058] & $+$0.0351 [$+$0.0114, $+$0.0600] & 0.627 & 0.735 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Diagnostic, not confirmation: refits reuse Experiment 29's recorded fold hyperparameters on opened \texttt{DEV\_HISTORY\_445}; no differential testing (\texttt{no DT}); not Lean-checked proofs.
+  \item Full 175/175 artifact, 50/50 task, and 70/70 fold-fit denominators retained (0 unconverged folds, 0 failed or skipped entries; zero rater names or rater-level rows).
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Harness and model: \texttt{no model, python on skampere1} (Python 3.12.3, NumPy 2.2.6, SciPy 1.17.1, Matplotlib 3.10.8; orchestrated by Gemini 4 Carbon High in Antigravity CLI), \$0.00 spend, 0 model calls.
+  \item Canonical report: \texttt{experiments/42\_leave\_one\_judge\_and\_feature\_out\_ablation\_of\_candidate\_fsc\_v1\_start\_02Dec2026/results.md}.
+\end{itemize}

@@ -1,0 +1,39 @@
+%% title: Open-weight extra arms under frozen H2 prompt on 75 old VeriBench outputs (12-02-2026)
+%% result-date: 12-02-2026
+%% result-time: 23:42
+%% experiment: 45_open_weight_extra_arms_h2_judge_on_75_old_outputs_start_02Dec2026
+%% headline: Diagnostic, not confirmation (MIXED; H1 TRUE, H2 FALSE; open-weight extra arms only, 0 Llama 4): all 3 open-weight extra arms overscore the 75 old H2 outputs with 95\% CI $>0$ (Kimi K3 $+$0.511 [$+$0.236, $+$0.809], GLM 5.3 $+$0.573 [$+$0.240, $+$0.920], DeepSeek V4.1 Flash 1017 $+$0.462 [$+$0.024, $+$0.878]), confirming cross-family leniency bias; uncalibrated Kimi K3 (RPS 0.1588 [0.1233, 0.2001]) beats cached Opus 5.5 (0.1793) without beating the constant (0.1826), while 5-fold ordinal post-calibration makes all 5 judges and the 3-arm open-weight ensemble (RPS 0.1333, dRPS $-$0.0494 [$-$0.0752, $-$0.0249]) beat the constant.
+% Source: experiments/45_open_weight_extra_arms_h2_judge_on_75_old_outputs_start_02Dec2026/results.md
+
+\subsection*{Bottom line (diagnostic, not confirmation; open-weight extra arms)}
+Running three non-Llama-4 open-weight models labelled \texttt{"open-weight extra arm"} (\texttt{Kimi K3} 225/225 valid parses, \texttt{GLM 5.3} 219/225, \texttt{DeepSeek V4.1 Flash 1017} 225/225; 794 $\le 900$ total HTTP calls on Stanford AI Gateway \texttt{https://aiapi-prod.stanford.edu/v1}, \$0.00 extra spend; analysis via \texttt{no model, python on skampere1}, Python 3.12.3, NumPy 2.2.6, SciPy 1.17.1, 10{,}000 task-cluster draws, seed 20261127, no differential testing, not Lean-checked proofs) on the frozen 225-request old-set \texttt{H2} prompt (\texttt{d21eade7\ldots}) yields \texttt{MIXED --- OPEN-WEIGHT EXTRA ARM BIAS OR RANKING DIVERGES FROM FRONTIER (diagnostic)} (\textbf{H1 TRUE}, \textbf{H2 FALSE}):
+(1) \textbf{H1 holds across all 3/3 open-weight extra arms:} positive old-cohort leniency bias generalizes across all five model families tested across Experiments 38 and 45 (\texttt{Kimi K3} $+0.511$ $[+0.236,+0.809]$, \texttt{GLM 5.3} $+0.573$ $[+0.240,+0.920]$, \texttt{DeepSeek V4.1 Flash 1017} $+0.462$ $[+0.024,+0.878]$, matching frontier \texttt{Astra} $+0.507$ and \texttt{Opus 5.5} $+0.560$).
+(2) \textbf{H2 fails in the upside direction for \texttt{Kimi K3}:} while $0/3$ uncalibrated 3-repeat arms beat the leave-one-task-out constant ($\mathrm{RPS}=0.1826$), \texttt{Kimi K3 (open-weight extra arm)} achieves lower uncalibrated RPS ($0.1588$ $[0.1233,0.2001]$, $\mathrm{TVD}=0.556$, $\mathrm{ICC(A,1)}=0.766$, Pearson $0.811$) than cached \texttt{Claude Opus 5.5} ($0.1793$) and CLI \texttt{Opus 5.5} ($0.1689$). Under 5-fold cumulative-logit post-calibration (\texttt{cv5\_fold}), all individual judges and the 3-arm open-weight ensemble ($\mathrm{RPS}=0.1333$, $\mathrm{dRPS}=-0.0494$ $[-0.0752,-0.0249]$) eliminate bias ($\approx -0.03$) and beat the constant.
+
+\subsection*{Old 75 outputs (Experiment 38 table format; RPS, CE, TVD primary; correlations secondary)}
+\begin{center}\scriptsize\setlength{\tabcolsep}{2.5pt}
+\FitWidth{\begin{tabular}{@{}l l r r r r r r r r@{}}
+\toprule
+Judge & Old-set harness & RPS [95\%] & CE & TVD & dRPS vs Const [95\%] & Bias [95\%] & ICC(A,1) & Spearman & Pearson \\ \midrule
+GPT-6 Astra (frontier) & API cached & 0.2071 [0.1519, 0.2690] & 8.499 & 0.629 & $+$0.0245 [$-$0.0486, $+$0.0967] & $+$0.507 [$+$0.076, $+$0.900] & 0.617 & 0.655 & 0.653 \\
+Claude Opus 5.5 (frontier) & Vals gw cached & 0.1793 [0.1378, 0.2239] & 8.098 & 0.600 & $-$0.0034 [$-$0.0676, $+$0.0624] & $+$0.560 [$+$0.264, $+$0.873] & 0.726 & 0.769 & 0.777 \\
+Kimi K3 (open-weight extra arm) & Stanford gw & 0.1588 [0.1233, 0.2001] & 7.243 & 0.556 & $-$0.0238 [$-$0.0832, $+$0.0396] & $+$0.511 [$+$0.236, $+$0.809] & 0.766 & 0.769 & 0.811 \\
+GLM 5.3 (open-weight extra arm) & Stanford gw & 0.1926 [0.1489, 0.2385] & 7.925 & 0.593 & $+$0.0100 [$-$0.0520, $+$0.0718] & $+$0.573 [$+$0.240, $+$0.920] & 0.634 & 0.646 & 0.679 \\
+DeepSeek V4.1 Flash 1017 (open-weight extra arm) & Stanford gw & 0.2068 [0.1590, 0.2584] & 7.902 & 0.604 & $+$0.0242 [$-$0.0367, $+$0.0818] & $+$0.462 [$+$0.024, $+$0.878] & 0.519 & 0.534 & 0.542 \\ \midrule
+\texttt{frontier\_H2\_opus} (5-fold cal.) & \texttt{cv5\_fold} OOF & 0.1432 [0.1271, 0.1624] & 1.646 & 0.629 & $-$0.0395 [$-$0.0604, $-$0.0195] & $-$0.026 [$-$0.453, $+$0.396] & 0.406 & 0.716 & 0.721 \\
+\texttt{ow\_kimi\_k3} (open-weight extra arm, cal.) & \texttt{cv5\_fold} OOF & 0.1401 [0.1257, 0.1568] & 1.635 & 0.627 & $-$0.0426 [$-$0.0636, $-$0.0222] & $-$0.027 [$-$0.441, $+$0.386] & 0.444 & 0.723 & 0.765 \\
+\texttt{ow\_ensemble\_ordinal} (open-weight extra arm) & \texttt{cv5\_fold} OOF & 0.1333 [0.1170, 0.1529] & 1.580 & 0.599 & $-$0.0494 [$-$0.0752, $-$0.0249] & $-$0.028 [$-$0.420, $+$0.360] & 0.530 & 0.672 & 0.713 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Diagnostic, not confirmation: opened \texttt{DEV\_HISTORY\_445} old set (75 outputs, 25 tasks, \texttt{no DT}, not Lean-checked proofs); headline judges remain frontier models only; all 6 reasoning-length truncations on \texttt{GLM 5.3} (219/225 ok; 75/75 artifacts covered) are logged explicitly.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Gateway \& analysis: Stanford AI Gateway (\texttt{Kimi K3}, \texttt{GLM 5.3}, \texttt{DeepSeek V4.1 Flash 1017}; 794 HTTP calls, \$0.00 extra) + \texttt{no model, python on skampere1} (Python 3.12.3, NumPy 2.2.6, SciPy 1.17.1, Matplotlib 3.10.8; orchestrated by Gemini 4 Carbon High in Antigravity CLI).
+  \item Canonical report: \texttt{experiments/45\_open\_weight\_extra\_arms\_h2\_judge\_on\_75\_old\_outputs\_start\_02Dec2026/results.md}.
+\end{itemize}

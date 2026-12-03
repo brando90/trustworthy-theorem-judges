@@ -1,0 +1,44 @@
+%% title: Cheap proxy-metric search vs constant baselines and frontier judges on 175 outputs (12-02-2026)
+%% result-date: 12-02-2026
+%% result-time: 22:02
+%% experiment: 43_cheap_proxy_metric_search_on_held_out_tasks_vs_frontier_judges_start_02Dec2026
+%% headline: Diagnostic, not confirmation (INCONCLUSIVE on strict 20-task + 50-task conjunction; H1 FALSE, H2 FALSE): 0/13 cheap Lean proxy families beat the set-aware constant on the 20 test tasks (selected C9\_struct4 RPS 0.0980 vs 0.1088, dRPS $-$0.0109 [$-$0.0424, $+$0.0226]) or 50-task nested OOF (0.1025 vs 0.1186); frontier judges decisively beat the cheap proxy on 50-task nested OOF (candidate-fsc-v1 dRPS $-$0.0341 [$-$0.0581, $-$0.0112]; FG8\_3fam\_struct $-$0.0340 [$-$0.0601, $-$0.0095]), while the 20-task test slice is underpowered (F8 0.0737, dRPS $-$0.0243 [$-$0.0788, $+$0.0188]).
+% Source: experiments/43_cheap_proxy_metric_search_on_held_out_tasks_vs_frontier_judges_start_02Dec2026/results.md
+
+\subsection*{Bottom line (diagnostic, not confirmation)}
+Across 577 pre-registered \$0 deterministic Lean heuristic configurations (9 syntactic and strong-tests-style features across 12 cumulative-logit families plus zero-parameter \texttt{thm\_ratio} interpolation, \texttt{no model, python on skampere1}, Python 3.12.3, NumPy 2.2.6, SciPy 1.17.1, 10{,}000 task-cluster bootstrap draws, seed 20261127, no differential testing, not Lean-checked proofs), strict validation selection on the 10 \texttt{val} tasks chooses \texttt{C9\_struct4} ($\mathrm{val\ RPS}=0.0676$).
+Scored once on the 20 held-out \texttt{test} tasks (70 artifacts), \texttt{selected\_cheap\_proxy} achieves $\mathrm{RPS}=0.0980$ $[0.0584,0.1507]$ vs \texttt{exp27\_set\_aware\_constant} $0.1088$, failing H1 ($\mathrm{dRPS}=-0.0109$ $[-0.0424,+0.0226]$; $0/13$ proxy families clear the set-aware constant, and on the 10 new test tasks \texttt{selected\_cheap\_proxy} scores $+0.0019$ worse than constant with Spearman $0.193$).
+On the 50-task nested OOF panel (175 artifacts, 445 ratings), \textbf{both} \texttt{candidate-fsc-v1} ($\mathrm{RPS}=0.0684$, $\mathrm{dRPS}$ vs proxy $=-0.0341$ $[-0.0581,-0.0112]$) and \texttt{FG8\_3fam\_struct} ($\mathrm{RPS}=0.0685$, $\mathrm{dRPS}=-0.0340$ $[-0.0601,-0.0095]$) statistically beat \texttt{nested\_cheap\_proxy} ($\mathrm{RPS}=0.1025$, new-set Spearman $-0.058$).
+However, on the underpowered 20-task test slice ($m=20<23$), \texttt{frontier\_F8} ($\mathrm{RPS}=0.0737$, $\mathrm{dRPS}$ vs proxy $=-0.0243$ $[-0.0788,+0.0188]$) and \texttt{frontier\_H4\_3fam} ($\mathrm{RPS}=0.0759$, $\mathrm{dRPS}=-0.0221$ $[-0.0777,+0.0235]$) miss $95\%$ CI exclusion of zero, yielding the pre-registered verdict \texttt{INCONCLUSIVE --- NEITHER PROXY BEATS CONSTANT NOR FRONTIER CLEARLY BEATS PROXY (diagnostic)}.
+
+\subsection*{Results (RPS, CE, TVD primary; correlations secondary)}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}
+\FitWidth{\begin{tabular}{@{}l l r r r r r r r@{}}
+\toprule
+Panel & Forecast / Proxy & RPS [95\%] & CE & TVD & dRPS vs Const [95\%] & dRPS vs Proxy [95\%] & Spearman & Pearson \\ \midrule
+20t Test & \texttt{exp27\_set\_aware\_constant} & 0.1088 [0.0725, 0.1503] & 1.159 & 0.479 & reference & $+$0.0109 [$-$0.0226, $+$0.0424] & 0.782 & 0.734 \\
+20t Test & \texttt{P0\_raw\_thm\_ratio\_interp} & 0.1385 [0.0780, 0.2108] & 5.318 & 0.403 & $+$0.0297 [$-$0.0216, $+$0.0858] & $+$0.0405 [$+$0.0059, $+$0.0796] & 0.740 & 0.772 \\
+20t Test & \texttt{selected\_cheap\_proxy} (\texttt{C9\_struct4}) & 0.0980 [0.0584, 0.1507] & 1.132 & 0.417 & $-$0.0109 [$-$0.0424, $+$0.0226] & reference & 0.734 & 0.783 \\
+20t Test & \texttt{C10\_strong\_tests4} & 0.0977 [0.0580, 0.1490] & 1.113 & 0.396 & $-$0.0111 [$-$0.0425, $+$0.0217] & $-$0.0003 [$-$0.0100, $+$0.0094] & 0.678 & 0.784 \\
+20t Test & \texttt{C12\_all9\_cheap\_proxies} & 0.0958 [0.0614, 0.1388] & 1.127 & 0.427 & $-$0.0130 [$-$0.0418, $+$0.0127] & $-$0.0021 [$-$0.0144, $+$0.0064] & 0.726 & 0.812 \\
+20t Test & Frontier \texttt{H4\_3fam} & 0.0759 [0.0460, 0.1125] & 1.130 & 0.344 & $-$0.0330 [$-$0.0743, $+$0.0052] & $-$0.0221 [$-$0.0777, $+$0.0235] & 0.856 & 0.896 \\
+20t Test & Frontier \texttt{F8} (Exp 27) & 0.0737 [0.0462, 0.1062] & 0.943 & 0.359 & $-$0.0351 [$-$0.0764, $+$0.0020] & $-$0.0243 [$-$0.0788, $+$0.0188] & 0.876 & 0.907 \\ \midrule
+50t OOF & \texttt{foldwise\_set\_aware\_constant} & 0.1186 [0.0924, 0.1458] & 1.308 & 0.492 & reference & $+$0.0161 [$-$0.0048, $+$0.0382] & 0.430 & 0.625 \\
+50t OOF & \texttt{nested\_cheap\_proxy} & 0.1025 [0.0792, 0.1278] & 1.249 & 0.452 & $-$0.0161 [$-$0.0382, $+$0.0048] & reference & 0.604 & 0.743 \\
+50t OOF & Frontier \texttt{FG8\_3fam\_struct} & 0.0685 [0.0526, 0.0865] & 0.914 & 0.340 & $-$0.0501 [$-$0.0747, $-$0.0263] & $-$0.0340 [$-$0.0601, $-$0.0095] & 0.852 & 0.890 \\
+50t OOF & Frontier \texttt{candidate-fsc-v1} & 0.0684 [0.0528, 0.0866] & 1.003 & 0.345 & $-$0.0502 [$-$0.0726, $-$0.0290] & $-$0.0341 [$-$0.0581, $-$0.0112] & 0.775 & 0.898 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Diagnostic, not confirmation: evaluated on opened \texttt{DEV\_HISTORY\_445}; no differential testing (\texttt{no DT}); static heuristics, not Lean-checked proofs.
+  \item Full 175/175 artifact, 50/50 task, and 445/445 rating denominators retained (0 failed or skipped entries; zero rater names, rater-level rows, or solver source code).
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Harness and model: \texttt{no model, python on skampere1} (Python 3.12.3, NumPy 2.2.6, SciPy 1.17.1, Matplotlib 3.10.8; orchestrated by Gemini 4 Carbon High in Antigravity CLI), \$0.00 spend, 0 model calls.
+  \item Canonical report: \texttt{experiments/43\_cheap\_proxy\_metric\_search\_on\_held\_out\_tasks\_vs\_frontier\_judges\_start\_02Dec2026/results.md}.
+\end{itemize}

@@ -1,0 +1,41 @@
+%% title: Feasibility audit of Lean-checked outcomes as a second validation target for VeriBench judges (12-02-2026)
+%% result-date: 12-02-2026
+%% result-time: 22:18
+%% experiment: 44_feasibility_audit_of_lean_checked_outcomes_for_veribench_judges_start_02Dec2026
+%% headline: Diagnostic feasibility audit (H1--H3 TRUE): 25/25 Exp 09 tasks have Lean 4.22.0-checked gold specs locally (1,086 theorems) and 8/25 overlap VB256, whereas 0/100 rated candidates have local Target B entailment or kernel logs (veribench checkout at 04c9d7143f; .lake unbuilt); 95/100 rated candidates are statically sorry/axiom-free (85/100 pass all 6 static gates), so static gate flags fail the set-aware constant on RPS (0.0805 vs 0.0708, dRPS $+$0.0097 [$-$0.0008, $+$0.0300]).
+% Source: experiments/44_feasibility_audit_of_lean_checked_outcomes_for_veribench_judges_start_02Dec2026/results.md
+
+\subsection*{Bottom line (diagnostic, not confirmation)}
+Auditing \texttt{trustworthy-theorem-judges} and local VeriBench checkouts on \texttt{skampere1} (\texttt{no model, python on skampere1}, Python 3.12.3, NumPy 2.2.6, SciPy 1.17.1, 10{,}000 task-cluster draws, seed 20261127, \$0, 0 model calls, no differential testing) confirms H1, H2, and H3 (\texttt{FEASIBLE WITH TARGETED DATA PULL \& LOCAL MATHLIB CACHE --- STATIC FLAGS NEAR-SATURATED (diagnostic)}):
+(1) \textbf{25/25} Experiment 09 tasks have Lean 4.22.0-checked, \texttt{sorry}-free, standard-axiom gold \texttt{reference.lean} specs locally (1{,}086 theorems in \texttt{ACCEPTANCE\_10-12-2026.md}, vs 16/25 statement-stable on historical Exp 01 where 5 were stubs and 9 drifted), whereas \textbf{0/100} rated Experiment 09 candidates currently have committed \texttt{collectAxioms} kernel logs or VeriBench \texttt{Target B} (\texttt{candidate $\Rightarrow$ gold}) certificates locally (\texttt{/lfs/skampere1/0/brando9/veribench} is at \texttt{04c9d7143f}, predating \texttt{Exp 171} \texttt{389c296d57} and \texttt{Exp 175} \texttt{f2c6e4cecd}, and \texttt{main\_rating\_task/.lake/} is unhydrated).
+(2) \textbf{8/25} Exp 09 tasks (32/100 rated outputs) overlap by exact \texttt{task\_id} with \texttt{VB256} (enabling immediate task-level linkage with \texttt{Exp 175}'s 1{,}024 Lean-checked runs once pulled), while \textbf{0/100} candidate \texttt{SHA-256}s overlap \texttt{TinyVeriBench-256}'s 256 Lean-compiled historical outputs.
+(3) Across the 100 rated Experiment 09 candidates, \textbf{95/100} are statically \texttt{sorry}/\texttt{admit}-free, \textbf{100/100} are \texttt{axiom}-free, and \textbf{85/100} pass all 6 static Experiment 23 gates (vs 2/75 \texttt{sorry}-free on Exp 01); fitting a 5-fold task-CV ordinal head on all 6 static flags fails the set-aware constant on new-cohort RPS ($0.0805$ vs $0.0708$, $\mathrm{dRPS}=+0.0097$ $[-0.0008,+0.0300]$), whereas \texttt{FG8\_3fam\_struct} ($0.0329$) and \texttt{candidate-fsc-v1} ($0.0424$) beat both.
+
+\subsection*{Corpus inventory and static-gate RPS evaluation}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}
+\FitWidth{\begin{tabular}{@{}l r r r r r r r@{}}
+\toprule
+Corpus / Forecast & Tasks & Items & Gold Clean & Cand Kernel Local & Cand Static Clean & Overlap Exp09 (25t / 100i) & New-100 RPS [95\%] (Spearman / Pearson) \\ \midrule
+\texttt{Exp09\_New100\_Rated} & 25 & 100 & 25/25 & 0/100 & 95/100 (85 gate6) & 25t / 100i & --- \\
+\texttt{Exp01\_Old75\_Rated} & 25 & 75 & 16/25 & 0/75 & 2/75 (0 gate6) & 0t / 0i & --- \\
+\texttt{VeriBench\_Exp175} (\texttt{f2c6e4cecd}) & 256 & 1{,}024 & 256/256 & 1{,}024 (831 Target B) & remote git & 8t / 0i & --- \\
+\texttt{Exp23\_TinyVB256\_Local} & 256 & 256 & 226/256 & 256/256 compiled & 256/256 (251 gate) & 2t / 0i & --- \\ \midrule
+Set-aware constant (New 100) & 25 & 100 & --- & --- & --- & --- & 0.0708 [0.0440, 0.1001] ($-$0.342 / $-$0.338) \\
+\texttt{static\_gate6\_cohort\_ordinal} & 25 & 100 & --- & --- & --- & --- & 0.0805 [0.0513, 0.1122] ($-$0.336 / $-$0.103) \\
+\texttt{candidate-fsc-v1} (New 100) & 25 & 100 & --- & --- & --- & --- & 0.0424 [0.0279, 0.0581] ($+$0.383 / $+$0.827) \\
+\texttt{FG8\_3fam\_struct} (New 100) & 25 & 100 & --- & --- & --- & --- & 0.0329 [0.0229, 0.0430] ($+$0.655 / $+$0.930) \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\subsection*{Ranked follow-on design and caveats}
+\begin{itemize}
+  \item \textbf{Exact pull \& ranked design:} Pull \texttt{veribench@f2c6e4cecd} (\texttt{Exp 175}) and \texttt{389c296d57} (\texttt{Exp 171}) into \texttt{/tmp} worktrees and run \texttt{lake exe cache get} in a \texttt{/tmp} copy of \texttt{main\_rating\_task}; execute \texttt{[p 10/10]} \texttt{Exp 175} 28-countermodel false-pass triangulation, \texttt{[p 9/10]} 100-item \texttt{collectAxioms} audit, \texttt{[p 8/10]} 3-condition \texttt{H4} + audited 3-valued entailment vs \texttt{UNCHECKED} ablation, and \texttt{[p 6/10]} separate \texttt{Target C} Brier forecaster.
+  \item \textbf{Caveats:} Diagnostic, not confirmation (\texttt{no DT}); candidate flag counts on \texttt{Exp09}/\texttt{Exp01} are comment-stripped static scans, not Lean-checked proofs; full denominators retained (0 skipped entries; \texttt{sealed/} untouched; zero rater names or rater-level rows).
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Harness and model: \texttt{no model, python on skampere1} (Python 3.12.3, NumPy 2.2.6, SciPy 1.17.1, Matplotlib 3.10.8; orchestrated by Gemini 4 Carbon High in Antigravity CLI), \$0.00 spend, 0 model calls.
+  \item Canonical report: \texttt{experiments/44\_feasibility\_audit\_of\_lean\_checked\_outcomes\_for\_veribench\_judges\_start\_02Dec2026/results.md}.
+\end{itemize}

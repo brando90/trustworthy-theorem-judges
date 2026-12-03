@@ -1,0 +1,42 @@
+%% title: Negative and positive controls (falsifier) for candidate-fsc-v1 and FG8\_3fam\_struct on 175 outputs (12-02-2026)
+%% result-date: 12-02-2026
+%% result-time: 21:16
+%% experiment: 40_falsifier_negative_and_positive_controls_for_fsc_judges_on_175_outputs_start_02Dec2026
+%% headline: Diagnostic, not confirmation (PASS): candidate-fsc-v1 (dRPS $-$0.0502 vs within-task null [$-$0.0396, $-$0.0229]) and FG8\_3fam\_struct (dRPS $-$0.0501 vs [$-$0.0366, $-$0.0171]) beat all three 10,000-draw negative-control 95\% null bands across pooled, old, and new sets (85.9\% within-task share on new vs 17.8\% on old).
+% Source: experiments/40_falsifier_negative_and_positive_controls_for_fsc_judges_on_175_outputs_start_02Dec2026/results.md
+
+\subsection*{Bottom line (diagnostic, not confirmation)}
+On the opened 50-task (\texttt{DEV\_HISTORY\_445}, 175 artifacts, 445 ratings) panel, pre-registered hypotheses H0\_power, H1, H2, and H3 all hold (10{,}000 permutation draws and 10{,}000 task-cluster bootstrap draws, seed 20261127, \texttt{no model, python on skampere1}, Python 3.12.3, NumPy 2.2.6, \$0, no differential testing, not Lean-checked proofs).
+Under within-task forecast shuffling (\texttt{NC1}), \texttt{candidate-fsc-v1}'s observed gain $\mathrm{dRPS}=-0.0502$ $[-0.0726,-0.0290]$ clears the $95\%$ null band $[-0.0396,-0.0229]$ ($p_{\mathrm{null}}=0.0001$) and \texttt{FG8\_3fam\_struct}'s $-0.0501$ $[-0.0747,-0.0263]$ clears $[-0.0366,-0.0171]$ ($p_{\mathrm{null}}=0.0001$); both also clear \texttt{NC1} inside old ($-0.0794 < -0.0743$; $-0.0665 < -0.0619$) and new ($-0.0283 < -0.0193$; $-0.0379 < -0.0240$) separately, and beat permuted rater labels (\texttt{NC2}, null $[+0.0354,+0.0578]$) and across-task shuffled labels (\texttt{NC3}, null $[+0.0281,+0.0602]$) at $p_{\mathrm{null}}=0.0001$.
+Shuffling within task retains $82.2\%$ ($-0.0653/-0.0794$) of \texttt{candidate-fsc-v1}'s old-cohort gain (3 samples of one solver per task) versus only $14.1\%$ ($-0.0040/-0.0283$) on the new cohort (4 distinct frontier agents per task, $85.9\%$ within-task separation).
+
+\subsection*{Results (RPS, CE, TVD primary; correlations secondary)}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}
+\FitWidth{\begin{tabular}{@{}l l r r r r r r@{}}
+\toprule
+Forecast (50t, 175i) & Condition / Null & RPS or dRPS [95\%] & CE or dCE & TVD or dTVD & $p_{\mathrm{null}}$ (RPS) & Spearman & Pearson \\ \midrule
+Set-aware constant & Observed baseline & 0.1186 [0.0924, 0.1458] & 1.308 & 0.492 & --- & 0.430 & 0.625 \\
+\texttt{candidate-fsc-v1} & Observed (vs const) & 0.0684 ($-$0.0502 [$-$0.0726, $-$0.0290]) & 1.003 ($-$0.305) & 0.345 ($-$0.147) & --- & 0.775 & 0.898 \\
+\texttt{candidate-fsc-v1} & \texttt{NC1} Within-task null & null $-$0.0302 [$-$0.0396, $-$0.0229] & null $-$0.112 & null $-$0.106 & 0.0001 & --- & --- \\
+\texttt{candidate-fsc-v1} & \texttt{NC2} Rater-perm null & null $+$0.0468 [$+$0.0354, $+$0.0578] & null $+$0.572 & null $+$0.043 & 0.0001 & --- & --- \\
+\texttt{candidate-fsc-v1} & \texttt{NC3} Across-task null & null $+$0.0446 [$+$0.0281, $+$0.0602] & null $+$0.557 & null $+$0.031 & 0.0001 & --- & --- \\
+\texttt{FG8\_3fam\_struct} & Observed (vs const) & 0.0685 ($-$0.0501 [$-$0.0747, $-$0.0263]) & 0.914 ($-$0.394) & 0.340 ($-$0.152) & --- & 0.852 & 0.890 \\
+\texttt{FG8\_3fam\_struct} & \texttt{NC1} Within-task null & null $-$0.0256 [$-$0.0366, $-$0.0171] & null $-$0.167 & null $-$0.105 & 0.0001 & --- & --- \\
+\texttt{FG8\_3fam\_struct} & \texttt{NC2} Rater-perm null & null $+$0.0504 [$+$0.0391, $+$0.0612] & null $+$0.445 & null $+$0.050 & 0.0001 & --- & --- \\
+\texttt{FG8\_3fam\_struct} & \texttt{NC3} Across-task null & null $+$0.0477 [$+$0.0306, $+$0.0638] & null $+$0.430 & null $+$0.039 & 0.0001 & --- & --- \\
+\texttt{PC1} Human-Mean Oracle & Observed / \texttt{NC1} null & 0.0342 ($-$0.0844 vs [$-$0.0578, $-$0.0319]) & 0.535 ($-$0.773) & 0.122 ($-$0.370) & 0.0001 & 0.974 & 0.999 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Diagnostic, not confirmation: all 175 artifacts belong to opened \texttt{DEV\_HISTORY\_445}; passing negative controls does not establish sealed Wave-2 trustworthiness, differential testing (\texttt{no DT}), or Lean-checked proofs.
+  \item Full 175/175 artifact, 50/50 task, and 445/445 rating denominators retained; 0 failed or skipped table entries; zero rater names or rater-level rows.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Harness and model: \texttt{no model, python on skampere1} (Python 3.12.3, NumPy 2.2.6, SciPy 1.17.1, Matplotlib 3.10.8; orchestrated by Gemini 4 Carbon High in Antigravity CLI), \$0.00 spend, 0 model calls. Cached upstream forecasts from Experiments 25, 28, 29, and 34.
+  \item Canonical report: \texttt{experiments/40\_falsifier\_negative\_and\_positive\_controls\_for\_fsc\_judges\_on\_175\_outputs\_start\_02Dec2026/results.md} (companion Google Doc not created in offline CLI batch; local uncommitted working tree on \texttt{main}).
+\end{itemize}

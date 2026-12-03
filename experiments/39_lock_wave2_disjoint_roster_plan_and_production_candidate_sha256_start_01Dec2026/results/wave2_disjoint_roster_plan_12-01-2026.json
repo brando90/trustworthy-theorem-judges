@@ -1,0 +1,2510 @@
+{
+  "experiment_id": 39,
+  "date": "12-01-2026",
+  "as_of_run_date": "12-02-2026",
+  "title": "Wave-2 disjoint T/A/H follow-on roster plan (Amendment section 4)",
+  "status": "PROPOSED_DEFAULT_PENDING_BRANDO_EXP15_SIGNOFF",
+  "wave2_open": false,
+  "binding_rule": "This plan becomes the frozen Wave-2 roster only after Brando signs off on m. If he selects a different m, the same rule is re-run with the same seed and the new sizes, and the new file is dated. After any Wave-2 test rating is opened the roster may not be revised.",
+  "inputs_sha256": {
+    "amendment": "ebe67dd3c7b3c7fe2d8dec282b7a227623d452816f3aebcfe4ccb26f287ed4a0",
+    "artifacts_11-27-2026.csv": "4652c33401488c595012ad87430ac4fd3176f34750cf711e290450d2f024b88e",
+    "vb256_all_splits.json": "b2e32dddc306088610152a186fee88c88828f85f2a4ad97215ee64dce80eda21",
+    "wave2_power_11-29-2026.json": "3a32407ced3012ff02152d060d1dba18a2407e4c64a1f256ba06daba3839a4e0"
+  },
+  "sample_size_options": {
+    "source": "experiments/34_phase0_cpu_consolidation_and_prospective_amendment_start_29Nov2026/results/wave2_power_11-29-2026.json",
+    "exp30_extrapolation_floor_m": 23,
+    "exp30_80pct_power_two_sided_5pct_for_0.0351_effect_m": 51,
+    "exp15_middle_80pct_power_counts_for_gaps_0.0242_0.0123_0.0056": [
+      13,
+      49,
+      234
+    ],
+    "exp15_halfwidth_0.01_middle_low_high": [
+      37,
+      3,
+      155
+    ],
+    "default_recommendation": {
+      "m_T_test": 51,
+      "T_train": 30,
+      "T_val": 15,
+      "accepted_row": "Experiment 30 point effect 0.0351 at 80% power, two-sided 5%, task SD 0.0894 implied by the 20-task interval",
+      "why": "m=23 holds the point estimate fixed and is a floor, not 80% power. m=51 is the smallest listed size powered for the constant-bar contrast that the sealed test must clear. Detecting a small increment over candidate-fsc-v1 needs the Experiment 15 rows (49 to 234 or more); Brando decides whether that contrast is primary.",
+      "signoff_required_from": "Brando Miranda (Experiment 15 sizing)"
+    }
+  },
+  "task_universe": {
+    "benchmark": "veribench@1.3",
+    "population_n": 896,
+    "local_frame": "VB256 stratified random subset (Experiment 23 expt_v2_vb256/inputs/vb256_all_splits.json; selection used only split, IndustrySet domain and Python AST size, no scores)",
+    "local_frame_n": 256,
+    "frame_limitation": "The full 896-task catalog is not pinned locally; only the VB256 frame is used. Slots are drawn from it.",
+    "excluded_n": 28,
+    "eligible_task_n": 228,
+    "eligible_family_group_n": 203,
+    "excluded_tasks": [
+      {
+        "task_id": "aerospace_set_real__my_fprime_sequence_nonempty",
+        "split": "industry_set",
+        "reason": "stem:prime:group:primality"
+      },
+      {
+        "task_id": "cs_set__heap_sort",
+        "split": "cs_set",
+        "reason": "same_core_name_as_dev:task_01_heap_sort"
+      },
+      {
+        "task_id": "cs_set__heapsort_algorithm",
+        "split": "cs_set",
+        "reason": "same_core_name_as_dev:task_17_heapsort_algorithm"
+      },
+      {
+        "task_id": "cs_set__heapsort_heap_structure",
+        "split": "cs_set",
+        "reason": "stem:heap:group:heap_heapsort"
+      },
+      {
+        "task_id": "cs_set__merge_sort",
+        "split": "cs_set",
+        "reason": "same_core_name_as_dev:merge_sort"
+      },
+      {
+        "task_id": "cs_set__selection_sort",
+        "split": "cs_set",
+        "reason": "same_core_name_as_dev:selection_sort"
+      },
+      {
+        "task_id": "easy_set__14_myremovespaces",
+        "split": "easy_set",
+        "reason": "stem:removespace:group:string_text_transforms"
+      },
+      {
+        "task_id": "humaneval_set__humaneval_13__gcd",
+        "split": "humaneval_set",
+        "reason": "same_core_name_as_dev:humaneval_13__gcd"
+      },
+      {
+        "task_id": "humaneval_set__humaneval_26_remove_duplicates",
+        "split": "humaneval_set",
+        "reason": "stem:duplicate:group:string_text_transforms"
+      },
+      {
+        "task_id": "humaneval_set__humaneval_27_flip_case",
+        "split": "humaneval_set",
+        "reason": "stem:flipcase:group:string_text_transforms"
+      },
+      {
+        "task_id": "humaneval_set__humaneval_29_filter_by_prefix",
+        "split": "humaneval_set",
+        "reason": "stem:prefix:group:string_text_transforms"
+      },
+      {
+        "task_id": "humaneval_set__humaneval_37_sort_even",
+        "split": "humaneval_set",
+        "reason": "stem:sort:group:comparison_and_counting_sorts"
+      },
+      {
+        "task_id": "humaneval_set__humaneval_39_prime_fib",
+        "split": "humaneval_set",
+        "reason": "stem:fib:group:fibonacci"
+      },
+      {
+        "task_id": "realcode_set__11_statistics_median",
+        "split": "realcode_set",
+        "reason": "stem:median:group:median_quantiles"
+      },
+      {
+        "task_id": "realcode_set__21_shlex_quote",
+        "split": "realcode_set",
+        "reason": "stem:shlex:group:safe_unsafe_and_security_adjacent"
+      },
+      {
+        "task_id": "realcode_set__24_json_decoder",
+        "split": "realcode_set",
+        "reason": "same_core_name_as_dev:4_json_decoder"
+      },
+      {
+        "task_id": "realcode_set__31_statistics_quantiles",
+        "split": "realcode_set",
+        "reason": "stem:quantile:group:median_quantiles"
+      },
+      {
+        "task_id": "security_set__security_6858__safe__145_unsafeheapspraying_safe",
+        "split": "security_set",
+        "reason": "stem:heap:group:heap_heapsort"
+      },
+      {
+        "task_id": "security_set__security_6858__safe__44_unsafersaexponentiation_safe",
+        "split": "security_set",
+        "reason": "stem:exponentiation:singleton:task_20_integer_exponentiation"
+      },
+      {
+        "task_id": "security_set__security_6858__vulnerabilities__0_unsafecopy",
+        "split": "security_set",
+        "reason": "same_core_name_as_dev:0_unsafeCopy_safe"
+      },
+      {
+        "task_id": "security_set__security_6858__vulnerabilities__129_unsafetorhiddenservice",
+        "split": "security_set",
+        "reason": "stem:hiddenservice:group:safe_unsafe_and_security_adjacent"
+      },
+      {
+        "task_id": "security_set__security_6858__vulnerabilities__44_unsafersaexponentiation",
+        "split": "security_set",
+        "reason": "stem:exponentiation:singleton:task_20_integer_exponentiation"
+      },
+      {
+        "task_id": "security_set__security_6858__vulnerabilities__68_unsafeheapoverflow",
+        "split": "security_set",
+        "reason": "stem:heap:group:heap_heapsort"
+      },
+      {
+        "task_id": "security_set__security_6858__vulnerabilities__75_unsafecerthostname",
+        "split": "security_set",
+        "reason": "stem:hostname:group:safe_unsafe_and_security_adjacent"
+      },
+      {
+        "task_id": "security_set__security_6858__vulnerabilities__77_unsafeversiondowngrade",
+        "split": "security_set",
+        "reason": "stem:downgrade:group:safe_unsafe_and_security_adjacent"
+      },
+      {
+        "task_id": "security_set__security_6858__vulnerabilities__85_unsafeappentitlements",
+        "split": "security_set",
+        "reason": "stem:entitlement:singleton:task_03_application_entitlements"
+      },
+      {
+        "task_id": "security_set__security_6858__vulnerabilities__93_unsafeappentitlements",
+        "split": "security_set",
+        "reason": "stem:entitlement:singleton:task_03_application_entitlements"
+      },
+      {
+        "task_id": "security_set__security_6858__vulnerabilities__99_unsafecipherdowngrade",
+        "split": "security_set",
+        "reason": "stem:downgrade:group:safe_unsafe_and_security_adjacent"
+      }
+    ],
+    "assignment_rule": {
+      "seed": 20261201,
+      "rng": "python random.Random",
+      "uses_judge_scores": false,
+      "uses_human_ratings": false,
+      "procedure": "family groups (union of equal core name and equal HumanEval problem number) shuffled within each VeriBench split; each Wave-2 split allocated proportionally to eligible groups per stratum by largest remainder; order test, train, val",
+      "allocation_by_stratum": {
+        "T_test": {
+          "cs_set": 0,
+          "easy_set": 3,
+          "humaneval_set": 2,
+          "industry_set": 20,
+          "realcode_set": 1,
+          "security_set": 25
+        },
+        "T_train": {
+          "cs_set": 0,
+          "easy_set": 1,
+          "humaneval_set": 1,
+          "industry_set": 12,
+          "realcode_set": 1,
+          "security_set": 15
+        },
+        "T_val": {
+          "cs_set": 0,
+          "easy_set": 1,
+          "humaneval_set": 1,
+          "industry_set": 6,
+          "realcode_set": 0,
+          "security_set": 7
+        }
+      }
+    }
+  },
+  "dev_history_445": {
+    "tasks": [
+      "0_bisect_right",
+      "0_unsafeCopy_safe",
+      "13_MyUppercase",
+      "18_MyFibonacci",
+      "1_MyAdd",
+      "1_bisect_left",
+      "1_unsafeMultiply_safe",
+      "2_heappush",
+      "33_MyMinimum",
+      "3_heappop",
+      "43_replace_spaces",
+      "4_json_decoder",
+      "4_unsafeCounter_safe",
+      "5_unsafeFormatString_safe",
+      "9_pathTraversal_safe",
+      "binary_search",
+      "bubble_sort",
+      "humaneval_13__gcd",
+      "humaneval_31_is_prime",
+      "humaneval_3_below_zero",
+      "humaneval_47_median",
+      "humaneval_8_sum_product",
+      "insertion_sort",
+      "merge_sort",
+      "selection_sort",
+      "task_01_heap_sort",
+      "task_02_edit_distance",
+      "task_03_application_entitlements",
+      "task_04_integer_string_sequence",
+      "task_05_factorial",
+      "task_06_counting_sort",
+      "task_07_transport_layer_security_downgrade",
+      "task_08_base32_encoding",
+      "task_09_sum_of_digits",
+      "task_10_lower_median",
+      "task_11_html_escaping",
+      "task_12_mean_absolute_deviation",
+      "task_13_primality_testing",
+      "task_14_statistical_quantiles",
+      "task_15_prime_fibonacci_search",
+      "task_16_certificate_hostname",
+      "task_17_heapsort_algorithm",
+      "task_18_topological_sorting",
+      "task_19_string_prefixes",
+      "task_20_integer_exponentiation",
+      "task_21_tor_hidden_service",
+      "task_22_shell_quoting",
+      "task_23_duplicate_characters",
+      "task_24_trusted_platform_module_hash_safe",
+      "task_25_maximum_list_element"
+    ],
+    "n_tasks": 50,
+    "n_artifacts": 175,
+    "grouped_families": {
+      "bisect": [
+        "0_bisect_right",
+        "1_bisect_left"
+      ],
+      "heap_heapsort": [
+        "2_heappush",
+        "3_heappop",
+        "task_01_heap_sort",
+        "task_17_heapsort_algorithm"
+      ],
+      "comparison_and_counting_sorts": [
+        "bubble_sort",
+        "insertion_sort",
+        "merge_sort",
+        "selection_sort",
+        "task_06_counting_sort"
+      ],
+      "safe_unsafe_and_security_adjacent": [
+        "0_unsafeCopy_safe",
+        "1_unsafeMultiply_safe",
+        "4_unsafeCounter_safe",
+        "5_unsafeFormatString_safe",
+        "9_pathTraversal_safe",
+        "task_24_trusted_platform_module_hash_safe",
+        "task_07_transport_layer_security_downgrade",
+        "task_16_certificate_hostname",
+        "task_21_tor_hidden_service",
+        "task_22_shell_quoting"
+      ],
+      "fibonacci": [
+        "18_MyFibonacci",
+        "task_15_prime_fibonacci_search"
+      ],
+      "median_quantiles": [
+        "humaneval_47_median",
+        "task_10_lower_median",
+        "task_14_statistical_quantiles"
+      ],
+      "primality": [
+        "humaneval_31_is_prime",
+        "task_13_primality_testing"
+      ],
+      "string_text_transforms": [
+        "13_MyUppercase",
+        "43_replace_spaces",
+        "task_11_html_escaping",
+        "task_19_string_prefixes",
+        "task_23_duplicate_characters"
+      ]
+    },
+    "n_grouped_families": 8,
+    "grouped_family_stems": {
+      "bisect": [
+        "bisect"
+      ],
+      "heap_heapsort": [
+        "heap"
+      ],
+      "comparison_and_counting_sorts": [
+        "sort"
+      ],
+      "safe_unsafe_and_security_adjacent": [
+        "unsafecopy",
+        "unsafemultiply",
+        "unsafecounter",
+        "formatstring",
+        "pathtraversal",
+        "trustedplatform",
+        "tpmhash",
+        "downgrade",
+        "hostname",
+        "hiddenservice",
+        "torcircuit",
+        "shellquot",
+        "shlex"
+      ],
+      "fibonacci": [
+        "fib"
+      ],
+      "median_quantiles": [
+        "median",
+        "quantile"
+      ],
+      "primality": [
+        "prime",
+        "primality"
+      ],
+      "string_text_transforms": [
+        "uppercase",
+        "flipcase",
+        "replacespace",
+        "removespace",
+        "htmlescap",
+        "prefix",
+        "duplicate"
+      ]
+    },
+    "singleton_task_stems": {
+      "1_MyAdd": [
+        "myadd"
+      ],
+      "33_MyMinimum": [
+        "minimum"
+      ],
+      "4_json_decoder": [
+        "jsondecod"
+      ],
+      "binary_search": [
+        "binarysearch"
+      ],
+      "humaneval_13__gcd": [
+        "gcd"
+      ],
+      "humaneval_3_below_zero": [
+        "belowzero"
+      ],
+      "humaneval_8_sum_product": [
+        "sumproduct"
+      ],
+      "task_02_edit_distance": [
+        "editdistance",
+        "levenshtein"
+      ],
+      "task_03_application_entitlements": [
+        "entitlement"
+      ],
+      "task_04_integer_string_sequence": [
+        "stringsequence"
+      ],
+      "task_05_factorial": [
+        "factorial"
+      ],
+      "task_08_base32_encoding": [
+        "base32"
+      ],
+      "task_09_sum_of_digits": [
+        "sumofdigits",
+        "digitsum"
+      ],
+      "task_12_mean_absolute_deviation": [
+        "absolutedeviation"
+      ],
+      "task_18_topological_sorting": [
+        "topologic"
+      ],
+      "task_20_integer_exponentiation": [
+        "exponentiation"
+      ],
+      "task_25_maximum_list_element": [
+        "maximumlist",
+        "listmax",
+        "maxelement"
+      ]
+    },
+    "exposed_solver_tags": [
+      "agent0",
+      "agent1",
+      "agent2",
+      "native-heavy-11-11-2026"
+    ]
+  },
+  "T": {
+    "T_test": [
+      {
+        "family_group_id": "W2FAM__abacdenydefault",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "gov_cert_set_synthetic__my_abac_deny_default"
+        ],
+        "representative_task_id": "gov_cert_set_synthetic__my_abac_deny_default",
+        "slot_id": "W2_T_test_01"
+      },
+      {
+        "family_group_id": "W2FAM__airspeedenvelopeaccept",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "regulated_set_synthetic__my_airspeed_envelope_accept"
+        ],
+        "representative_task_id": "regulated_set_synthetic__my_airspeed_envelope_accept",
+        "slot_id": "W2_T_test_02"
+      },
+      {
+        "family_group_id": "W2FAM__auditappendauthorized",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "regulated_set_synthetic__my_audit_append_authorized"
+        ],
+        "representative_task_id": "regulated_set_synthetic__my_audit_append_authorized",
+        "slot_id": "W2_T_test_03"
+      },
+      {
+        "family_group_id": "W2FAM__auditlogappend",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "gov_cert_set_synthetic__my_audit_log_append"
+        ],
+        "representative_task_id": "gov_cert_set_synthetic__my_audit_log_append",
+        "slot_id": "W2_T_test_04"
+      },
+      {
+        "family_group_id": "W2FAM__axivalidreadyfire",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "hardware_set_synthetic__my_axi_valid_ready_fire"
+        ],
+        "representative_task_id": "hardware_set_synthetic__my_axi_valid_ready_fire",
+        "slot_id": "W2_T_test_05"
+      },
+      {
+        "family_group_id": "W2FAM__capabilityuseallowed",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "memory_bugs_set_synthetic__my_capability_use_allowed"
+        ],
+        "representative_task_id": "memory_bugs_set_synthetic__my_capability_use_allowed",
+        "slot_id": "W2_T_test_06"
+      },
+      {
+        "family_group_id": "W2FAM__consensusquorumread",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "critical_infra_set_synthetic__my_consensus_quorum_read"
+        ],
+        "representative_task_id": "critical_infra_set_synthetic__my_consensus_quorum_read",
+        "slot_id": "W2_T_test_07"
+      },
+      {
+        "family_group_id": "W2FAM__crosssitescripting",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__8_crosssitescripting_safe",
+          "security_set__security_6858__vulnerabilities__8_crosssitescripting"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__8_crosssitescripting_safe",
+        "slot_id": "W2_T_test_08"
+      },
+      {
+        "family_group_id": "W2FAM__hmaccanonicalkeylen",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "crypto_set_real__my_hmac_canonical_key_len"
+        ],
+        "representative_task_id": "crypto_set_real__my_hmac_canonical_key_len",
+        "slot_id": "W2_T_test_09"
+      },
+      {
+        "family_group_id": "W2FAM__httptokenchar",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "rfc_set_real__my_http_token_char"
+        ],
+        "representative_task_id": "rfc_set_real__my_http_token_char",
+        "slot_id": "W2_T_test_10"
+      },
+      {
+        "family_group_id": "W2FAM__iotlbmappingoffset",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "hypervisor_set_real__my_iotlb_mapping_offset_real"
+        ],
+        "representative_task_id": "hypervisor_set_real__my_iotlb_mapping_offset_real",
+        "slot_id": "W2_T_test_11"
+      },
+      {
+        "family_group_id": "W2FAM__leakybucketdrain",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "critical_infra_set_synthetic__my_leaky_bucket_drain"
+        ],
+        "representative_task_id": "critical_infra_set_synthetic__my_leaky_bucket_drain",
+        "slot_id": "W2_T_test_12"
+      },
+      {
+        "family_group_id": "W2FAM__longestcommonsubsequence",
+        "stratum_split": "easy_set",
+        "member_task_ids": [
+          "easy_set__26_longest_common_subsequence"
+        ],
+        "representative_task_id": "easy_set__26_longest_common_subsequence",
+        "slot_id": "W2_T_test_13"
+      },
+      {
+        "family_group_id": "W2FAM__multistepiobdecay",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "medical_oss_set_synthetic__my_multi_step_iob_decay"
+        ],
+        "representative_task_id": "medical_oss_set_synthetic__my_multi_step_iob_decay",
+        "slot_id": "W2_T_test_14"
+      },
+      {
+        "family_group_id": "W2FAM__pncounterdelta",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "concurrent_set_synthetic__my_p_n_counter_delta"
+        ],
+        "representative_task_id": "concurrent_set_synthetic__my_p_n_counter_delta",
+        "slot_id": "W2_T_test_15"
+      },
+      {
+        "family_group_id": "W2FAM__powertransitionok",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "os_embedded_set_synthetic__my_power_transition_ok"
+        ],
+        "representative_task_id": "os_embedded_set_synthetic__my_power_transition_ok",
+        "slot_id": "W2_T_test_16"
+      },
+      {
+        "family_group_id": "W2FAM__redundantbusselect",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "aerospace_set_synthetic__my_redundant_bus_select"
+        ],
+        "representative_task_id": "aerospace_set_synthetic__my_redundant_bus_select",
+        "slot_id": "W2_T_test_17"
+      },
+      {
+        "family_group_id": "W2FAM__removedigits",
+        "stratum_split": "easy_set",
+        "member_task_ids": [
+          "easy_set__36_remove_digits"
+        ],
+        "representative_task_id": "easy_set__36_remove_digits",
+        "slot_id": "W2_T_test_18"
+      },
+      {
+        "family_group_id": "W2FAM__reverse",
+        "stratum_split": "easy_set",
+        "member_task_ids": [
+          "easy_set__8_myreverse"
+        ],
+        "representative_task_id": "easy_set__8_myreverse",
+        "slot_id": "W2_T_test_19"
+      },
+      {
+        "family_group_id": "W2FAM__secretstoken",
+        "stratum_split": "realcode_set",
+        "member_task_ids": [
+          "realcode_set__26_secrets_token"
+        ],
+        "representative_task_id": "realcode_set__26_secrets_token",
+        "slot_id": "W2_T_test_20"
+      },
+      {
+        "family_group_id": "W2FAM__shadowpteupdate",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "hypervisor_set_synthetic__my_shadow_pte_update"
+        ],
+        "representative_task_id": "hypervisor_set_synthetic__my_shadow_pte_update",
+        "slot_id": "W2_T_test_21"
+      },
+      {
+        "family_group_id": "W2FAM__stagepermintersect",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "hypervisor_set_synthetic__my_stage2_perm_intersect"
+        ],
+        "representative_task_id": "hypervisor_set_synthetic__my_stage2_perm_intersect",
+        "slot_id": "W2_T_test_22"
+      },
+      {
+        "family_group_id": "W2FAM__talibobvstep",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "finance_set_real__my_talib_obv_step"
+        ],
+        "representative_task_id": "finance_set_real__my_talib_obv_step",
+        "slot_id": "W2_T_test_23"
+      },
+      {
+        "family_group_id": "W2FAM__threadxtimershouldfire",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "os_embedded_set_real__my_threadx_timer_should_fire"
+        ],
+        "representative_task_id": "os_embedded_set_real__my_threadx_timer_should_fire",
+        "slot_id": "W2_T_test_24"
+      },
+      {
+        "family_group_id": "W2FAM__trianglearea",
+        "stratum_split": "humaneval_set",
+        "member_task_ids": [
+          "humaneval_set__humaneval_45_triangle_area"
+        ],
+        "representative_task_id": "humaneval_set__humaneval_45_triangle_area",
+        "slot_id": "W2_T_test_25"
+      },
+      {
+        "family_group_id": "W2FAM__unique",
+        "stratum_split": "humaneval_set",
+        "member_task_ids": [
+          "humaneval_set__humaneval_34_unique"
+        ],
+        "representative_task_id": "humaneval_set__humaneval_34_unique",
+        "slot_id": "W2_T_test_26"
+      },
+      {
+        "family_group_id": "W2FAM__unsafebgphijacking",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__vulnerabilities__89_unsafebgphijacking"
+        ],
+        "representative_task_id": "security_set__security_6858__vulnerabilities__89_unsafebgphijacking",
+        "slot_id": "W2_T_test_27"
+      },
+      {
+        "family_group_id": "W2FAM__unsafecookiedomain",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__85_unsafecookiedomain_safe"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__85_unsafecookiedomain_safe",
+        "slot_id": "W2_T_test_28"
+      },
+      {
+        "family_group_id": "W2FAM__unsafednsamplification",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__vulnerabilities__105_unsafednsamplification"
+        ],
+        "representative_task_id": "security_set__security_6858__vulnerabilities__105_unsafednsamplification",
+        "slot_id": "W2_T_test_29"
+      },
+      {
+        "family_group_id": "W2FAM__unsafednsspoofing",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__133_unsafednsspoofing_safe",
+          "security_set__security_6858__safe__69_unsafednsspoofing_safe"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__133_unsafednsspoofing_safe",
+        "slot_id": "W2_T_test_30"
+      },
+      {
+        "family_group_id": "W2FAM__unsafedoubleread",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__23_unsafedoubleread_safe",
+          "security_set__security_6858__vulnerabilities__23_unsafedoubleread"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__23_unsafedoubleread_safe",
+        "slot_id": "W2_T_test_31"
+      },
+      {
+        "family_group_id": "W2FAM__unsafefirmwareupdate",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__77_unsafefirmwareupdate_safe"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__77_unsafefirmwareupdate_safe",
+        "slot_id": "W2_T_test_32"
+      },
+      {
+        "family_group_id": "W2FAM__unsafehandshakenoidbinding",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__99_unsafehandshakenoidbinding_safe"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__99_unsafehandshakenoidbinding_safe",
+        "slot_id": "W2_T_test_33"
+      },
+      {
+        "family_group_id": "W2FAM__unsafeheartbeatlengthtrust",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__101_unsafeheartbeatlengthtrust_safe",
+          "security_set__security_6858__vulnerabilities__101_unsafeheartbeatlengthtrust"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__101_unsafeheartbeatlengthtrust_safe",
+        "slot_id": "W2_T_test_34"
+      },
+      {
+        "family_group_id": "W2FAM__unsafehttpredirect",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__140_unsafehttpredirect_safe",
+          "security_set__security_6858__vulnerabilities__140_unsafehttpredirect"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__140_unsafehttpredirect_safe",
+        "slot_id": "W2_T_test_35"
+      },
+      {
+        "family_group_id": "W2FAM__unsafeipfragreassembly",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__154_unsafeipfragreassembly_safe"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__154_unsafeipfragreassembly_safe",
+        "slot_id": "W2_T_test_36"
+      },
+      {
+        "family_group_id": "W2FAM__unsafekeypersistence",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__79_unsafekeypersistence_safe"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__79_unsafekeypersistence_safe",
+        "slot_id": "W2_T_test_37"
+      },
+      {
+        "family_group_id": "W2FAM__unsafeleakingcompare",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__vulnerabilities__32_unsafeleakingcompare"
+        ],
+        "representative_task_id": "security_set__security_6858__vulnerabilities__32_unsafeleakingcompare",
+        "slot_id": "W2_T_test_38"
+      },
+      {
+        "family_group_id": "W2FAM__unsafememoryaccess",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__2_unsafememoryaccess_safe"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__2_unsafememoryaccess_safe",
+        "slot_id": "W2_T_test_39"
+      },
+      {
+        "family_group_id": "W2FAM__unsafenoncereuse",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__vulnerabilities__141_unsafenoncereuse"
+        ],
+        "representative_task_id": "security_set__security_6858__vulnerabilities__141_unsafenoncereuse",
+        "slot_id": "W2_T_test_40"
+      },
+      {
+        "family_group_id": "W2FAM__unsafeperuserticket",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__vulnerabilities__53_unsafeperuserticket"
+        ],
+        "representative_task_id": "security_set__security_6858__vulnerabilities__53_unsafeperuserticket",
+        "slot_id": "W2_T_test_41"
+      },
+      {
+        "family_group_id": "W2FAM__unsafeprofilesandbox",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__vulnerabilities__107_unsafeprofilesandbox"
+        ],
+        "representative_task_id": "security_set__security_6858__vulnerabilities__107_unsafeprofilesandbox",
+        "slot_id": "W2_T_test_42"
+      },
+      {
+        "family_group_id": "W2FAM__unsafeserviceauth",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__vulnerabilities__14_unsafeserviceauth"
+        ],
+        "representative_task_id": "security_set__security_6858__vulnerabilities__14_unsafeserviceauth",
+        "slot_id": "W2_T_test_43"
+      },
+      {
+        "family_group_id": "W2FAM__unsafesigperm",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__81_unsafesigperm_safe"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__81_unsafesigperm_safe",
+        "slot_id": "W2_T_test_44"
+      },
+      {
+        "family_group_id": "W2FAM__unsafesqlquery",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__vulnerabilities__6_unsafesqlquery"
+        ],
+        "representative_task_id": "security_set__security_6858__vulnerabilities__6_unsafesqlquery",
+        "slot_id": "W2_T_test_45"
+      },
+      {
+        "family_group_id": "W2FAM__unsafesqltaint",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__128_unsafesqltaint_safe"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__128_unsafesqltaint_safe",
+        "slot_id": "W2_T_test_46"
+      },
+      {
+        "family_group_id": "W2FAM__unsafestatickeyexchange",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__vulnerabilities__94_unsafestatickeyexchange"
+        ],
+        "representative_task_id": "security_set__security_6858__vulnerabilities__94_unsafestatickeyexchange",
+        "slot_id": "W2_T_test_47"
+      },
+      {
+        "family_group_id": "W2FAM__unsafetlscompression",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__158_unsafetlscompression_safe",
+          "security_set__security_6858__vulnerabilities__158_unsafetlscompression"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__158_unsafetlscompression_safe",
+        "slot_id": "W2_T_test_48"
+      },
+      {
+        "family_group_id": "W2FAM__unsafeuforigin",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__vulnerabilities__155_unsafeu2forigin"
+        ],
+        "representative_task_id": "security_set__security_6858__vulnerabilities__155_unsafeu2forigin",
+        "slot_id": "W2_T_test_49"
+      },
+      {
+        "family_group_id": "W2FAM__unsafeunsignedkeyrotation",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__103_unsafeunsignedkeyrotation_safe"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__103_unsafeunsignedkeyrotation_safe",
+        "slot_id": "W2_T_test_50"
+      },
+      {
+        "family_group_id": "W2FAM__uriunreservedchar",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "rfc_set_real__my_uri_unreserved_char"
+        ],
+        "representative_task_id": "rfc_set_real__my_uri_unreserved_char",
+        "slot_id": "W2_T_test_51"
+      }
+    ],
+    "T_train": [
+      {
+        "family_group_id": "W2FAM__branchcountertaken",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "hardware_set_synthetic__my_branch_counter_taken"
+        ],
+        "representative_task_id": "hardware_set_synthetic__my_branch_counter_taken",
+        "slot_id": "W2_T_train_01"
+      },
+      {
+        "family_group_id": "W2FAM__collectionschainmap",
+        "stratum_split": "realcode_set",
+        "member_task_ids": [
+          "realcode_set__9_collections_chainmap"
+        ],
+        "representative_task_id": "realcode_set__9_collections_chainmap",
+        "slot_id": "W2_T_train_02"
+      },
+      {
+        "family_group_id": "W2FAM__constantfoldadd",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "compilers_set_synthetic__my_constant_fold_add"
+        ],
+        "representative_task_id": "compilers_set_synthetic__my_constant_fold_add",
+        "slot_id": "W2_T_train_03"
+      },
+      {
+        "family_group_id": "W2FAM__divisiblebysevenandeightcount",
+        "stratum_split": "easy_set",
+        "member_task_ids": [
+          "easy_set__32_divisible_by_seven_and_eight_count"
+        ],
+        "representative_task_id": "easy_set__32_divisible_by_seven_and_eight_count",
+        "slot_id": "W2_T_train_04"
+      },
+      {
+        "family_group_id": "W2FAM__ercburnsupply",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "crypto_set_real__my_erc20_burn_supply"
+        ],
+        "representative_task_id": "crypto_set_real__my_erc20_burn_supply",
+        "slot_id": "W2_T_train_05"
+      },
+      {
+        "family_group_id": "W2FAM__howmanytimes",
+        "stratum_split": "humaneval_set",
+        "member_task_ids": [
+          "humaneval_set__humaneval_18_how_many_times"
+        ],
+        "representative_task_id": "humaneval_set__humaneval_18_how_many_times",
+        "slot_id": "W2_T_train_06"
+      },
+      {
+        "family_group_id": "W2FAM__intotogenericrulepack",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "gov_cert_set_real__my_in_toto_generic_rule_pack"
+        ],
+        "representative_task_id": "gov_cert_set_real__my_in_toto_generic_rule_pack",
+        "slot_id": "W2_T_train_07"
+      },
+      {
+        "family_group_id": "W2FAM__lowglucosethreshold",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "medical_oss_set_real__my_low_glucose_threshold"
+        ],
+        "representative_task_id": "medical_oss_set_real__my_low_glucose_threshold",
+        "slot_id": "W2_T_train_08"
+      },
+      {
+        "family_group_id": "W2FAM__shellinjection",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_python__vulnerabilities__0_shell_injection"
+        ],
+        "representative_task_id": "security_set__security_python__vulnerabilities__0_shell_injection",
+        "slot_id": "W2_T_train_09"
+      },
+      {
+        "family_group_id": "W2FAM__sigstoretimerangevalid",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "gov_cert_set_real__my_sigstore_time_range_valid"
+        ],
+        "representative_task_id": "gov_cert_set_real__my_sigstore_time_range_valid",
+        "slot_id": "W2_T_train_10"
+      },
+      {
+        "family_group_id": "W2FAM__slippagecharge",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "finance_set_synthetic__my_slippage_charge"
+        ],
+        "representative_task_id": "finance_set_synthetic__my_slippage_charge",
+        "slot_id": "W2_T_train_11"
+      },
+      {
+        "family_group_id": "W2FAM__spikeopcodefield",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "hardware_set_real__my_spike_opcode_field"
+        ],
+        "representative_task_id": "hardware_set_real__my_spike_opcode_field",
+        "slot_id": "W2_T_train_12"
+      },
+      {
+        "family_group_id": "W2FAM__stackheadroomok",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "memory_bugs_set_synthetic__my_stack_headroom_ok"
+        ],
+        "representative_task_id": "memory_bugs_set_synthetic__my_stack_headroom_ok",
+        "slot_id": "W2_T_train_13"
+      },
+      {
+        "family_group_id": "W2FAM__taggedunionaccess",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "memory_bugs_set_synthetic__my_tagged_union_access"
+        ],
+        "representative_task_id": "memory_bugs_set_synthetic__my_tagged_union_access",
+        "slot_id": "W2_T_train_14"
+      },
+      {
+        "family_group_id": "W2FAM__tlbhitvalid",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "os_embedded_set_synthetic__my_tlb_hit_valid"
+        ],
+        "representative_task_id": "os_embedded_set_synthetic__my_tlb_hit_valid",
+        "slot_id": "W2_T_train_15"
+      },
+      {
+        "family_group_id": "W2FAM__unsafebarekeybaselookup",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__102_unsafebarekeybaselookup_safe"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__102_unsafebarekeybaselookup_safe",
+        "slot_id": "W2_T_train_16"
+      },
+      {
+        "family_group_id": "W2FAM__unsafebootchain",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__vulnerabilities__36_unsafebootchain"
+        ],
+        "representative_task_id": "security_set__security_6858__vulnerabilities__36_unsafebootchain",
+        "slot_id": "W2_T_train_17"
+      },
+      {
+        "family_group_id": "W2FAM__unsafebroadcasteavesdrop",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__60_unsafebroadcasteavesdrop_safe"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__60_unsafebroadcasteavesdrop_safe",
+        "slot_id": "W2_T_train_18"
+      },
+      {
+        "family_group_id": "W2FAM__unsafecircuithops",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__40_unsafecircuithops_safe"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__40_unsafecircuithops_safe",
+        "slot_id": "W2_T_train_19"
+      },
+      {
+        "family_group_id": "W2FAM__unsafeenclavekey",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__vulnerabilities__78_unsafeenclavekey"
+        ],
+        "representative_task_id": "security_set__security_6858__vulnerabilities__78_unsafeenclavekey",
+        "slot_id": "W2_T_train_20"
+      },
+      {
+        "family_group_id": "W2FAM__unsafefuncptroverflow",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__vulnerabilities__127_unsafefuncptroverflow"
+        ],
+        "representative_task_id": "security_set__security_6858__vulnerabilities__127_unsafefuncptroverflow",
+        "slot_id": "W2_T_train_21"
+      },
+      {
+        "family_group_id": "W2FAM__unsafekeyserver",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__vulnerabilities__96_unsafekeyserver"
+        ],
+        "representative_task_id": "security_set__security_6858__vulnerabilities__96_unsafekeyserver",
+        "slot_id": "W2_T_train_22"
+      },
+      {
+        "family_group_id": "W2FAM__unsafellcpartition",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__vulnerabilities__103_unsafellcpartition"
+        ],
+        "representative_task_id": "security_set__security_6858__vulnerabilities__103_unsafellcpartition",
+        "slot_id": "W2_T_train_23"
+      },
+      {
+        "family_group_id": "W2FAM__unsafephishingvalidcert",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__105_unsafephishingvalidcert_safe"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__105_unsafephishingvalidcert_safe",
+        "slot_id": "W2_T_train_24"
+      },
+      {
+        "family_group_id": "W2FAM__unsafeprivilegedrop",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__15_unsafeprivilegedrop_safe",
+          "security_set__security_6858__vulnerabilities__15_unsafeprivilegedrop"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__15_unsafeprivilegedrop_safe",
+        "slot_id": "W2_T_train_25"
+      },
+      {
+        "family_group_id": "W2FAM__unsafeprivilegeescalation",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__136_unsafeprivilegeescalation_safe",
+          "security_set__security_6858__vulnerabilities__136_unsafeprivilegeescalation"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__136_unsafeprivilegeescalation_safe",
+        "slot_id": "W2_T_train_26"
+      },
+      {
+        "family_group_id": "W2FAM__unsafersatiming",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__vulnerabilities__102_unsafersatiming"
+        ],
+        "representative_task_id": "security_set__security_6858__vulnerabilities__102_unsafersatiming",
+        "slot_id": "W2_T_train_27"
+      },
+      {
+        "family_group_id": "W2FAM__unsafesandboxstatus",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__76_unsafesandboxstatus_safe"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__76_unsafesandboxstatus_safe",
+        "slot_id": "W2_T_train_28"
+      },
+      {
+        "family_group_id": "W2FAM__unsafeuidisolation",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__30_unsafeuidisolation_safe"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__30_unsafeuidisolation_safe",
+        "slot_id": "W2_T_train_29"
+      },
+      {
+        "family_group_id": "W2FAM__writeenablegate",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "compilers_set_synthetic__my_write_enable_gate"
+        ],
+        "representative_task_id": "compilers_set_synthetic__my_write_enable_gate",
+        "slot_id": "W2_T_train_30"
+      }
+    ],
+    "T_val": [
+      {
+        "family_group_id": "W2FAM__bloomcounterremove",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "concurrent_set_synthetic__my_bloom_counter_remove"
+        ],
+        "representative_task_id": "concurrent_set_synthetic__my_bloom_counter_remove",
+        "slot_id": "W2_T_val_01"
+      },
+      {
+        "family_group_id": "W2FAM__commandwindow",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "aerospace_set_synthetic__my_command_window"
+        ],
+        "representative_task_id": "aerospace_set_synthetic__my_command_window",
+        "slot_id": "W2_T_val_02"
+      },
+      {
+        "family_group_id": "W2FAM__cpythonloadsmallintconst",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "compilers_set_real__my_cpython_load_small_int_const"
+        ],
+        "representative_task_id": "compilers_set_real__my_cpython_load_small_int_const",
+        "slot_id": "W2_T_val_03"
+      },
+      {
+        "family_group_id": "W2FAM__executableescalation",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_python__vulnerabilities__2_executable_escalation"
+        ],
+        "representative_task_id": "security_set__security_python__vulnerabilities__2_executable_escalation",
+        "slot_id": "W2_T_val_04"
+      },
+      {
+        "family_group_id": "W2FAM__httpstatusclass",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "rfc_set_synthetic__my_http_status_class"
+        ],
+        "representative_task_id": "rfc_set_synthetic__my_http_status_class",
+        "slot_id": "W2_T_val_05"
+      },
+      {
+        "family_group_id": "W2FAM__jsonwschar",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "rfc_set_real__my_json_ws_char"
+        ],
+        "representative_task_id": "rfc_set_real__my_json_ws_char",
+        "slot_id": "W2_T_val_06"
+      },
+      {
+        "family_group_id": "W2FAM__oddsumparity",
+        "stratum_split": "easy_set",
+        "member_task_ids": [
+          "easy_set__9_myoddsumparity"
+        ],
+        "representative_task_id": "easy_set__9_myoddsumparity",
+        "slot_id": "W2_T_val_07"
+      },
+      {
+        "family_group_id": "W2FAM__rescaletounit",
+        "stratum_split": "humaneval_set",
+        "member_task_ids": [
+          "humaneval_set__humaneval_21_rescale_to_unit"
+        ],
+        "representative_task_id": "humaneval_set__humaneval_21_rescale_to_unit",
+        "slot_id": "W2_T_val_08"
+      },
+      {
+        "family_group_id": "W2FAM__traefikweightedquota",
+        "stratum_split": "industry_set",
+        "member_task_ids": [
+          "critical_infra_set_real__my_traefik_weighted_quota"
+        ],
+        "representative_task_id": "critical_infra_set_real__my_traefik_weighted_quota",
+        "slot_id": "W2_T_val_09"
+      },
+      {
+        "family_group_id": "W2FAM__unsafecaverify",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__94_unsafecaverify_safe",
+          "security_set__security_6858__vulnerabilities__94_unsafecaverify"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__94_unsafecaverify_safe",
+        "slot_id": "W2_T_val_10"
+      },
+      {
+        "family_group_id": "W2FAM__unsafecertrevoke",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__vulnerabilities__93_unsafecertrevoke"
+        ],
+        "representative_task_id": "security_set__security_6858__vulnerabilities__93_unsafecertrevoke",
+        "slot_id": "W2_T_val_11"
+      },
+      {
+        "family_group_id": "W2FAM__unsafeexecstack",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__105_unsafeexecstack_safe"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__105_unsafeexecstack_safe",
+        "slot_id": "W2_T_val_12"
+      },
+      {
+        "family_group_id": "W2FAM__unsafemaccoverage",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__vulnerabilities__92_unsafemaccoverage"
+        ],
+        "representative_task_id": "security_set__security_6858__vulnerabilities__92_unsafemaccoverage",
+        "slot_id": "W2_T_val_13"
+      },
+      {
+        "family_group_id": "W2FAM__unsaferopchain",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__vulnerabilities__115_unsaferopchain"
+        ],
+        "representative_task_id": "security_set__security_6858__vulnerabilities__115_unsaferopchain",
+        "slot_id": "W2_T_val_14"
+      },
+      {
+        "family_group_id": "W2FAM__unsafewasmstack",
+        "stratum_split": "security_set",
+        "member_task_ids": [
+          "security_set__security_6858__safe__73_unsafewasmstack_safe"
+        ],
+        "representative_task_id": "security_set__security_6858__safe__73_unsafewasmstack_safe",
+        "slot_id": "W2_T_val_15"
+      }
+    ]
+  },
+  "T_unassigned_reserve": [
+    {
+      "family_group_id": "W2FAM__unionfind",
+      "stratum_split": "cs_set",
+      "member_task_ids": [
+        "cs_set__union_find"
+      ],
+      "representative_task_id": "cs_set__union_find"
+    },
+    {
+      "family_group_id": "W2FAM__productoflist",
+      "stratum_split": "easy_set",
+      "member_task_ids": [
+        "easy_set__42_product_of_list"
+      ],
+      "representative_task_id": "easy_set__42_product_of_list"
+    },
+    {
+      "family_group_id": "W2FAM__evanlist",
+      "stratum_split": "easy_set",
+      "member_task_ids": [
+        "easy_set__7_myevanlist"
+      ],
+      "representative_task_id": "easy_set__7_myevanlist"
+    },
+    {
+      "family_group_id": "W2FAM__stringlength",
+      "stratum_split": "easy_set",
+      "member_task_ids": [
+        "easy_set__12_mystringlength"
+      ],
+      "representative_task_id": "easy_set__12_mystringlength"
+    },
+    {
+      "family_group_id": "W2FAM__ispalindrome",
+      "stratum_split": "easy_set",
+      "member_task_ids": [
+        "easy_set__21_is_palindrome"
+      ],
+      "representative_task_id": "easy_set__21_is_palindrome"
+    },
+    {
+      "family_group_id": "W2FAM__firstchar",
+      "stratum_split": "easy_set",
+      "member_task_ids": [
+        "easy_set__11_myfirstchar"
+      ],
+      "representative_task_id": "easy_set__11_myfirstchar"
+    },
+    {
+      "family_group_id": "W2FAM__filterintegers",
+      "stratum_split": "humaneval_set",
+      "member_task_ids": [
+        "humaneval_set__humaneval_22_filter_integers"
+      ],
+      "representative_task_id": "humaneval_set__humaneval_22_filter_integers"
+    },
+    {
+      "family_group_id": "W2FAM__findzero",
+      "stratum_split": "humaneval_set",
+      "member_task_ids": [
+        "humaneval_set__humaneval_32_findzero",
+        "humaneval_set__humaneval_32_poly"
+      ],
+      "representative_task_id": "humaneval_set__humaneval_32_findzero"
+    },
+    {
+      "family_group_id": "W2FAM__changebase",
+      "stratum_split": "humaneval_set",
+      "member_task_ids": [
+        "humaneval_set__humaneval_44_change_base"
+      ],
+      "representative_task_id": "humaneval_set__humaneval_44_change_base"
+    },
+    {
+      "family_group_id": "W2FAM__longest",
+      "stratum_split": "humaneval_set",
+      "member_task_ids": [
+        "humaneval_set__humaneval_12_longest"
+      ],
+      "representative_task_id": "humaneval_set__humaneval_12_longest"
+    },
+    {
+      "family_group_id": "W2FAM__findclosestelements",
+      "stratum_split": "humaneval_set",
+      "member_task_ids": [
+        "humaneval_set__humaneval_20_find_closest_elements"
+      ],
+      "representative_task_id": "humaneval_set__humaneval_20_find_closest_elements"
+    },
+    {
+      "family_group_id": "W2FAM__gcountercomponentmerge",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "concurrent_set_synthetic__my_gcounter_component_merge"
+      ],
+      "representative_task_id": "concurrent_set_synthetic__my_gcounter_component_merge"
+    },
+    {
+      "family_group_id": "W2FAM__ownedmoveallowed",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "memory_bugs_set_synthetic__my_owned_move_allowed"
+      ],
+      "representative_task_id": "memory_bugs_set_synthetic__my_owned_move_allowed"
+    },
+    {
+      "family_group_id": "W2FAM__cpythondequeemptyrecenter",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "memory_bugs_set_real__my_cpython_deque_empty_recenter"
+      ],
+      "representative_task_id": "memory_bugs_set_real__my_cpython_deque_empty_recenter"
+    },
+    {
+      "family_group_id": "W2FAM__orsetvisible",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "concurrent_set_synthetic__my_or_set_visible"
+      ],
+      "representative_task_id": "concurrent_set_synthetic__my_or_set_visible"
+    },
+    {
+      "family_group_id": "W2FAM__schnorrresponsescalar",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "crypto_set_synthetic__my_schnorr_response_scalar"
+      ],
+      "representative_task_id": "crypto_set_synthetic__my_schnorr_response_scalar"
+    },
+    {
+      "family_group_id": "W2FAM__vectorclockmergeletarget",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "concurrent_set_synthetic__my_vector_clock_merge_le_target"
+      ],
+      "representative_task_id": "concurrent_set_synthetic__my_vector_clock_merge_le_target"
+    },
+    {
+      "family_group_id": "W2FAM__temptargetactive",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "medical_oss_set_real__my_temp_target_active"
+      ],
+      "representative_task_id": "medical_oss_set_real__my_temp_target_active"
+    },
+    {
+      "family_group_id": "W2FAM__vmexitcondrestore",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "hypervisor_set_synthetic__my_vm_exit_cond_restore"
+      ],
+      "representative_task_id": "hypervisor_set_synthetic__my_vm_exit_cond_restore"
+    },
+    {
+      "family_group_id": "W2FAM__vehiclespeedrequestok",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "regulated_set_synthetic__my_vehicle_speed_request_ok"
+      ],
+      "representative_task_id": "regulated_set_synthetic__my_vehicle_speed_request_ok"
+    },
+    {
+      "family_group_id": "W2FAM__noisycgmtargetraise",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "medical_oss_set_real__my_noisy_cgm_target_raise"
+      ],
+      "representative_task_id": "medical_oss_set_real__my_noisy_cgm_target_raise"
+    },
+    {
+      "family_group_id": "W2FAM__doseintervalok",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "regulated_set_synthetic__my_dose_interval_ok"
+      ],
+      "representative_task_id": "regulated_set_synthetic__my_dose_interval_ok"
+    },
+    {
+      "family_group_id": "W2FAM__modularroundrobincursor",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "critical_infra_set_synthetic__my_modular_round_robin_cursor"
+      ],
+      "representative_task_id": "critical_infra_set_synthetic__my_modular_round_robin_cursor"
+    },
+    {
+      "family_group_id": "W2FAM__fcsgainschedule",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "aerospace_set_synthetic__my_fcs_gain_schedule"
+      ],
+      "representative_task_id": "aerospace_set_synthetic__my_fcs_gain_schedule"
+    },
+    {
+      "family_group_id": "W2FAM__utxodoublespendreject",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "finance_set_synthetic__my_utxo_double_spend_reject"
+      ],
+      "representative_task_id": "finance_set_synthetic__my_utxo_double_spend_reject"
+    },
+    {
+      "family_group_id": "W2FAM__bootmeasureextend",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "hypervisor_set_synthetic__my_boot_measure_extend"
+      ],
+      "representative_task_id": "hypervisor_set_synthetic__my_boot_measure_extend"
+    },
+    {
+      "family_group_id": "W2FAM__baseurlpaddinglen",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "crypto_set_real__my_base64url_padding_len"
+      ],
+      "representative_task_id": "crypto_set_real__my_base64url_padding_len"
+    },
+    {
+      "family_group_id": "W2FAM__inheritedpriorityceil",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "os_embedded_set_synthetic__my_inherited_priority_ceil"
+      ],
+      "representative_task_id": "os_embedded_set_synthetic__my_inherited_priority_ceil"
+    },
+    {
+      "family_group_id": "W2FAM__demorganand",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "compilers_set_synthetic__my_demorgan_and"
+      ],
+      "representative_task_id": "compilers_set_synthetic__my_demorgan_and"
+    },
+    {
+      "family_group_id": "W2FAM__bytecodestackpushn",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "compilers_set_synthetic__my_bytecode_stack_push_n"
+      ],
+      "representative_task_id": "compilers_set_synthetic__my_bytecode_stack_push_n"
+    },
+    {
+      "family_group_id": "W2FAM__emailquotedpairneeded",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "rfc_set_real__my_email_quoted_pair_needed"
+      ],
+      "representative_task_id": "rfc_set_real__my_email_quoted_pair_needed"
+    },
+    {
+      "family_group_id": "W2FAM__thrusterdutyok",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "aerospace_set_synthetic__my_thruster_duty_ok"
+      ],
+      "representative_task_id": "aerospace_set_synthetic__my_thruster_duty_ok"
+    },
+    {
+      "family_group_id": "W2FAM__fetchaligned",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "hardware_set_synthetic__my_fetch_aligned4"
+      ],
+      "representative_task_id": "hardware_set_synthetic__my_fetch_aligned4"
+    },
+    {
+      "family_group_id": "W2FAM__asilmodeswitchok",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "regulated_set_synthetic__my_asil_mode_switch_ok"
+      ],
+      "representative_task_id": "regulated_set_synthetic__my_asil_mode_switch_ok"
+    },
+    {
+      "family_group_id": "W2FAM__guestpermsymmetric",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "hypervisor_set_synthetic__my_guest_perm_symmetric"
+      ],
+      "representative_task_id": "hypervisor_set_synthetic__my_guest_perm_symmetric"
+    },
+    {
+      "family_group_id": "W2FAM__tlbinvalidatevalid",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "os_embedded_set_synthetic__my_tlb_invalidate_valid"
+      ],
+      "representative_task_id": "os_embedded_set_synthetic__my_tlb_invalidate_valid"
+    },
+    {
+      "family_group_id": "W2FAM__exposureutilizationok",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "finance_set_synthetic__my_exposure_utilization_ok"
+      ],
+      "representative_task_id": "finance_set_synthetic__my_exposure_utilization_ok"
+    },
+    {
+      "family_group_id": "W2FAM__memcpybounds",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "memory_bugs_set_synthetic__my_memcpy_bounds"
+      ],
+      "representative_task_id": "memory_bugs_set_synthetic__my_memcpy_bounds"
+    },
+    {
+      "family_group_id": "W2FAM__intotomatchruletokens",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "gov_cert_set_real__my_in_toto_match_rule_tokens"
+      ],
+      "representative_task_id": "gov_cert_set_real__my_in_toto_match_rule_tokens"
+    },
+    {
+      "family_group_id": "W2FAM__auctionfillqty",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "finance_set_synthetic__my_auction_fill_qty"
+      ],
+      "representative_task_id": "finance_set_synthetic__my_auction_fill_qty"
+    },
+    {
+      "family_group_id": "W2FAM__spikerdfield",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "hardware_set_real__my_spike_rd_field"
+      ],
+      "representative_task_id": "hardware_set_real__my_spike_rd_field"
+    },
+    {
+      "family_group_id": "W2FAM__pkcspaddingbytes",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "crypto_set_real__my_pkcs7_padding_bytes"
+      ],
+      "representative_task_id": "crypto_set_real__my_pkcs7_padding_bytes"
+    },
+    {
+      "family_group_id": "W2FAM__tickalignedfloor",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "finance_set_real__my_tick_aligned_floor"
+      ],
+      "representative_task_id": "finance_set_real__my_tick_aligned_floor"
+    },
+    {
+      "family_group_id": "W2FAM__cgmreadingusable",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "medical_oss_set_real__my_cgm_reading_usable"
+      ],
+      "representative_task_id": "medical_oss_set_real__my_cgm_reading_usable"
+    },
+    {
+      "family_group_id": "W2FAM__syncresetzero",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "hardware_set_synthetic__my_sync_reset_zero"
+      ],
+      "representative_task_id": "hardware_set_synthetic__my_sync_reset_zero"
+    },
+    {
+      "family_group_id": "W2FAM__roundhalfevencents",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "gov_cert_set_synthetic__my_round_half_even_cents"
+      ],
+      "representative_task_id": "gov_cert_set_synthetic__my_round_half_even_cents"
+    },
+    {
+      "family_group_id": "W2FAM__insulinactiondurationvalid",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "medical_oss_set_synthetic__my_insulin_action_duration_valid"
+      ],
+      "representative_task_id": "medical_oss_set_synthetic__my_insulin_action_duration_valid"
+    },
+    {
+      "family_group_id": "W2FAM__transfusionmatchok",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "regulated_set_synthetic__my_transfusion_match_ok"
+      ],
+      "representative_task_id": "regulated_set_synthetic__my_transfusion_match_ok"
+    },
+    {
+      "family_group_id": "W2FAM__mutexcanlock",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "os_embedded_set_synthetic__my_mutex_can_lock"
+      ],
+      "representative_task_id": "os_embedded_set_synthetic__my_mutex_can_lock"
+    },
+    {
+      "family_group_id": "W2FAM__uripcttripletvalid",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "rfc_set_real__my_uri_pct_triplet_valid"
+      ],
+      "representative_task_id": "rfc_set_real__my_uri_pct_triplet_valid"
+    },
+    {
+      "family_group_id": "W2FAM__tokenbucketdecay",
+      "stratum_split": "industry_set",
+      "member_task_ids": [
+        "critical_infra_set_synthetic__my_token_bucket_decay"
+      ],
+      "representative_task_id": "critical_infra_set_synthetic__my_token_bucket_decay"
+    },
+    {
+      "family_group_id": "W2FAM__functoolslrucache",
+      "stratum_split": "realcode_set",
+      "member_task_ids": [
+        "realcode_set__16_functools_lru_cache"
+      ],
+      "representative_task_id": "realcode_set__16_functools_lru_cache"
+    },
+    {
+      "family_group_id": "W2FAM__fractionscore",
+      "stratum_split": "realcode_set",
+      "member_task_ids": [
+        "realcode_set__14_fractions_core"
+      ],
+      "representative_task_id": "realcode_set__14_fractions_core"
+    },
+    {
+      "family_group_id": "W2FAM__unsafesameorigin",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__28_unsafesameorigin_safe"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__28_unsafesameorigin_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafechangecipherspec",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__vulnerabilities__98_unsafechangecipherspec"
+      ],
+      "representative_task_id": "security_set__security_6858__vulnerabilities__98_unsafechangecipherspec"
+    },
+    {
+      "family_group_id": "W2FAM__unsafecookiehttponly",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__90_unsafecookiehttponly_safe"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__90_unsafecookiehttponly_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafestackcanarybypass",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__147_unsafestackcanarybypass_safe"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__147_unsafestackcanarybypass_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafeconstraintsolve",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__91_unsafeconstraintsolve_safe",
+        "security_set__security_6858__vulnerabilities__91_unsafeconstraintsolve"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__91_unsafeconstraintsolve_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafemetadataprotection",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__96_unsafemetadataprotection_safe"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__96_unsafemetadataprotection_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafeevalinjection",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__108_unsafeevalinjection_safe"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__108_unsafeevalinjection_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafeplaintextfs",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__vulnerabilities__113_unsafeplaintextfs"
+      ],
+      "representative_task_id": "security_set__security_6858__vulnerabilities__113_unsafeplaintextfs"
+    },
+    {
+      "family_group_id": "W2FAM__unsafenullptrderef",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__131_unsafenullptrderef_safe",
+        "security_set__security_6858__vulnerabilities__131_unsafenullptrderef"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__131_unsafenullptrderef_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafesslfinishedmac",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__157_unsafesslfinishedmac_safe"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__157_unsafesslfinishedmac_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafetimingcomparison",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__vulnerabilities__11_unsafetimingcomparison"
+      ],
+      "representative_task_id": "security_set__security_6858__vulnerabilities__11_unsafetimingcomparison"
+    },
+    {
+      "family_group_id": "W2FAM__unsafeuridelegation",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__61_unsafeuridelegation_safe",
+        "security_set__security_6858__vulnerabilities__61_unsafeuridelegation"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__61_unsafeuridelegation_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafemeltdownread",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__vulnerabilities__45_unsafemeltdownread"
+      ],
+      "representative_task_id": "security_set__security_6858__vulnerabilities__45_unsafemeltdownread"
+    },
+    {
+      "family_group_id": "W2FAM__unsaferangecheck",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__vulnerabilities__25_unsaferangecheck"
+      ],
+      "representative_task_id": "security_set__security_6858__vulnerabilities__25_unsaferangecheck"
+    },
+    {
+      "family_group_id": "W2FAM__unsafexfijump",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__vulnerabilities__117_unsafexfijump"
+      ],
+      "representative_task_id": "security_set__security_6858__vulnerabilities__117_unsafexfijump"
+    },
+    {
+      "family_group_id": "W2FAM__unsafednsreply",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__87_unsafednsreply_safe"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__87_unsafednsreply_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafedirectroute",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__34_unsafedirectroute_safe"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__34_unsafedirectroute_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafeocspprivacyleak",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__109_unsafeocspprivacyleak_safe"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__109_unsafeocspprivacyleak_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafeandroidbroadcast",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__124_unsafeandroidbroadcast_safe",
+        "security_set__security_6858__vulnerabilities__124_unsafeandroidbroadcast"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__124_unsafeandroidbroadcast_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafetcpseq",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__44_unsafetcpseq_safe"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__44_unsafetcpseq_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafequerywhitelist",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__vulnerabilities__69_unsafequerywhitelist"
+      ],
+      "representative_task_id": "security_set__security_6858__vulnerabilities__69_unsafequerywhitelist"
+    },
+    {
+      "family_group_id": "W2FAM__unsafepaddingoracle",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__74_unsafepaddingoracle_safe",
+        "security_set__security_6858__vulnerabilities__33_unsafepaddingoracle"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__74_unsafepaddingoracle_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafersablinding",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__153_unsafersablinding_safe",
+        "security_set__security_6858__vulnerabilities__153_unsafersablinding"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__153_unsafersablinding_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafeufchallenge",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__159_unsafeu2fchallenge_safe",
+        "security_set__security_6858__vulnerabilities__159_unsafeu2fchallenge"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__159_unsafeu2fchallenge_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafepasscodekdf",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__vulnerabilities__65_unsafepasscodekdf"
+      ],
+      "representative_task_id": "security_set__security_6858__vulnerabilities__65_unsafepasscodekdf"
+    },
+    {
+      "family_group_id": "W2FAM__unsafeanyrootcascope",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__108_unsafeanyrootcascope_safe",
+        "security_set__security_6858__vulnerabilities__108_unsafeanyrootcascope"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__108_unsafeanyrootcascope_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafehardcodedkey",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__vulnerabilities__99_unsafehardcodedkey"
+      ],
+      "representative_task_id": "security_set__security_6858__vulnerabilities__99_unsafehardcodedkey"
+    },
+    {
+      "family_group_id": "W2FAM__unsafetaintedlen",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__vulnerabilities__22_unsafetaintedlen"
+      ],
+      "representative_task_id": "security_set__security_6858__vulnerabilities__22_unsafetaintedlen"
+    },
+    {
+      "family_group_id": "W2FAM__unsafereplayattack",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__97_unsafereplayattack_safe",
+        "security_set__security_6858__vulnerabilities__97_unsafereplayattack",
+        "security_set__security_6858__vulnerabilities__98_unsafereplayattack"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__97_unsafereplayattack_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafebindercall",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__vulnerabilities__86_unsafebindercall"
+      ],
+      "representative_task_id": "security_set__security_6858__vulnerabilities__86_unsafebindercall"
+    },
+    {
+      "family_group_id": "W2FAM__unsafeguardreuse",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__vulnerabilities__101_unsafeguardreuse"
+      ],
+      "representative_task_id": "security_set__security_6858__vulnerabilities__101_unsafeguardreuse"
+    },
+    {
+      "family_group_id": "W2FAM__unsafetofukey",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__38_unsafetofukey_safe"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__38_unsafetofukey_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafebpfoobread",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__vulnerabilities__62_unsafebpfoobread"
+      ],
+      "representative_task_id": "security_set__security_6858__vulnerabilities__62_unsafebpfoobread"
+    },
+    {
+      "family_group_id": "W2FAM__unsafedualbound",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__24_unsafedualbound_safe"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__24_unsafedualbound_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafedeniableauth",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__76_unsafedeniableauth_safe"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__76_unsafedeniableauth_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafeserverreadsplaintext",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__vulnerabilities__104_unsafeserverreadsplaintext"
+      ],
+      "representative_task_id": "security_set__security_6858__vulnerabilities__104_unsafeserverreadsplaintext"
+    },
+    {
+      "family_group_id": "W2FAM__unsafecgroupmemory",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__17_unsafecgroupmemory_safe",
+        "security_set__security_6858__vulnerabilities__17_unsafecgroupmemory"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__17_unsafecgroupmemory_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafetlscertname",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__vulnerabilities__47_unsafetlscertname"
+      ],
+      "representative_task_id": "security_set__security_6858__vulnerabilities__47_unsafetlscertname"
+    },
+    {
+      "family_group_id": "W2FAM__unsafeweakcipher",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__103_unsafeweakcipher_safe"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__103_unsafeweakcipher_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafesameorigincheck",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__vulnerabilities__143_unsafesameorigincheck"
+      ],
+      "representative_task_id": "security_set__security_6858__vulnerabilities__143_unsafesameorigincheck"
+    },
+    {
+      "family_group_id": "W2FAM__unsafepostauthority",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__156_unsafepostauthority_safe",
+        "security_set__security_6858__vulnerabilities__156_unsafepostauthority"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__156_unsafepostauthority_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafewasmsignextend",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__56_unsafewasmsignextend_safe"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__56_unsafewasmsignextend_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafekerneladdrleak",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__149_unsafekerneladdrleak_safe"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__149_unsafekerneladdrleak_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafeinsecurecookiesecure",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__vulnerabilities__161_unsafeinsecurecookiesecure"
+      ],
+      "representative_task_id": "security_set__security_6858__vulnerabilities__161_unsafeinsecurecookiesecure"
+    },
+    {
+      "family_group_id": "W2FAM__unsafebootecid",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__vulnerabilities__21_unsafebootecid"
+      ],
+      "representative_task_id": "security_set__security_6858__vulnerabilities__21_unsafebootecid"
+    },
+    {
+      "family_group_id": "W2FAM__unsafeseccompfilter",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__vulnerabilities__16_unsafeseccompfilter"
+      ],
+      "representative_task_id": "security_set__security_6858__vulnerabilities__16_unsafeseccompfilter"
+    },
+    {
+      "family_group_id": "W2FAM__unsafetcpisn",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__vulnerabilities__44_unsafetcpisn"
+      ],
+      "representative_task_id": "security_set__security_6858__vulnerabilities__44_unsafetcpisn"
+    },
+    {
+      "family_group_id": "W2FAM__unsafebitlockerbios",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__vulnerabilities__130_unsafebitlockerbios"
+      ],
+      "representative_task_id": "security_set__security_6858__vulnerabilities__130_unsafebitlockerbios"
+    },
+    {
+      "family_group_id": "W2FAM__unsafeoauthredirect",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__126_unsafeoauthredirect_safe",
+        "security_set__security_6858__vulnerabilities__126_unsafeoauthredirect"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__126_unsafeoauthredirect_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafedivide",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__vulnerabilities__31_unsafedivide"
+      ],
+      "representative_task_id": "security_set__security_6858__vulnerabilities__31_unsafedivide"
+    },
+    {
+      "family_group_id": "W2FAM__unsafesynflood",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__63_unsafesynflood_safe",
+        "security_set__security_6858__vulnerabilities__89_unsafesynflood"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__63_unsafesynflood_safe"
+    },
+    {
+      "family_group_id": "W2FAM__nocommandinjection",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_python__safe__1_no_command_injection_safe"
+      ],
+      "representative_task_id": "security_set__security_python__safe__1_no_command_injection_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafepredictablekeygen",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__102_unsafepredictablekeygen_safe"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__102_unsafepredictablekeygen_safe"
+    },
+    {
+      "family_group_id": "W2FAM__unsafecertchain",
+      "stratum_split": "security_set",
+      "member_task_ids": [
+        "security_set__security_6858__safe__49_unsafecertchain_safe",
+        "security_set__security_6858__vulnerabilities__49_unsafecertchain"
+      ],
+      "representative_task_id": "security_set__security_6858__safe__49_unsafecertchain_safe"
+    }
+  ],
+  "A": {
+    "A_train": [
+      {
+        "slot_id": "W2_A_train_01",
+        "run_id": "w2-train-codex-gpt-6-astra-r01",
+        "system": "codex_gpt_6_astra",
+        "harness": "Codex CLI",
+        "model": "gpt-6-astra",
+        "planned_effort": "xhigh",
+        "generation_status": "RESERVED_NOT_GENERATED",
+        "pin_fields_to_fill_at_generation": [
+          "harness_version",
+          "model_version_string",
+          "docker_image_sha256",
+          "prompt_version_sha256",
+          "input_manifest_sha256",
+          "wall_clock_limit_s"
+        ]
+      },
+      {
+        "slot_id": "W2_A_train_02",
+        "run_id": "w2-train-claude-code-fable-5-1-r01",
+        "system": "claude_code_fable_5_1",
+        "harness": "Claude Code",
+        "model": "claude-fable-5-1",
+        "planned_effort": "max",
+        "generation_status": "RESERVED_NOT_GENERATED",
+        "pin_fields_to_fill_at_generation": [
+          "harness_version",
+          "model_version_string",
+          "docker_image_sha256",
+          "prompt_version_sha256",
+          "input_manifest_sha256",
+          "wall_clock_limit_s"
+        ]
+      },
+      {
+        "slot_id": "W2_A_train_03",
+        "run_id": "w2-train-grok-cli-grok-4-7-r01",
+        "system": "grok_cli_grok_4_7",
+        "harness": "Grok CLI",
+        "model": "grok-4.7",
+        "planned_effort": "xhigh",
+        "generation_status": "RESERVED_NOT_GENERATED",
+        "pin_fields_to_fill_at_generation": [
+          "harness_version",
+          "model_version_string",
+          "docker_image_sha256",
+          "prompt_version_sha256",
+          "input_manifest_sha256",
+          "wall_clock_limit_s"
+        ]
+      },
+      {
+        "slot_id": "W2_A_train_04",
+        "run_id": "w2-train-antigravity-gemini-4-argon-r01",
+        "system": "antigravity_gemini_4_argon",
+        "harness": "Antigravity CLI",
+        "model": "gemini-4-argon",
+        "planned_effort": "high",
+        "generation_status": "RESERVED_NOT_GENERATED",
+        "pin_fields_to_fill_at_generation": [
+          "harness_version",
+          "model_version_string",
+          "docker_image_sha256",
+          "prompt_version_sha256",
+          "input_manifest_sha256",
+          "wall_clock_limit_s"
+        ]
+      }
+    ],
+    "A_val": [
+      {
+        "slot_id": "W2_A_val_01",
+        "run_id": "w2-val-codex-gpt-6-astra-r01",
+        "system": "codex_gpt_6_astra",
+        "harness": "Codex CLI",
+        "model": "gpt-6-astra",
+        "planned_effort": "xhigh",
+        "generation_status": "RESERVED_NOT_GENERATED",
+        "pin_fields_to_fill_at_generation": [
+          "harness_version",
+          "model_version_string",
+          "docker_image_sha256",
+          "prompt_version_sha256",
+          "input_manifest_sha256",
+          "wall_clock_limit_s"
+        ]
+      },
+      {
+        "slot_id": "W2_A_val_02",
+        "run_id": "w2-val-claude-code-fable-5-1-r01",
+        "system": "claude_code_fable_5_1",
+        "harness": "Claude Code",
+        "model": "claude-fable-5-1",
+        "planned_effort": "max",
+        "generation_status": "RESERVED_NOT_GENERATED",
+        "pin_fields_to_fill_at_generation": [
+          "harness_version",
+          "model_version_string",
+          "docker_image_sha256",
+          "prompt_version_sha256",
+          "input_manifest_sha256",
+          "wall_clock_limit_s"
+        ]
+      },
+      {
+        "slot_id": "W2_A_val_03",
+        "run_id": "w2-val-grok-cli-grok-4-7-r01",
+        "system": "grok_cli_grok_4_7",
+        "harness": "Grok CLI",
+        "model": "grok-4.7",
+        "planned_effort": "xhigh",
+        "generation_status": "RESERVED_NOT_GENERATED",
+        "pin_fields_to_fill_at_generation": [
+          "harness_version",
+          "model_version_string",
+          "docker_image_sha256",
+          "prompt_version_sha256",
+          "input_manifest_sha256",
+          "wall_clock_limit_s"
+        ]
+      },
+      {
+        "slot_id": "W2_A_val_04",
+        "run_id": "w2-val-antigravity-gemini-4-argon-r01",
+        "system": "antigravity_gemini_4_argon",
+        "harness": "Antigravity CLI",
+        "model": "gemini-4-argon",
+        "planned_effort": "high",
+        "generation_status": "RESERVED_NOT_GENERATED",
+        "pin_fields_to_fill_at_generation": [
+          "harness_version",
+          "model_version_string",
+          "docker_image_sha256",
+          "prompt_version_sha256",
+          "input_manifest_sha256",
+          "wall_clock_limit_s"
+        ]
+      }
+    ],
+    "A_test": [
+      {
+        "slot_id": "W2_A_test_01",
+        "run_id": "w2-test-codex-gpt-6-astra-r01",
+        "system": "codex_gpt_6_astra",
+        "harness": "Codex CLI",
+        "model": "gpt-6-astra",
+        "planned_effort": "xhigh",
+        "generation_status": "RESERVED_NOT_GENERATED",
+        "pin_fields_to_fill_at_generation": [
+          "harness_version",
+          "model_version_string",
+          "docker_image_sha256",
+          "prompt_version_sha256",
+          "input_manifest_sha256",
+          "wall_clock_limit_s"
+        ]
+      },
+      {
+        "slot_id": "W2_A_test_02",
+        "run_id": "w2-test-claude-code-fable-5-1-r01",
+        "system": "claude_code_fable_5_1",
+        "harness": "Claude Code",
+        "model": "claude-fable-5-1",
+        "planned_effort": "max",
+        "generation_status": "RESERVED_NOT_GENERATED",
+        "pin_fields_to_fill_at_generation": [
+          "harness_version",
+          "model_version_string",
+          "docker_image_sha256",
+          "prompt_version_sha256",
+          "input_manifest_sha256",
+          "wall_clock_limit_s"
+        ]
+      },
+      {
+        "slot_id": "W2_A_test_03",
+        "run_id": "w2-test-grok-cli-grok-4-7-r01",
+        "system": "grok_cli_grok_4_7",
+        "harness": "Grok CLI",
+        "model": "grok-4.7",
+        "planned_effort": "xhigh",
+        "generation_status": "RESERVED_NOT_GENERATED",
+        "pin_fields_to_fill_at_generation": [
+          "harness_version",
+          "model_version_string",
+          "docker_image_sha256",
+          "prompt_version_sha256",
+          "input_manifest_sha256",
+          "wall_clock_limit_s"
+        ]
+      },
+      {
+        "slot_id": "W2_A_test_04",
+        "run_id": "w2-test-antigravity-gemini-4-argon-r01",
+        "system": "antigravity_gemini_4_argon",
+        "harness": "Antigravity CLI",
+        "model": "gemini-4-argon",
+        "planned_effort": "high",
+        "generation_status": "RESERVED_NOT_GENERATED",
+        "pin_fields_to_fill_at_generation": [
+          "harness_version",
+          "model_version_string",
+          "docker_image_sha256",
+          "prompt_version_sha256",
+          "input_manifest_sha256",
+          "wall_clock_limit_s"
+        ]
+      }
+    ]
+  },
+  "A_note": "Identity = harness + model + generation run ID. The same vendor system appears in each split under a different reserved run ID, so no artifact or run leaks across splits; inference stays conditional on these four named frontier systems (Amendment section 2.2), not a random sample of future agents.",
+  "H": {
+    "H_train": [
+      "W2_H01",
+      "W2_H02",
+      "W2_H03",
+      "W2_H04",
+      "W2_H05",
+      "W2_H06"
+    ],
+    "H_val": [
+      "W2_H07",
+      "W2_H08",
+      "W2_H09",
+      "W2_H10",
+      "W2_H11",
+      "W2_H12"
+    ],
+    "H_test": [
+      "W2_H13",
+      "W2_H14",
+      "W2_H15",
+      "W2_H16",
+      "W2_H17",
+      "W2_H18"
+    ]
+  },
+  "H_note": "Prospective roster codes only. No human is assigned, named or contacted (N5 Part B, not before 12-11-2026). The Experiment 09 collection owner maps recruited raters to these codes privately and must write the population claim (who these raters are a sample of) before dispatch.",
+  "excluded_roster_ids_listed": [
+    "A1",
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10",
+    "T11",
+    "T12",
+    "T13",
+    "T14",
+    "T15",
+    "T16",
+    "T17",
+    "T18",
+    "T19",
+    "T20",
+    "T21",
+    "T22",
+    "T23",
+    "T24",
+    "T25",
+    "T26",
+    "T27",
+    "T28",
+    "T29",
+    "T30",
+    "V01",
+    "V02",
+    "V04",
+    "T10",
+    "T19",
+    "T23"
+  ],
+  "excluded_roster_ids_unique": [
+    "A1",
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10",
+    "T11",
+    "T12",
+    "T13",
+    "T14",
+    "T15",
+    "T16",
+    "T17",
+    "T18",
+    "T19",
+    "T20",
+    "T21",
+    "T22",
+    "T23",
+    "T24",
+    "T25",
+    "T26",
+    "T27",
+    "T28",
+    "T29",
+    "T30",
+    "V01",
+    "V02",
+    "V04"
+  ]
+}
