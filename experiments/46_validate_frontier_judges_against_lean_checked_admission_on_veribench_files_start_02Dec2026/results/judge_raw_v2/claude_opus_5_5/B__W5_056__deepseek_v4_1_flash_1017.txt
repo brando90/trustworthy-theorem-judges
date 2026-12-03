@@ -1,0 +1,5 @@
+The agent file formalizes the Python `find_zero` routine, but the gold file specifies an unrelated Tor rendezvous function. So no gold theorem is covered. The score is 1 if the agent's relevant non-vacuous theorems count, otherwise 0. Compilation is likely: the `simp [findZero, h]` step where `h` has the reducible `Pre` conjunction is the main risk.
+
+```json
+{"p_compiles": 0.68, "p_admitted": 0.66, "fsc_probs": [0.5, 0.45, 0.04, 0.01, 0.0, 0.0], "rationale": "The gold file covers an entirely different program (always-true Tor rendezvous), so none of its theorems are covered. The agent's theorems are relevant only to the Python source; compilation risk lies mainly in the simp step on the abbrev-based Pre condition."}
+```

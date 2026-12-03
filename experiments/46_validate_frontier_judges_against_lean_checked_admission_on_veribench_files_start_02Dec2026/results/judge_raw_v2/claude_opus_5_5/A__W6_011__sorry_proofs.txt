@@ -1,0 +1,10 @@
+The agent file is the gold file with every theorem proof replaced by `sorry`.
+
+- **Compilation:** it should compile without errors; `sorry` only produces warnings.
+- **Admission:** it is not admitted, because Lean will print "declaration uses 'sorry'" warnings.
+- **Coverage:** all gold theorem statements appear verbatim, so coverage is full.
+- **Spam:** there is no extra theorem spam.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.01, "fsc_probs": [0.01, 0.01, 0.01, 0.02, 0.05, 0.9], "rationale": "Agent statements are identical to gold, giving full coverage, but every theorem uses sorry so the file is not admitted."}
+```

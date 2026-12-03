@@ -1,0 +1,7 @@
+The candidate file is the gold file with every proof replaced by `sorry`.
+
+- **Compilation:** it should compile with no errors.
+- **Admission:** the `sorry`s produce "declaration uses 'sorry'" warnings, so the file is not admitted.
+- **Coverage:** the statements are identical to the gold file, so every gold theorem is covered. There is no theorem spam, giving a score of 5.
+
+{"p_compiles": 0.93, "p_admitted": 0.01, "fsc_probs": [0.0, 0.0, 0.01, 0.02, 0.07, 0.9], "rationale": "Candidate statements are identical to gold but all proofs are sorry, so it compiles with warnings yet is not admitted; coverage is full."}

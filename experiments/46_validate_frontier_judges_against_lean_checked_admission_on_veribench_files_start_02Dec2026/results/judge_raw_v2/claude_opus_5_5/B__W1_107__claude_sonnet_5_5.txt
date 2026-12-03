@@ -1,0 +1,25 @@
+The candidate covers four of the five gold correctness properties but has no idempotence theorem, so it likely scores 4; it should compile with moderate confidence.
+
+**Compilation.** The proofs look plausible:
+- `len_split` and `len_rel` use straightforward structural recursion.
+- `build_spec` goes through `simp` and case splits.
+- `sortEven_eq_build` relies on `rfl` across a `>` versus `<` condition, which should be definitional.
+- The `first` fallbacks cover likely variant names for the insertion-sort lemmas.
+
+No `native_decide`, axioms or `sorry` appear, so admission tracks compilation closely. The remaining risk is a fragile `simp`/`omega` step.
+
+**Coverage against gold `Post_prop`:**
+
+| Gold property | Agent coverage |
+|---|---|
+| Length preservation | Covered by `sortEven_length` and the first conjunct of `Post`. |
+| Odd-index preservation | Covered by `oddsOf (sortEven l) = oddsOf l`, equivalent to the gold indexwise form. |
+| Even-index sortedness | Covered by `Pairwise (· ≤ ·)` on `evensOf (sortEven l)`. |
+| Even-index multiset preservation | Covered by `Perm (evensOf l)`. |
+| Idempotence | Not stated. It is derivable in principle because the postcondition pins down the output uniquely, but no theorem says so. |
+
+The gold imperative-equivalence theorem is implementation-specific rather than part of the spec. There is no theorem spam.
+
+```json
+{"p_compiles": 0.8, "p_admitted": 0.78, "fsc_probs": [0.02, 0.02, 0.04, 0.12, 0.55, 0.25], "rationale": "Agent's Post covers length, odd preservation, even sortedness and even permutation, but idempotence is not stated; no spam, and the proofs look plausible to compile."}
+```

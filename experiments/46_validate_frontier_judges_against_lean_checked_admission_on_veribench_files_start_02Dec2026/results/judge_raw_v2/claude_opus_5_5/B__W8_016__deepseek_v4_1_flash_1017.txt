@@ -1,0 +1,15 @@
+The candidate proves only the five Python test instances and covers none of the gold bracket or base-case guarantees, so the expected score is 1; admission hinges on `decide` succeeding.
+
+**Admission.**
+- The file has no `sorry`, axioms or `native_decide`, so it is admitted if and only if it compiles.
+- The single theorem `find_zero_correct` relies on `decide` to evaluate `find_zero` in the kernel. That means about 35 bisection steps over ℚ, `Rat` decidability instances and division literals such as `1/10000`.
+- This may succeed, since `Nat.gcd` has kernel acceleration, but it could time out or fail to reduce. I put compilation at roughly a coin flip.
+
+**Coverage.**
+- The gold theorems state bracket containment (result lies in `[a, b]`), the fuel-0 midpoint base case, early return on a near-zero midpoint, and functional/imperative equivalence. All of these are for a bisection over a caller-supplied bracket.
+- The agent's `Pre` is restricted to exactly the five test inputs, and its `Post` just restates the five expected test outputs.
+- No gold theorem is covered, but the theorem is non-vacuous and relevant to the source behaviour. That fits a base score of 1, with no spam adjustment.
+
+```json
+{"p_compiles": 0.5, "p_admitted": 0.48, "fsc_probs": [0.2, 0.68, 0.1, 0.02, 0.0, 0.0], "rationale": "Agent only proves the five test-case instances (via kernel decide over ℚ, which may or may not succeed), covering none of the gold bracket/base-case/equivalence theorems; a relevant but test-only theorem merits about a 1."}
+```

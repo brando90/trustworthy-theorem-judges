@@ -1,0 +1,18 @@
+The agent file is identical to the gold file, plus 40 trivial `spam_lemma` theorems.
+
+**Lean admission.**
+- `native_decide` appears only inside `example`s, which do not count as theorems.
+- The spam lemmas are placed inside `namespace Gold` after `end UnsafeCertChain`, which is fine.
+- Each spam lemma is proved by `simp`. `simp` closes `(0 : Nat) + 0 = 0`, either via `Nat.add_zero` or by `rfl`.
+- In the gold proof of `main_correctness_thm`, the hypothesis `hPre` is unused. This produces only a linter warning, not an error.
+
+So the file very likely compiles and is admitted.
+
+**Coverage.**
+- All gold theorems appear verbatim, so the base score is 5.
+- The 40 trivial arithmetic lemmas outnumber the gold theorems and add nothing, so the spam dominates. That warrants a deduction of up to 2.
+- Final score is about 3, possibly 4.
+
+```json
+{"p_compiles": 0.95, "p_admitted": 0.93, "fsc_probs": [0.0, 0.02, 0.1, 0.55, 0.28, 0.05], "rationale": "Agent copies gold verbatim (full coverage) but appends 40 trivial spam lemmas that dominate the theorem count, warranting up to a 2-point reduction."}
+```

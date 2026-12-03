@@ -1,0 +1,5 @@
+The agent file proves only trivial index facts and one concrete-examples check, so it covers none of the gold theorems; it likely compiles, with some doubt about `decide` reducing `check`.
+
+```json
+{"p_compiles": 0.7, "p_admitted": 0.68, "fsc_probs": [0.3, 0.6, 0.08, 0.02, 0.0, 0.0], "rationale": "The agent proves only trivial facts (`parent_zero`, `left_zero`, `right_zero`) and a `decide`-checked bundle of concrete examples. None of the gold properties are stated: permutation, size preservation, locality, heap restoration under `Pre`, no-op cases, or the build-heap results. The main compile risk is whether `decide` can evaluate the heapify examples in `check` within its default limits."}
+```

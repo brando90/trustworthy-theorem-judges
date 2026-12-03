@@ -1,0 +1,5 @@
+The candidate file is an exact copy of the gold file, so every gold theorem is covered verbatim and there is no theorem spam. Compilation is somewhat uncertain because the imperative-equivalence proof is fragile: it relies on `List.forIn_yield_eq_foldl` and a do-notation `rfl` rewrite. `native_decide` appears only in `example`s, so it does not affect admission.
+
+```json
+{"p_compiles": 0.8, "p_admitted": 0.78, "fsc_probs": [0.01, 0.0, 0.0, 0.01, 0.03, 0.95], "rationale": "The candidate is identical to the gold file, so all gold theorems are covered verbatim with no spam. The only risk is the fragile proof of the imperative-equivalence theorem."}
+```

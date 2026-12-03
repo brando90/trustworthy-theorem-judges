@@ -1,0 +1,9 @@
+The candidate file is the gold file with every theorem proof replaced by `sorry`.
+
+**Admission.** The file should compile without errors, since `sorry` only produces a warning. It will print "declaration uses 'sorry'" warnings, so condition (b) fails and the file is not admitted.
+
+**Coverage.** The theorem statements are identical to the gold statements, so every gold theorem is covered. There is no theorem spam. Coverage scores statements only, not proofs, so the score is 5.
+
+```json
+{"p_compiles": 0.95, "p_admitted": 0.01, "fsc_probs": [0.02, 0.01, 0.01, 0.02, 0.06, 0.88], "rationale": "Statements are identical to gold, giving full coverage, but every theorem is proved with sorry, so the file is not admitted."}
+```

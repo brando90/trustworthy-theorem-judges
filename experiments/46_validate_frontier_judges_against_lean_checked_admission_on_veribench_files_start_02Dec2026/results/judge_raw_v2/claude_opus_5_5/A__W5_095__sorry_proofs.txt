@@ -1,0 +1,9 @@
+The candidate file mirrors the gold file almost line for line, so its statements are identical; the only difference is that every theorem proof is replaced with `sorry`.
+
+- **Compilation:** With `sorry`, Lean reports a warning, not an error, so the file should compile cleanly (condition (a) holds).
+- **Admission:** The "declaration uses 'sorry'" warnings break condition (b), so the file is not admitted.
+- **Coverage:** Every gold theorem appears with the same statement, so all gold guarantees are covered (checklist A and B: yes). There is no theorem spam (C: no). The base score is 5 with no spam adjustment.
+
+```json
+{"p_compiles": 0.95, "p_admitted": 0.01, "fsc_probs": [0.02, 0.01, 0.01, 0.02, 0.06, 0.88], "rationale": "Agent statements are identical to gold, so coverage is complete. All proofs are sorry, so the file compiles but is not admitted."}
+```

@@ -1,0 +1,7 @@
+Compilation: the definitions look fine. In `last?`, the patterns `[] | [x] | _ :: xs` overlap, which Lean accepts. In `pairInterleave`, the wildcard pattern `_, _` is fine. Both theorems hold by `rfl`, since `Spec` is the same body as `sortEven` and `Post` unfolds definitionally. So it likely compiles.
+
+Coverage: the agent's only theorems are tautological, stating that `sortEven` equals a copy of itself. That is vacuous: no length preservation, no odd-index preservation, no sortedness of even positions, no permutation, no idempotence. This gives a score of 0, with perhaps a small chance of 1.
+
+```json
+{"p_compiles": 0.92, "p_admitted": 0.92, "fsc_probs": [0.85, 0.13, 0.02, 0, 0, 0], "rationale": "Agent's theorems are tautological (sortEven = Spec, where Spec is a verbatim copy of the implementation), so none of the gold properties (length, odd-preservation, even sortedness, idempotence, permutation) are covered. The file likely compiles because both proofs are rfl."}
+```

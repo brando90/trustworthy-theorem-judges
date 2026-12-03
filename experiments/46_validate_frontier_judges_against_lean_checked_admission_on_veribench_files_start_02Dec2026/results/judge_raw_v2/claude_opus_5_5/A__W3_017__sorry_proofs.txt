@@ -1,0 +1,9 @@
+Apart from proofs, the agent file is identical to the gold file, but every theorem is proved with `sorry`.
+
+- **Compilation:** `sorry` produces warnings, not errors, so the file should compile.
+- **Admission:** the `sorry` warnings fail condition (b), so the file is not admitted.
+- **Coverage:** every gold theorem statement appears verbatim, so all gold guarantees are covered and there is no spam. That gives a score of 5.
+
+```json
+{"p_compiles": 0.95, "p_admitted": 0.01, "fsc_probs": [0.0, 0.0, 0.0, 0.01, 0.04, 0.95], "rationale": "Agent statements are identical to gold (full coverage, no spam), but every theorem is proved with sorry, so the file compiles with warnings and is not admitted."}
+```

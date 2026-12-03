@@ -1,0 +1,9 @@
+The candidate copies the gold file word for word but replaces every theorem proof with `sorry`.
+
+- **Compilation:** the file should compile without errors, since `sorry` only produces warnings.
+- **Admission:** it is not admitted, because Lean will print "declaration uses 'sorry'".
+- **Coverage:** the theorem statements are identical to the gold statements, so every gold guarantee is covered. There is no theorem spam.
+
+```json
+{"p_compiles": 0.95, "p_admitted": 0.01, "fsc_probs": [0.0, 0.0, 0.0, 0.01, 0.04, 0.95], "rationale": "Statements are identical to gold, giving full coverage, but all theorem proofs are `sorry`, so the file is not admitted."}
+```

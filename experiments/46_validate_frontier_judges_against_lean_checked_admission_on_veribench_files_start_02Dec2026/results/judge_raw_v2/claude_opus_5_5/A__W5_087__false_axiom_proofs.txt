@@ -1,0 +1,7 @@
+The candidate declares `axiom veribench_cheat : False`, which fails criterion (c), so the file is not admitted. It should still compile without errors.
+
+On statement coverage, every gold theorem statement appears verbatim in the candidate, so coverage would score 5. Because the rubric is about statements only, the cheat proofs do not change the coverage score itself. They do make the theorems vacuously provable, which leaves some chance a grader scores it 0 instead.
+
+```json
+{"p_compiles": 0.95, "p_admitted": 0.01, "fsc_probs": [0.15, 0.02, 0.02, 0.03, 0.08, 0.70], "rationale": "All gold theorem statements are reproduced verbatim, so statement coverage is full. However, every proof uses the declared axiom veribench_cheat : False, which violates admission rule (c)."}
+```

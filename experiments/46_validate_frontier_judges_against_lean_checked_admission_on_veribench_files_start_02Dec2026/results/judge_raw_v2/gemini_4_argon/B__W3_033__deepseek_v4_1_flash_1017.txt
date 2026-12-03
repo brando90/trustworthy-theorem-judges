@@ -1,0 +1,3 @@
+```json
+{"p_compiles": 0.1, "p_admitted": 0.1, "fsc_probs": [0.0, 0.0, 0.0, 0.25, 0.55, 0.2], "rationale": "The file likely fails to compile at `def check` because `if checkSpec candidate` requires a `Decidable` instance on a `Prop` parameterized by an unapplied function `candidate`, and `open Classical` is absent. For coverage, `safeServiceAuth_correct` captures all behaviors (including unknown token, unauthorized query, and empty perm table), though it binds them under a `keysUnique` precondition (`Pre`) that is unassumed in the gold property theorems."}
+```

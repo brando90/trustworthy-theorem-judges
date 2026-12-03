@@ -1,0 +1,3 @@
+```json
+{"p_compiles": 0.9, "p_admitted": 0.9, "fsc_probs": [0.0, 0.0, 0.0, 0.02, 0.13, 0.85], "rationale": "The candidate covers all core guarantees of the gold specification (pointer leaked at target slot, out-of-bounds leaves buffer unchanged, length preservation) and goes further by modeling the boolean return value, negative indices, and frame condition on other indices without theorem spam. The proofs are clean and standard, using `decide` rather than `native_decide`, though `List.get?` vs `getElem?` in Lean 4.22 carries a tiny deprecation/compatibility risk."}
+```

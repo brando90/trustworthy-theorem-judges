@@ -1,0 +1,17 @@
+The candidate very likely compiles, is admitted, and fully covers the gold specification with Int instead of Nat (faithful to Python's ints); I'd put most weight on a score of 5.
+
+**Admission.** Every `native_decide` sits inside an `example`, so it does not affect admission.
+- `acceptance_thm` and `rejection_thm` close by `simp` using the standard `decide` lemmas.
+- `equivalence_thm` is the only mild risk: it relies on `simp` unfolding the `Id.run do` block of the imperative version.
+
+**Coverage against the gold theorems.**
+- **Gold `ip_match`, `ip_mismatch_blocked`, `only_matching_ip_accepted`:** all three follow directly from the agent's two iff theorems. "Accepted ⇔ equal" and "rejected ⇔ not equal" together give the match, mismatch-blocked and only-matching-accepted directions.
+- **Gold correctness theorem:** the agent's `correctness_thm` uses a trivial `True` precondition, which is weaker than the gold `Pre`. This makes the agent's result stronger, not a gap.
+- **Gold equivalence theorem:** covered by the agent's `equivalence_thm`.
+- **Inputs:** the agent models IPs as `Int` rather than gold's `Nat`. This matches Python integers and still implies the gold statements.
+
+**Spam.** None; the extra checks are all tests inside `example`, not padding theorems.
+
+```json
+{"p_compiles": 0.9, "p_admitted": 0.88, "fsc_probs": [0.01, 0.01, 0.02, 0.04, 0.12, 0.8], "rationale": "Agent's iff theorems for acceptance and rejection, plus an equivalence theorem, cover all gold properties (on Int rather than Nat, matching Python ints); native_decide appears only in examples. The main compile risk is simp unfolding the Id.run do block in equivalence_thm."}
+```

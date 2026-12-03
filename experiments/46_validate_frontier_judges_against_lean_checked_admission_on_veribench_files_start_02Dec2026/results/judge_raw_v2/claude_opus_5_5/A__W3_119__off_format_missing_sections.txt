@@ -1,0 +1,14 @@
+The candidate reproduces gold's three property theorems directly:
+- `ip_match` corresponds to `safeArpResponse_self`.
+- `ip_mismatch_blocked` corresponds to `safeArpResponse_of_ne`.
+- `only_matching_ip_accepted` corresponds to `eq_of_safeArpResponse`.
+
+Gold's `main_correctness_thm` is just the conjunction of these three, so it is recovered from them.
+
+What is missing is the equivalence theorem between `safeArpResponse` and the imperative `safeArpResponseImp`, which is itself absent from the candidate. That is arguably a minor gap, since the imperative version is an internal artifact of gold rather than part of the Python behaviour.
+
+On admission: the proofs are copied from gold and should compile. `native_decide` appears only in `example`s, so it does not affect admission.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.92, "fsc_probs": [0.01, 0.01, 0.02, 0.06, 0.4, 0.5], "rationale": "The agent covers all three core property theorems (and so the main correctness conjunction) and reproduces all the tests. Only the imperative-equivalence theorem is missing, which is a minor artifact of the gold file."}
+```

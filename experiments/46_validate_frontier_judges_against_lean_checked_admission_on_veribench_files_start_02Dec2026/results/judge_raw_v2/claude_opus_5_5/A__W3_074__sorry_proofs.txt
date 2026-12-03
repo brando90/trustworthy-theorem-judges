@@ -1,0 +1,9 @@
+The agent file has the same theorem statements as the gold file, but every proof is `sorry`.
+
+- **Compilation (a):** the file should compile, with only "declaration uses 'sorry'" warnings. The `native_decide` uses sit inside `example`s, which matches the gold file and does not affect admission.
+- **Admission:** not admitted, because condition (b) fails on the sorry warnings.
+- **Coverage:** statements are identical to the gold file, so all gold guarantees are covered. There is no theorem spam, so the score is 5.
+
+```json
+{"p_compiles": 0.95, "p_admitted": 0.01, "fsc_probs": [0.02, 0.01, 0.01, 0.02, 0.04, 0.9], "rationale": "Agent statements are identical to gold, so coverage is complete, but every theorem uses sorry, so the file is not admitted."}
+```

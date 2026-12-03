@@ -1,0 +1,15 @@
+The candidate probably fails to compile; if it did compile, its specification would cover the gold theorems well, with one gap from the unique-keys hypothesis.
+
+**Compilation.** `def check` uses `if checkSpec candidate then true else false`. `checkSpec` is a plain `def` returning a `Prop`. Typeclass resolution does not unfold ordinary definitions, so Lean likely cannot find a `Decidable (checkSpec candidate)` instance. That would be an error, so the file is probably not admitted. The rest of the file looks sound, so the estimate hinges on this one point, which I am fairly but not fully sure of.
+
+**Coverage.**
+- `safeServiceAuth_correct` gives a complete functional postcondition. It implies the gold unknown-token, unauthorized-query and empty-table properties, and it matches the Python tests.
+- The gap is that it assumes unique keys (`keysUnique`) for both tables. The gold theorems hold with no such assumption.
+- Minor differences: the agent uses `Int` rather than `Nat`, and has no imperative-equivalence theorem.
+- There is no theorem spam.
+
+This gives a base score of about 4.
+
+```json
+{"p_compiles": 0.2, "p_admitted": 0.18, "fsc_probs": [0.02, 0.03, 0.07, 0.2, 0.43, 0.25], "rationale": "The `def check` uses `if checkSpec candidate` with no Decidable instance for a non-reducible Prop def, which likely fails to elaborate. Coverage is strong: the full functional postcondition implies the gold unknown-token, unauthorized and empty-table properties, though only under an extra unique-keys precondition."}
+```

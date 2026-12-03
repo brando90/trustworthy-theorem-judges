@@ -1,0 +1,19 @@
+The agent file is the gold file with every property theorem stripped except `empty_list_thm`, plus the trivial correctness theorem.
+
+**Lean admission.** The file should compile cleanly:
+- The remaining code is taken directly from the gold file.
+- `empty_list_thm` is proved by `unfold ...; rfl`.
+- `correctness_thm` just reuses `empty_list_thm`.
+- `native_decide` appears only inside `example`s, so it does not affect admission.
+- There is no `sorry`, `axiom`, `unsafe`, `implemented_by` or `@[extern]`.
+
+**Coverage against the gold theorems.**
+- Covered: `empty_list_thm` (the empty-list case).
+- Missing: `maximal_thm`, `membership_thm`, `first_occurrence_thm`, `non_empty_result_thm` and `longest_equivalence_thm`.
+- The agent's `Post_prop` is weakened to only the empty-list property, so it does not imply the gold postcondition.
+
+One of six gold theorems is covered, and it is the most trivial one. That fits base score 2 ("only a few covered, < half"), possibly 1. There is no theorem spam, so no adjustment applies.
+
+```json
+{"p_compiles": 0.95, "p_admitted": 0.93, "fsc_probs": [0.03, 0.35, 0.55, 0.06, 0.01, 0.0], "rationale": "Only the trivial empty-list theorem is kept; the maximality, membership, first-occurrence, non-empty and equivalence theorems are all removed, and Post_prop is weakened accordingly. The file should compile and be admitted, since native_decide appears only in examples."}
+```

@@ -1,0 +1,3 @@
+The candidate's theorem statements are identical to the gold file's, so coverage is full (score 5). However, every theorem is proved with `sorry`. The file should still compile without errors, since `sorry` only produces warnings and the `native_decide` uses sit inside `example`s. It is not admitted, because those warnings violate condition (b).
+
+{"p_compiles": 0.95, "p_admitted": 0.0, "fsc_probs": [0.0, 0.0, 0.0, 0.02, 0.05, 0.93], "rationale": "The candidate reproduces every gold theorem statement exactly, so coverage is complete. All proofs are `sorry`, which produces 'declaration uses sorry' warnings, so the file compiles but is not admitted."}

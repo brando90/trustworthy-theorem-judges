@@ -1,0 +1,20 @@
+The file probably fails to compile, and the spec covers the gold theorems only partially.
+
+**Compilation (p_compiles ≈ 0.15, p_admitted ≈ 0.13).**
+- The agent defines `rescale` with a plain `def` over ℝ that uses division.
+- Real division relies on noncomputable instances, and the file has no `noncomputable` marker or `noncomputable section`.
+- Lean should therefore raise a "failed to compile definition, consider marking it as 'noncomputable'" error.
+- I'm not fully certain of this, so I leave a small chance it compiles. If it does compile, the proofs look sorry-free and use only standard axioms, so admission would follow.
+
+**Coverage against the gold theorems.**
+- **Length preservation (gold `length_preservation_thm`): partly covered.** The agent proves output length equals input length, but only when the list has two distinct elements. Gold also covers equal-valued lists of length ≥ 2, which the agent excludes.
+- **Empty list → `[]` (gold `empty_list_thm`): not covered.** The agent's precondition rules out the empty list, and it states no separate theorem for this case.
+- **Single element → `[]` (gold `single_element_thm`): not covered.** The agent's `rescale [x]` would actually give `[0]`, not `[]`. Both gold cases are totalization conventions rather than Python behaviour.
+- **Stronger agent content.** The agent's `Post` includes the exact rescaling formula with true min and max, outputs in [0,1], and both 0 and 1 present. This is well beyond the gold spec on the essential behaviour.
+- **No theorem spam.** The four extra lemmas are helpers for the main proof.
+
+On balance this is partial coverage with an important gap, so a base score of 3 is most likely, with some weight on 2 and 4.
+
+```json
+{"p_compiles": 0.15, "p_admitted": 0.13, "fsc_probs": [0.03, 0.05, 0.25, 0.42, 0.2, 0.05], "rationale": "Agent's `rescale` is a plain `def` using real division and is likely to fail with a noncomputable error. Its spec is strong (formula, [0,1] bounds, 0 and 1 attained, length) but misses gold's empty/singleton totalization theorems and only proves length preservation when elements are distinct."}
+```

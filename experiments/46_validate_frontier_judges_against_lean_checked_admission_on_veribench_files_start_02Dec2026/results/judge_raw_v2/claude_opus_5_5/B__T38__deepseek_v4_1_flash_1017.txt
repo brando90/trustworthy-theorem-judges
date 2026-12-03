@@ -1,0 +1,14 @@
+The candidate likely fails to compile, but its theorem statements cover most of the gold file.
+
+**Admission.** The candidate defines `minNumber`, `maxNumber` and `rescale_to_unit` as plain `def`s over ℝ. These use real `min`, `max` and division, which are noncomputable in Mathlib. Lean will most likely reject them with a "consider marking it as 'noncomputable'" error, so compilation probably fails. Admission therefore also probably fails.
+
+**Coverage against the gold theorems:**
+- **Empty list:** covered by `rescale_to_unit_nil`.
+- **Length preservation:** covered, and strengthened. `rescale_to_unit_length` holds unconditionally, whereas gold requires length ≥ 2.
+- **Single element returns `[]`:** not covered. In the agent's definition a singleton gives `[0/0] = [0]`, not `[]`. This gold behaviour is a totalization artifact for a Python exception, so the gap is minor.
+- **Correctness theorem:** the agent's `rescale_to_unit_correct` just restates the definition (proved by `rfl`). It adds nothing beyond the other two theorems.
+- **Float equivalence theorem:** no counterpart, but it is Float-to-Float only and not central to the real-layer spec.
+
+There is no theorem spam. Base score is about 4, possibly 3 given the missing single-element case and the tautological post-condition.
+
+{"p_compiles": 0.15, "p_admitted": 0.14, "fsc_probs": [0.02, 0.05, 0.15, 0.38, 0.33, 0.07], "rationale": "Agent covers the empty-list case and an unconditional length-preservation theorem but not the single-element-returns-[] behaviour, and its correctness theorem is a tautology. Its noncomputable real defs are not marked noncomputable, so compilation likely fails."}

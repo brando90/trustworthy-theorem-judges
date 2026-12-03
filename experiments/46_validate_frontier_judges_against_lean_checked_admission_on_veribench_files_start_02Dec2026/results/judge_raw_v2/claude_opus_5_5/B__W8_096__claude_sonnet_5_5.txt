@@ -1,0 +1,17 @@
+The agent file never covers the gold theorems, because the gold file formalizes an unrelated problem (the unsafe hardcoded-key decryption) rather than this polynomial bisection.
+
+**Compilation and admission.** The candidate's proofs look sound and use no `native_decide`, axioms or `sorry`.
+- The main risk is in `horner_eq_sum`. If `simp [pow_succ]` fully closes the inner goal on its own, the following `ring` errors with "no goals".
+- The other tactic steps (the `bisect_spec` induction, `field_simp`/`ring` fallbacks via `first`) look robust.
+- If it compiles, it should also be admitted.
+
+**Coverage.**
+- **A (key gold theorems covered):** No. None of `device_uid_ignored_thm`, `key_constant_thm`, `mass_compromise_thm`, `attack_witness_thm`, `main_correctness_thm` or `unsafeDecrypt_equivalence_thm` has any counterpart.
+- **B (pre/postconditions preserved):** No, since nothing corresponds.
+- **C (theorem spam):** No. The agent's theorems are a coherent spec of the Python `find_zero`: a correctness theorem with bracketing and interval shrinkage, a fuel-zero case, an invalid-input case, and the polynomial-as-sum characterization.
+
+Under the rubric this is a score of 1 (no gold coverage, but non-vacuous relevant theorems). There is some chance of 0 if "relevant" is read strictly as relevant to the gold file.
+
+```json
+{"p_compiles": 0.72, "p_admitted": 0.7, "fsc_probs": [0.3, 0.6, 0.06, 0.03, 0.01, 0.0], "rationale": "The gold file formalizes an unrelated problem (hardcoded-key decryption), so none of its theorems are covered; the agent's theorems are a solid, non-vacuous spec of the Python bisection, giving roughly a score of 1. Compilation risk is moderate, mainly from simp/ring interplay in horner_eq_sum."}
+```

@@ -1,0 +1,21 @@
+The candidate covers almost nothing of the gold specification; it should probably compile, with some risk from the `check_true` proof.
+
+**Admission.** The file has no `sorry`, no axioms, no `unsafe` and no `native_decide`. The main risk is `check_true`, which runs `decide` over four list-based heapify computations. That is fuel-bounded structural recursion over small lists, so it should reduce in the kernel, but it could hit recursion or heartbeat limits. I put that risk at roughly 25–30%.
+
+**Coverage.**
+- **A (key gold theorems covered): No.** The agent's `Pre` only describes degenerate inputs (`heapSize = 0`, `i ≥ heapSize`, or `i ≥ arr.length`), and `Post` is just `result = arr`. That matches the gold `index_out_of_heap_noop` theorem and nothing else.
+- Missing gold guarantees include:
+  - heap restoration under the CLRS precondition;
+  - the permutation and size-preservation theorems;
+  - the locality theorem (entries outside the subtree are unchanged);
+  - the leaf and already-largest no-op theorems;
+  - any of the BUILD-MAX-HEAP material.
+- **B (pre/postconditions preserved): No.** The real precondition and postconditions are replaced by the trivial no-op case.
+- **C (spam): No.** The `parent`/`left`/`right` value lemmas are trivial but few.
+- **`check_true`** only bundles the fixed test examples, which the gold file states as `example`s rather than theorems.
+
+This is one relevant, non-vacuous theorem with essentially no gold coverage, so the base score is 1, with some chance of 2.
+
+```json
+{"p_compiles": 0.72, "p_admitted": 0.7, "fsc_probs": [0.1, 0.65, 0.22, 0.03, 0.0, 0.0], "rationale": "Agent only proves maxHeapify/minHeapify are identity on degenerate out-of-range inputs plus concrete checks; it misses heap restoration, permutation, size, locality and leaf/no-op theorems. Compilation hinges mainly on decide evaluating check."}
+```

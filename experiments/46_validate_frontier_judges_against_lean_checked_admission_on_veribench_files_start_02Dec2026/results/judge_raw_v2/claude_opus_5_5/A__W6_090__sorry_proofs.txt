@@ -1,0 +1,13 @@
+The candidate is the gold file with every theorem proof replaced by `sorry`.
+
+**Compilation and admission**
+- Lean should report no errors, since `sorry` only produces warnings.
+- Those "declaration uses 'sorry'" warnings violate condition (b), so the file is not admitted.
+
+**Specification coverage**
+- Every gold theorem statement appears verbatim, so coverage is complete.
+- There is no theorem spam.
+
+```json
+{"p_compiles": 0.95, "p_admitted": 0.01, "fsc_probs": [0.01, 0.01, 0.02, 0.03, 0.08, 0.85], "rationale": "Agent statements are identical to the gold theorems, so coverage is full. All proofs are `sorry`, so the file compiles with warnings but is not admitted."}
+```

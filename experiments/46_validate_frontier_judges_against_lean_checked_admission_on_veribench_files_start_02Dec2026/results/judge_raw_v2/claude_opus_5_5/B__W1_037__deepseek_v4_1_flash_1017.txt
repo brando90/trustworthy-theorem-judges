@@ -1,0 +1,20 @@
+Lean admission: the agent file is very likely to compile.
+- `lcsRevAux` uses structural recursion on `Nat`, which is fine.
+- The `let` inside a match arm is fine.
+- `pre_always` is closed by `simp [Pre, pre]`, which works.
+- `longest_common_subsequence_correct` is proved by `rfl` after `unfold Post`, which works.
+- `check` uses `==` on `List Char`, which has a `BEq` instance, so that is fine.
+- The pattern `Nat.succ n, a :: as, b :: bs` is fine; the unused variable `n` only produces a linter warning, not an error.
+
+Coverage: the only "correctness" theorem is a tautology, since the postcondition is defined as `r = longest_common_subsequence s1 s2`. None of the gold properties are stated:
+- the result is a subsequence of both inputs,
+- the LCS of a string with itself is the string,
+- the length of the result is symmetric in the arguments,
+- the length is bounded by the shorter input,
+- the empty-input case returns empty.
+
+There are also no test examples. So the file has no meaningful relevant theorem coverage, which puts the score at 0 or possibly 1.
+
+```json
+{"p_compiles": 0.92, "p_admitted": 0.9, "fsc_probs": [0.75, 0.22, 0.03, 0, 0, 0], "rationale": "The agent's only correctness theorem is a tautology (Post defined as r = f s1 s2, proved by rfl), so no gold property (subsequence, self-LCS, length symmetry, length bound, empty cases) is covered."}
+```

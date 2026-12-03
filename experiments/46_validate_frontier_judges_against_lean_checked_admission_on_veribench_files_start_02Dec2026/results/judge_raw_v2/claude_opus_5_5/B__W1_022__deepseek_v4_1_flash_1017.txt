@@ -1,0 +1,16 @@
+The gold file specifies an unrelated string-length function, so the agent's `find_zero` theorems cover none of the gold theorems, and the score sits at 0–1.
+
+**Compilation and admission**
+- `Pre` is an `abbrev` over Float comparisons and `xs.isEmpty = false`, so it is decidable.
+- The proofs use plain `simp` with no `sorry` or `native_decide`, so nothing blocks admission beyond compiling.
+- The main risk is whether `simp [findZero, h]` matches the abbrev `Pre` against the split conjuncts of `h`. I expect it does, because simp's indexing sees through reducible definitions, but I am not certain.
+
+**Coverage against the gold file**
+- The gold file is about a string-length function (`myStringLength`), unrelated to the Python polynomial root-finder.
+- None of the agent's theorems (`findZero_correct`, `findZero_zero_fuel`, `poly_nil`) correspond to any gold theorem.
+- The agent's theorems are non-vacuous and relevant to the Python source, which argues for 1 rather than 0.
+- There is no theorem spam.
+
+```json
+{"p_compiles": 0.8, "p_admitted": 0.78, "fsc_probs": [0.5, 0.42, 0.05, 0.02, 0.01, 0.0], "rationale": "The gold file specifies an unrelated string-length function, so none of the gold theorems are covered by the agent's find_zero/bisection theorems, which are non-vacuous but irrelevant to the gold. The candidate likely compiles: Pre is a decidable abbrev and the simp proofs look sound."}
+```

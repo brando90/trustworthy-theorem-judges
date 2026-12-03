@@ -1,0 +1,11 @@
+The agent file reproduces the gold functional spec closely and should compile and be admitted. Its only gap is the imperative variant and its equivalence theorem, which is minor.
+
+- **Compilation:** `native_decide` appears only inside `example`s, so it does not affect admission. The theorem proofs use only `simp` and `decide`, which should succeed on these trivial goals.
+- **Theorems covered:** the agent restates all three gold property theorems almost verbatim: always permits, exploit witness, and accepts mismatched tokens.
+- **Main correctness:** the gold main correctness conjunction is reproduced as an `example`.
+- **Gap:** the agent omits the imperative version and its equivalence theorem. That theorem is trivial here, since both versions just return `true`, so this is a minor gap.
+- **Spam:** there is none.
+
+```json
+{"p_compiles": 0.96, "p_admitted": 0.95, "fsc_probs": [0.0, 0.0, 0.01, 0.06, 0.55, 0.38], "rationale": "Agent restates all gold property theorems and the main correctness conjunction (as an example), missing only the trivial imperative implementation and its equivalence theorem; proofs avoid native_decide in theorems."}
+```

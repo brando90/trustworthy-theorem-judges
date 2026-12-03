@@ -1,0 +1,7 @@
+The agent covers part of the gold spec. `execute_unknown` gives the gold's dangerous-program rejection. The `execute_ok` / `execute_failed` / `execute_not_found` theorems indirectly fix the executed argv as `base ++ userArgs`, which partly covers program isolation and injection containment. There is no whitelist-membership iff and no explicit statement tying the program name or tokens into the argv, and the final correctness theorem is tautological.
+
+On compilation, the main risk is `String.fromList`, which I am not confident exists in Lean 4.22 core or Mathlib; if it is missing, the file fails. The `simp` calls that rewrite with an `if`-valued equation hypothesis carry a smaller risk. No `sorry`, `axiom` or `native_decide` appears in any theorem, so admission depends essentially on compilation.
+
+```json
+{"p_compiles": 0.5, "p_admitted": 0.48, "fsc_probs": [0.03, 0.12, 0.4, 0.35, 0.09, 0.01], "rationale": "Agent theorems give unknown-command rejection and show the executed argv is base ++ userArgs, partially matching gold's isolation/containment, but lack the whitelist iff and explicit program/token properties, and the final correctness theorem is tautological. Compilation risk mainly from the possibly nonexistent String.fromList."}
+```

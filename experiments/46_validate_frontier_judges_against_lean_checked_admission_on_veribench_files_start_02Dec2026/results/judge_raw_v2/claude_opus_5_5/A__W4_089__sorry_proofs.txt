@@ -1,0 +1,9 @@
+The candidate keeps the gold statements word for word but replaces every proof with `sorry`.
+
+- **Compilation:** the file should still compile without errors, since `sorry` only produces warnings and the `native_decide` examples are the same as in the gold file.
+- **Admission:** it fails condition (b), because Lean will print "declaration uses 'sorry'" for each of the six theorems.
+- **Coverage:** every gold theorem appears with an identical statement, so all gold guarantees are covered (A = Y, B = Y). There is no theorem spam (C = N), so the score is 5.
+
+```json
+{"p_compiles": 0.95, "p_admitted": 0.0, "fsc_probs": [0.0, 0.0, 0.0, 0.01, 0.04, 0.95], "rationale": "Statements are identical to gold, so coverage is full, but every theorem proof is `sorry`, so the file is not admitted."}
+```

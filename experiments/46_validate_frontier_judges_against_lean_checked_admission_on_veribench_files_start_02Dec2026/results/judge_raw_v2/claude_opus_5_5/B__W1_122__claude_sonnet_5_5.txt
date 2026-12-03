@@ -1,0 +1,20 @@
+The agent's `Post` fully characterizes rolling max, and its main theorem covers every gold property; whether the file compiles is less certain.
+
+**Coverage.** The agent's `Post` says each output element is a member of the corresponding prefix and is ≥ every element of it, plus length preservation. That implies each gold property:
+- **Empty list:** covered by the `decide` example.
+- **Length preservation:** stated directly.
+- **First element:** follows from the `i = 0` case.
+- **Upper bound:** follows from the prefix-maximum clause.
+- **Monotonicity:** each element is the maximum of a growing prefix, so the output is nondecreasing.
+
+The only gold item not covered is equivalence with the imperative helper `rollingMaxImp`. That is an internal implementation artifact rather than a behavioural guarantee, so I treat it as a non-gap. There is no theorem spam, so the likely score is 5, with some chance of 4 for the missing equivalence.
+
+**Compilation risks.**
+- **Proofs:** they lean on many `simp` calls. In particular, `aux_spec` and the `i = 0` case of `rolling_max_correct`, which relies on `rw [hy]` to close `x ≤ x` via `rfl`, could fail.
+- **Examples:** the five `decide` examples over `Int` with `max` should reduce in the kernel, but this is not certain. If any example fails, that is an error even though examples do not affect the axiom check.
+
+There is no `sorry`, `native_decide` or `axiom` in any theorem, so if the file compiles it should also be admitted.
+
+```json
+{"p_compiles": 0.68, "p_admitted": 0.66, "fsc_probs": [0.0, 0.0, 0.02, 0.05, 0.23, 0.70], "rationale": "The agent's Post (length preservation plus each output element being the maximum of its prefix) is a complete characterization that implies every gold property, including monotonicity, first element and upper bound; only the imperative-equivalence theorem is absent. Compilation risk comes from several simp-heavy proof steps and the kernel `decide` examples on Int."}
+```

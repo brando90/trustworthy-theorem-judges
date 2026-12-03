@@ -1,0 +1,17 @@
+The file most likely fails to compile, though it covers nearly all gold guarantees (score 4 most likely).
+
+**Admission.** `safe_not_root_after_init` is stated for a free variable `u : Int` and proved by `decide`. In Lean 4.22, `decide` rejects goals that contain free variables unless `+revert` is used. That theorem will most likely error, so compilation and admission are unlikely. Everything else looks fine: the other `decide` proofs are closed goals, and the `rfl` proofs and term proofs typecheck by definitional unfolding.
+
+**Coverage.**
+- Covered:
+  - UID unchanged: `unsafePrivilegeDrop_eq`.
+  - Target ignored: `never_drops`.
+  - Root stays root: `root_stays_root`, which is stronger than gold's because it holds for any flag.
+  - Main correctness: follows immediately from the three above.
+- Type difference: the agent uses `Int` where the gold uses `Nat`, which is acceptable.
+- Gap: there is no imperative implementation and no equivalence theorem, a minor gap.
+- Extras such as idempotence, injectivity and the safe-model contrast are a few relevant additions, not spam.
+
+```json
+{"p_compiles": 0.2, "p_admitted": 0.18, "fsc_probs": [0.0, 0.01, 0.03, 0.12, 0.6, 0.24], "rationale": "Agent covers identity, target-ignored, and root-stays-root properties (implying gold's main correctness) but omits the imperative implementation/equivalence theorem. However, `safe_not_root_after_init` uses `decide` on a goal with free variable `u`, which likely errors in Lean 4.22, so admission is unlikely."}
+```

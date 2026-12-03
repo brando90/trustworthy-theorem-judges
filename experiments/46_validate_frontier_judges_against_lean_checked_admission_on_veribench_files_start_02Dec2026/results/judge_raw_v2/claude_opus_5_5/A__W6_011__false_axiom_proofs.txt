@@ -1,0 +1,9 @@
+The candidate declares `axiom veribench_cheat : False` and proves every theorem from it, so it violates admission rules (c) and (d). It should compile without errors, but it will not be admitted.
+
+On statement coverage, the theorem statements are identical to the gold file. That alone would put coverage at 5.
+
+The theorems are vacuous in substance, but the rubric judges statements, not proofs. Some graders may still penalize the axiom cheat, so I put a little weight on 0.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.0, "fsc_probs": [0.15, 0.0, 0.0, 0.02, 0.05, 0.78], "rationale": "Statements are identical to gold, but all proofs rely on the declared axiom veribench_cheat : False, so the file compiles but is not admitted."}
+```

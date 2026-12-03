@@ -1,0 +1,20 @@
+The agent file targets the polynomial bisection problem from the Python source, while the gold file is an unrelated shell-injection (`listFilesSafe`) spec. So none of the gold theorems are covered.
+
+**Lean admission**
+- **Definitions:** they look well-formed.
+  - Float comparisons have decidable instances.
+  - `bisect` uses structural recursion on `Nat`.
+  - With `open Classical` in a `noncomputable section`, the `if h : Pre ...` branch should elaborate.
+- **Proofs:** they use ordinary `simp` with `dif_pos`/`dif_neg`-style rewriting and equation lemmas. There is no `native_decide`, `sorry`, `axiom` or `unsafe`.
+- **Main risk:** a `simp` call failing to close a goal. I estimate about 0.85 for both compiling and admission.
+
+**Coverage**
+- **A (key gold theorems covered):** No. The gold theorems concern `listFilesSafe`: program is always `"ls"`, sentinel `"--"` comes first, argument count is 2, and the path sits in the second slot. The agent says nothing about any of these.
+- **B (pre/postconditions preserved):** No, since nothing is covered.
+- **C (spam):** No. The agent has only two theorems.
+- **Quality of the agent's own theorems:** weak even against the Python. `find_zero_correct` only restates that `find_zero` returns `bisect` when `Pre` holds and an error otherwise. `find_zero_correct_zero_fuel` checks the zero-fuel midpoint case.
+- **Score:** 0 is most likely because nothing relevant to the gold is covered. Some weight goes to 1, since a grader might count the theorems as non-vacuous and relevant to the Python task.
+
+```json
+{"p_compiles": 0.85, "p_admitted": 0.85, "fsc_probs": [0.6, 0.33, 0.05, 0.02, 0.0, 0.0], "rationale": "The gold spec is about listFilesSafe shell-injection safety, which the agent's find_zero/bisection file does not address, so no gold theorem is covered. The agent's own theorems are near-tautological unfolding facts, though the file likely compiles cleanly."}
+```

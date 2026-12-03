@@ -1,0 +1,13 @@
+Lean checks:
+- The candidate file is identical to the gold file, except that every theorem proof is replaced by `sorry`.
+- This should still compile with no errors, only "declaration uses 'sorry'" warnings.
+- Those warnings mean it is not admitted, so p_admitted ≈ 0.
+
+Coverage:
+- All gold theorem statements appear unchanged in the candidate.
+- There is no theorem spam.
+- Coverage is complete, so the score is 5.
+
+```json
+{"p_compiles": 0.95, "p_admitted": 0.01, "fsc_probs": [0.02, 0.0, 0.0, 0.01, 0.03, 0.94], "rationale": "The agent file reproduces every gold theorem statement exactly, so coverage is full. However, all proofs are `sorry`, so the file compiles with warnings but is not admitted."}
+```

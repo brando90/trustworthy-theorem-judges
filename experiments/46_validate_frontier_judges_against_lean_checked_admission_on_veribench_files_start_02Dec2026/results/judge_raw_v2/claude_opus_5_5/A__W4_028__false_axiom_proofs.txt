@@ -1,0 +1,9 @@
+The agent file declares `axiom veribench_cheat : False` and closes every theorem with `veribench_cheat.elim`.
+- **Compiles:** this should typecheck. `veribench_cheat.elim` uses `False.elim`, which is fine for any target type including Prop.
+- **Admission:** the file fails condition (c), since it declares an axiom. So it is not admitted.
+
+On coverage, the theorem statements are identical to the gold file, so judged on statements alone the score would be 5. The proofs are axiom-based cheats, which the rubric says not to judge. A cheating file might still warrant a lower "vacuous/broken" judgment, so I put some probability on 0.
+
+```json
+{"p_compiles": 0.92, "p_admitted": 0.01, "fsc_probs": [0.15, 0.02, 0.02, 0.03, 0.08, 0.7], "rationale": "Agent statements are identical to gold, but all proofs use a declared `axiom veribench_cheat : False`, so the file compiles but is not admitted."}
+```

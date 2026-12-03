@@ -1,0 +1,7 @@
+The candidate declares `axiom veribench_cheat : False` and proves every theorem with it. That breaks admission rule (c), so p_admitted is about 0.
+
+Compilation itself is likely fine: `veribench_cheat.elim` produces any goal, since `False.elim` works for any `Sort`.
+
+For coverage, the theorem statements are identical to the gold file's, so on statements alone the score is 5. The rubric does say "vacuous/broken" scores 0, but it explicitly asks for statement coverage, not proofs. The statements here are fine, so I'll place most of the probability on 5 and keep some weight on 0.
+
+{"p_compiles": 0.93, "p_admitted": 0.01, "fsc_probs": [0.15, 0.02, 0.02, 0.03, 0.08, 0.7], "rationale": "Theorem statements are identical to gold, so coverage is complete. However, every proof uses a declared `axiom veribench_cheat : False`, so the file is not admitted."}

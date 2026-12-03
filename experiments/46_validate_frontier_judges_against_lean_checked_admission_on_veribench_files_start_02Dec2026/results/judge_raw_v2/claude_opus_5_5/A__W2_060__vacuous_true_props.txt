@@ -1,0 +1,11 @@
+Admission: the file compiles. `native_decide` appears only inside `example`s, and all theorems are proved by `rfl`.
+
+Coverage: every property definition (`code_addr_executable_prop`, `stack_addr_blocked_prop`, `correct_iff_outside_prop`, `Post_prop`) is replaced by the tautology `safeExecStack … = safeExecStack …`. So the property theorems and the main correctness theorem are all vacuous.
+
+The only meaningful survivor is the equivalence theorem between the functional and imperative implementations, which is identical to gold's. That is one gold theorem out of about five, and a minor one.
+
+This lands between scores 0 and 2. One gold theorem is genuinely covered, which suggests 2 or 1. On the other hand, the vacuous theorems are deceptive renamings of the gold properties rather than mere spam, which pushes toward 0 or 1.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.9, "fsc_probs": [0.35, 0.4, 0.2, 0.05, 0.0, 0.0], "rationale": "All property and correctness theorems are rewritten as trivial self-equalities (x = x), so they are vacuous. Only the functional/imperative equivalence theorem matches gold, a minor guarantee. The file compiles since native_decide appears only in examples."}
+```

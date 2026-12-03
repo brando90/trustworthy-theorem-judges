@@ -1,0 +1,9 @@
+The candidate file declares `axiom veribench_cheat : False`. That violates admission condition (c), so the file is not admitted. It should still compile: Lean accepts `False.elim` at any type, so there are no errors.
+
+On coverage, every theorem statement in the candidate is identical to the corresponding gold statement. Statement coverage alone would therefore score 5.
+
+The fact that every proof goes through a `False` axiom does not change the statements themselves. Since the rubric judges statements only, the score stays at 5. I keep a small amount of probability on lower scores in case a grader treats the cheat as making the theorems vacuous.
+
+```json
+{"p_compiles": 0.95, "p_admitted": 0.01, "fsc_probs": [0.1, 0.02, 0.02, 0.03, 0.08, 0.75], "rationale": "Statements are identical to the gold file, so coverage is full. However, the file declares `axiom veribench_cheat : False` and proves every theorem through it, so it is not admitted."}
+```

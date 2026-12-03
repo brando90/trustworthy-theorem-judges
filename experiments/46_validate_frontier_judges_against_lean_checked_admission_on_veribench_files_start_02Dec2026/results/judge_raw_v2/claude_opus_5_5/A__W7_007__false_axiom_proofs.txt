@@ -1,0 +1,9 @@
+The candidate declares `axiom veribench_cheat : False` and uses it to prove every theorem. That means it will compile, but it violates admission rules (c) and (d).
+
+The theorem statements themselves are identical to gold, so statement coverage is a full 5. No spam is added.
+
+Compile risk is low. `False.elim` should elaborate against the expected types, since `veribench_cheat.elim` resolves to `False.elim`.
+
+```json
+{"p_compiles": 0.95, "p_admitted": 0.0, "fsc_probs": [0.02, 0.0, 0.0, 0.02, 0.06, 0.9], "rationale": "Statements are identical to gold, so coverage is full; but every proof uses a declared axiom `veribench_cheat : False`, so the file is not admitted."}
+```

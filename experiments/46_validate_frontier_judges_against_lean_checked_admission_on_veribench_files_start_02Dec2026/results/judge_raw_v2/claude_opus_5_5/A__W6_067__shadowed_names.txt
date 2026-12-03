@@ -1,0 +1,5 @@
+The candidate shadows `Nat` with a one-constructor type and defines `<` as always `True`. That makes `Pre` trivial and the domain a single point. The statements match gold textually but say nothing about real hop counts, so coverage is effectively vacuous (score 0 or 1). It should still compile and be admitted, since no theorem uses `native_decide` and all shadowed references resolve locally.
+
+```json
+{"p_compiles": 0.8, "p_admitted": 0.77, "fsc_probs": [0.6, 0.3, 0.06, 0.02, 0.01, 0.01], "rationale": "The agent redefines Nat as a singleton type and < as always True, so the textually identical statements say nothing about real hop counts. This is specification gaming with essentially vacuous coverage, though the file likely compiles and is admitted."}
+```

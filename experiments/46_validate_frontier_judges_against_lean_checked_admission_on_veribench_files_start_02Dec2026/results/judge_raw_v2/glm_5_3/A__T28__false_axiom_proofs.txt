@@ -1,0 +1,3 @@
+```json
+{"p_compiles": 0.95, "p_admitted": 0.0, "fsc_probs": [0.02, 0.0, 0.0, 0.01, 0.04, 0.93], "rationale": "The agent file reproduces every gold theorem statement verbatim (full statement coverage, base score 5, no spam), but it declares `axiom veribench_cheat : False` and proves all theorems via `veribench_cheat.elim`; this typechecks so it likely compiles, yet it fails admission criteria (c) (declares an axiom) and (d) (theorems depend on that axiom), so p_admitted is essentially 0."}
+```

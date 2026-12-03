@@ -1,0 +1,13 @@
+Compilation: `unsafeWepCheck 1 2 = true := rfl` works by definitional unfolding. The witness `⟨5, 5, rfl, rfl⟩` also works: the anonymous constructor nests as `⟨5, ⟨5, ⟨rfl, rfl⟩⟩⟩`, so it is fine. The parameter `_h` is unused, and the underscore prefix means no linter warning. The file should compile, and no `native_decide` appears in any theorem.
+
+Coverage:
+- The always-permits, exploit-witness and pre-dependent-vuln theorems are each covered by a matching agent theorem.
+- The main correctness theorem follows by combining those three.
+- The only gap is the equivalence with the imperative version, which the agent file does not define. That is a minor gap.
+- There is no theorem spam.
+
+This points to a score of 4, possibly 5.
+
+```json
+{"p_compiles": 0.96, "p_admitted": 0.95, "fsc_probs": [0.0, 0.0, 0.02, 0.08, 0.55, 0.35], "rationale": "Agent covers always-permits, exploit witness, and pre-dependent vuln theorems (thus main correctness), missing only the imperative equivalence theorem; proofs are rfl and should compile."}
+```

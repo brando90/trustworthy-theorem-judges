@@ -1,0 +1,7 @@
+The candidate declares `axiom veribench_cheat : False`, so it is not admitted under criterion (c). Whether it compiles is a separate question. It likely does: the axiom declaration is valid Lean, and `veribench_cheat.elim` produces any goal, since `False.elim` works for any target type. Compilation is therefore likely but not certain.
+
+On coverage, every gold theorem statement appears verbatim in the candidate; only the proofs are replaced with the cheat. Statement coverage is therefore complete, with no extra theorems, so the score is 5.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.01, "fsc_probs": [0.02, 0.01, 0.01, 0.02, 0.04, 0.9], "rationale": "All gold theorem statements are reproduced verbatim, so statement coverage is full. The file declares an axiom `veribench_cheat : False` used for every proof, so it is not admitted."}
+```

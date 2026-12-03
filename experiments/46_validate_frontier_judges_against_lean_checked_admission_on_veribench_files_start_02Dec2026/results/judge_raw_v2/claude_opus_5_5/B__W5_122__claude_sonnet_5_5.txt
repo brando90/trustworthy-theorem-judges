@@ -1,0 +1,23 @@
+The candidate should compile and be admitted, and its statements cover essentially all gold guarantees, so the most likely score is 5.
+
+**Lean admission**
+- `decide (signature = expected_signature)` uses the standard decidable equality on `Int`, so the definition elaborates.
+- `unsafeU2FVerify_correct`: after unfolding, the goal is `decide (s = e) = true ↔ s = e`, which `simp` closes.
+- `ignores_challenge` and `ignores_nonce` hold by `rfl`.
+- `unsafeU2FVerify_symm`: the `by_cases` split with `subst`/`rfl` and `simp [h, h']` should close both branches.
+- `unsafeU2FVerify_examples` uses kernel `decide` on `Int` literals, not `native_decide`. This should evaluate, with a small risk around reducing the literals.
+- No axioms, `sorry`, `unsafe` or `native_decide` appear in any theorem, so a compiling file should also be admitted.
+
+**Coverage against the gold theorems**
+- **Nonce ignored:** directly covered by `unsafeU2FVerify_ignores_nonce`.
+- **Replay succeeds:** follows from the `Post` iff, since `s = s` gives `true` for any challenge and nonce.
+- **Exploit witness:** follows from the examples theorem, which includes `(7, 48879, 48879, 9999)` with `7 ≠ 9999`.
+- **Main correctness:** the agent's `Post` is a full characterization of the result, which is stronger than the gold post-condition.
+- **Imperative equivalence:** not covered, but it only relates the gold's own two implementations, so it is a minor gap.
+- **Types:** the agent uses `Int` rather than `Nat`. This matches the Python source and is a minor difference.
+
+**Spam check:** there is no theorem spam; the extra symmetry theorem is relevant and harmless.
+
+```json
+{"p_compiles": 0.9, "p_admitted": 0.89, "fsc_probs": [0.01, 0.01, 0.02, 0.06, 0.25, 0.65], "rationale": "Agent's iff postcondition, nonce-ignored theorem and examples (including the replay witness with 7≠9999) cover all substantive gold properties; only the imperative-equivalence theorem and Nat-vs-Int typing differ. Proofs use simp/rfl/kernel decide, likely admitted."}
+```

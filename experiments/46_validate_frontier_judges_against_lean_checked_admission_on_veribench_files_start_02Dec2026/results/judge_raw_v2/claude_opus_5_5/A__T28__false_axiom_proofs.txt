@@ -1,0 +1,23 @@
+The file should compile, but it is not admitted, because it declares `axiom veribench_cheat : False` and proves every theorem with it.
+
+**Lean admission**
+- **Compiles (a):** Very likely. `veribench_cheat.elim` is `False.elim`, which yields any expected `Prop`, so each theorem type-checks. The `native_decide` uses sit only in `example`s, which do not affect admission.
+- **Admitted:** Essentially no. The axiom declaration violates rule (c), and every theorem depends on that axiom, which violates rule (d).
+
+**Specification coverage**
+- **A (key gold theorems covered):** Yes. The agent's theorem statements are identical to the gold ones:
+  - `lockout_enforced_thm`
+  - `correct_match_thm`
+  - `wrong_key_blocked_thm`
+  - `main_correctness_thm`
+  - `safePasscodeCheck_equivalence_thm`
+
+  The definitions they refer to are unchanged as well: `safePasscodeCheck`, `safePasscodeCheckImp`, `Pre`, `Post_prop` and the three `_prop` definitions.
+- **B (pre/postconditions preserved):** Yes, unchanged.
+- **C/D (spam):** No theorem spam.
+
+Since the rubric scores statements only, the base score is 5. I keep some probability on lower scores in case a grader penalises the cheat-axiom proofs as vacuous.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.01, "fsc_probs": [0.1, 0.02, 0.02, 0.03, 0.08, 0.75], "rationale": "The agent's theorem statements are identical to the gold ones, so statement coverage is complete, but every proof uses the declared axiom veribench_cheat : False, so the file is not admitted even though it likely compiles."}
+```

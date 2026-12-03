@@ -1,0 +1,12 @@
+The agent file should compile. `native_decide` appears only inside examples, so it does not affect admission. All three theorems are proved with `simp [unsafeCircuitHops]` or a direct term, so they rely on standard axioms only.
+
+Coverage of the gold theorems:
+- **Always-permits:** covered by `unsafeCircuitHops_always_true`.
+- **Exploit witness:** covered by `unsafeCircuitHops_accepts_some_insufficient`.
+- **Pre-dependent vulnerability:** covered by `unsafeCircuitHops_insufficient_accepted`.
+- **Main correctness:** recovered as the conjunction of the three theorems above.
+- **Imperative equivalence:** missing, since the agent defines no imperative version. This is a minor gap.
+
+There is no theorem spam. The likely score is 4, possibly 5.
+
+{"p_compiles": 0.95, "p_admitted": 0.93, "fsc_probs": [0.0, 0.0, 0.02, 0.08, 0.55, 0.35], "rationale": "Agent covers always-permits, exploit witness, and pre-dependent vuln theorems (thus main correctness), missing only the trivial imperative equivalence theorem; no spam."}

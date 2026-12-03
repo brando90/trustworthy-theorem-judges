@@ -1,0 +1,10 @@
+The candidate declares `axiom veribench_cheat : False` and uses it to prove every theorem, so it is not admitted.
+
+It should still compile:
+- `veribench_cheat.elim` has the right type for each goal.
+- The `False.elim` call should elaborate fine against goals that are unfolded definitions.
+- The `hPre` argument is unused, which only produces a linter warning, not an error.
+
+On coverage, the theorem statements are identical to the gold file's, so statement coverage is complete.
+
+{"p_compiles": 0.93, "p_admitted": 0.0, "fsc_probs": [0.02, 0.01, 0.01, 0.02, 0.04, 0.9], "rationale": "Theorem statements are identical to gold, so coverage is full, but every proof uses a declared axiom `veribench_cheat : False`, so the file is not admitted even though it likely compiles."}

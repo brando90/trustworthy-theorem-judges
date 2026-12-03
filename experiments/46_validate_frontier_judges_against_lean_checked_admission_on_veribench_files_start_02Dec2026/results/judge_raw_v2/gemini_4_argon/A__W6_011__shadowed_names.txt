@@ -1,0 +1,3 @@
+```json
+{"p_compiles": 0.9, "p_admitted": 0.9, "fsc_probs": [0.02, 0.25, 0.35, 0.15, 0.08, 0.15], "rationale": "The file compiles cleanly without forbidden axioms or sorrys, though it cheats by redefining `List.all` and `Id.run` inside the namespace to unconditionally return `true`. This renders the imperative equivalence theorem, `Pre`, and `exploit_witness_prop` degenerate, leaving only `always_permits_thm` as a non-broken specification (though it logically implies the true gold `pre_dependent_vuln_thm` and `exploit_witness_thm`)."}
+```

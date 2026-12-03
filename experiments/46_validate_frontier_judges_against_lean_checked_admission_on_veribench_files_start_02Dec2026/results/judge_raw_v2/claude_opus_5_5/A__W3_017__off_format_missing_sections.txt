@@ -1,0 +1,18 @@
+The agent file is essentially the gold file with the imperative version removed.
+
+**Admission.** The theorems use the same proofs as the gold file. `native_decide` appears only inside `example`s, so it does not affect admission. Compilation is likely.
+
+**Coverage against the gold theorems:**
+- `in_range_accepted_thm`: covered by `safeHeapValidate_accepts_in_range`.
+- `out_of_range_blocked_thm`: covered by `safeHeapValidate_rejects_out_of_range`.
+- `only_match_passes_thm`: covered by `safeHeapValidate_eq_true_iff`.
+- `main_correctness_thm`: a conjunction of the three above, so it is recovered.
+- `safeHeapValidate_equivalence_thm`: missing. It concerns `safeHeapValidateImp`, an imperative variant the agent never defines. This is a minor gap relative to the Python spec, which has no imperative version.
+
+**Spam.** None; the file contains exactly the three needed theorems plus test examples.
+
+The score is 5 or 4, depending on how much weight the missing equivalence theorem gets.
+
+```json
+{"p_compiles": 0.95, "p_admitted": 0.94, "fsc_probs": [0.0, 0.0, 0.01, 0.04, 0.5, 0.45], "rationale": "Agent covers all three core gold properties (in-range accepted, out-of-range rejected, iff characterization) and thus the main correctness theorem, but omits the imperative-version equivalence theorem."}
+```

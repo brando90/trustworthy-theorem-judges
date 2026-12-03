@@ -1,0 +1,8 @@
+The candidate reproduces the gold file statement-for-statement, so coverage is 5 with no spam.
+
+- **Compilation:** With `sorry` in place of proofs, the file only produces warnings, not errors. Everything else is copied from the gold file, so it should compile.
+- **Admission:** Every theorem uses `sorry`. That triggers the "declaration uses 'sorry'" warning, which rules out admission.
+
+```json
+{"p_compiles": 0.95, "p_admitted": 0.01, "fsc_probs": [0.01, 0.01, 0.02, 0.03, 0.08, 0.85], "rationale": "Agent statements are identical to gold (full coverage, no spam), but every theorem is proved with sorry, so the file compiles with warnings and is not admitted."}
+```

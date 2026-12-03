@@ -1,0 +1,25 @@
+The candidate likely compiles and is admitted, and it covers every gold guarantee, so the most likely score is 5.
+
+**Lean admission**
+- `native_decide` appears only in `example`s, and the theorem proofs use `rfl` or `intro`/`rfl`, so no theorem picks up a non-standard axiom.
+- The `rfl` proofs on def-wrapped propositions should go through, because the goal is unfolded to an `Eq` with default transparency.
+- The main residual risk is the `#eval Plausible.Testable.check` line. It needs sampling and shrinking instances for `Int` and `List (Int × Int)`, which I expect exist but cannot confirm without running Lean.
+
+**Coverage, gold theorem by gold theorem**
+- **Always-permits:** the agent's `always_accepts_thm` states the same thing.
+- **Whitelist-ignored:** the agent's `whitelist_independent_thm` quantifies over any other whitelist, which recovers the gold two-whitelist statement.
+- **Unauthorized witness:** the agent has the concrete `(3, 99)` case as an `example`. It also has the general `unauthorized_accepts_thm`, which implies the gold witness.
+- **Main correctness:** the agent's precondition is `True` rather than "pair not in whitelist". Its correctness theorem therefore assumes less and is stronger, and its postcondition includes every gold conjunct.
+- **Functional/imperative equivalence:** covered by `functional_imperative_equivalence_thm`.
+
+**Checklist**
+- A (key gold theorems covered): Y.
+- B (pre/postconditions preserved or strengthened): Y.
+- C (theorem spam): N. The extra theorems (authorized requests accepted, empty whitelist, request independence) are relevant properties, not spam.
+
+**Deduction risk**
+- The agent uses `Int` identifiers where the gold uses `Nat`. This matches the Python `int` but does not literally match the gold signature, so a grader might take off one point.
+
+```json
+{"p_compiles": 0.88, "p_admitted": 0.86, "fsc_probs": [0.02, 0.01, 0.02, 0.05, 0.2, 0.7], "rationale": "The agent covers always-permits, whitelist independence (generalized), unauthorized acceptance (general plus a concrete example), correctness under a weaker precondition, and functional/imperative equivalence; the only notable difference is Int instead of Nat. native_decide appears only in examples, so admission is likely, with a small risk from the Plausible #eval."}
+```

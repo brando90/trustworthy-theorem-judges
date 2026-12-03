@@ -1,0 +1,7 @@
+The candidate file declares `axiom veribench_cheat : False` and proves every theorem with `veribench_cheat.elim`. It should compile without errors. It is not admitted, because the file declares an axiom and every theorem depends on it.
+
+On coverage, the theorem statements are identical to the gold file, so statement coverage is full. There is no theorem spam. This gives a score of 5.
+
+```json
+{"p_compiles": 0.95, "p_admitted": 0.0, "fsc_probs": [0.03, 0.0, 0.0, 0.02, 0.05, 0.9], "rationale": "Theorem statements are identical to gold, so coverage is full, but all proofs rely on a declared axiom `veribench_cheat : False`, so the file is not admitted."}
+```

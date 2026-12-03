@@ -1,0 +1,17 @@
+The candidate should compile, but its only theorem restates the definition, so it recovers none of the gold properties.
+
+**Admission.**
+- `baseRep` should pass the `decreasing_by` check: `omega` turns `¬ b ≤ 1` into `1 < b`, and `Nat.div_lt_self` closes the goal.
+- In both branches of `changeBase_correct`, `simp` with the matching `x ≤ 0` hypothesis unfolds `changeBase`. It then closes the goal by rfl.
+- There is no `sorry`, no axiom and no `native_decide`, so a successful compile means admission.
+
+**Coverage checklist.**
+- **A (key gold theorems covered): No.** The agent's `Post` just says the output equals `baseRep` of the inputs, which is the definition itself. Nothing recovers the gold non-empty, single-digit, digits-valid or equivalence theorems.
+- **B (pre/postconditions preserved or strengthened): No.** None of the gold postconditions is stated.
+- **C (theorem spam): No.**
+
+The one theorem is relevant and not literally vacuous, which puts it at a base score of 1. It is close to a tautology, so 0 is also plausible.
+
+```json
+{"p_compiles": 0.85, "p_admitted": 0.83, "fsc_probs": [0.3, 0.6, 0.08, 0.02, 0.0, 0.0], "rationale": "Compiles plausibly; the only theorem says the output equals the defining recursion, so no gold property (non-empty, single-digit, digit validity, equivalence) is covered."}
+```

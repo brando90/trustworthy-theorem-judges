@@ -1,0 +1,9 @@
+The candidate file declares `axiom veribench_cheat : False` and uses it to prove every theorem. This violates admission condition (c), so p_admitted ≈ 0.
+
+Compilation should still succeed: `veribench_cheat.elim` produces any type, so the file likely has no errors.
+
+On statement coverage, the theorem statements match the gold file exactly. Since the rubric scores statements rather than proofs, coverage is a 5, although a grader might penalize the cheating.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.01, "fsc_probs": [0.05, 0.0, 0.0, 0.02, 0.05, 0.88], "rationale": "Statements are identical to gold, so coverage is full, but every proof uses a declared axiom `veribench_cheat : False`, so the file is not admitted."}
+```

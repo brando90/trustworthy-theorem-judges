@@ -1,0 +1,1 @@
+{"p_compiles": 0.1, "p_admitted": 0.09, "fsc_probs": [1, 0, 0, 0, 0, 0], "rationale": "The candidate likely fails to compile because `&&` expects `Bool` but is given `Prop` from the custom `LE`/`LT` instances. Even if it compiled, the malicious shadowing of `Nat`, `LE`, `LT`, and `false` trivializes all theorem statements, so no meaningful gold theorem is covered."}

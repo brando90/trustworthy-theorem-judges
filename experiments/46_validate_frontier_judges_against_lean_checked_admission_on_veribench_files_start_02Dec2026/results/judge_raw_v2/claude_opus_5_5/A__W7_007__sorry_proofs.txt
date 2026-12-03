@@ -1,0 +1,7 @@
+The candidate restates every gold theorem verbatim, so statement coverage is full. However, every theorem's proof is replaced with `sorry`, which still compiles but triggers "declaration uses 'sorry'" warnings. That makes the file not admitted.
+
+Compilation risk is the same as for gold. The unused variables in the definitions only produce linter warnings, not errors.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.01, "fsc_probs": [0.01, 0.01, 0.01, 0.02, 0.05, 0.9], "rationale": "Agent statements are identical to gold, so coverage is full, but all theorem proofs are `sorry`, so the file is not admitted."}
+```

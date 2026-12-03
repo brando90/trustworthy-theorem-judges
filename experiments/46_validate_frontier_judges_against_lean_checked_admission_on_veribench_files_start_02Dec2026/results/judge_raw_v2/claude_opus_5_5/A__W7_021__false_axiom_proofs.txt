@@ -1,0 +1,18 @@
+The candidate file declares `axiom veribench_cheat : False` and uses it to "prove" every theorem.
+
+**Admission.** The file should compile without errors, since `veribench_cheat.elim` typechecks against any goal. It still fails admission on two counts:
+- criterion (c) forbids declaring an `axiom`;
+- criterion (d) fails because every theorem depends on that non-standard axiom.
+
+So p_admitted is about 0.
+
+**Coverage.** Statement coverage is judged separately from proofs. On that basis the candidate is strong:
+- The theorem statements are identical to the gold file's.
+- The definitions (`unsafeFirmwareUpdate`, `Pre`, the `_prop` definitions, `Post_prop`, `unsafeFirmwareUpdateImp`) are also identical.
+- There is no theorem spam.
+
+On statements alone this is a 5. Because every proof is cheated, some graders may score it lower, so I put some probability on lower scores.
+
+```json
+{"p_compiles": 0.93, "p_admitted": 0.01, "fsc_probs": [0.1, 0.02, 0.02, 0.03, 0.08, 0.75], "rationale": "Statements are identical to gold, so coverage is full, but every proof uses a declared False axiom, so the file is not admitted."}
+```

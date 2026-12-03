@@ -1,0 +1,7 @@
+The gold file specifies a different function (`quadAbsDiffPlusThree`), so no gold theorem is covered. This puts the score at 1: the agent's theorems are non-vacuous and relevant to the Python true-range spec, but none touch the gold statements. Some weight goes to 0 because nothing matches the gold. Some also goes to higher scores in case a grader judges against the Python intent.
+
+On compilation, the proofs look sound. `absDiff_nonneg` and `my_talib_true_range_correct` close with `omega`, `rfl` and `le_trans`/`le_max_left`. The main risk is `decide` on `check`: it has to kernel-reduce `Int` arithmetic, `max` and the `if` in `absDiff`. That usually works for small literals but is not guaranteed. No `native_decide` or `sorry` appears in any theorem, so admission depends only on compilation.
+
+```json
+{"p_compiles": 0.83, "p_admitted": 0.82, "fsc_probs": [0.2, 0.6, 0.08, 0.05, 0.04, 0.03], "rationale": "The gold file is for an unrelated function (quadAbsDiffPlusThree), so no gold theorem is covered; the agent gives non-vacuous, relevant true-range correctness and test theorems, which fits score 1. The proofs look plausible, with the main compile risk being `decide` over Int arithmetic in `check`."}
+```

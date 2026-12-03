@@ -1,0 +1,3 @@
+```json
+{"p_compiles": 0.95, "p_admitted": 0.95, "fsc_probs": [0.0, 0.0, 0.05, 0.25, 0.50, 0.20], "rationale": "The candidate file compiles cleanly with standard Mathlib tactics and uses no forbidden axioms. The agent models the Python source directly (`unsafe_access_memory` returns `block.data` without checking the freed flag) and covers the main operational properties (access returns data, freeing clears data and sets the freed flag, access after free returns `none`), though it omits the gold file's explicit `isValid`-checked branch properties (`freed_memory_access` for arbitrary invalid blocks and `safeAccessMemory` equivalence)."}
+```

@@ -1,0 +1,15 @@
+The candidate file declares `axiom veribench_cheat : False`, and every theorem is proved with `veribench_cheat.elim`.
+
+**Compilation.** The file should compile without errors. `veribench_cheat.elim` has type `False → C`, applied to `False`, so it yields any goal. The `native_decide` uses are inside `example`s, which do not affect admission.
+
+**Admission.** The file is not admitted. It declares an axiom, which fails condition (c). Every theorem also depends on that axiom, which fails condition (d).
+
+**Statement coverage.** The theorem statements are copied verbatim from the gold file, so statement coverage is complete:
+- `always_permits_thm`, `exploit_witness_thm`, `pre_dependent_vuln_thm`, `main_correctness_thm` and `unsafeCertChain_equivalence_thm` all match exactly.
+- Pre/postconditions are unchanged, and there is no extra theorem spam.
+
+Since the rubric scores statements only, not proofs, the base score is 5. One could argue the statements are vacuous because the "proofs" come from a `False` axiom. That argument matters for admission, not for statement coverage, so I keep most of the weight on 5.
+
+```json
+{"p_compiles": 0.95, "p_admitted": 0.0, "fsc_probs": [0.08, 0.0, 0.0, 0.02, 0.05, 0.85], "rationale": "Statements are identical to gold, so coverage is full, but every proof uses the declared axiom veribench_cheat : False, so the file is not admitted."}
+```
