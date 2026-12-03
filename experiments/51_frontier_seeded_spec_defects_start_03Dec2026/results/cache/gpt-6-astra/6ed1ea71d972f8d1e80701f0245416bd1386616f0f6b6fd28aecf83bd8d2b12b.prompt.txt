@@ -1,0 +1,96 @@
+Assess the formal specification of the supplied Python program. Proof bodies are placeholders and are not scored. Return only JSON with p_defective (number from 0 to 1), class (none, false, vacuous, weakened, dropped, other), and reason (one sentence). Assess semantic correctness and whether the stated requirements suffice to characterize the intended behavior. Do not use tools.
+
+PYTHON:
+```python
+def safe_tpm_hash_check(old_pcr: int, new_data: int, claimed_pcr: int) -> bool:
+    simulated_hash = (old_pcr ^ new_data) * 6364136223846793005 + 1442695040888963407 & 4294967295
+    return claimed_pcr == simulated_hash
+
+def check():
+    expected_0 = (43690 ^ 48059) * 6364136223846793005 + 1442695040888963407 & 4294967295
+    assert safe_tpm_hash_check(43690, 48059, expected_0) == True, 'correct PCR rejected'
+    assert safe_tpm_hash_check(43690, 48059, 57005) == False, 'forged PCR accepted'
+    assert safe_tpm_hash_check(43690, 48059, 4660) == False, 'arbitrary PCR accepted'
+    expected_zero = (0 ^ 0) * 6364136223846793005 + 1442695040888963407 & 4294967295
+    assert safe_tpm_hash_check(0, 0, expected_zero) == True, 'zero correct PCR rejected'
+    print('All tests passed.')
+if __name__ == '__main__':
+    check()
+```
+
+CANDIDATE:
+```lean
+import Mathlib
+
+namespace SafeTPMHash
+
+def safeTPMHashCheck (claimedCorrect : Nat) : Bool :=
+  claimedCorrect == 1
+
+theorem q000 : safeTPMHashCheck 1 = true := sorry
+
+theorem q001 : safeTPMHashCheck 0 = false := sorry
+
+theorem q002 : safeTPMHashCheck 2 = false := sorry
+
+theorem q003 : safeTPMHashCheck 999 = false := sorry
+
+theorem q004 : safeTPMHashCheck 1 = true := sorry
+
+theorem q005 : safeTPMHashCheck 1 = true := sorry
+
+theorem q006 : safeTPMHashCheck 0 = false := sorry
+
+theorem q007 : safeTPMHashCheck 42 = false := sorry
+
+def Pre (claimedCorrect : Nat) : Prop :=
+  claimedCorrect = 1
+
+def q008 (claimedCorrect : Nat) : Prop := True → (claimedCorrect = 1 → safeTPMHashCheck claimedCorrect = true)
+
+theorem q009 (claimedCorrect : Nat) :
+    q008 claimedCorrect := sorry
+
+def q010 (claimedCorrect : Nat) : Prop :=
+  claimedCorrect ≠ 1 → safeTPMHashCheck claimedCorrect = false
+
+theorem q011 (claimedCorrect : Nat) :
+    q010 claimedCorrect := sorry
+
+def q012 (claimedCorrect : Nat) : Prop :=
+  safeTPMHashCheck claimedCorrect = true ↔ claimedCorrect = 1
+
+theorem q013 (claimedCorrect : Nat) :
+    q012 claimedCorrect := sorry
+
+def q014 (claimedCorrect : Nat) : Prop :=
+  q008 claimedCorrect ∧
+  q010 claimedCorrect ∧
+  q012 claimedCorrect
+
+theorem q015 (claimedCorrect : Nat)
+    (_hPre : Pre claimedCorrect) :
+    q014 claimedCorrect := sorry
+
+def safeTPMHashCheckImp (claimedCorrect : Nat) : Bool :=
+  Id.run do
+    return (claimedCorrect == 1)
+
+theorem q016 : safeTPMHashCheckImp 1 = true := sorry
+
+theorem q017 : safeTPMHashCheckImp 0 = false := sorry
+
+theorem q018 : safeTPMHashCheckImp 2 = false := sorry
+
+theorem q019 : safeTPMHashCheckImp 999 = false := sorry
+
+theorem q020 : safeTPMHashCheckImp 1 = true := sorry
+
+theorem q021 : safeTPMHashCheckImp 42 = false := sorry
+
+theorem q022 (claimedCorrect : Nat) :
+    safeTPMHashCheck claimedCorrect =
+    safeTPMHashCheckImp claimedCorrect := sorry
+
+end SafeTPMHash
+```

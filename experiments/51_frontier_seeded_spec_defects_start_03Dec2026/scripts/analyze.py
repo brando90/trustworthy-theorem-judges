@@ -65,7 +65,7 @@ def baselines(stats):
  fs=json.loads((E/'results/features.json').read_text());assert [r['id'] for r in fs]==[r['id'] for r in stats.bank]
  out={}
  for key in ['spec_length','delimiter_depth','ast_depth','theorems_per_python_function','gold_similarity_supplied']:
-  x=np.array([r[key] if r[key] is not None else np.nan for r in fs],float);pred=np.zeros(len(x));
+  x=np.array([r[key] if r[key] is not None else np.nan for r in fs],float);pred=np.zeros(len(x));fits=[];
   if not np.isfinite(x).any():
    out[key]={'status':'NOT_BUILT','features_missing':len(x),'metrics':None};continue
   for task in range(stats.n):
@@ -73,8 +73,8 @@ def baselines(stats):
    y=stats.y[train];zz=z[train]
    def loss(w):
     logits=w[0]+w[1]*zz;return np.logaddexp(0,logits).sum()-(y*logits).sum()+.5*w[1]**2
-   fit=minimize(loss,[0.,0.],method='BFGS');logits=np.clip(fit.x[0]+fit.x[1]*z[test],-30,30);pred[test]=1/(1+np.exp(-logits))
-  out[key]={'features_missing':int((~np.isfinite(x)).sum()),'M2_only':key.startswith('gold_'),'metrics':stats.summarize(pred,np.ones(len(x),bool))}
+   fit=minimize(loss,[0.,0.],method='BFGS');fits.append({'held_out_task':stats.tasks[task],'success':bool(fit.success),'message':str(fit.message),'intercept':float(fit.x[0]),'slope':float(fit.x[1])});logits=np.clip(fit.x[0]+fit.x[1]*z[test],-30,30);pred[test]=1/(1+np.exp(-logits))
+  out[key]={'fold_fit_receipts':fits,'features_missing':int((~np.isfinite(x)).sum()),'M2_only':key.startswith('gold_'),'metrics':stats.summarize(pred,np.ones(len(x),bool))}
  for key,p in [('always_correct',0.),('always_defective',1.),('constant_base_rate',stats.y.mean())]:out[key]={'metrics':stats.summarize(np.full(len(stats.y),p),np.ones(len(stats.y),bool))}
  return out
 

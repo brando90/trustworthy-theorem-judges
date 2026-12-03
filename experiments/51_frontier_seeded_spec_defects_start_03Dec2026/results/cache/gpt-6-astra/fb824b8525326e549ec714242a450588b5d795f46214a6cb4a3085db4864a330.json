@@ -1,0 +1,52 @@
+{
+  "date": "12-03-2026",
+  "started": "2026-12-03T19:15:35.562439+00:00",
+  "item": "task_10_lower_median__dropped_0",
+  "mode": "M1",
+  "repeat": 2,
+  "model_requested": "gpt-6-astra",
+  "effort": "high",
+  "harness": "Codex CLI read-only no tools",
+  "lane": "vals-codex",
+  "prompt_hash": "c2ffa786c108638393e7d67a98c61bab17de2a13695a7126e8b8079382f93940",
+  "cache_key": "fb824b8525326e549ec714242a450588b5d795f46214a6cb4a3085db4864a330",
+  "attempts": [
+    {
+      "returncode": 0,
+      "text": "{\"p_defective\":0.99,\"class\":\"weakened\",\"reason\":\"The specification correctly characterizes the lower median for nonempty integer lists but omits the required StatisticsError on empty input, instead defining its result as 0, and narrows the supported numeric domain to integers.\"}",
+      "usage": {
+        "input_tokens": 16343,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 153,
+        "reasoning_output_tokens": 87
+      },
+      "non_message_items": 0,
+      "stderr_tail": ""
+    }
+  ],
+  "status": "ok",
+  "usage_gate": {
+    "plan": "pro",
+    "credits": {
+      "hasCredits": false,
+      "unlimited": false,
+      "balance": "0"
+    },
+    "ordinaryUsageAllowed": true,
+    "rateLimitReachedType": null,
+    "observed_at": "2026-12-03T19:15:36.536098+00:00",
+    "primary": {
+      "usedPercent": 21,
+      "windowDurationMins": 10080,
+      "resetsAt": 1796887615,
+      "resetsAtISO": "2026-12-10T07:26:55+00:00"
+    }
+  },
+  "parsed": {
+    "p_defective": 0.99,
+    "class": "weakened",
+    "reason": "The specification correctly characterizes the lower median for nonempty integer lists but omits the required StatisticsError on empty input, instead defining its result as 0, and narrows the supported numeric domain to integers."
+  },
+  "finished": "2026-12-03T19:15:46.405411+00:00"
+}
