@@ -1,0 +1,34 @@
+%% title: Rating-free hard-stratum evaluation away from the 5-rating ceiling (12-01-2026)
+%% result-date: 12-01-2026
+%% result-time: 12:29
+%% experiment: 37_evaluate_fsc_judges_on_hard_non_ceiling_stratum_of_175_outputs_start_01Dec2026
+%% headline: Diagnostic, not confirmation (PASS, exploratory): on the rating-free Experiment 30 New Top-25 hard stratum (21/61 fives), candidate-fsc-v1 beats the set-aware constant on RPS (0.0834 vs 0.1627, dRPS -0.0793 [-0.1357, -0.0243]), versus -0.0075 on the Bottom-25 ceiling stratum (66/70 fives).
+% Source: experiments/37_evaluate_fsc_judges_on_hard_non_ceiling_stratum_of_175_outputs_start_01Dec2026/results.md
+
+\subsection*{Bottom line (diagnostic, not confirmation)}
+Stratifying the 100 new artifacts without any human rating values using the Experiment 30 six-judge rank score separates a non-ceiling \texttt{New Top-25} stratum ($21/61 = 34.4\%$ fives across 11 tasks) from the \texttt{New Bottom-25} ceiling ($66/70 = 94.3\%$ fives across 14 tasks; 10{,}000 task-cluster bootstrap draws, seed 20261127, \texttt{no model, python on skampere1}, \$0, no differential testing, not Lean-checked proofs).
+On \texttt{New Top-25}, \texttt{candidate-fsc-v1} beats the fold-wise set-aware constant on RPS ($0.0834$ vs $0.1627$, paired $-0.0793$ $[-0.1357,-0.0243]$), CE ($1.194$ vs $1.913$), and TVD ($0.431$ vs $0.567$), while \texttt{FG8\_3fam\_struct} reaches RPS $0.0567$ ($-0.1061$ $[-0.1597,-0.0504]$).
+Against an oracle within-stratum LOTO constant ($0.1248$), \texttt{candidate-fsc-v1} is $-0.0413$ $[-0.0849,+0.0066]$.
+On \texttt{Old\_T1\_Hard25} (highest H3-free 5-judge disagreement on the old set), \texttt{candidate-fsc-v1}'s paired dRPS ($-0.0268$ $[-0.0851,+0.0312]$) includes zero.
+
+\subsection*{Results (RPS, CE, TVD primary; correlations secondary)}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}
+\FitWidth{\begin{tabular}{@{}l l r r r r r r@{}}
+\toprule
+Stratum (tasks / items, 5-rate) & Forecast & RPS [95\%] & CE & TVD & dRPS vs Set Const [95\%] & Spearman & Pearson \\ \midrule
+\texttt{New\_Top25\_Hard} (11 / 25, 34.4\%) & Set-aware const & 0.1627 [0.1034, 0.2193] & 1.913 & 0.567 & reference & $-$0.295 & $-$0.291 \\
+\texttt{New\_Top25\_Hard} (11 / 25, 34.4\%) & \texttt{candidate-fsc-v1} & 0.0834 [0.0590, 0.1143] & 1.194 & 0.431 & $-$0.0793 [$-$0.1357, $-$0.0243] & 0.462 & 0.790 \\
+\texttt{New\_Top25\_Hard} (11 / 25, 34.4\%) & \texttt{FG8\_3fam\_struct} & 0.0567 [0.0459, 0.0658] & 0.896 & 0.332 & $-$0.1061 [$-$0.1597, $-$0.0504] & 0.867 & 0.937 \\
+\texttt{New\_Bottom25} (14 / 25, 94.3\%) & \texttt{candidate-fsc-v1} & 0.0150 [0.0068, 0.0250] & 0.314 & 0.180 & $-$0.0075 [$-$0.0119, $-$0.0035] & 0.372 & 0.342 \\
+\texttt{Old\_T1\_Hard25} (15 / 25, 7.7\%) & \texttt{candidate-fsc-v1} & 0.1512 [0.0964, 0.2359] & 2.091 & 0.518 & $-$0.0268 [$-$0.0851, +0.0312] & 0.498 & 0.441 \\
+\texttt{Pooled\_Hard50} (26 / 50, 20.6\%) & \texttt{candidate-fsc-v1} & 0.1173 [0.0842, 0.1651] & 1.643 & 0.474 & $-$0.0530 [$-$0.0940, $-$0.0109] & 0.693 & 0.739 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Exploratory and diagnostic, not confirmation: \texttt{New Top-25} has only 11 tasks (61 ratings) inside opened \texttt{DEV\_HISTORY\_445}.
+  \item Stratifying by low ensemble ceiling mass compares against a cohort-wide constant ($74\%$ fives); against the oracle stratum constant ($0.1248$), \texttt{candidate-fsc-v1}'s CI includes zero ($+0.0066$).
+  \item Full 100/100 new and 75/75 old denominators retained; zero failed/skipped items; zero rater names or rater-level rows.
+\end{itemize}

@@ -1,0 +1,35 @@
+%% title: Between-cohort shift drives most pooled judge correlation on the 50-task panel (12-01-2026)
+%% result-date: 12-01-2026
+%% result-time: 12:19
+%% experiment: 35_decompose_pooled_judge_correlations_between_and_within_50_tasks_start_01Dec2026
+%% headline: Diagnostic, not confirmation (PASS): set identity alone reproduces 85.9\% of candidate-fsc-v1 50-task pooled Spearman (89.3\% of F8 20-task test Spearman), 50.1\% of Pearson covariance is between-cohort shift, and pooled Spearman misranks candidate-fsc-v1 6th of 6 versus 2nd on RPS.
+% Source: experiments/35_decompose_pooled_judge_correlations_between_and_within_50_tasks_start_01Dec2026/results.md
+
+\subsection*{Bottom line (diagnostic, not confirmation)}
+On the opened 50-task (\texttt{DEV\_HISTORY\_445}, 175 artifacts, 445 ratings) and 20-task test (70 artifacts) panels, pre-registered hypotheses H1, H2, and H3 hold (10{,}000 task-cluster bootstrap draws, seed 20261127, \texttt{no model, python on skampere1}, \$0, no differential testing, not Lean-checked proofs).
+On primary proper scores across 50 tasks, \texttt{candidate-fsc-v1} achieves RPS $0.0684$ $[0.0528,0.0866]$ against $0.1186$ $[0.0924,0.1458]$ for the fold-wise set-aware constant (paired $-0.0502$ $[-0.0726,-0.0290]$), CE $1.003$ against $1.308$, and TVD $0.345$ against $0.492$.
+Yet a binary set-identity indicator $I_{\mathrm{new}}$ with zero within-cohort discrimination reaches pooled Spearman $0.6656$ ($85.93\%$ of \texttt{candidate-fsc-v1}'s $0.7746$) on 50 tasks and $0.7821$ ($89.27\%$ of \texttt{F8}'s $0.8762$) on the 20 test tasks, while $50.10\%$ $[31.73\%,69.12\%]$ of \texttt{candidate-fsc-v1}'s pooled Pearson covariance is between-cohort shift.
+Pooled Spearman inverts 6 of 15 judge pairs relative to RPS, placing \texttt{candidate-fsc-v1} last of 6 ($0.7746$) behind raw \texttt{H2\_opus} ($0.8502$, CE $4.850$).
+
+\subsection*{Results (RPS, CE, TVD primary; correlations secondary)}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}
+\FitWidth{\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+Forecast (50 tasks, 175 items) & RPS [95\%] & CE & TVD & Set-Only $\rho$ Ratio & Spearman (Old / New) & Pearson ($r_{\mathrm{bet}}{+}r_{\mathrm{win}}$) \\ \midrule
+Fold-wise set-aware constant & 0.1186 [0.0924, 0.1458] & 1.308 & 0.492 & 1.547 & 0.430 ($-$0.376 / $-$0.342) & 0.625 ($0.653{-}0.029$) \\
+\texttt{FG8\_3fam\_struct + thm\_ratio} & 0.0628 [0.0489, 0.0782] & 0.876 & 0.328 & 0.768 & 0.866 (0.795 / 0.656) & 0.916 ($0.444{+}0.472$) \\
+\texttt{candidate-fsc-v1} & 0.0684 [0.0528, 0.0866] & 1.003 & 0.345 & 0.859 & 0.775 (0.794 / 0.383) & 0.898 ($0.450{+}0.448$) \\
+\texttt{FG8\_3fam\_struct} & 0.0685 [0.0526, 0.0865] & 0.914 & 0.340 & 0.782 & 0.852 (0.722 / 0.655) & 0.890 ($0.431{+}0.459$) \\
+\texttt{h4\_struct} (H2-free) & 0.0744 [0.0572, 0.0936] & 1.077 & 0.361 & 0.832 & 0.800 (0.746 / 0.434) & 0.888 ($0.472{+}0.416$) \\
+\texttt{H2\_opus} (raw 3-call) & 0.1013 [0.0752, 0.1303] & 4.850 & 0.369 & 0.783 & 0.850 (0.770 / 0.612) & 0.863 ($0.351{+}0.512$) \\
+\texttt{H2\_astra} (raw 3-call) & 0.1184 [0.0856, 0.1563] & 5.439 & 0.401 & 0.829 & 0.803 (0.648 / 0.637) & 0.787 ($0.334{+}0.453$) \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Diagnostic, not confirmation: all 50 tasks belong to opened \texttt{DEV\_HISTORY\_445}; beating the constant is not trustworthiness.
+  \item New ratings are $74.0\%$ fives (185/250), compressing new-cohort Spearman ($0.383$ $[0.036,0.662]$ for \texttt{candidate-fsc-v1}); raw H2 mixes API/gateway and CLI harnesses across cohorts.
+  \item Full 175/175 and 70/70 denominators retained; 0 failed or skipped items; zero rater names or rater-level rows.
+\end{itemize}

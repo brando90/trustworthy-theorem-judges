@@ -11,6 +11,9 @@
 7 & 11-27-2026 & 30 & Top 25 new artifacts are 21/61 fives against 66/70 in the bottom 25. Extra ratings on the same 20 tasks leave the RPS upper bound at +0.002. A planning extrapolation crosses at 23 tasks. \\
 8 & 11-29-2026 & 31 & Frontier reproduction is false: not run. PDF states Aesop 8/41, DeepSeek-Prover-V2-7B pass@8 17/41, Spearman 0.7 vs Claude Sonnet 4.5 after dropping Lean errors. That 0.7 was not recomputed. \\
 9 & 11-29-2026 & 32 & The stable +0.186 level-bias hypothesis is false. Point estimate +0.186 [-0.096, +0.442] includes 0. A shared shift changes RPS only from 0.1031 to 0.1007 and raises CE from 1.460 to 1.494. \\
+10 & 12-01-2026 & 35 & Diagnostic, not confirmation (PASS): set identity alone reproduces 85.9\% of candidate-fsc-v1 50-task pooled Spearman (89.3\% of F8 20-task test Spearman), 50.1\% of Pearson covariance is between-cohort shift, and pooled Spearman misranks candidate-fsc-v1 6th of 6 versus 2nd on RPS. \\
+11 & 12-01-2026 & 36 & Diagnostic, not confirmation (FAIL on strict H1 CI gate): candidate-fsc-v1 beats single-rater LOTO constants on T05 (-0.0328), T12 (-0.0495), and Rest (-0.0296), and all three H-disjoint 5-fold refits exclude 0, but fixed candidate-fsc-v1 vs T08's own LOTO constant has dRPS -0.0179 [-0.0407, +0.0014]. \\
+12 & 12-01-2026 & 37 & Diagnostic, not confirmation (PASS, exploratory): on the rating-free Experiment 30 New Top-25 hard stratum (21/61 fives), candidate-fsc-v1 beats the set-aware constant on RPS (0.0834 vs 0.1627, dRPS -0.0793 [-0.1357, -0.0243]), versus -0.0075 on the Bottom-25 ceiling stratum (66/70 fives). \\
 \bottomrule
 \end{longtable}
 
@@ -58,3 +61,18 @@
 \section{The old-cohort +0.186 level bias of candidate-fsc-v1 is not a stable shift (11-29-2026)}
 \ResultMeta{9}{32}{11-29-2026 14:20}{32_error_analysis_of_the_old_cohort_level_bias_of_the_50_task_fsc_candidate_judge_start_29Nov2026}
 \input{results/32_old_cohort_level_bias_is_not_stable}
+
+\clearpage
+\section{Between-cohort shift drives most pooled judge correlation on the 50-task panel (12-01-2026)}
+\ResultMeta{10}{35}{12-01-2026 12:19}{35_decompose_pooled_judge_correlations_between_and_within_50_tasks_start_01Dec2026}
+\input{results/35_between_vs_within_cohort_correlation_decomposition}
+
+\clearpage
+\section{Per-rater and leave-rater-out diagnostic on the 100 new frontier outputs (12-01-2026)}
+\ResultMeta{11}{36}{12-01-2026 12:27}{36_evaluate_fsc_judges_per_rater_and_leave_rater_out_on_100_new_outputs_start_01Dec2026}
+\input{results/36_per_rater_and_leave_rater_out_diagnostic}
+
+\clearpage
+\section{Rating-free hard-stratum evaluation away from the 5-rating ceiling (12-01-2026)}
+\ResultMeta{12}{37}{12-01-2026 12:29}{37_evaluate_fsc_judges_on_hard_non_ceiling_stratum_of_175_outputs_start_01Dec2026}
+\input{results/37_hard_non_ceiling_stratum_diagnostic}

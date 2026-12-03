@@ -1,0 +1,160 @@
+diff --git a/paper_latex/ICML_2027_Trustworthy_Judges/README_11-24-2026.md b/paper_latex/ICML_2027_Trustworthy_Judges/README_11-24-2026.md
+--- a/paper_latex/ICML_2027_Trustworthy_Judges/README_11-24-2026.md
++++ b/paper_latex/ICML_2027_Trustworthy_Judges/README_11-24-2026.md
+@@ -6,6 +6,6 @@
+ 
+ **Status:** DRAFT ONLY. Nothing submitted, no co-author contacted. Anonymous-author submission format (ICML 2027 kit). 7 main pages + references + appendix A to H.
+ **Build:** `./build.sh` (pdflatex, bibtex, pdflatex x2). Figure 2 script: `scripts/fig_scatter.py` (grid on).
+-**Numbers:** every number is traced in appendix G to a results file (exp 22, 25, 26, cert-judge exp 67, exp 27 data copies). Audited by a second model against the sources on 11-24-2026; mismatches fixed.
+-**Open TODOs (red in the PDF, dated 11-24-2026):** exp 27 (AT-3477) held-out test result goes in the abstract, contribution 5, section 5.4, conclusion, appendix D and H; authors confirm the AI Disclosure Statement; link to anonymous repository at submission.
++**Numbers:** every number is traced in appendix G to a results file (Exps 22, 25, 26, 27 including the 11-30 254-rating re-score, 28, 29, 30, 31, 32, 34, and 12-01 diagnostic Exps 35, 36, 37, plus cert-judge Exp 67).
++**Open TODOs (red in the PDF):** authors confirm the AI Disclosure Statement in `08_statements.tex`; supply anonymous repository link at submission (the earlier 11-24 Exp 27 placeholder was already filled).
+ **Dates (official ICML 2027 call):** abstract Jan 14 2027, full paper Jan 22 2027.
+diff --git a/paper_latex/ICML_2027_Trustworthy_Judges/01_abstract.tex b/paper_latex/ICML_2027_Trustworthy_Judges/01_abstract.tex
+--- a/paper_latex/ICML_2027_Trustworthy_Judges/01_abstract.tex
++++ b/paper_latex/ICML_2027_Trustworthy_Judges/01_abstract.tex
+@@ -7,8 +7,7 @@
+ On 75 artifacts from 25 tasks (195 expert ratings), a judge with test Spearman $0.83$ has test RPS $0.195$ against $0.184$ for the constant (paired difference $+0.012$, 95\% interval $[-0.090,+0.109]$), and a leniency bias of $+0.18$ on the normalized $[0,1]$ rating scale accounts for 55\% of its test squared error and is invisible to correlation.
+ Pooling with 100 new artifacts from 25 further tasks (247 ratings) narrows the absolute width of the RPS interval to $0.60\times$ to $0.64\times$ of the old-only width, yet against the set-aware constant neither frontier judge is clearly better (RPS differences $+0.002$ and $-0.018$) and both overscore the old artifacts by about half a point.
+ An earlier panel of 24 judge series scored on the corrected-label set has none significantly better than the constant after calibration.
+-A judge built for this question on the pooled ratings (CE-fitted calibration of two frontier judges' scores and a new prompt) has, on 20 held-out tasks (70 artifacts), RPS $0.075$ against $0.110$ for the set-aware constant, CE $0.97$ against $1.19$ and TVD $0.35$ against $0.48$; the paired RPS difference is $-0.035$ with 95\% interval $[-0.076,+0.002]$, so under our pre-registered rule the verdict is promising, not works.
+-Beating that set-aware constant is only a minimum bar.
+-The hypothesis that the 50-task nested head is therefore a trustworthy coverage judge is false: RPS $0.0684$ against $0.1186$ (paired $-0.0502$ $[-0.0726,-0.0290]$) is on folds that had already been scored.
+-The hypothesis that the old cohort is a stable $+0.186$ too high is also false: the task-bootstrap interval is $[-0.096,+0.442]$ and includes zero, and the residuals are high on low human means and low on high human means.
++A judge built for this question on the pooled ratings (CE-fitted calibration of two frontier judges' scores and a new prompt) has, on 20 held-out tasks (70 artifacts), RPS $0.075$ against $0.110$ for the set-aware constant, CE $0.97$ against $1.19$ and TVD $0.35$ against $0.48$; the paired RPS difference is $-0.035$ with 95\% interval $[-0.076,+0.002]$ ($-0.034$ $[-0.076,+0.003]$ on the 254-rating re-score, and $-0.036$ $[-0.075,+0.001]$ for a three-family distributional prompt head), so under our pre-registered rule the verdict stays promising, not works.
++Simulating up to $+2{,}240$ extra ratings on the same 20 test tasks leaves that RPS upper bound at $+0.002$: task count is the bottleneck ($23$ tasks by point-fixed extrapolation; $51$ task families for $80\%$ two-sided power).
++Beating the set-aware constant is only a minimum bar, and the 445-rating 50-task snapshot is diagnostic, not confirmation: the nested head \texttt{candidate-fsc-v1} clears the constant on opened folds (RPS $0.0684$ against $0.1186$, paired $-0.0502$ $[-0.0726,-0.0290]$), yet binary set identity alone reproduces $85.9\%$ of its pooled Spearman ($89.3\%$ on the 20-task test) while pooled Spearman misranks it last of six judges despite ranking second on RPS, and its $+0.186$ $[-0.096,+0.442]$ old-cohort residual reflects compression toward the center rather than a stable shift.
+ \end{abstract}
+diff --git a/paper_latex/ICML_2027_Trustworthy_Judges/02_introduction.tex b/paper_latex/ICML_2027_Trustworthy_Judges/02_introduction.tex
+--- a/paper_latex/ICML_2027_Trustworthy_Judges/02_introduction.tex
++++ b/paper_latex/ICML_2027_Trustworthy_Judges/02_introduction.tex
+@@ -19,7 +19,7 @@
+ We score each judge's forecast of the human rating distribution with the ranked probability score (RPS), cross-entropy (CE) and total variation distance (TVD; \cref{sec:setup}); RPS and CE are strictly proper, so they are minimized in expectation only by the true distribution, and we put all three first in every table.
+ Spearman and Pearson correlation are secondary columns.
+ All intervals resample whole tasks, since artifacts of one task are not independent.
+-Data are 75 old artifacts from 25 tasks (195 expert ratings) and 100 new artifacts from 25 other tasks (247 ratings returned so far), plus an earlier judge panel scored against corrected labels (\cref{sec:data}).
++Data are 75 old artifacts from 25 tasks (195 expert ratings) and 100 new artifacts from 25 other tasks (frozen at 247 ratings on 11-24-2026, updated to 250 ratings for the 445-rating development-history freeze on 11-26-2026, 251 committed rows on 11-29-2026, and 254 rows on the 11-30-2026 re-score), plus an earlier judge panel scored against corrected labels (\cref{sec:data}).
+ 
+ \paragraph{Contributions.}
+ Each is a result from a pre-registered or dated experiment and stays negative where the data are negative.
+@@ -29,9 +29,8 @@
+ \item \textbf{More human ratings (\cref{sec:exp25}).} Doubling the tasks to 50 narrows the absolute width of the RPS interval to $0.60\times$ to $0.64\times$ of the old-only width, but it measures the judge better; it does not make the judge better: against the set-aware constant neither frontier judge is clearly better (both intervals contain $0$), and pooling two sets with different rating levels manufactures an apparent gain.
+ \item \textbf{An earlier panel (\cref{sec:cert}).} On the corrected-label set none of three headline judge series beats the constant (raw RPS $0.217$ to $0.271$ against $0.174$), their Spearman point estimates are negative ($-0.21$ to $-0.35$; the interval excludes $0$ only for Qwen3-Coder), and after calibration none of 24 series is significantly better than the constant.
+ \item \textbf{A judge that works (\cref{sec:exp27}).} We pre-registered, before any run, what ``works'' means and how a judge is built on old and new ratings with fixed task splits.
+-On 20 held-out tasks (70 artifacts) the frozen judge has RPS $0.075$ against $0.110$ for the set-aware constant, CE $0.97$ against $1.19$ and TVD $0.35$ against $0.48$; the paired RPS difference is $-0.035$ with 95\% interval $[-0.076,+0.002]$, which includes zero by $0.002$.
+-The verdict is promising, not works.
+-\item \textbf{Three hypotheses fail (\cref{sec:candidate}).} A frontier rerun of the archived prover-equivalence result was not executed.
+-Beating the set-aware constant on the opened 50-task panel is true for \texttt{candidate-fsc-v1} (RPS $0.0684$ against $0.1186$, paired $-0.0502$ $[-0.0726,-0.0290]$) and does not make the judge trustworthy.
+-The old-cohort mean residual is $+0.186$, but the hypothesis of a stable level bias that explains the remaining error is false: the interval includes $0$, and removing the shift barely changes RPS.
++On 20 held-out tasks (70 artifacts) the fixed judge has RPS $0.075$ against $0.110$ for the set-aware constant, CE $0.97$ against $1.19$ and TVD $0.35$ against $0.48$; the paired RPS difference is $-0.035$ $[-0.076,+0.002]$ ($-0.034$ $[-0.076,+0.003]$ at 254 ratings, and $-0.036$ $[-0.075,+0.001]$ for a multi-family six-probability prompt head), while extra ratings on the same 20 tasks leave the upper bound at $+0.002$ ($23$ tasks by extrapolation; $51$ families for $80\%$ power).
++The verdict stays promising, not works.
++\item \textbf{Diagnostics on the opened 445-rating panel (\cref{sec:candidate}).} A frontier rerun of the archived prover-equivalence result was not executed.
++On the opened 50-task \texttt{DEV\_HISTORY\_445} panel (diagnostic, not confirmation), \texttt{candidate-fsc-v1} beats the fold-wise set-aware constant (RPS $0.0684$ against $0.1186$, paired $-0.0502$ $[-0.0726,-0.0290]$; dropping legacy H2 worsens RPS by $+0.0059$ $[+0.0011,+0.0112]$), and on the rating-free top-25 hard new stratum ($34.4\%$ fives) reaches paired RPS $-0.0793$ $[-0.1357,-0.0243]$, yet binary set identity alone reproduces $85.9\%$ of its pooled Spearman ($89.3\%$ on the 20-task test), fixed single-rater evaluation on \texttt{T08} grazes zero ($+0.0014$, though H-disjoint refits exclude zero), and the $+0.186$ $[-0.096,+0.442]$ old-cohort residual is center-compression rather than a stable shift.
+ \end{enumerate}
+diff --git a/paper_latex/ICML_2027_Trustworthy_Judges/05_data.tex b/paper_latex/ICML_2027_Trustworthy_Judges/05_data.tex
+--- a/paper_latex/ICML_2027_Trustworthy_Judges/05_data.tex
++++ b/paper_latex/ICML_2027_Trustworthy_Judges/05_data.tex
+@@ -10,7 +10,7 @@
+ \paragraph{Data sets.}
+ \Cref{tab:data} lists the three sets.
+ The \emph{old set} (75 artifacts) was rated earlier by a three-expert subset and its judges were developed on it; it has a fixed split of $10/5/10$ train, validation and test tasks.
+-The \emph{new set} (100 artifacts) has four frontier coding agents on each of 25 tasks, each in its vendor's own harness, with no task shared with the old set; its ratings arrive in waves, and the numbers here use the 247 ratings returned by 11-24-2026 (read at 10:38 PST for \cref{sec:exp25} and again at 12:58 PST for \cref{sec:exp27}, 247 ratings each time), from 5 raters, with 73\% of them equal to 5.
++The \emph{new set} (100 artifacts) has four frontier coding agents on each of 25 tasks, each in its vendor's own harness, with no task shared with the old set; its ratings arrived across dated freezes: 247 ratings on 11-24-2026 (5 raters, $73\%$ fives; \cref{sec:exp25,sec:exp27}), 250 ratings on 11-26-2026 (6 raters, $185/250 = 74.0\%$ fives, locked with the 195 old ratings as the 445-rating \texttt{DEV\_HISTORY\_445} diagnostic panel in \cref{sec:candidate}), 251 committed rows on 11-29-2026 (7 active raters, with two raters \texttt{T05} and \texttt{T08} contributing 100 each), and 254 rows on the 11-30-2026 Sheet re-score (\cref{sec:exp27}).
+ The \emph{corrected-label set} belongs to an earlier judge panel and has 59 artifacts from 20 tasks, 4.5 ratings each, under a corrected rubric.
+ 
+ \begin{table}[t]
+@@ -22,8 +22,8 @@
+ Set & Tasks & Artifacts & Ratings & Used in\\
+ \midrule
+ Old & 25 & 75 & 195 & \cref{sec:exp22,sec:exp25}\\
+-New & 25 & 100 & 247 & \cref{sec:exp25,sec:exp27}\\
+-Pooled & 50 & 175 & 442 & \cref{sec:exp25,sec:exp27}\\
++New (11-24 / 11-26 / 11-30) & 25 & 100 & 247 / 250 / 254 & \cref{sec:exp25,sec:exp27,sec:candidate}\\
++Pooled (\texttt{DEV\_HISTORY\_445}) & 50 & 175 & 442 / 445 / 449 & \cref{sec:exp25,sec:exp27,sec:candidate}\\
+ Corrected labels & 20 & 59 & 4.5 per artifact & \cref{sec:cert}\\
+ \bottomrule
+ \end{tabular}}
+@@ -32,5 +32,6 @@
+ \paragraph{Judges.}
+ The \emph{H2 judge} prompt gives the rater instructions and four rated demonstrations from other tasks, and asks for one integer score per call.
+ We evaluate GPT-6 Sol, GPT-6 Astra, Gemini 4 Argon and Claude Opus 5.5, each with three calls per artifact (the selected judge pairs two models for six calls).
+-Harness and model differ between old and new artifacts for two judges (\cref{app:harness}); we say where pooled rows mix harnesses.
++Harness and model differ between old and new artifacts for two H2 judges (\cref{app:harness}); we say where pooled rows mix harnesses.
++In \cref{sec:exp27,sec:candidate}, a zero-demonstration distributional prompt (\emph{H4}) additionally elicits explicit six-category probabilities over $0,\dots,5$ in one pass from GPT-6 Astra, Gemini 4 Argon, and Claude Opus 5.5 across all 175 artifacts.
+ The earlier panel has gpt-5.3-codex, claude-opus-4-7 and Qwen3-Coder-30B-A3B-Instruct under four prompts each, gpt-4o-mini under two, and an edit-distance and a random control, counted per family (24 series).
+diff --git a/paper_latex/ICML_2027_Trustworthy_Judges/06_experiments.tex b/paper_latex/ICML_2027_Trustworthy_Judges/06_experiments.tex
+--- a/paper_latex/ICML_2027_Trustworthy_Judges/06_experiments.tex
++++ b/paper_latex/ICML_2027_Trustworthy_Judges/06_experiments.tex
+@@ -165,7 +165,9 @@
+ Against the H2 judge on raw scores the paired RPS difference is $-0.025$ $[-0.049,-0.005]$.
+ Independent recomputations by two further model families (Claude Opus 5.5 and Grok 4.7, each writing its own script from the anonymized data) reproduce all of these numbers, to four decimals for Opus and three for Grok.
+ The RPS interval against the constant includes $0$ by $0.002$, so under the rule above the verdict is \emph{promising, not works}; the pre-registered guess was about $25\%$ that ``works'' would be met.
+-We do not call the result a trustworthy judge.
++Re-reading the 33 Sheets on 11-30-2026 (254 new ratings: 7 additions and 7 edits relative to 11-24) leaves the fixed \texttt{F8} forecast essentially unchanged: RPS $0.0740$ against $0.1084$ for the set-aware constant (paired $-0.0344$ $[-0.0755,+0.0029]$), CE $0.945$ against $1.154$, and TVD $0.356$ against $0.475$ (refitting \texttt{F8} on updated train+validation gives $0.0737$ against $0.1087$, paired $-0.0350$ $[-0.0759,+0.0021]$).
++On the 445-rating snapshot (195 old + 250 new), replacing H2/H3 with a three-family zero-demonstration distributional prompt (\texttt{H4}: GPT-6 Astra, Gemini 4 Argon, Claude Opus 5.5) and structural features (Experiment 28 \texttt{G9}) reaches RPS $0.0729$ against $0.1088$ on the same 20 test tasks (paired $-0.0360$ $[-0.0746,+0.0011]$, tying \texttt{F8} $0.0737$), while matched inner-CV head training with cross-entropy beats Pearson training on 5-fold CE ($-0.094$, $p=0.0014$) and TVD ($-0.032$, $p=0.0094$) with RPS difference $-0.0051$ $[-0.0111,+0.0006]$.
++We do not call any of these a trustworthy judge.
+ The calibration does what it was built for: the raw H2 scores have a low TVD ($0.33$) but a CE of $4.12$ because their histograms are too sharp, and the CE-fitted calibration of the same scores lowers CE to $0.97$ and RPS from $0.100$ to $0.075$.
+ On the new set (10 tasks) the judge beats the set-aware constant on all three scores with intervals below zero; on the old set (10 tasks) the point estimates are also better, but the RPS and CE intervals include zero (\cref{tab:exp27old,tab:exp27new}).
+ Spearman and Pearson are $0.89$ and $0.91$ for the judge, secondary only; a forecast that knows only the set already reaches $0.75$.
+@@ -227,3 +229,9 @@
+ A shared shift does not account for the proper-score error.
+ Four folds minimize cross-entropy and one minimizes ranked probability score.
+ Putting that modal cross-entropy specification in every fold still beats the constant and increases the absolute cohort biases from $+0.186$ to $+0.225$ (old) and from $-0.100$ to $-0.212$ (new), so that single specification is not the candidate.
++
++\paragraph{Task-count power, Phase 0 ablations, and opened-panel diagnostics (diagnostic, not confirmation).}
++A dated prospective split amendment locks all 50 tasks, 175 artifacts, and 445 ratings as development history (\texttt{DEV\_HISTORY\_445}); any subsequent check on it is diagnostic, not confirmation.
++First, forward simulation of up to $+2{,}240$ extra ratings on the 20 test tasks (Experiment 30) moves the median task-bootstrap RPS upper bound by at most $0.0008$ (staying near $+0.0020$): task count, not per-item rating depth, is the binding limit, crossing zero at $m=23$ tasks under point-fixed $1/\sqrt{m}$ extrapolation and requiring $51$ task families for $80\%$ two-sided power on the $-0.0351$ effect (Experiment 34).
++Second, in capped H3-free 5-fold nested cross-validation (Experiment 34), dropping the six legacy H2 calls (\texttt{h4\_struct}: RPS $0.0744$, CE $1.077$, TVD $0.361$) clears the constant ($-0.0443$ $[-0.0667,-0.0233]$) but is strictly worse than \texttt{candidate-fsc-v1} ($+0.0059$ $[+0.0011,+0.0112]$), while adding \texttt{thm\_ratio} to pure all-frontier \texttt{FG8\_3fam\_struct} ($0.0685 \to 0.0628$, CE $0.876$, TVD $0.328$) beats \texttt{FG8} ($-0.0057$ $[-0.0091,-0.0027]$) without separating from \texttt{candidate-fsc-v1} ($-0.0056$ $[-0.0151,+0.0030]$).
++Third, three targeted diagnostics on \texttt{DEV\_HISTORY\_445} sharpen why proper stratified evaluation is mandatory: (i) in Experiment 35, binary set identity alone reproduces $85.93\%$ ($0.6656/0.7746$) of \texttt{candidate-fsc-v1}'s 50-task pooled Spearman and $89.27\%$ ($0.7821/0.8762$) of \texttt{F8}'s 20-task test Spearman, $50.10\%$ $[31.73\%,69.12\%]$ of \texttt{candidate-fsc-v1}'s pooled Pearson covariance ($r=0.8985 = 0.4502 + 0.4483$) is between-cohort shift, and pooled Spearman inverts 6 of 15 judge pairs relative to RPS (ranking \texttt{candidate-fsc-v1} last of six despite second-best RPS); (ii) in Experiment 36, strict H-disjoint 5-fold refits across the two dominant raters (\texttt{T05} and \texttt{T08}, 100 items each) and the remaining raters clear zero ($-0.0302$ $[-0.0577,-0.0054]$, $-0.0185$ $[-0.0367,-0.0001]$, and $-0.0294$ $[-0.0572,-0.0082]$), but fixed \texttt{candidate-fsc-v1} against \texttt{T08}'s own high-ceiling LOTO constant ($0.0481$) grazes zero ($-0.0179$ $[-0.0407,+0.0014]$), failing the strict single-rater CI gate; and (iii) in Experiment 37, stratifying the 100 new items without human rating values via the six-judge uncertainty score isolates a 25-item hard stratum ($21/61 = 34.4\%$ fives) where \texttt{candidate-fsc-v1} reaches RPS $0.0834$ vs $0.1627$ (paired $-0.0793$ $[-0.1357,-0.0243]$, vs $-0.0413$ $[-0.0849,+0.0066]$ against an oracle within-stratum constant), tenfold larger than on the bottom-25 ceiling stratum ($66/70 = 94.3\%$ fives, $-0.0075$).
+diff --git a/paper_latex/ICML_2027_Trustworthy_Judges/07_limits_conclusion.tex b/paper_latex/ICML_2027_Trustworthy_Judges/07_limits_conclusion.tex
+--- a/paper_latex/ICML_2027_Trustworthy_Judges/07_limits_conclusion.tex
++++ b/paper_latex/ICML_2027_Trustworthy_Judges/07_limits_conclusion.tex
+@@ -3,18 +3,16 @@
+ \section{Limitations}
+ \label{sec:limits}
+ \begin{itemize}
+-\item \textbf{Small, early data.} 247 of 3{,}300 new rating rows are back, from 5 raters; 55 of 100 new artifacts have exactly two ratings, so per-artifact human distributions are noisy.
+-Later rating waves need a re-run of every number in \cref{sec:exp25,sec:exp27}.
+-\item \textbf{Ceiling effect.} $73\%$ of new ratings are 5s.
++\item \textbf{Small, concentrated data.} Only 247 to 254 of 3{,}300 new rating rows are back (251 committed rows across 7 active roster IDs on 11-29-2026, with 200 of 251 from just two raters \texttt{T05} and \texttt{T08}); 55 of 100 new artifacts had two ratings at 11-24, so per-artifact human distributions are noisy, and Wave-2 requires raters disjoint from the exposed 35-ID roster.
++\item \textbf{Ceiling effect.} $73\%$ to $74\%$ of new ratings are 5s ($185/250$ in \texttt{DEV\_HISTORY\_445}).
+ New-set RPS looks small because the constant is nearly ``all 5s'', and rank correlation is unstable.
+-\item \textbf{Different sets, different harnesses.} Old and new tasks differ, and two judges were run in different harnesses on old and new artifacts (\cref{app:harness}); Opus ran at a lower effort on the new set.
+-Pooled rows mix harnesses; we did not correct for it.
++\item \textbf{Different sets, different harnesses, and control gaps.} Old and new tasks differ, H2 mixed API/gateway and CLI harnesses across old and new artifacts (\cref{app:harness}), H4 routed 165 items through Antigravity and 10 through Claude CLI for Opus 5.5, and \texttt{agy\_argon} scored $r=0.622$ on a label-in-prompt sanity check.
+ \item \textbf{Prior exposure.} The old set is one older generation distribution, and the earlier H2 judge, its prompts and demonstrations were developed on it.
+ The old test tasks are not fresh.
+ \item \textbf{Judge forecasts are sampled histograms}, not native six-probability forecasts, with only three calls per artifact; CE depends on the probability floor (\cref{app:floor}).
+ \item \textbf{Trained mixtures are not compared with the constant.} The cross-entropy- and Pearson-trained mixtures are compared with each other over $1{,}000$ splits, not paired with the constant forecast, so we make no claim about them against it.
+ \item \textbf{Fixed-prediction intervals.} Intervals on the single canonical split condition on the fitted mixture weights; the $1{,}000$-split result is the one to trust for the training objective.
+-\item \textbf{Earlier panel.} Judges there carry little signal on the corrected labels, and for 17 of 24 scored tasks the reference file shown to the judge differs from the one the raters saw (\cref{sec:cert}); that count covers 24 scored tasks while the corrected-label set has 20, and we did not reconcile the two.
++\item \textbf{Earlier panel.} Judges there carry little signal on the corrected labels, and across the 25 historical tasks 17 had mismatched references, 7 matched, and 1 lacked a reference (giving 7 of 24 non-missing tasks matched; 20 tasks form the 59-artifact corrected-label set in \cref{sec:cert}).
+ \item \textbf{Not tested.} No Lean proof check, no differential testing, no human-versus-judge comparison by task family, and no second model family reproducing the pooled numbers: the independent recomputation of \cref{sec:exp25} ran on one model family.
+ \item \textbf{The judge of \cref{sec:exp27} rests on little.} Twenty test tasks (70 artifacts), selection among 125 candidates on 35 validation artifacts, old test tasks that the earlier H2 judge had already seen, and a new prompt whose own value is not separated from the calibrated H2 scores.
+ The pipeline was run once.
+@@ -37,4 +35,4 @@
+ The hypothesis that the old cohort has a stable level bias of $+0.186$ that explains the remaining error is false: the interval includes zero, and removing the shift barely changes RPS.
+ More human ratings made the evaluation tighter, not the judge better, and pooling sets of different rating levels created an apparent gain that a set-aware constant removes.
+ We recommend reporting RPS, CE and TVD against a constant forecast, with task-cluster bootstrap intervals, before any correlation.
+-A judge built on the pooled ratings, with CE-fitted calibration of frontier-judge scores and a new prompt, is promising but not shown to work: on 20 held-out tasks it beats the set-aware constant on RPS ($0.075$ against $0.110$), CE ($0.97$ against $1.19$) and TVD ($0.35$ against $0.48$), but the paired RPS interval $[-0.076,+0.002]$ includes zero, and the evidence is small.
++A judge built on the pooled ratings is promising but not shown to work: on 20 held-out tasks it reaches RPS $0.075$ against $0.110$ (paired $-0.035$ $[-0.076,+0.002]$; $-0.034$ at 254 ratings; $-0.036$ for multi-family \texttt{H4}), and settling that gap requires a sealed Wave-2 task cohort ($51$ task families for $80\%$ power) disjoint in tasks, solver runs, and raters.
+diff --git a/paper_latex/ICML_2027_Trustworthy_Judges/10_appendix.tex b/paper_latex/ICML_2027_Trustworthy_Judges/10_appendix.tex
+--- a/paper_latex/ICML_2027_Trustworthy_Judges/10_appendix.tex
++++ b/paper_latex/ICML_2027_Trustworthy_Judges/10_appendix.tex
+@@ -65,6 +65,7 @@
+ \Cref{sec:exp25}, new artifacts & GPT-6 Astra (reasoning high), Codex CLI one-turn, read-only sandbox, no tools. Claude Opus 5.5 (effort high), Claude Code one-turn, no tools. Frozen H2 prompt and four leave-task-out demonstrations; 300 requests, 600 calls, all parsable. Independent recomputation of all headline numbers: Claude Opus 5.5 (Claude Code), matching to four decimals.\\
+ \Cref{sec:cert} & Cached scores of gpt-5.3-codex, claude-opus-4-7, Qwen3-Coder-30B-A3B-Instruct and gpt-4o-mini from the earlier panel; metrics in CPU Python; second-model check of 13 rows by gpt-6.1-sol.\\
+ \Cref{sec:exp27} & New prompt (H3): GPT-6 Astra (reasoning high), Codex CLI one-turn, read-only sandbox, no tools; one call per artifact, 105 train and validation and 70 test calls, all 175 parsable. H2 features: cached as in \cref{sec:exp25} (Astra via the Responses API on old artifacts, Codex CLI on new; Opus via the gateway on old, Claude Code on new). Calibration, selection and bootstrap: CPU Python (numpy, scipy). Independent recomputation of the held-out numbers by two models, each writing a standalone script from the anonymized data that we ran unchanged. Claude Opus 5.5 (Claude Code, read-only session; effort not recorded): every pooled, old and new number matched to four decimals, the paired task-bootstrap intervals matched, its ordinal calibration refit reproduced the frozen forecasts to $2.8\times10^{-5}$, and its leakage checks passed (no task in two splits or sets). Grok 4.7 (Grok CLI, low effort, reported as grok-4.7-build): 63 comparisons matched to three decimals (largest difference $2.8\times10^{-6}$), and its refit matched to $5\times10^{-6}$. A first request at higher effort in Cursor timed out twice and is not counted. Neither check covers the edit-distance baseline or the raw-data provenance. No judge call was repeated.\\
++\Cref{sec:candidate} (Exps 28--37) & Zero-demo H4 (175 items): GPT-6 Astra high (Codex CLI), Gemini 4 Argon high (Antigravity CLI), Claude Opus 5.5 high (165 Antigravity CLI + 10 Claude Code CLI). Heads, power curves, correlation decomposition, per-rater slices, and hard-stratum checks (Exps 29, 30, 32, 34, 35, 36, 37): CPU Python (\texttt{no model, python on skampere1} for Exps 35--37), \$0 API spend, diagnostic only.\\
+ New artifacts (generation) & GPT-6 Astra (Codex, xhigh), Claude Fable 5.1 (Claude Code, max), Grok 4.7 (Grok CLI, xhigh), Gemini 4 Argon (Antigravity CLI, high), 25 each. Old artifacts: claude-3-7-sonnet-20250219, temperature 0.7, single call.\\
+ \bottomrule
+ \end{tabular}
+@@ -144,6 +145,8 @@
+ \Cref{sec:exp27} design & \texttt{experiments/27\_\allowbreak{}build\_\allowbreak{}a\_\allowbreak{}judge\_\allowbreak{}that\_\allowbreak{}beats\_\allowbreak{}the\_\allowbreak{}constant\_\allowbreak{}forecast\_\allowbreak{}\ldots/PREREG.md}\\
+ \Cref{fig:scatter}, old and new set offsets, share of 5s, 55 of 100 new artifacts with two ratings & \texttt{scripts/fig\_scatter.py} run on \texttt{experiments/27\_\allowbreak build\_\allowbreak a\_\allowbreak judge\_\allowbreak \ldots/data\_11-24-2026/*.csv}, and \texttt{experiments/26\_\ldots/results.md}\\
+ Rating protocol, appendix \ref{app:rubric} & \texttt{experiments/09\_\allowbreak{}prepare\_\allowbreak{}packets\_\allowbreak{}and\_\allowbreak{}collect\_\allowbreak{}human\_\allowbreak{}ratings\_\allowbreak{}\ldots/rating\_\allowbreak{}task\_\allowbreak{}packet/human\_\allowbreak{}judgements\_\allowbreak{}prompt.md}\\
++254-rating re-score, H4 \texttt{G9}/\texttt{FG8}, \texttt{candidate-fsc-v1}, bias \& power & \texttt{experiments/27\_\ldots/RESULTS\_11-30-2026.md}, \texttt{experiments/28\_\ldots/RESULTS\_11-26-2026.md}, \texttt{experiments/29\_\ldots/results.md}, \texttt{experiments/30\_\ldots/RESULTS.md}, \texttt{experiments/32\_\ldots/results.md}, \texttt{experiments/34\_\ldots/results.md}\\
++Diagnostics Exps 35, 36, 37 (cohort decomposition, rater slices, hard stratum) & \texttt{experiments/35\_\ldots/results.md}, \texttt{experiments/36\_\ldots/results.md}, \texttt{experiments/37\_\ldots/results.md}\\
+ \bottomrule
+ \end{tabular}
+ \end{table}

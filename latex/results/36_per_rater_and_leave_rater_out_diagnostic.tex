@@ -1,0 +1,34 @@
+%% title: Per-rater and leave-rater-out diagnostic on the 100 new frontier outputs (12-01-2026)
+%% result-date: 12-01-2026
+%% result-time: 12:27
+%% experiment: 36_evaluate_fsc_judges_per_rater_and_leave_rater_out_on_100_new_outputs_start_01Dec2026
+%% headline: Diagnostic, not confirmation (FAIL on strict H1 CI gate): candidate-fsc-v1 beats single-rater LOTO constants on T05 (-0.0328), T12 (-0.0495), and Rest (-0.0296), and all three H-disjoint 5-fold refits exclude 0, but fixed candidate-fsc-v1 vs T08's own LOTO constant has dRPS -0.0179 [-0.0407, +0.0014].
+% Source: experiments/36_evaluate_fsc_judges_per_rater_and_leave_rater_out_on_100_new_outputs_start_01Dec2026/results.md
+
+\subsection*{Bottom line (diagnostic, not confirmation)}
+Across the 33 Experiment 09 main-round sheets (251 non-coordinator numeric ratings across 7 active roster IDs, with \texttt{T05} and \texttt{T08} contributing 100 each; 10{,}000 task-cluster bootstrap draws, seed 20261127, \texttt{no model, python on skampere1}, \$0, no differential testing, not Lean-checked proofs), pre-registered Experiment 36 returns \textbf{FAIL (diagnostic)} without re-tuning.
+Hypothesis H2 passes: \texttt{candidate-fsc-v1} achieves single-rater RPS $0.0546$ on \texttt{T05} and $0.0302$ on \texttt{T08}, below deterministic one-hot inter-rater RPS ($0.0700$ live, $0.0760$ prior sync).
+Strict H-disjoint 5-fold out-of-fold refits also clear zero on \texttt{Train T08 $\to$ Test T05} ($-0.0302$ $[-0.0577,-0.0054]$), \texttt{Train T05 $\to$ Test T08} ($-0.0185$ $[-0.0367,-0.0001]$), and \texttt{Train \{T05,T08\} $\to$ Test Rest} ($-0.0294$ $[-0.0572,-0.0082]$).
+However, against \texttt{T08}'s own high-ceiling LOTO constant ($0.0481$), fixed \texttt{candidate-fsc-v1} has paired dRPS $-0.0179$ $[-0.0407,+0.0014]$, missing the strict $<0$ gate by $+0.0014$ (whereas \texttt{FG8\_3fam\_struct} reaches $-0.0247$ $[-0.0479,-0.0047]$).
+
+\subsection*{Target-slice summary (RPS, CE, TVD primary; correlations secondary)}
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}
+\FitWidth{\begin{tabular}{@{}l l r r r r r r@{}}
+\toprule
+Target slice (tasks / items) & Forecast & RPS [95\%] & CE & TVD & dRPS vs Const [95\%] & Spearman & Pearson \\ \midrule
+\texttt{T05} slice (25 / 100) & \texttt{candidate-fsc-v1} & 0.0546 [0.0338, 0.0782] & 0.841 & 0.421 & $-$0.0328 [$-$0.0549, $-$0.0116] & 0.399 & 0.759 \\
+\texttt{T08} slice (25 / 100) & \texttt{candidate-fsc-v1} & 0.0302 [0.0188, 0.0435] & 0.485 & 0.313 & $-$0.0179 [$-$0.0407, +0.0014] & 0.328 & 0.835 \\
+\texttt{Rest} non-\{\texttt{T05,T08}\} (22 / 48) & \texttt{candidate-fsc-v1} & 0.0364 [0.0190, 0.0594] & 0.568 & 0.335 & $-$0.0296 [$-$0.0586, $-$0.0077] & 0.349 & 0.809 \\
+\texttt{Train T08 $\to$ Test T05} (25 / 100) & H-disjoint refit & 0.0685 [0.0407, 0.0987] & 1.148 & 0.428 & $-$0.0302 [$-$0.0577, $-$0.0054] & 0.283 & 0.701 \\
+\texttt{Train T05 $\to$ Test T08} (25 / 100) & H-disjoint refit & 0.0439 [0.0308, 0.0592] & 0.640 & 0.400 & $-$0.0185 [$-$0.0367, $-$0.0001] & 0.326 & 0.789 \\
+\texttt{Train \{T05,T08\} $\to$ Rest} (22 / 48) & H-disjoint refit & 0.0370 [0.0198, 0.0604] & 0.577 & 0.340 & $-$0.0294 [$-$0.0572, $-$0.0082] & 0.335 & 0.795 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Diagnostic, not confirmation: 200 of 251 ratings come from two raters, and Track B reuses fold specifications selected on \texttt{DEV\_HISTORY\_445}.
+  \item All 33 manifest roster IDs are accounted for in \texttt{results.md} (3 IDs below 5 tasks retained in \texttt{Rest}; 16 all-5 items in \texttt{T06} have undefined correlation; 26 IDs have 0 numeric scores).
+  \item Zero rater names and zero rater-by-item rows appear in any file.
+\end{itemize}
