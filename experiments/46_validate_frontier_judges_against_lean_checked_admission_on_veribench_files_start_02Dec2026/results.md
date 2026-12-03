@@ -2,6 +2,8 @@
 
 **Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/46_validate_frontier_judges_against_lean_checked_admission_on_veribench_files_start_02Dec2026/results.md>
 
+**Google Doc (dated 12-03-2026, private to Brando's Drive):** <https://docs.google.com/document/d/1wFluvmDHxaM19xTEyonnq3b9xOBtUHs-jyK6os6sviw/edit>
+
 As of 12-03-2026 00:50 PST. Trustworthy AI Judges For VB (AGI) Grok Bot. Mega QA status: Codex recompute of 3 arms passed (see QA below); the full multi-model QA of this file is pending, and its findings will be appended.
 
 ## Bottom line

@@ -2,6 +2,8 @@
 
 **Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/47_open_weight_vs_frontier_api_judges_on_the_same_lean_checked_veribench_files_start_02Dec2026/results.md>
 
+**Google Doc (dated 12-03-2026, private to Brando's Drive):** <https://docs.google.com/document/d/1aWQdNmsfVbKSpiV0qOd41FUUlrGm9dHAGrdmrPiewX4/edit>
+
 As of 12-03-2026 01:00 PST. Trustworthy AI Judges For VB (AGI) Grok Bot. Same items, Lean labels, prompt v2, single-sample protocol and API harness as [Exp 46](../46_validate_frontier_judges_against_lean_checked_admission_on_veribench_files_start_02Dec2026/results.md). The calls are shared with Exp 46. Multi-model Mega QA is pending and will be appended.
 
 ## Bottom line
