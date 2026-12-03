@@ -39,9 +39,9 @@ def interval(point,boots):
     b=np.asarray(boots);good=b[np.isfinite(b)]
     return dict(value=float(point) if np.isfinite(point) else None,lo=float(np.quantile(good,.025)) if len(good) else None,hi=float(np.quantile(good,.975)) if len(good) else None,finite=int(len(good)),draws=B)
 def corr(x,y):
-    x=np.asarray(x,float);y=np.asarray(y,float);x=x-x.mean(-1,keepdims=True);y=y-y.mean(-1,keepdims=True)
+    x=np.asarray(x,float);y=np.asarray(y,float); varying=(np.ptp(x,axis=-1)>1e-14)&(np.ptp(y,axis=-1)>1e-14);x=x-x.mean(-1,keepdims=True);y=y-y.mean(-1,keepdims=True)
     den=np.sqrt((x*x).sum(-1)*(y*y).sum(-1))
-    return np.divide((x*y).sum(-1),den,out=np.full(den.shape,np.nan),where=den>1e-15)
+    return np.divide((x*y).sum(-1),den,out=np.full(den.shape,np.nan),where=(den>1e-15)&varying)
 def tau(x,y):
     a,b=np.triu_indices(x.shape[-1],1);sx=np.sign(x[...,a]-x[...,b]);sy=np.sign(y[...,a]-y[...,b]);den=np.sqrt((sx*sx).sum(-1)*(sy*sy).sum(-1))
     return np.divide((sx*sy).sum(-1),den,out=np.full(den.shape,np.nan),where=den>0)
@@ -56,7 +56,7 @@ def boot_weights(tasks):
 def weighted_corr(x,y,w):
     z=w.sum(1);mx=(w*x).sum(1)/z;my=(w*y).sum(1)/z
     a=x-mx[:,None];b=y-my[:,None];den=np.sqrt((w*a*a).sum(1)*(w*b*b).sum(1))
-    return np.divide((w*a*b).sum(1),den,out=np.full(len(w),np.nan),where=den>1e-15)
+    return np.divide((w*a*b).sum(1),den,out=np.full(len(w),np.nan),where=(den>1e-15)&((np.nanmax(np.where(w>0,x,np.nan),axis=1)-np.nanmin(np.where(w>0,x,np.nan),axis=1))>1e-14)&((np.nanmax(np.where(w>0,y,np.nan),axis=1)-np.nanmin(np.where(w>0,y,np.nan),axis=1))>1e-14))
 def weighted_ranks(x,w):
     # Average ranks of literal repeated observations, including task multiplicities.
     ranks=np.empty_like(w);cum=np.zeros(len(w))

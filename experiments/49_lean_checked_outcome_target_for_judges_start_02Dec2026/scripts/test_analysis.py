@@ -24,4 +24,6 @@ from scipy.stats import spearmanr
 x=np.array([1,2,2]);y=np.array([3,2,4]);ww=np.array([[2.,2.,1.]])
 assert np.isclose(weighted_corr(weighted_ranks(x,ww),weighted_ranks(y,ww),ww)[0],spearmanr(np.repeat(x,ww[0].astype(int)),np.repeat(y,ww[0].astype(int))).statistic)
 assert np.array_equal(conditional_forecast(np.zeros(4),p,tr),np.tile(p[tr].mean(0),(4,1)))
-print('12-02-2026: 15 deterministic loss, split, one-class, and lexical checks passed')
+assert np.isnan(corr(np.full(39,4.375),np.arange(39)))
+assert np.isnan(weighted_corr(np.full(39,4.375),np.arange(39),np.ones((2,39)))).all()
+print('12-02-2026: 17 deterministic loss, split, one-class, and lexical checks passed')
