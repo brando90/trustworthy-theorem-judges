@@ -58,7 +58,7 @@ def job(arm, it):
     n_att = int(os.environ.get("JUDGE_ATTEMPTS", "3"))  # infrastructure retries (HTTP 503 etc.), logged per attempt
     for attempt in range(1, n_att + 1):
         t0 = time.time(); err = None; text = ""; usage = {}
-        try: text, usage = call(arm, p, max_tokens=16000)
+        try: text, usage = call(arm, p, max_tokens=int(os.environ.get("JUDGE_MAX_TOKENS", "16000")))
         except Exception as e: err = str(e)[:300]
         ok = parse(text) is not None
         log_receipt(HERE / "results/receipts/judge.jsonl", arm=arm, item=it["item"], attempt=attempt, error=err, parsed=ok,
