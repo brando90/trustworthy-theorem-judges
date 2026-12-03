@@ -3,18 +3,17 @@
 \section{Limitations}
 \label{sec:limits}
 \begin{itemize}
-\item \textbf{Small, early data.} 247 of 3{,}300 new rating rows are back, from 5 raters; 55 of 100 new artifacts have exactly two ratings, so per-artifact human distributions are noisy.
-Later rating waves need a re-run of every number in \cref{sec:exp25,sec:exp27}.
-\item \textbf{Ceiling effect.} $73\%$ of new ratings are 5s.
+\item \textbf{Small, concentrated data.} Only 247 to 254 of 3{,}300 new rating rows are back (251 committed rows across 7 active roster IDs on 11-29-2026, with 200 of 251 from just two raters \texttt{T05} and \texttt{T08}); 55 of 100 new artifacts had two ratings at 11-24, so per-artifact human distributions are noisy, and Wave-2 requires raters disjoint from the exposed roster listed in Experiment 34.
+\item \textbf{Ceiling effect.} $73\%$ to $74\%$ of new ratings are 5s ($185/250$ in \texttt{DEV\_HISTORY\_445}).
 New-set RPS looks small because the constant is nearly ``all 5s'', and rank correlation is unstable.
-\item \textbf{Different sets, different harnesses.} Old and new tasks differ, and two judges were run in different harnesses on old and new artifacts (\cref{app:harness}); Opus ran at a lower effort on the new set.
-Pooled rows mix harnesses; we did not correct for it.
+\item \textbf{Different sets, different harnesses, and control gaps.} Old and new tasks differ, H2 mixed API/gateway and CLI harnesses across old and new artifacts (\cref{app:harness}), H4 routed 165 items through Antigravity and 10 through Claude CLI for Opus 5.5, and \texttt{agy\_argon} scored $r=0.622$ on a label-in-prompt sanity check, failing its pre-registered $\geq 0.99$ bar, yet was kept under a dated amendment.
+Opus ran at a lower effort on the new set; pooled rows mix harnesses, and we did not correct for it.
 \item \textbf{Prior exposure.} The old set is one older generation distribution, and the earlier H2 judge, its prompts and demonstrations were developed on it.
 The old test tasks are not fresh.
-\item \textbf{Judge forecasts are sampled histograms}, not native six-probability forecasts, with only three calls per artifact; CE depends on the probability floor (\cref{app:floor}).
+\item \textbf{Most judge forecasts are sampled histograms}, not native six-probability forecasts, with only three calls per artifact (the H4 prompt is the exception); CE depends on the probability floor (\cref{app:floor}).
 \item \textbf{Trained mixtures are not compared with the constant.} The cross-entropy- and Pearson-trained mixtures are compared with each other over $1{,}000$ splits, not paired with the constant forecast, so we make no claim about them against it.
 \item \textbf{Fixed-prediction intervals.} Intervals on the single canonical split condition on the fitted mixture weights; the $1{,}000$-split result is the one to trust for the training objective.
-\item \textbf{Earlier panel.} Judges there carry little signal on the corrected labels, and for 17 of 24 scored tasks the reference file shown to the judge differs from the one the raters saw (\cref{sec:cert}); that count covers 24 scored tasks while the corrected-label set has 20, and we did not reconcile the two.
+\item \textbf{Earlier panel.} Judges there carry little signal on the corrected labels, and across the 25 historical tasks 17 had mismatched references, 7 matched, and 1 lacked a reference (giving 7 of 24 non-missing tasks matched; 20 tasks form the 59-artifact corrected-label set in \cref{sec:cert}).
 \item \textbf{Not tested.} No Lean proof check, no differential testing, no human-versus-judge comparison by task family, and no second model family reproducing the pooled numbers: the independent recomputation of \cref{sec:exp25} ran on one model family.
 \item \textbf{The judge of \cref{sec:exp27} rests on little.} Twenty test tasks (70 artifacts), selection among 125 candidates on 35 validation artifacts, old test tasks that the earlier H2 judge had already seen, and a new prompt whose own value is not separated from the calibrated H2 scores.
 The pipeline was run once.
@@ -37,4 +36,4 @@ The hypothesis that a frontier rerun reproduced the archived prover-equivalence 
 The hypothesis that the old cohort has a stable level bias of $+0.186$ that explains the remaining error is false: the interval includes zero, and removing the shift barely changes RPS.
 More human ratings made the evaluation tighter, not the judge better, and pooling sets of different rating levels created an apparent gain that a set-aware constant removes.
 We recommend reporting RPS, CE and TVD against a constant forecast, with task-cluster bootstrap intervals, before any correlation.
-A judge built on the pooled ratings, with CE-fitted calibration of frontier-judge scores and a new prompt, is promising but not shown to work: on 20 held-out tasks it beats the set-aware constant on RPS ($0.075$ against $0.110$), CE ($0.97$ against $1.19$) and TVD ($0.35$ against $0.48$), but the paired RPS interval $[-0.076,+0.002]$ includes zero, and the evidence is small.
+A judge built on the pooled ratings is promising but not shown to work: on 20 held-out tasks it reaches RPS $0.075$ against $0.110$ (paired $-0.035$ $[-0.076,+0.002]$; $-0.034$ at 254 ratings; $-0.036$ for multi-family \texttt{H4}), and settling that gap requires a sealed Wave-2 task cohort ($51$ task families for $80\%$ power) disjoint in tasks, solver runs, and raters.
