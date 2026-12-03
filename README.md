@@ -2,6 +2,19 @@
 
 **Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/README.md>
 
+## What this project is and is not (Brando, 12-03-2026)
+
+**The goal in one line:** make the formal specifications that AI models write trustworthy, by building a formal-spec judge that checks a model-written spec against the human-written gold specs of VeriBench. We are not trying to beat or replace Lean.
+
+Brando, 12-03-2026 (voice): "the one part that cannot be made automatically by Lean is writing the axioms or the formal specs, the improvement theorems." "If the theorem is false, we can prove everything." "If there's a formal spec that is missing, then we can't guarantee the code is actually correct, which is the whole point of the project, that verification can give us more trustworthy code than tests." "Once the models are creating the axioms or the improvement theorems, then they're creating the trust itself. So we need to make sure that they're creating the right trust. That's why we're creating this formal spec judge and comparing it with the answers we wrote in VeriBench." "We're not trying to beat Lean."
+
+- **Where trust is made:** when a model writes the Lean theorem statements (the formal spec), it decides what "correct" means. Lean then checks the code against that spec and nothing else checks the spec.
+- **Failure cases the judge must catch:** a spec that is false (even if hard to detect), inconsistent (it lets you prove `False`, so everything is provable) or vacuous (true for the wrong reason); a spec that is weakened or incomplete, or a missing property (a theorem or pre/postcondition that should be there), so "verified" code can still be wrong.
+- **What the judge is compared with:** the human-written gold specs in VeriBench and the human ratings of formal specification coverage (FSC), and, where it can be built, seeded spec defects with known labels.
+- **What counts as on-target work:** an experiment tests whether a judge tells good from bad or incomplete formal specs. Predicting whether Lean accepts a file, or whether a prover succeeds, is not the goal. Lean is used only to label ground truth where it can (for example, a spec that proves `False` is inconsistent; a wrong program that the spec accepts shows the spec is incomplete).
+- **Before a new experiment:** write its question, hypothesis, falsifier and decision rule, and check that the question is the one above. Run quality assurance on the plan first, not only on the numbers and code afterwards.
+- **How this repository fits:** this is the formal-spec judge study: it collects human formal-specification-coverage (FSC) ratings of model-written specs against the VeriBench gold specs and evaluates judges against them; seeded spec-defect experiments belong here too. `cert-judge` certifies the judge with falsifiable properties; `veribench` (and the private `vb-priv`) supply the tasks and the human-written gold specs. Predicting Lean admission or prover success is context only, never a headline target.
+
 **TLDR:** This project learns and evaluates artificial-intelligence (AI) judges, including large language models (LLMs), that predict how humans rate formal specification coverage (FSC). Three efforts are tracked below: the original VeriBench rating study, the current rating packet and collection, and the estimate of how many tasks, solver configurations and raters a study needs.
 
 ## Three efforts to track
