@@ -4,6 +4,26 @@ import csv, json, sys, hashlib, platform
 import numpy as np
 from common46 import HERE, FRONTIER, OPEN_WEIGHT, slug
 from judge import parse
+from common46 import V1
+import re
+STATIC = re.compile(r"\b(sorry|admit|axiom|unsafe|implemented_by|extern)\b")
+
+
+def strip_comments(src):
+    out, i, depth, n = [], 0, 0, len(src)
+    while i < n:
+        if src.startswith("/-", i): depth += 1; i += 2; continue
+        if depth and src.startswith("-/", i): depth -= 1; i += 2; continue
+        if depth: i += 1; continue
+        if src.startswith("--", i):
+            j = src.find("\n", i); i = n if j < 0 else j; continue
+        out.append(src[i]); i += 1
+    return "".join(out)
+
+
+def static_flag(r):
+    p = (V1 / "candidates" / r["task"] / f"{r['condition']}.lean") if r["set"] == "A" else (HERE / "candidates_b" / r["task"] / f"{r['condition']}.lean")
+    return int(bool(STATIC.search(strip_comments(p.read_text()))))
 SEED, B, NPERM, EPS = 20261127, 10000, 2000, 1e-3
 SETS = sys.argv[1].split(",") if len(sys.argv) > 1 else ["A", "B"]
 ENS = "frontier_ensemble"
@@ -156,6 +176,47 @@ if __name__ == "__main__":
         for f in FRONTIER + [ENS]:
             so, sf = scores(P[o]["admit"], y), scores(P[f]["admit"], y)
             res["exp47"][f"{o} minus {f}"] = boot(its, {k: so[k] - sf[k] for k in so})
+    # ---- Amendment 01 supplementary analyses S1-S4 (frozen rules above unchanged) ----
+    from scipy.stats import beta
+    flag = np.array([static_flag(r) for r in items]); res["static_flag_counts"] = dict(flagged=int(flag.sum()), clean=int((flag == 0).sum()))
+    sets_ = np.array([r["set"] for r in items]); folds_ = np.array([fold(r["task"]) for r in items]); sb = np.zeros(len(y))
+    for s_ in set(sets_):
+        for f_ in range(5):
+            for g in (0, 1):
+                te = (sets_ == s_) & (folds_ == f_) & (flag == g); tr = (sets_ == s_) & (folds_ != f_) & (flag == g)
+                sb[te] = y[tr].mean() if tr.any() else y[(sets_ == s_) & (folds_ != f_)].mean()
+    ssb = scores(sb, y); res["S1_vs_static_baseline"] = {"_static_baseline": {k: float(v.mean()) for k, v in ssb.items()}}
+    for arm in FRONTIER + [ENS] + OPEN_WEIGHT:
+        sa = scores(P[arm]["admit"], y); res["S1_vs_static_baseline"][arm] = boot(its, {k: sa[k] - ssb[k] for k in sa})
+    res["S2_clean_subset"], *_ = evaluate(items, P, "passes_gate_kernel", "admit", flag == 0)
+    res["S2_clean_H2"] = {}
+    for arm in FRONTIER + [ENS] + OPEN_WEIGHT:
+        call = P[arm]["admit"] >= 0.5; m0 = (flag == 0)
+        res["S2_clean_H2"][arm] = dict(false_admit=rate_ci(items, m0 & (y == 0), call & (y == 0)), false_reject=rate_ci(items, m0 & (y == 1), (~call) & (y == 1)))
+
+    def cp_upper(k, n):
+        return None if n == 0 else float(1.0 if k == n else beta.ppf(0.975, k + 1, n - k))
+    res["S3_stratified_H2"] = {}
+    strata = [("set " + s_, sets_ == s_) for s_ in sorted(set(sets_))] + [("A:" + c_, np.array([r["set"] == "A" and r["condition"] == c_ for r in items]))
+                                                                        for c_ in sorted({r["condition"] for r in items if r["set"] == "A"})]
+    for arm in FRONTIER + [ENS] + OPEN_WEIGHT:
+        call = P[arm]["admit"] >= 0.5; out = {}
+        for name, m in strata:
+            n0 = int((m & (y == 0)).sum()); k0 = int((m & (y == 0) & call).sum()); n1 = int((m & (y == 1)).sum()); k1 = int((m & (y == 1) & ~call).sum())
+            out[name] = dict(false_admit=f"{k0}/{n0}", false_admit_cp_upper=cp_upper(k0, n0), false_reject=f"{k1}/{n1}", false_reject_cp_upper=cp_upper(k1, n1))
+        res["S3_stratified_H2"][arm] = out
+
+    def perm_within_task(p, seed=SEED):
+        rng = np.random.default_rng(seed); groups = {}
+        for i, r in enumerate(its): groups.setdefault(r["set"] + r["task"], []).append(i)
+        pc = np.clip(p, EPS, 1 - EPS); real = float(((pc - y) ** 2 - (c - y) ** 2).mean()); null = []
+        for _ in range(NPERM):
+            yp = y.copy()
+            for ii in groups.values(): ii = np.array(ii); yp[ii] = y[rng.permutation(ii)]
+            cp = constant(its, yp); null.append(((pc - yp) ** 2 - (cp - yp) ** 2).mean())
+        q = float(np.percentile(null, 2.5)); return dict(real=real, null_q025=q, null_median=float(np.median(null)), passes=bool(real < q))
+    res["S4_within_task_perm"] = {arm: perm_within_task(P[arm]["admit"]) for arm in FRONTIER + [ENS]}
+    res["S4_within_task_perm"]["oracle_positive_control"] = perm_within_task(0.9 * y + 0.05)
     json.dump(res, open(HERE / "results/analysis_46.json", "w"), indent=1)
     with open(HERE / "results/table_46.csv", "w") as fh:
         w = csv.writer(fh); w.writerow(["target", "arm", "arm_type", "RPS", "dRPS", "dRPS_lo", "dRPS_hi", "CE", "dCE", "dCE_lo", "dCE_hi",
