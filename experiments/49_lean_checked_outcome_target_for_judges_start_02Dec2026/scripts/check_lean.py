@@ -6,7 +6,8 @@ DEADLINE=datetime.datetime(2026,12,3,14,9,tzinfo=datetime.timezone.utc).timestam
 def check(row, lean_env):
     p=Path(row['check_path']) if 'check_path' in row else ROOT/row['path']
     assert sha(p)==row['sha256']
-    log=EXP/'logs/lean'/f"{row['item']}.txt";log.parent.mkdir(exist_ok=True,parents=True)
+    logbase=EXP.parents[2]/'runtime_49_extra_logs' if row['item'].startswith('extra_') else EXP/'logs/lean'
+    log=logbase/f"{row['item']}.txt";log.parent.mkdir(exist_ok=True,parents=True)
     text=p.read_text(); start=time.monotonic();status='checked';rc=None;stdout=''
     if time.time()>DEADLINE-120: status='deadline'
     else:
@@ -15,7 +16,7 @@ def check(row, lean_env):
             rc=proc.returncode;stdout=proc.stdout
             if re.search(r"unknown module prefix|object file .* does not exist|failed to open file",stdout): status='infrastructure_failure'
         except subprocess.TimeoutExpired:status='timeout'
-    log.write_text('12-02-2026: Lean 4.22.0 check\n'+stdout)
+    log.write_text('12-02-2026: Lean 4.22.0 check\n'+'\n'.join(line.rstrip() for line in stdout.splitlines())+('\n' if stdout else ''))
     forb=banned(text); sorry_warning=bool(re.search(r"declaration uses 'sorry'",stdout))
     compile_y=int(rc==0) if status=='checked' else None
     clean_y=int(rc==0 and not forb and not sorry_warning) if status=='checked' else None
