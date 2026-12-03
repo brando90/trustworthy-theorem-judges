@@ -1,5 +1,7 @@
 # Exp 46 results: frontier LLM judges forecast Lean-checked admission well, but fail the preregistered Lean-substitution falsifier (12-03-2026)
 
+> **Relabeled 12-03-2026 (ub9sc, Brando's goal statement 08:26-08:33 PT): OFF-TARGET, context only.** This experiment asks whether a judge predicts whether Lean admits a file. The project is a formal-spec judge (does a judge catch false, inconsistent, vacuous or incomplete specs, against VeriBench gold specs and human ratings); Lean admission is not a target and this result is never the headline. Numbers below are unchanged.
+
 **Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/46_validate_frontier_judges_against_lean_checked_admission_on_veribench_files_start_02Dec2026/results.md>
 
 **Google Doc (dated 12-03-2026, private to Brando's Drive):** <https://docs.google.com/document/d/1wFluvmDHxaM19xTEyonnq3b9xOBtUHs-jyK6os6sviw/edit>
