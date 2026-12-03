@@ -1,0 +1,181 @@
+12-02-2026: Lean 4.22.0 check
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_2.lean:36:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a - b ≤ -2
+where
+ a := ↑ys.length
+ b := ↑(y :: ys).length
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_2.lean:43:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a - b ≤ -2
+where
+ a := ↑xs.length
+ b := ↑(x :: xs).length
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_2.lean:84:0: warning: automatically included section variable(s) unused in theorem 'edit_distance.tails_map_headD':
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_2.lean:94:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 1
+where
+ a := ↑xs.length
+ b := ↑((Option.map (fun xs' => xs'.length) xs.tails.head?).getD 0)
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_2.lean:93:35: warning: This simp argument is unused:
+  tails_map_headD
+
+Hint: Omit it from the simp argument list.
+  simp [initRow, List.tails, ih, t̵a̵i̵l̵s̵_̵m̵a̵p̵_̵h̵e̵a̵d̵D̵,̵ ̵lev_nil_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_2.lean:108:8: error: unsolved goals
+case nil
+α : Type u_1
+inst✝ : DecidableEq α
+y : α
+ys : List α
+⊢ 1 + ys.length = ys.length + 1
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_2.lean:118:38: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  applyChar y xs (List.map (fun t => lev t ys) xs.tails)
+case cons.intro.intro
+α : Type u_1
+inst✝ : DecidableEq α
+y : α
+ys : List α
+x : α
+xs : List α
+ih : applyChar y xs (List.map (fun t => lev t ys) xs.tails) = List.map (fun t => lev t (y :: ys)) xs.tails
+hrow : List.map (fun t => lev t ys) (x :: xs).tails = lev (x :: xs) ys :: List.map (fun t => lev t ys) xs.tails
+hne : List.map (fun t => lev t ys) xs.tails ≠ []
+d1 : ℕ
+ds : List ℕ
+hsplit : List.map (fun t => lev t ys) xs.tails = d1 :: ds
+⊢ (have rest := applyChar y xs (d1 :: ds);
+    min (1 + rest.headD 0) (min (1 + lev (x :: xs) ys) ((if x = y then 0 else 1) + d1)) :: rest) =
+    List.map (fun t => lev t (y :: ys)) (x :: xs).tails
+3
+5
+1
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_2.lean:201:16: error: failed to synthesize
+  Decidable (editDistanceChecked (some [1, 2, 3]) (some [1, 4, 3]) = Except.ok 1)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_2.lean:231:10: warning: `List.length_eq_zero` has been deprecated: use `List.length_eq_zero_iff` instead
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_2.lean:231:37: warning: `List.length_eq_zero` has been deprecated: use `List.length_eq_zero_iff` instead
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_2.lean:255:14: warning: This simp argument is unused:
+  Nat.zero_min
+
+Hint: Omit it from the simp argument list.
+  simp [ih, N̵a̵t̵.̵z̵e̵r̵o̵_̵m̵i̵n̵,̵ ̵Nat.min_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_2.lean:255:28: warning: This simp argument is unused:
+  Nat.min_zero
+
+Hint: Omit it from the simp argument list.
+  simp [ih, Nat.zero_min,̵ ̵N̵a̵t̵.̵m̵i̵n̵_̵z̵e̵r̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_2.lean:298:71: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  i ≥ 0
+  g ≥ 0
+  f ≥ 0
+  e ≥ 0
+  d ≥ 0
+  d - e - f ≥ 2
+  d - e - i ≤ 0
+  c ≥ 0
+  c - d + f ≥ 0
+  b ≥ 0
+  b - e - g ≤ 0
+  a ≥ 0
+  a - b - c ≥ -1
+  a - b - e ≥ 0
+  a - c - d ≥ 0
+  a - d - e ≥ 0
+where
+ a := ↑n
+ b := ↑(x :: xs).length
+ c := ↑(y :: ys).length
+ d := ↑xs.length
+ e := ↑ys.length
+ f := ↑(lev xs (y :: ys))
+ g := ↑(lev (x :: xs) ys)
+ i := ↑(lev xs ys)
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_2.lean:299:71: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  i ≥ 0
+  g ≥ 0
+  f ≥ 0
+  e ≥ 0
+  d ≥ 0
+  d - e - f ≤ 1
+  d - e - g ≥ 2
+  d - e - i ≤ 0
+  c ≥ 0
+  c - d + f ≥ 0
+  b ≥ 0
+  b - e - g ≤ 0
+  a ≥ 0
+  a - b - c ≥ -1
+  a - b - e ≥ 0
+  a - c - d ≥ 0
+  a - d - e ≥ 0
+where
+ a := ↑n
+ b := ↑(x :: xs).length
+ c := ↑(y :: ys).length
+ d := ↑xs.length
+ e := ↑ys.length
+ f := ↑(lev xs (y :: ys))
+ g := ↑(lev (x :: xs) ys)
+ i := ↑(lev xs ys)
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_2.lean:306:8: error: type mismatch, term
+  hABS
+after simplification has type
+  xs.length ≤
+    min (1 + lev xs (y :: ys)) (min (1 + lev (x :: xs) ys) ((if x = y then 0 else 1) + lev xs ys)) + ys.length : Prop
+but is expected to have type
+  xs.length + 1 ≤
+    min (1 + lev xs (y :: ys)) (min (1 + lev (x :: xs) ys) ((if x = y then 0 else 1) + lev xs ys)) +
+      (ys.length + 1) : Prop
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_2.lean:328:12: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  lev (?x :: ?xs) (?y :: ?ys)
+α : Type u_1
+inst✝ : DecidableEq α
+x : α
+xs : List α
+ih : ∀ (ys : List α) (b : α), lev xs ys ≤ lev xs (b :: ys) + 1
+b y : α
+ys : List α
+z : ℕ := lev (x :: xs) (y :: ys)
+⊢ z ≤ 1 + lev xs (y :: ys)
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_2.lean:369:13: error: Function expected at
+  Nat.le_min
+but this term has type
+  ?m.14232 ≤ min ?m.14233 ?m.14234 ↔ ?m.14232 ≤ ?m.14233 ∧ ?m.14232 ≤ ?m.14234
+
+Note: Expected a function because this term is being applied to the argument
+  ?_
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_2.lean:370:6: error: no goals to be solved
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_2.lean:375:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_2.lean:385:12: warning: `List.length_eq_zero` has been deprecated: use `List.length_eq_zero_iff` instead
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_2.lean:385:35: error: Application type mismatch: In the application
+  List.length_eq_zero.mp h
+the argument
+  h
+has type
+  Eq.{u_1 + 1} ys [] : Prop
+but is expected to have type
+  Eq.{1} (List.length ?m.13635) 0 : Prop

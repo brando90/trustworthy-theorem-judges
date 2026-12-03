@@ -1,0 +1,850 @@
+12-02-2026: Lean 4.22.0 check
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:103:66: error: Application type mismatch: In the application
+  List.Pairwise ratLE
+the argument
+  ratLE
+has type
+  ℚ → ℚ → Bool : Type
+but is expected to have type
+  ℚ → ℚ → Prop : Type
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:240:2: error: failed to synthesize
+  Decidable (benchmarkQuantiles [1, 2, 3, 4] = Except.ok [5 / 4, 5 / 2, 15 / 4])
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:243:2: error: failed to synthesize
+  Decidable (benchmarkQuantiles [1, 2, 3, 4] = Except.ok [5 / 4, 5 / 2, 15 / 4])
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:246:2: error: failed to synthesize
+  Decidable (benchmarkQuantiles [1, 2, 3, 4] 4 "inclusive" = Except.ok [7 / 4, 5 / 2, 13 / 4])
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:249:2: error: failed to synthesize
+  Decidable (benchmarkQuantiles [1, 2, 3, 4, 5] 2 = Except.ok [3])
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:252:2: error: failed to synthesize
+  Decidable (benchmarkQuantiles [3 / 2, 5 / 2, 7 / 2, 9 / 2] 2 = Except.ok [3])
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:256:2: error: failed to synthesize
+  Decidable
+    (benchmarkQuantiles
+        (List.map (fun k => k) do
+          let a ← List.range 11
+          pure ↑a)
+        10 =
+      Except.ok [1 / 5, 7 / 5, 13 / 5, 19 / 5, 5, 31 / 5, 37 / 5, 43 / 5, 49 / 5])
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:260:2: error: failed to synthesize
+  Decidable (benchmarkQuantiles (List.map (fun i => ↑(i + 1)) (List.range 10)) = Except.ok [11 / 4, 11 / 2, 33 / 4])
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:263:2: error: failed to synthesize
+  Decidable (benchmarkQuantiles [4, 1, 3, 2] = benchmarkQuantiles [1, 2, 3, 4])
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:266:2: error: failed to synthesize
+  Decidable (benchmarkQuantiles [1, 2, 3] 1 = Except.ok [])
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:269:2: error: failed to synthesize
+  Decidable (benchmarkQuantiles [1, 2] = Except.ok [3 / 4, 3 / 2, 9 / 4])
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:272:2: error: failed to synthesize
+  Decidable (benchmarkQuantiles [1, 2] 4 "inclusive" = Except.ok [5 / 4, 3 / 2, 7 / 4])
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:275:2: error: failed to synthesize
+  Decidable (benchmarkQuantiles [5, 5, 5, 5] = Except.ok [5, 5, 5])
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:279:2: error: failed to synthesize
+  Decidable (benchmarkQuantiles [-4, -3, -2, -1] = Except.ok [-(15 / 4), -(5 / 2), -(5 / 4)])
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:283:2: error: failed to synthesize
+  Decidable (benchmarkQuantiles [1] = Except.error (QuantileError.statisticsError benchmarkMsg))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:287:2: error: failed to synthesize
+  Decidable (benchmarkQuantiles [1, 2] 0 = Except.error (QuantileError.statisticsError benchmarkMsg))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:291:2: error: failed to synthesize
+  Decidable (benchmarkQuantiles [1, 2] (-3) "inclusive" = Except.error (QuantileError.statisticsError benchmarkMsg))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:295:2: error: failed to synthesize
+  Decidable (benchmarkQuantiles [1, 2, 3] 4 "invalid" = Except.error (QuantileError.statisticsError benchmarkMsg))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:299:2: error: failed to synthesize
+  Decidable (quantiles [1] = Except.error (QuantileError.statisticsError quantilesLenMsg))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:303:2: error: failed to synthesize
+  Decidable (quantiles [1, 2] 0 = Except.error (QuantileError.statisticsError quantilesNMsg))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:307:2: error: failed to synthesize
+  Decidable (quantiles [1, 2] (-5) "nope" = Except.error (QuantileError.statisticsError quantilesNMsg))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:311:2: error: failed to synthesize
+  Decidable (quantiles [1, 2, 3] 4 "invalid" = Except.error (QuantileError.valueError (quantilesMethodMsg "invalid")))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Except.ok [(5 : Rat)/4, (5 : Rat)/2, (15 : Rat)/4]
+Except.ok [(7 : Rat)/4, (5 : Rat)/2, (13 : Rat)/4]
+Except.ok [(1 : Rat)/5,
+ (7 : Rat)/5,
+ (13 : Rat)/5,
+ (19 : Rat)/5,
+ 5,
+ (31 : Rat)/5,
+ (37 : Rat)/5,
+ (43 : Rat)/5,
+ (49 : Rat)/5]
+Except.ok [1.250000, 2.500000, 3.750000]
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:360:11: error: tactic 'cases' failed, nested error:
+dependent elimination failed, failed to solve equation
+  false =
+    match methodOK method with
+    | true => false
+    | false => true
+at case Eq.refl
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:363:11: error: Application type mismatch: In the application
+  And.intro (Nat.not_lt.mpr hl)
+the argument
+  Nat.not_lt.mpr hl
+has type
+  ¬data.length < 2 : Prop
+but is expected to have type
+  ¬data.length < 2 ∧ ¬n < 1 : Prop
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:363:10: error: invalid constructor ⟨...⟩, insufficient number of arguments, constructs 'Eq.refl' does not have explicit fields, but #2 provided
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:358:35: warning: This simp argument is unused:
+  Bool.not_eq_true'
+
+Hint: Omit it from the simp argument list.
+  simp only [Bool.or_eq_false_iff, B̵o̵o̵l̵.̵n̵o̵t̵_̵e̵q̵_̵t̵r̵u̵e̵'̵,̵ ̵decide_eq_false_iff_not, methodOK_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:358:79: warning: This simp argument is unused:
+  methodOK_iff
+
+Hint: Omit it from the simp argument list.
+  simp only [Bool.or_eq_false_iff, Bool.not_eq_true', decide_eq_false_iff_not,̵ ̵m̵e̵t̵h̵o̵d̵O̵K̵_̵i̵f̵f̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:377:2: error: no goals to be solved
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:380:19: warning: This simp argument is unused:
+  List.getElem?_eq_getElem
+
+Hint: Omit it from the simp argument list.
+  simp [List.getD, L̵i̵s̵t̵.̵g̵e̵t̵E̵l̵e̵m̵?̵_̵e̵q̵_̵g̵e̵t̵E̵l̵e̵m̵,̵ ̵h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:388:55: warning: unused variable `hn`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:435:22: error: mod_cast has type
+  i * (ld - 1) > 0 : Prop
+but is expected to have type
+  0 < ↑i * Int.subNatNat ld 1 : Prop
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:438:61: error: mod_cast has type
+  i * (ld - 1) < n * (ld - 1) : Prop
+but is expected to have type
+  ↑i * Int.subNatNat ld 1 < ↑n * Int.subNatNat ld 1 : Prop
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:468:30: error: unknown identifier 'ha'
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:490:8: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ↑prod / ↑n
+s : List ℚ
+n i : ℕ
+hn : 0 < n
+hi : i < n
+ld : ℕ := s.length
+hl : 2 ≤ ld
+prod : ℕ := i * (ld - 1)
+hprod : prod = i * (ld - 1)
+j : ℕ := prod / n
+hjdef : j = prod / n
+delta : ℕ := prod % n
+hδdef : delta = prod % n
+hj1 : j + 1 < ld
+hj0 : j < ld
+hδlt : delta < n
+hδle : delta ≤ n
+hx : s.getD j 0 = s[j]
+hy : s.getD (j + 1) 0 = s[j + 1]
+⊢ ↑i * (↑ld - 1) / ↑n = ↑j + ↑delta / ↑n
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:507:2: error: unsolved goals
+case pos
+s : List ℚ
+n i : ℕ
+hn : 0 < n
+hi : i < n
+ld : ℕ := s.length
+hl : 2 ≤ ld
+prod : ℕ := i * (ld - 1)
+hprod : prod = i * (ld - 1)
+j : ℕ := prod / n
+hjdef : j = prod / n
+delta : ℕ := prod % n
+hδdef : delta = prod % n
+hj1 : j + 1 < ld
+hj0 : j < ld
+hδlt : delta < n
+hδle : delta ≤ n
+hx : s.getD j 0 = s[j]
+hy : s.getD (j + 1) 0 = s[j + 1]
+hpos : inclPos ld n i = ↑j + ↑delta / ↑n
+hfloor : ⌊inclPos ld n i⌋ = ↑j
+hfrac : inclPos ld n i - ↑j = ↑delta / ↑n
+hi0 : i = 0
+hprod0 : prod = 0
+hjz : j = 0
+hδz : delta = 0
+hp0 : inclPos ld n i = 0
+⊢ s[i * (s.length - 1) / n]?.getD 0 * ↑(n - i * (s.length - 1) % n) +
+      s[i * (s.length - 1) / n + 1]?.getD 0 * ↑(i * (s.length - 1) % n) =
+    s[0] * ↑n
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:519:95: error: unsolved goals
+s : List ℚ
+n i : ℕ
+hn : 0 < n
+hi : i < n
+ld : ℕ := s.length
+hl : 2 ≤ ld
+prod : ℕ := i * (ld - 1)
+hprod : prod = i * (ld - 1)
+j : ℕ := prod / n
+hjdef : j = prod / n
+delta : ℕ := prod % n
+hδdef : delta = prod % n
+hj1 : j + 1 < ld
+hj0 : j < ld
+hδlt : delta < n
+hδle : delta ≤ n
+hx : s.getD j 0 = s[j]
+hy : s.getD (j + 1) 0 = s[j + 1]
+hpos : inclPos ld n i = ↑j + ↑delta / ↑n
+hfloor : ⌊inclPos ld n i⌋ = ↑j
+hfrac : inclPos ld n i - ↑j = ↑delta / ↑n
+hi0 : ¬i = 0
+hi0' : 0 < i
+hp_pos : 0 < inclPos ld n i
+hp_lt : inclPos ld n i < ↑ld - 1
+hp_nle : ¬inclPos ld n i ≤ 0
+hp_nr : ¬↑ld - 1 ≤ inclPos ld n i
+⊢ (s[i * (s.length - 1) / n]?.getD 0 * ↑(n - i * (s.length - 1) % n) +
+        s[i * (s.length - 1) / n + 1]?.getD 0 * ↑(i * (s.length - 1) % n)) /
+      ↑n =
+    (s[i * (ld - 1) / n] * ↑(n - i * (ld - 1) % n) + s[i * (ld - 1) / n + 1] * ↑(i * (ld - 1) % n)) / ↑n
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:523:66: error: unsolved goals
+s : List ℚ
+n i : ℕ
+hn : 0 < n
+hi : i < n
+ld : ℕ := s.length
+hl : 2 ≤ ld
+prod : ℕ := i * (ld - 1)
+hprod : prod = i * (ld - 1)
+j : ℕ := prod / n
+hjdef : j = prod / n
+delta : ℕ := prod % n
+hδdef : delta = prod % n
+hj1 : j + 1 < ld
+hj0 : j < ld
+hδlt : delta < n
+hδle : delta ≤ n
+hx : s.getD j 0 = s[j]
+hy : s.getD (j + 1) 0 = s[j + 1]
+hpos : inclPos ld n i = ↑j + ↑delta / ↑n
+hfloor : ⌊inclPos ld n i⌋ = ↑j
+hfrac : inclPos ld n i - ↑j = ↑delta / ↑n
+hi0 : ¬i = 0
+hi0' : 0 < i
+hp_pos : 0 < inclPos ld n i
+hp_lt : inclPos ld n i < ↑ld - 1
+hp_nle : ¬inclPos ld n i ≤ 0
+hp_nr : ¬↑ld - 1 ≤ inclPos ld n i
+hcut : inclusiveCut s n i = s[j] * ↑(n - delta) / ↑n + s[j + 1] * ↑delta / ↑n
+hsub : ↑(n - delta) = ↑n - ↑delta
+⊢ s[j]?.getD 0 + (s[j + 1]?.getD 0 - s[j]?.getD 0) * (↑delta / ↑n) = s[j] + (s[j + 1] - s[j]) * (↑delta / ↑n)
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:508:44: warning: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  simp [j, hprod0,̵ ̵h̵n̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:511:24: warning: This simp argument is unused:
+  prod
+
+Hint: Omit it from the simp argument list.
+  simp [inclusiveCut, p̵r̵o̵d̵,̵ ̵j, delta, hjz, hδz, interpSorted, hp0, hx, hy, hn, Nat.mod_zero,
+  ̲  ̲ ̲ ̲ ̲ ̲getD_of_lt (by omega : 0 < ld)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:511:40: warning: This simp argument is unused:
+  hjz
+
+Hint: Omit it from the simp argument list.
+  simp [inclusiveCut, prod, j, delta, hj̵z̵,̵ ̵h̵δz, interpSorted, hp0, hx, hy, hn,
+  ̵  ̵ ̵ ̵ ̵ ̵Nat.mod_zero,
+  ̲  ̲ ̲ ̲ ̲ ̲getD_of_lt (by omega : 0 < ld)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:511:45: warning: This simp argument is unused:
+  hδz
+
+Hint: Omit it from the simp argument list.
+  simp [inclusiveCut, prod, j, delta, hjz, h̵δ̵z̵,̵ ̵interpSorted, hp0, hx, hy, hn,
+  ̵  ̵ ̵ ̵ ̵ ̵Nat.mod_zero,
+  ̲  ̲ ̲ ̲ ̲ ̲getD_of_lt (by omega : 0 < ld)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:511:69: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  simp [inclusiveCut, prod, j, delta, hjz, hδz, interpSorted, hp0, hx̵,̵ ̵h̵y, hn,
+  ̵  ̵ ̵ ̵ ̵ ̵Nat.mod_zero,
+  ̲  ̲ ̲ ̲ ̲ ̲getD_of_lt (by omega : 0 < ld)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:511:73: warning: This simp argument is unused:
+  hy
+
+Hint: Omit it from the simp argument list.
+  simp [inclusiveCut, prod, j, delta, hjz, hδz, interpSorted, hp0, hx, hy̵,̵ ̵h̵n,
+  ̵  ̵ ̵ ̵ ̵ ̵Nat.mod_zero,
+  ̲  ̲ ̲ ̲ ̲ ̲getD_of_lt (by omega : 0 < ld)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:511:77: warning: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  simp [inclusiveCut, prod, j, delta, hjz, hδz, interpSorted, hp0, hx, hy, h̵n̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵Nat.mod_zero,
+  ̲  ̲ ̲ ̲ ̲ ̲getD_of_lt (by omega : 0 < ld)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:512:6: warning: This simp argument is unused:
+  Nat.mod_zero
+
+Hint: Omit it from the simp argument list.
+  simp [inclusiveCut, prod, j, delta, hjz, hδz, interpSorted, hp0, hx, hy, hn,
+        N̵a̵t̵.̵m̵o̵d̵_̵z̵e̵r̵o̵,̵ ̵getD_of_lt (by omega : 0 < ld)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:512:20: warning: This simp argument is unused:
+  getD_of_lt (by omega : 0 < ld)
+
+Hint: Omit it from the simp argument list.
+  simp [inclusiveCut, prod, j, delta, hjz, hδz, interpSorted, hp0, hx, hy, hn, N̵a̵t̵.̵m̵o̵d̵_̵z̵e̵r̵o̵,̵ ̵g̵e̵t̵D̵_̵o̵f̵_̵l̵t̵ ̵(̵b̵y̵ ̵o̵m̵e̵g̵a̵ ̵:̵ ̵0̵ ̵<̵ ̵l̵d̵)̵]̵N̲a̲t̲.̲m̲o̲d̲_̲z̲e̲r̲o̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:520:42: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  simp [inclusiveCut, prod, j, delta, hx̵,̵ ̵h̵y, div_add_div_same]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:520:46: warning: This simp argument is unused:
+  hy
+
+Hint: Omit it from the simp argument list.
+  simp [inclusiveCut, prod, j, delta, hx, h̵y̵,̵ ̵div_add_div_same]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:524:68: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  simp [interpSorted, hp_nle, hp_nr, hfloor, Int.toNat_natCast, hx̵,̵ ̵h̵y, hfrac, ld]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:524:72: warning: This simp argument is unused:
+  hy
+
+Hint: Omit it from the simp argument list.
+  simp [interpSorted, hp_nle, hp_nr, hfloor, Int.toNat_natCast, hx, hy̵,̵ ̵h̵frac, ld]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:550:29: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≤ -1
+  d ≥ 0
+  c ≥ 2
+  c - d ≥ 2
+  b ≥ 1
+  a ≥ 1
+where
+ a := ↑n
+ b := ↑i
+ c := ↑s.length
+ d := ↑(j - 1)
+ e := ↑rawNat / ↑n
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:558:40: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  j0
+s : List ℚ
+n i : ℕ
+hn : 0 < n
+hi : 0 < i
+ld : ℕ := s.length
+hl : 2 ≤ ld
+m : ℕ := ld + 1
+rawNat : ℕ := i * m
+j0 : ℕ := rawNat / n
+j : ℕ := if j0 < 1 then 1 else if j0 > ld - 1 then ld - 1 else j0
+hb :
+  have j := if j0 < 1 then 1 else if j0 > ld - 1 then ld - 1 else j0;
+  1 ≤ j ∧ j < ld ∧ j - 1 < ld
+hj1 : 1 ≤ j
+hjlt : j < ld
+hjm : j - 1 < ld
+hx : s.getD (j - 1) 0 = s[j - 1]
+hy : s.getD j 0 = s[j]
+hraw : ↑rawNat / ↑n = ↑j0 + ↑(rawNat % n) / ↑n
+hp : exclPos ld n i = ↑rawNat / ↑n - 1
+hlo : j0 < 1
+hj0z : j0 = 0
+hjv : j = 1
+hraw_lt : rawNat < n
+hδ : Int.ofNat rawNat - Int.ofNat (j * n) = ↑rawNat - ↑n
+⊢ ↑(rawNat / n) + ↑(rawNat % n) / ↑n - 1 < 0
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:573:40: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  j0
+s : List ℚ
+n i : ℕ
+hn : 0 < n
+hi : 0 < i
+ld : ℕ := s.length
+hl : 2 ≤ ld
+m : ℕ := ld + 1
+rawNat : ℕ := i * m
+j0 : ℕ := rawNat / n
+j : ℕ := if j0 < 1 then 1 else if j0 > ld - 1 then ld - 1 else j0
+hb :
+  have j := if j0 < 1 then 1 else if j0 > ld - 1 then ld - 1 else j0;
+  1 ≤ j ∧ j < ld ∧ j - 1 < ld
+hj1 : 1 ≤ j
+hjlt : j < ld
+hjm : j - 1 < ld
+hx : s.getD (j - 1) 0 = s[j - 1]
+hy : s.getD j 0 = s[j]
+hraw : ↑rawNat / ↑n = ↑j0 + ↑(rawNat % n) / ↑n
+hp : exclPos ld n i = ↑rawNat / ↑n - 1
+hlo : j0 < 1
+hj0z : j0 = 0
+hjv : j = 1
+hraw_lt : rawNat < n
+hδ : Int.ofNat rawNat - Int.ofNat (j * n) = ↑rawNat - ↑n
+hpneg : exclPos ld n i < 0
+hple : exclPos ld n i ≤ 0
+hidx0 : 0 < ld
+hidx1 : 1 < ld
+hraw_eq : ↑rawNat / ↑n = exclPos ld n i + 1
+⊢ (↑rawNat - ↑n) / ↑n = ↑(rawNat / n) + ↑(rawNat % n) / ↑n - 1
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:582:6: error: no goals to be solved
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:595:6: error: invalid 'calc' step, left-hand side is
+  (s[0] * (↑n - (↑rawNat - ↑n)) + s[1] * (↑rawNat - ↑n)) / ↑n : Rat
+but is expected to be
+  s[(if n = 0 ∨ i * (s.length + 1) < n then 1
+              else if s.length - 1 < i * (s.length + 1) / n then s.length - 1 else i * (s.length + 1) / n) -
+              1]?.getD
+        0 *
+      (↑n -
+        (↑i * (↑s.length + 1) -
+          if n = 0 ∨ i * (s.length + 1) < n then ↑n
+          else
+            if s.length - 1 < i * (s.length + 1) / n then (↑s.length - 1) * ↑n
+            else ↑(↑i * (↑s.length + 1) / ↑n) * ↑n)) +
+    s[if n = 0 ∨ i * (s.length + 1) < n then 1
+            else if s.length - 1 < i * (s.length + 1) / n then s.length - 1 else i * (s.length + 1) / n]?.getD
+        0 *
+      (↑i * (↑s.length + 1) -
+        if n = 0 ∨ i * (s.length + 1) < n then ↑n
+        else
+          if s.length - 1 < i * (s.length + 1) / n then (↑s.length - 1) * ↑n
+          else ↑(↑i * (↑s.length + 1) / ↑n) * ↑n) : Rat
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:598:6: error: invalid 'calc' step, right-hand side is
+  s[0] + (s[1] - s[0]) * exclPos ld n i : Rat
+but is expected to be
+  (s[0] + (s[1]?.getD 0 - s[0]) * exclPos s.length n i) * ↑n : Rat
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:605:41: error: Function expected at
+  ?m.709027
+but this term has type
+  ?m.709026
+
+Note: Expected a function because this term is being applied to the argument
+  Nat.mul_div_le rawNat n
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:602:47: error: unsolved goals
+s : List ℚ
+n i : ℕ
+hn : 0 < n
+hi : 0 < i
+ld : ℕ := s.length
+hl : 2 ≤ ld
+m : ℕ := ld + 1
+rawNat : ℕ := i * m
+j0 : ℕ := rawNat / n
+j : ℕ := if j0 < 1 then 1 else if j0 > ld - 1 then ld - 1 else j0
+hb :
+  have j := if j0 < 1 then 1 else if j0 > ld - 1 then ld - 1 else j0;
+  1 ≤ j ∧ j < ld ∧ j - 1 < ld
+hj1 : 1 ≤ j
+hjlt : j < ld
+hjm : j - 1 < ld
+hx : s.getD (j - 1) 0 = s[j - 1]
+hy : s.getD j 0 = s[j]
+hraw : ↑rawNat / ↑n = ↑j0 + ↑(rawNat % n) / ↑n
+hp : exclPos ld n i = ↑rawNat / ↑n - 1
+hlo : ¬j0 < 1
+hhi : j0 > ld - 1
+hjv : j = ld - 1
+hmul : ld * n ≤ rawNat
+⊢ n ≤ rawNat - (ld - 1) * n
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:569:28: warning: This simp argument is unused:
+  m
+
+Hint: Omit it from the simp argument list.
+  simp [exclusiveCut, ld, m̵,̵ ̵rawNat, j0, j, hjv, hδ, interpSorted, hple, hx, hy,
+  ̵  ̵ ̵ ̵ ̵ ̵getD_of_lt hidx0,
+  ̲  ̲ ̲ ̲ ̲ ̲getD_of_lt hidx1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:569:31: warning: This simp argument is unused:
+  rawNat
+
+Hint: Omit it from the simp argument list.
+  simp [exclusiveCut, ld, m, r̵a̵w̵N̵a̵t̵,̵ ̵j0, j, hjv, hδ, interpSorted, hple, hx, hy,
+  ̵  ̵ ̵ ̵ ̵ ̵getD_of_lt hidx0,
+  ̲  ̲ ̲ ̲ ̲ ̲getD_of_lt hidx1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:569:39: warning: This simp argument is unused:
+  j0
+
+Hint: Omit it from the simp argument list.
+  simp [exclusiveCut, ld, m, rawNat, j0̵, j̵,̵ ̵hjv, hδ, interpSorted, hple, hx, hy,
+  ̵  ̵ ̵ ̵ ̵ ̵getD_of_lt hidx0,
+  ̲  ̲ ̲ ̲ ̲ ̲getD_of_lt hidx1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:569:46: warning: This simp argument is unused:
+  hjv
+
+Hint: Omit it from the simp argument list.
+  simp [exclusiveCut, ld, m, rawNat, j0, j, hj̵v̵,̵ ̵h̵δ, interpSorted, hple, hx, hy,
+  ̵  ̵ ̵ ̵ ̵ ̵getD_of_lt hidx0,
+  ̲  ̲ ̲ ̲ ̲ ̲getD_of_lt hidx1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:569:51: warning: This simp argument is unused:
+  hδ
+
+Hint: Omit it from the simp argument list.
+  simp [exclusiveCut, ld, m, rawNat, j0, j, hjv, h̵δ̵,̵ ̵interpSorted, hple, hx, hy,
+  ̵  ̵ ̵ ̵ ̵ ̵getD_of_lt hidx0,
+  ̲  ̲ ̲ ̲ ̲ ̲getD_of_lt hidx1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:569:75: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  simp [exclusiveCut, ld, m, rawNat, j0, j, hjv, hδ, interpSorted, hple, hx̵,̵ ̵h̵y,
+  ̵  ̵ ̵ ̵ ̵ ̵getD_of_lt hidx0,
+  ̲  ̲ ̲ ̲ ̲ ̲getD_of_lt hidx1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:569:79: warning: This simp argument is unused:
+  hy
+
+Hint: Omit it from the simp argument list.
+  simp [exclusiveCut, ld, m, rawNat, j0, j, hjv, hδ, interpSorted, hple, hx, h̵y̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵getD_of_lt hidx0,
+  ̲  ̲ ̲ ̲ ̲ ̲getD_of_lt hidx1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:570:6: warning: This simp argument is unused:
+  getD_of_lt hidx0
+
+Hint: Omit it from the simp argument list.
+  simp [exclusiveCut, ld, m, rawNat, j0, j, hjv, hδ, interpSorted, hple, hx, hy, getD_of_lt h̵i̵d̵x̵0̵,̵ ̵g̵e̵t̵D̵_̵o̵f̵_̵l̵t̵ ̵hidx1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:570:24: warning: This simp argument is unused:
+  getD_of_lt hidx1
+
+Hint: Omit it from the simp argument list.
+  simp [exclusiveCut, ld, m, rawNat, j0, j, hjv, hδ, interpSorted, hple, hx, hy, getD_of_lt h̵i̵d̵x̵0̵,̵ ̵g̵e̵t̵D̵_̵o̵f̵_̵l̵t̵ ̵h̵i̵d̵x̵1̵]̵h̲i̲d̲x̲0̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:684:2: error: unsolved goals
+case inl
+data : List ℚ
+n : ℤ
+method : String
+hp : Pre data n method
+hv : invalidInput data n method = false
+hn : ¬n < 1
+hl : ¬data.length < 2
+h : method = "exclusive"
+⊢ (if invalidInput data n "exclusive" = true then Except.error (QuantileError.statisticsError benchmarkMsg)
+    else Except.ok (quantileCuts (sortedData data) n.toNat (methodOf "exclusive"))) =
+    Except.ok (quantileCuts (sortedData data) n.toNat QuantileMethod.exclusive)
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:685:2: error: unsolved goals
+case inr
+data : List ℚ
+n : ℤ
+method : String
+hp : Pre data n method
+hv : invalidInput data n method = false
+hn : ¬n < 1
+hl : ¬data.length < 2
+h : method = "inclusive"
+⊢ (if invalidInput data n "inclusive" = true then Except.error (QuantileError.statisticsError benchmarkMsg)
+    else Except.ok (quantileCuts (sortedData data) n.toNat (methodOf "inclusive"))) =
+    Except.ok (quantileCuts (sortedData data) n.toNat QuantileMethod.inclusive)
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:684:41: warning: This simp argument is unused:
+  hv
+
+Hint: Omit it from the simp argument list.
+  simp [benchmarkQuantiles, quantiles, hv̵,̵ ̵h̵n, hl, h, methodOf_exclusive h, specResult]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:684:56: warning: This simp argument is unused:
+  methodOf_exclusive h
+
+Hint: Omit it from the simp argument list.
+  simp [benchmarkQuantiles, quantiles, hv, hn, hl, h, m̵e̵t̵h̵o̵d̵O̵f̵_̵e̵x̵c̵l̵u̵s̵i̵v̵e̵ ̵h̵,̵ ̵specResult]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:684:78: warning: This simp argument is unused:
+  specResult
+
+Hint: Omit it from the simp argument list.
+  simp [benchmarkQuantiles, quantiles, hv, hn, hl, h, methodOf_exclusive h,̵ ̵s̵p̵e̵c̵R̵e̵s̵u̵l̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:685:41: warning: This simp argument is unused:
+  hv
+
+Hint: Omit it from the simp argument list.
+  simp [benchmarkQuantiles, quantiles, hv̵,̵ ̵h̵n, hl, h, methodOf_inclusive h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:685:56: warning: This simp argument is unused:
+  methodOf_inclusive h
+
+Hint: Omit it from the simp argument list.
+  simp [benchmarkQuantiles, quantiles, hv, hn, hl, h,̵ ̵m̵e̵t̵h̵o̵d̵O̵f̵_̵i̵n̵c̵l̵u̵s̵i̵v̵e̵ ̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:691:42: error: unsolved goals
+data : List ℚ
+n : ℤ
+method : String
+⊢ (if invalidInput data n method = true then Except.error (QuantileError.statisticsError benchmarkMsg)
+    else Except.ok (quantileCuts (sortedData data) n.toNat (methodOf method))) =
+    if invalidInput (sortedData data) n method = true then Except.error (QuantileError.statisticsError benchmarkMsg)
+    else Except.ok (quantileCuts (sortedData data) n.toNat (methodOf method))
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:692:73: warning: This simp argument is unused:
+  sortedData_length
+
+Hint: Omit it from the simp argument list.
+  simp [sort_invariance_prop, benchmarkQuantiles, sortedData_idempotent,̵ ̵s̵o̵r̵t̵e̵d̵D̵a̵t̵a̵_̵l̵e̵n̵g̵t̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:702:53: error: unsolved goals
+data₁ data₂ : List ℚ
+n : ℤ
+method : String
+hperm : data₁.Perm data₂
+hlen : data₁.length = data₂.length
+hv : invalidInput data₁ n method = true
+⊢ (data₂.length < 2 ∨ n < 1) ∨ methodOK method = false
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:705:54: error: unsolved goals
+data₁ data₂ : List ℚ
+n : ℤ
+method : String
+hperm : data₁.Perm data₂
+hlen : data₁.length = data₂.length
+hv : ¬invalidInput data₁ n method = true
+⊢ (2 ≤ data₂.length ∧ 1 ≤ n) ∧ methodOK method = true
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:703:26: warning: This simp argument is unused:
+  hlen
+
+Hint: Omit it from the simp argument list.
+  simp [invalidInput, hl̵e̵n̵,̵ ̵h̵v]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:703:32: warning: This simp argument is unused:
+  hv
+
+Hint: Omit it from the simp argument list.
+  simp [invalidInput, hlen,̵ ̵h̵v̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:706:26: warning: This simp argument is unused:
+  hlen
+
+Hint: Omit it from the simp argument list.
+  simp [invalidInput, hl̵e̵n̵,̵ ̵h̵v]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:706:32: warning: This simp argument is unused:
+  hv
+
+Hint: Omit it from the simp argument list.
+  simp [invalidInput, hlen,̵ ̵h̵v̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:718:4: error: type mismatch, term
+  h
+after simplification has type
+  (if invalidInput data 1 method = true then Except.error (QuantileError.statisticsError benchmarkMsg)
+    else Except.ok []) =
+    Except.ok result : Prop
+but is expected to have type
+  result = [] : Prop
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:717:30: warning: This simp argument is unused:
+  hv
+
+Hint: Omit it from the simp argument list.
+  simp [benchmarkQuantiles, hv̵,̵ ̵h̵n] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:751:4: error: tactic 'simp' failed, nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:757:2: error: tactic 'apply' failed, could not unify the conclusion of `List.mergeSort_of_sorted`
+  List.mergeSort ?m.40435 ratLE = ?m.40435
+with the goal
+  sortedData (List.replicate l.length c) = List.replicate (List.replicate l.length c).length c
+
+Note: The full type of `List.mergeSort_of_sorted` is
+  List.Pairwise (fun a b => ratLE a b = true) ?m.40435 → List.mergeSort ?m.40435 ratLE = ?m.40435
+l : List ℚ
+c : ℚ
+h : ∀ x ∈ l, x = c
+hl : l = List.replicate l.length c
+⊢ sortedData (List.replicate l.length c) = List.replicate (List.replicate l.length c).length c
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:780:4: error: linarith failed to find a contradiction
+case inclusive.h1.h
+s : List ℚ
+c : ℚ
+n i : ℕ
+hs : ∀ x ∈ s, x = c
+hn : 0 < n
+hi : i < n
+hl : 2 ≤ s.length
+hget : ∀ j < s.length, s.getD j 0 = c
+hj : i * (s.length - 1) / n + 1 < s.length
+hj0 : i * (s.length - 1) / n < s.length
+hδ : i * (s.length - 1) % n ≤ n
+hsub : ↑(n - i * (s.length - 1) % n) + ↑(i * (s.length - 1) % n) = ↑n
+a✝ :
+  s[i * (s.length - 1) / n] * (↑n - ↑(i * (s.length - 1) % n)) +
+      s[i * (s.length - 1) / n + 1] * ↑(i * (s.length - 1) % n) <
+    c * ↑n
+⊢ False
+failed
+Try this: ring_nf
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:781:14: error: unsolved goals
+case exclusive
+s : List ℚ
+c : ℚ
+n i : ℕ
+hs : ∀ x ∈ s, x = c
+hn : 0 < n
+hi : i < n
+ld : ℕ := s.length
+hl : 2 ≤ ld
+hget : ∀ j < ld, s.getD j 0 = c
+j0 : ℕ := i * (ld + 1) / n
+j : ℕ := if j0 < 1 then 1 else if j0 > ld - 1 then ld - 1 else j0
+hb :
+  have j := if j0 < 1 then 1 else if j0 > ld - 1 then ld - 1 else j0;
+  1 ≤ j ∧ j < ld ∧ j - 1 < ld
+hx : s.getD (j - 1) 0 = c
+hy : s.getD j 0 = c
+⊢ (s[(if n = 0 ∨ i + i * s.length < n then 1
+                      else if s.length - 1 < (i + i * s.length) / n then s.length - 1 else (i + i * s.length) / n) -
+                      1]?.getD
+                0 *
+              ↑n +
+            (-(s[(if n = 0 ∨ i + i * s.length < n then 1
+                          else if s.length - 1 < (i + i * s.length) / n then s.length - 1 else (i + i * s.length) / n) -
+                          1]?.getD
+                    0 *
+                  ↑i) -
+              s[(if n = 0 ∨ i + i * s.length < n then 1
+                          else if s.length - 1 < (i + i * s.length) / n then s.length - 1 else (i + i * s.length) / n) -
+                          1]?.getD
+                    0 *
+                  ↑i *
+                ↑s.length) +
+          s[(if n = 0 ∨ i + i * s.length < n then 1
+                    else if s.length - 1 < (i + i * s.length) / n then s.length - 1 else (i + i * s.length) / n) -
+                    1]?.getD
+              0 *
+            if n = 0 ∨ i + i * s.length < n then ↑n
+            else
+              if s.length - 1 < (i + i * s.length) / n then -↑n + ↑n * ↑s.length
+              else ↑n * ↑((↑i + ↑i * ↑s.length) / ↑n)) +
+        ↑i * ↑s.length *
+          s[if n = 0 ∨ i + i * s.length < n then 1
+                else if s.length - 1 < (i + i * s.length) / n then s.length - 1 else (i + i * s.length) / n]?.getD
+            0 +
+      (↑i *
+          s[if n = 0 ∨ i + i * s.length < n then 1
+                else if s.length - 1 < (i + i * s.length) / n then s.length - 1 else (i + i * s.length) / n]?.getD
+            0 -
+        (if n = 0 ∨ i + i * s.length < n then ↑n
+          else
+            if s.length - 1 < (i + i * s.length) / n then -↑n + ↑n * ↑s.length
+            else ↑n * ↑((↑i + ↑i * ↑s.length) / ↑n)) *
+          s[if n = 0 ∨ i + i * s.length < n then 1
+                else if s.length - 1 < (i + i * s.length) / n then s.length - 1 else (i + i * s.length) / n]?.getD
+            0) =
+    ↑n * c
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:774:32: warning: This simp argument is unused:
+  hget _ hj0
+
+Hint: Omit it from the simp argument list.
+  simp [oneCut, inclusiveCut, hget _ hj0̵,̵ ̵h̵g̵e̵t̵ ̵_̵ ̵h̵j̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:774:44: warning: This simp argument is unused:
+  hget _ hj
+
+Hint: Omit it from the simp argument list.
+  simp [oneCut, inclusiveCut, hget _ hj0,̵ ̵h̵g̵e̵t̵ ̵_̵ ̵h̵j̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:789:21: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  simp [ld, j0, j, hx̵,̵ ̵h̵y]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:789:25: warning: This simp argument is unused:
+  hy
+
+Hint: Omit it from the simp argument list.
+  simp [ld, j0, j, hx,̵ ̵h̵y̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:808:12: error: unknown constant 'Int.toNat_pos.mpr?'
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean:809:6: error: no goals to be solved

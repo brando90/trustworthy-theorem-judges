@@ -1,0 +1,45 @@
+%% title: Lean outcomes as a second judge target (12-02-2026)
+%% result-date: 12-02-2026
+%% result-time: 22:31
+%% experiment: 49_lean_checked_outcome_target_for_judges_start_02Dec2026
+%% headline: Semantic validation inconclusive; clean-compilation target does not improve human-rating prediction.
+% Source: experiments/49_lean_checked_outcome_target_for_judges_start_02Dec2026/results.md
+
+\subsection*{Bottom line}
+Semantic validation is \textbf{INCONCLUSIVE}. The preregistered human-agreement gate G0 is \textbf{NOT SUPPORTED}; operational rank agreement H1 is \textbf{INCONCLUSIVE}; operational constant-beating H2 is \textbf{NOT SUPPORTED}.
+Clean compilation has 1 positive among 99 resolved native files, with 1 timeout among 100 planned files; no clean positives occur in training or test. Ordinary compilation accepts 86 of 99 resolved files.
+The conditional Lean forecast therefore equals the training marginal on the 39 observed test files across 10 tasks. All binary judge fits use the one-class fallback; their rankings are undefined.
+This does not validate or refute the cert-judge behavioral proxy, which was not scored here.
+
+\subsection*{Primary proper scores on the human test target}
+Intervals resample whole tasks (10,000 draws, seed 20261202); training fits and validation choice are held fixed. RPS is normalized expected individual-rating ranked probability score, CE is cross-entropy, and TVD is total variation distance. TVD is a distance rather than a strictly proper scoring rule. Lower is better. No separate hypothesis test was used (p-val=n/a).
+\begin{center}\scriptsize
+\FitWidth{\begin{tabular}{lrrr}
+\toprule
+Forecast & RPS [95\%] & CE [95\%] & TVD [95\%] \\
+\midrule
+CONST & 0.0550 [0.0316, 0.0902] & 0.9373 [0.4575, 1.7234] & 0.3752 [0.3416, 0.4185] \\
+Lean\_clean\_conditional & 0.0550 [0.0316, 0.0902] & 0.9373 [0.4575, 1.7234] & 0.3752 [0.3416, 0.4185] \\
+theorem\_ratio & 0.0534 [0.0228, 0.0959] & 0.9119 [0.3867, 1.7367] & 0.3491 [0.2971, 0.4146] \\
+H3\_astra\_native\_probs & 0.0313 [0.0077, 0.0594] & 0.6029 [0.1484, 1.2183] & 0.2021 [0.0936, 0.3262] \\
+h4\_codex\_astra & 0.0246 [0.0043, 0.0505] & 0.4076 [0.1190, 0.7807] & 0.1657 [0.0766, 0.2727] \\
+h4\_agy\_opus & 0.0344 [0.0256, 0.0458] & 0.5440 [0.4208, 0.7057] & 0.3262 [0.2896, 0.3629] \\
+h4\_agy\_argon & 0.0225 [0.0074, 0.0412] & 0.3895 [0.1825, 0.6441] & 0.2047 [0.1349, 0.2822] \\
+\bottomrule
+\end{tabular}}\end{center}
+The Lean-versus-CONST paired RPS difference is 0.0000 [0.0000, 0.0000]. Secondary correlations and signed biases for every forecast are in the linked report and machine-readable receipts.
+
+\subsection*{What the inventory adds and what it does not}
+Historical Tiny256 receipts cover 1,024 files on 256 tasks, including 980 files on 245 tasks outside the rated set. These name-and-axiom acceptance flags have documented proposition-binding weaknesses and are not semantic truth.
+VeriBench experiment 171 has 51 saved two-family-accepted positive truth pairs on 51 tasks (50 additional tasks); none matches a native rated candidate hash, and none is negative. These are saved proof receipts, not new experiment-49 semantic replays. Declared-adapter and private-scope limitations remain.
+The expanded judge evaluation has zero additional forecast tasks and is underpowered under the requested 40-task rule, despite the larger inventory. Fresh compiler checks on 40 extra existing task outputs accept 40/40 under ordinary compilation and 0/40 under the clean gate; they do not repair the construct mismatch. TTJ experiment 04 adds 1,352 historical rows on 339 disjoint Core614 tasks (1,304 files on 327 tasks outside the rated panel), also not trusted semantic truth. TTJ experiment 08 supplies 36 eligible constructed certificates (18 positive, 18 negative) over six families; these are controls, not additional natural VeriBench tasks.
+
+\subsection*{Execution, verification and limitations}
+Lane personal-codex, skampere1; deterministic Python CPU analysis, no model call, no differential testing; Lean 4.22.0 with pinned Mathlib 79e94a09. Incremental spend \$0.00, no new input/output tokens billed. Cached judge models are GPT-6 Astra (Codex CLI, high), Claude Opus 5.5 (Claude Code or historical Antigravity, high), and Gemini 4 Argon (Antigravity, high).
+The code and saved inputs reproduce headline numbers byte-for-byte; 17 targeted checks and 82 repository tests pass. The separate unchanged paper build could not start because latexmk is unavailable.
+Compiler acceptance does not bind the theorem to the specification or establish non-vacuity. A vacuous positive control compiles; 98 planned native files contain native\_decide after comment/string stripping. Human raters were instructed to assess statements rather than proof quality. Missingness may bias complete-case results; historical human-label and prompt exposure is retained.
+
+\noindent Report: \url{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/49_lean_checked_outcome_target_for_judges_start_02Dec2026/results.md}. No Google Doc or external message was created, per the explicit experiment instructions.
+
+\subsection*{Post-hoc ordinary-compilation diagnostic}
+This diagnostic was added after the primary result and does not replace its verdicts. Dropping the source-token gate yields human-target paired RPS difference -0.0039 [-0.0168, 0.0150]. The validation-selected Gemini 4 Argon forecast has binary RPS difference -0.0115 [-0.0262, 0.0009]. Both intervals include zero. Secondary Kendall tau-b is 0.6000 [-0.3333, 0.8667], also including zero. Compilation therefore does not rescue the claim in this exploratory analysis.

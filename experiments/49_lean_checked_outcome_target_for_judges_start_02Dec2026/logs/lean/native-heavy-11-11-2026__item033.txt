@@ -1,0 +1,52 @@
+12-02-2026: Lean 4.22.0 check
+[2, 4, 5, 7, 8, 13, 17, 20, 25]
+[1, 1, 2, 3, 3, 4, 5, 5, 6, 9]
+[16, 14, 10, 8, 7, 9, 3, 2, 4, 1]
+none
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_17_heapsort_algorithm/agent_lean/agent_4.lean:685:0: warning: Gave up after failing to generate values that fulfill the preconditions 2 times.
+Unable to find a counter-example
+[2, 4, 5, 7, 8, 13, 17, 20, 25]
+Unable to find a counter-example
+Unable to find a counter-example
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_17_heapsort_algorithm/agent_lean/agent_4.lean:828:4: error: tactic 'apply' failed, could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  (forIn (List.range' (s + 1) m) (maxHeapify a m n) fun k a =>
+      pure (ForInStep.yield (maxHeapify a (s + (m + 1) - 1 - k) n))) =
+    forIn (List.range' (s + 1) m) (maxHeapify a m n) fun k a =>
+      pure (ForInStep.yield (maxHeapify a (s + 1 + m - 1 - k) n))
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.49091} {β : α → Sort ?u.49090} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+case e_x
+n m s : ℕ
+a : Array ℕ
+⊢ (forIn (List.range' (s + 1) m) (maxHeapify a m n) fun k a =>
+      pure (ForInStep.yield (maxHeapify a (s + (m + 1) - 1 - k) n))) =
+    forIn (List.range' (s + 1) m) (maxHeapify a m n) fun k a =>
+      pure (ForInStep.yield (maxHeapify a (s + 1 + m - 1 - k) n))
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_17_heapsort_algorithm/agent_lean/agent_4.lean:842:4: error: tactic 'apply' failed, could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  (forIn (List.range' (s + 1) m) (maxHeapify (a.swapIfInBounds 0 (m + 1)) 0 (m + 1)) fun k a =>
+      pure (ForInStep.yield (maxHeapify (a.swapIfInBounds 0 (s + (m + 1) - k)) 0 (s + (m + 1) - k)))) =
+    forIn (List.range' (s + 1) m) (maxHeapify (a.swapIfInBounds 0 (m + 1)) 0 (m + 1)) fun k a =>
+      pure (ForInStep.yield (maxHeapify (a.swapIfInBounds 0 (s + 1 + m - k)) 0 (s + 1 + m - k)))
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.50966} {β : α → Sort ?u.50965} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+case e_x
+m s : ℕ
+a : Array ℕ
+⊢ (forIn (List.range' (s + 1) m) (maxHeapify (a.swapIfInBounds 0 (m + 1)) 0 (m + 1)) fun k a =>
+      pure (ForInStep.yield (maxHeapify (a.swapIfInBounds 0 (s + (m + 1) - k)) 0 (s + (m + 1) - k)))) =
+    forIn (List.range' (s + 1) m) (maxHeapify (a.swapIfInBounds 0 (m + 1)) 0 (m + 1)) fun k a =>
+      pure (ForInStep.yield (maxHeapify (a.swapIfInBounds 0 (s + 1 + m - k)) 0 (s + 1 + m - k)))
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_17_heapsort_algorithm/agent_lean/agent_4.lean:852:4: error: simp made no progress
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_17_heapsort_algorithm/agent_lean/agent_4.lean:864:4: error: simp made no progress

@@ -1,0 +1,88 @@
+12-02-2026: Lean 4.22.0 check
+some [0, 1, 2]
+some [0, 1, 2, 3]
+some []
+some [0, 1, 2]
+some [0, 1, 2]
+none
+none
+none
+some [2, 1, 0]
+[[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_2.lean:201:52: error: invalid `▸` notation, the equality
+  h
+has type
+  (order.mergeSort fun a b => decide (a ≤ b)) = List.range n
+but neither side of the equality is mentioned in the type
+  List.Perm ?m.32926 ?m.32926
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_2.lean:334:18: error: unknown identifier 'a'
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_2.lean:439:6: error: Type mismatch when assigning motive
+  fun v hv => False
+has type
+  (v : ℕ) → Relation.TransGen (Edge []) v v → Prop : Type
+but is expected to have type
+  (a : ℕ) → Relation.TransGen (Edge []) v a → Prop : Type
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_2.lean:445:6: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  topologicalSort []
+case intro
+o : List ℕ
+ho : topologicalSort [] = some o
+hperm : o = []
+⊢ empty_prop
+10734
+true
+true
+false
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_2.lean:563:0: warning: Gave up after failing to generate values that fulfill the preconditions 33 times.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_2.lean:564:0: warning: Gave up after failing to generate values that fulfill the preconditions 24 times.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_2.lean:565:0: warning: Gave up after failing to generate values that fulfill the preconditions 20 times.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_2.lean:566:0: warning: Gave up after failing to generate values that fulfill the preconditions 28 times.
+some [0, 1, 2, 3]
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_2.lean:614:0: warning: Gave up after failing to generate values that fulfill the preconditions 30 times.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_2.lean:624:8: error: unsolved goals
+case nil
+n : ℕ
+ok : Bool
+⊢ pure ok = ok
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_2.lean:628:4: error: unsolved goals
+case pos
+n v : ℕ
+ns : List ℕ
+ih :
+  ∀ (ok : Bool),
+    (forIn ns ok fun v ok => if n ≤ v then pure (ForInStep.yield false) else pure (ForInStep.yield ok)) =
+      (ok && ns.all fun v => decide (v < n))
+ok : Bool
+h : n ≤ v
+⊢ false = (ok && (decide (v < n) && ns.all fun v => decide (v < n)))
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_2.lean:629:4: error: unsolved goals
+case neg
+n v : ℕ
+ns : List ℕ
+ih :
+  ∀ (ok : Bool),
+    (forIn ns ok fun v ok => if n ≤ v then pure (ForInStep.yield false) else pure (ForInStep.yield ok)) =
+      (ok && ns.all fun v => decide (v < n))
+ok : Bool
+h : ¬n ≤ v
+⊢ (ok && ns.all fun v => decide (v < n)) = (ok && (decide (v < n) && ns.all fun v => decide (v < n)))
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_2.lean:636:8: error: unsolved goals
+case nil
+n : ℕ
+ok : Bool
+⊢ pure ok = ok
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_2.lean:658:58: warning: This simp argument is unused:
+  if_false
+
+Hint: Omit it from the simp argument list.
+  simp only [Option.isNone_none, Bool.true_and, hp,̵ ̵i̵f̵_̵f̵a̵l̵s̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_2.lean:662:53: warning: This simp argument is unused:
+  if_false
+
+Hint: Omit it from the simp argument list.
+  simp only [Option.isNone_some, Bool.false_and,̵ ̵i̵f̵_̵f̵a̵l̵s̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_2.lean:666:8: warning: declaration uses 'sorry'

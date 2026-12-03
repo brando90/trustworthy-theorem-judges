@@ -1,0 +1,214 @@
+12-02-2026: Lean 4.22.0 check
+some [0, 1, 2]
+some [0, 1, 2, 3]
+some []
+some [0, 1, 2]
+some [0, 1, 2]
+none
+none
+none
+some [1, 0]
+some [0, 2, 1]
+none
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:109:8: error: failed to synthesize
+  Decidable
+    (match topologicalSort [[1, 2], [3], [3], []] with
+    | some order => (isTopologicalOrder [[1, 2], [3], [3], []] order && order.mergeSort natLeB == [0, 1, 2, 3]) = true
+    | none => false = true)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:120:8: error: failed to synthesize
+  Decidable
+    (match topologicalSort [[2], [], []] with
+    | some order => (isTopologicalOrder [[2], [], []] order && decide (List.idxOf 0 order < List.idxOf 2 order)) = true
+    | none => false = true)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:159:9: error: type expected, got
+  (order : List ℕ)
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:159:15: error: expected token
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:177:43: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  decide ?m.36611 = true
+case mp
+g : List (List ℕ)
+order : List ℕ
+h : edgesBefore g order = true
+u : ℕ
+hu : u < g.length
+v : ℕ
+hv : v ∈ g[u]
+hall : ∀ x ∈ g[u], decide (List.idxOf u order < List.idxOf x order) = true
+⊢ List.idxOf u order < List.idxOf v order
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:180:8: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  List.all ?m.37880 ?m.37879 = true
+case mpr
+g : List (List ℕ)
+order : List ℕ
+h : ∀ (u : ℕ) (hu : u < g.length), ∀ v ∈ g[u], List.idxOf u order < List.idxOf v order
+⊢ edgesBefore g order = true
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:187:40: error: Function expected at
+  IsTopologicalOrder
+but this term has type
+  ?m.36035
+
+Note: Expected a function because this term is being applied to the argument
+  g
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:190:11: error: rcases tactic failed: right✝ : ∀ (u : ℕ) (hu : u < g.length),
+  ∀ v ∈ g[u], List.idxOf u order < List.idxOf v order is not an inductive datatype
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:198:8: error: typeclass instance problem is stuck, it is often due to metavariables
+  Trans (fun x1 x2 => ¬x1 < x2) (fun x1 x2 => ¬x1 < x2) fun x1 x2 => ¬x1 < x2
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:203:10: error: unsolved goals
+case inl
+a b : List ℕ
+h : a ≤ b
+⊢ a ≤ b ∨ b ≤ a
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:204:10: error: unsolved goals
+case inr
+a b : List ℕ
+h : b ≤ a
+⊢ a ≤ b ∨ b ≤ a
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:203:19: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵h̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:204:19: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵h̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:217:23: error: expected token
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:217:21: error: Application type mismatch: In the application
+  p ∈ lexPerms n ↔ p
+the argument
+  p
+has type
+  List ℕ : Type
+but is expected to have type
+  Prop : Type
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:249:20: error: don't know how to synthesize implicit argument 'a''
+  @List.rel_of_pairwise_cons ℕ a l₁ (fun x1 x2 => x1 < x2) h₁ ?m.39962
+context:
+a : ℕ
+l₁ : List ℕ
+ih :
+  ∀ {l₂ : List ℕ},
+    List.Pairwise (fun x1 x2 => x1 < x2) l₁ →
+      List.Pairwise (fun x1 x2 => x1 < x2) l₂ → (∀ (x : ℕ), x ∈ l₁ ↔ x ∈ l₂) → l₁ = l₂
+h₁ : List.Pairwise (fun x1 x2 => x1 < x2) (a :: l₁)
+b : ℕ
+l₂ : List ℕ
+h₂ : List.Pairwise (fun x1 x2 => x1 < x2) (b :: l₂)
+hmem : ∀ (x : ℕ), x ∈ a :: l₁ ↔ x ∈ b :: l₂
+ha : a ∈ b :: l₂
+hb : b ∈ a :: l₁
+⊢ ℕ
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:249:11: error: failed to infer 'have' declaration type
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:279:67: error: expected token
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:309:68: error: expected token
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:325:14: error: type expected, got
+  (order : List ℕ)
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:321:78: error: unsolved goals
+case true.false
+order : List ℕ
+n : ℕ
+h1 : order.isPerm (List.range n) = true
+h2 : (order.mergeSort natLeB == List.range n) = false
+⊢ true = false
+
+case true.true
+order : List ℕ
+n : ℕ
+h1 : order.isPerm (List.range n) = true
+h2 : (order.mergeSort natLeB == List.range n) = true
+⊢ true = true
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:325:20: error: expected token
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:345:26: error: unsolved goals
+case false
+p : List ℕ → Bool
+a : List ℕ
+left✝ : p a = true
+as bs : List (List ℕ)
+hall : ∀ a ∈ as, (!p a) = true
+hs : List.Pairwise (fun x y => x ≤ y) (as ++ a :: bs)
+b : List ℕ
+hpb : p b = true
+hpair : List.Pairwise (fun x y => x ≤ y) (as ++ a :: bs)
+hbas : b ∈ as
+hp : p b = false
+hnot : True
+⊢ false = false
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:348:23: error: unknown identifier 'a'
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:352:8: error: type mismatch, term
+  List.rel_of_pairwise_cons hpair
+after simplification has type
+  ?m.43669 ∈ bs → a ≤ ?m.43669 : Prop
+but is expected to have type
+  ∀ x ∈ bs, a ≤ x : Prop
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:354:17: error: Application type mismatch: In the application
+  ih (List.Pairwise.of_cons hpair)
+the argument
+  List.Pairwise.of_cons hpair
+has type
+  List.Pairwise (fun x y => x ≤ y) (ys.append (a :: bs)) : Prop
+but is expected to have type
+  p ?m.45357 = true : Prop
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:383:12: error: expected token
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:427:58: error: expected token
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:438:19: error: type expected, got
+  (a : List ℕ)
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:438:21: error: expected token
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:457:4: error: Invalid field `idxOf`: The environment does not contain `Nat.idxOf`
+  order
+has type
+  ℕ
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:457:20: error: Invalid field `idxOf`: The environment does not contain `Nat.idxOf`
+  order
+has type
+  ℕ
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:456:10: error: Function expected at
+  IsTopologicalOrder
+but this term has type
+  ?m.40019
+
+Note: Expected a function because this term is being applied to the argument
+  g
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:462:4: error: Invalid field `idxOf`: The environment does not contain `Nat.idxOf`
+  order
+has type
+  ℕ
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:462:20: error: Invalid field `idxOf`: The environment does not contain `Nat.idxOf`
+  order
+has type
+  ℕ
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:461:10: error: Function expected at
+  IsTopologicalOrder
+but this term has type
+  ?m.40984
+
+Note: Expected a function because this term is being applied to the argument
+  g
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:464:20: error: unknown identifier 'idx_lt_of_hasEdge'
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:465:39: error: unknown identifier 'idx_lt_of_hasEdge'
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:468:10: error: Function expected at
+  IsTopologicalOrder
+but this term has type
+  ?m.44447
+
+Note: Expected a function because this term is being applied to the argument
+  g
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:471:14: error: unknown identifier 'idx_lt_of_reach'
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean:468:56: error: unsolved goals
+case intro
+x✝ : Sort u_1
+IsTopologicalOrder : x✝
+g : List (List ℕ)
+order : List ℕ
+hT : sorry
+u : ℕ
+hR : Reach g u u
+⊢ False

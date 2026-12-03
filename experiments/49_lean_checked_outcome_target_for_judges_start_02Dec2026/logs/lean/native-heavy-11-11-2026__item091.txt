@@ -1,0 +1,79 @@
+12-02-2026: Lean 4.22.0 check
+Except.ok 3
+Except.ok 3
+Except.ok 4
+Except.ok (-5)
+Except.error "benchmark_median_low requires a non-empty list/tuple of numbers"
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/agent_lean/agent_4.lean:292:4: error: no goals to be solved
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/agent_lean/agent_4.lean:309:19: error: tactic 'cases' failed, nested error:
+dependent elimination failed, failed to solve equation
+  List.take (i + 1) s = x :: hx
+at case List.Mem.head
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/agent_lean/agent_4.lean:333:4: error: no goals to be solved
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/agent_lean/agent_4.lean:364:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  c - d ≤ 0
+  c ≥ 0
+  b ≥ 1
+  a ≥ 0
+  a - c + d ≥ 0
+  a ≥ 0
+  0 ≤ a + c - d ≤ 1
+  a + b - c ≤ -1
+where
+ a := ↑(s.length - (i + 1))
+ b := ↑(List.countP (fun x => decide (lowMedianValue data h ≤ x)) (List.take (i + 1) s))
+ c := ↑((List.take (i + 1) s ++ List.drop (i + 1) s).length - i)
+ d := ↑(List.take (i + 1) s ++ List.drop (i + 1) s).length
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/agent_lean/agent_4.lean:379:4: error: no goals to be solved
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/agent_lean/agent_4.lean:399:4: error: no goals to be solved
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/agent_lean/agent_4.lean:416:19: error: tactic 'cases' failed, nested error:
+dependent elimination failed, failed to solve equation
+  List.drop i s = x :: as✝
+at case List.Mem.head
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/agent_lean/agent_4.lean:441:4: error: no goals to be solved
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/agent_lean/agent_4.lean:446:19: error: tactic 'cases' failed, nested error:
+dependent elimination failed, failed to solve equation
+  List.take (i + 1) s = x :: hx
+at case List.Mem.head
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/agent_lean/agent_4.lean:507:33: warning: This simp argument is unused:
+  getElem_proof_irrel
+
+Hint: Omit it from the simp argument list.
+  simp [lowMedianValue, hsort,̵ ̵g̵e̵t̵E̵l̵e̵m̵_̵p̵r̵o̵o̵f̵_̵i̵r̵r̵e̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/agent_lean/agent_4.lean:730:37: error: Application type mismatch: In the application
+  List.Perm.trans (sortedList_perm [a, b]) (List.Perm.swap a b [])
+the argument
+  List.Perm.swap a b []
+has type
+  [b, a].Perm [a, b] : Prop
+but is expected to have type
+  [a, b].Perm [b, a] : Prop
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/agent_lean/agent_4.lean:909:62: warning: unused variable `h`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/agent_lean/agent_4.lean:1000:6: error: no goals to be solved
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/agent_lean/agent_4.lean:1011:6: error: no goals to be solved
+Except.ok 3
+Except.ok 4
+Except.ok (-5)
+Except.error "benchmark_median_low requires a non-empty list/tuple of numbers"

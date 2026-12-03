@@ -1,0 +1,638 @@
+12-02-2026: Lean 4.22.0 check
+"MZXW6YTBOI======"
+Except.ok "foobar"
+Except.error "Non-base32 digit found"
+Except.ok "fooba"
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:213:2: error: no goals to be solved
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:225:76: error: unsolved goals
+b0 b1 b2 b3 b4 : UInt8
+⊢ b32alphabet[bytesToNat [b0, b1, b2, b3, b4] >>> 35 % 32]?.getD 0 =
+      b32alphabet[bytesToNat [b0, b1, b2, b3, b4] / 34359738368 % 32]?.getD 0 ∧
+    b32alphabet[bytesToNat [b0, b1, b2, b3, b4] >>> 30 % 32]?.getD 0 =
+        b32alphabet[bytesToNat [b0, b1, b2, b3, b4] / 1073741824 % 32]?.getD 0 ∧
+      b32alphabet[bytesToNat [b0, b1, b2, b3, b4] >>> 25 % 32]?.getD 0 =
+          b32alphabet[bytesToNat [b0, b1, b2, b3, b4] / 33554432 % 32]?.getD 0 ∧
+        b32alphabet[bytesToNat [b0, b1, b2, b3, b4] >>> 20 % 32]?.getD 0 =
+            b32alphabet[bytesToNat [b0, b1, b2, b3, b4] / 1048576 % 32]?.getD 0 ∧
+          b32alphabet[bytesToNat [b0, b1, b2, b3, b4] >>> 15 % 32]?.getD 0 =
+              b32alphabet[bytesToNat [b0, b1, b2, b3, b4] / 32768 % 32]?.getD 0 ∧
+            b32alphabet[bytesToNat [b0, b1, b2, b3, b4] >>> 10 % 32]?.getD 0 =
+                b32alphabet[bytesToNat [b0, b1, b2, b3, b4] / 1024 % 32]?.getD 0 ∧
+              b32alphabet[bytesToNat [b0, b1, b2, b3, b4] >>> 5 % 32]?.getD 0 =
+                b32alphabet[bytesToNat [b0, b1, b2, b3, b4] / 32 % 32]?.getD 0
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:226:21: warning: This simp argument is unused:
+  shr_and_31
+
+Hint: Omit it from the simp argument list.
+  simp [encodeChunk, s̵h̵r̵_̵a̵n̵d̵_̵3̵1̵,̵ ̵and_31]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:235:26: warning: This simp argument is unused:
+  shr_and_31
+
+Hint: Omit it from the simp argument list.
+  simp only [encodeChunk, s̵h̵r̵_̵and_31, a̵n̵d̵_̵3̵1̵,̵ ̵List.mem_cons, List.mem_singleton, List.not_mem_nil,
+      or_false] at hx
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:235:61: warning: This simp argument is unused:
+  List.mem_singleton
+
+Hint: Omit it from the simp argument list.
+  simp only [encodeChunk, shr_and_31, and_31, List.mem_cons, L̵i̵s̵t̵.̵m̵e̵m̵_̵s̵i̵n̵g̵l̵e̵t̵o̵n̵,̵ ̵List.not_mem_nil, or_false] at hx
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:241:86: error: unsolved goals
+short : List UInt8
+h : short.length < 5
+⊢ b32alphabet[bytesToNat (short ++ List.replicate (5 - short.length) 0) >>> 35 &&& 31]?.getD 0 =
+      b32alphabet[bytesToNat
+                  (if short.length + (5 - short.length) < 5 then
+                    short ++ List.replicate (5 - short.length + (5 - (short.length + (5 - short.length)))) 0
+                  else short ++ List.replicate (5 - short.length) 0) >>>
+                35 &&&
+              31]?.getD
+        0 ∧
+    b32alphabet[bytesToNat (short ++ List.replicate (5 - short.length) 0) >>> 30 &&& 31]?.getD 0 =
+        b32alphabet[bytesToNat
+                    (if short.length + (5 - short.length) < 5 then
+                      short ++ List.replicate (5 - short.length + (5 - (short.length + (5 - short.length)))) 0
+                    else short ++ List.replicate (5 - short.length) 0) >>>
+                  30 &&&
+                31]?.getD
+          0 ∧
+      b32alphabet[bytesToNat (short ++ List.replicate (5 - short.length) 0) >>> 25 &&& 31]?.getD 0 =
+          b32alphabet[bytesToNat
+                      (if short.length + (5 - short.length) < 5 then
+                        short ++ List.replicate (5 - short.length + (5 - (short.length + (5 - short.length)))) 0
+                      else short ++ List.replicate (5 - short.length) 0) >>>
+                    25 &&&
+                  31]?.getD
+            0 ∧
+        b32alphabet[bytesToNat (short ++ List.replicate (5 - short.length) 0) >>> 20 &&& 31]?.getD 0 =
+            b32alphabet[bytesToNat
+                        (if short.length + (5 - short.length) < 5 then
+                          short ++ List.replicate (5 - short.length + (5 - (short.length + (5 - short.length)))) 0
+                        else short ++ List.replicate (5 - short.length) 0) >>>
+                      20 &&&
+                    31]?.getD
+              0 ∧
+          b32alphabet[bytesToNat (short ++ List.replicate (5 - short.length) 0) >>> 15 &&& 31]?.getD 0 =
+              b32alphabet[bytesToNat
+                          (if short.length + (5 - short.length) < 5 then
+                            short ++ List.replicate (5 - short.length + (5 - (short.length + (5 - short.length)))) 0
+                          else short ++ List.replicate (5 - short.length) 0) >>>
+                        15 &&&
+                      31]?.getD
+                0 ∧
+            b32alphabet[bytesToNat (short ++ List.replicate (5 - short.length) 0) >>> 10 &&& 31]?.getD 0 =
+                b32alphabet[bytesToNat
+                            (if short.length + (5 - short.length) < 5 then
+                              short ++ List.replicate (5 - short.length + (5 - (short.length + (5 - short.length)))) 0
+                            else short ++ List.replicate (5 - short.length) 0) >>>
+                          10 &&&
+                        31]?.getD
+                  0 ∧
+              b32alphabet[bytesToNat (short ++ List.replicate (5 - short.length) 0) >>> 5 &&& 31]?.getD 0 =
+                  b32alphabet[bytesToNat
+                              (if short.length + (5 - short.length) < 5 then
+                                short ++ List.replicate (5 - short.length + (5 - (short.length + (5 - short.length)))) 0
+                              else short ++ List.replicate (5 - short.length) 0) >>>
+                            5 &&&
+                          31]?.getD
+                    0 ∧
+                b32alphabet[bytesToNat (short ++ List.replicate (5 - short.length) 0) &&& 31]?.getD 0 =
+                  b32alphabet[bytesToNat
+                            (if short.length + (5 - short.length) < 5 then
+                              short ++ List.replicate (5 - short.length + (5 - (short.length + (5 - short.length)))) 0
+                            else short ++ List.replicate (5 - short.length) 0) &&&
+                          31]?.getD
+                    0
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:249:46: error: unsolved goals
+case cons.cons.cons.cons.cons
+b0 b1 b2 b3 b4 : UInt8
+rest : List UInt8
+h0 : b0 :: b1 :: b2 :: b3 :: b4 :: rest ≠ []
+h5 : rest.length + 1 + 1 + 1 + 1 + 1 < 5
+⊢ encodeChunk [b0, b1, b2, b3, b4] ++ encodeChunks rest = encodeChunk (b0 :: b1 :: b2 :: b3 :: b4 :: rest)
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:311:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  d ≥ 0
+  1 ≤ 5*d - e ≤ 5
+  c ≥ 0
+  c - 8*d ≥ 1
+  0 ≤ a ≤ 6
+where
+ a := ↑(padCount ((b :: rest).length % 5))
+ c := ↑(padCount ((rest.length + 1) % 5))
+ d := ↑(rest.length + 1 + 4) / 5
+ e := ↑rest.length
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:352:10: warning: This simp argument is unused:
+  List.dropWhile_cons
+
+Hint: Omit it from the simp argument list.
+  s̵i̵m̵p̵ ̵[̵L̵i̵s̵t̵.̵d̵r̵o̵p̵W̵h̵i̵l̵e̵_̵c̵o̵n̵s̵,̵ ̵h̵x̵]̵s̲i̲m̲p̲ ̲[̲h̲x̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:356:39: warning: This simp argument is unused:
+  List.dropWhile_append
+
+Hint: Omit it from the simp argument list.
+  simp [rstripEq, List.reverse_append, L̵i̵s̵t̵.̵d̵r̵o̵p̵W̵h̵i̵l̵e̵_̵a̵p̵p̵e̵n̵d̵,̵ ̵List.dropWhile_replicate]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:356:62: warning: This simp argument is unused:
+  List.dropWhile_replicate
+
+Hint: Omit it from the simp argument list.
+  simp [rstripEq, List.reverse_append, List.dropWhile_append,̵ ̵L̵i̵s̵t̵.̵d̵r̵o̵p̵W̵h̵i̵l̵e̵_̵r̵e̵p̵l̵i̵c̵a̵t̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:414:34: warning: This simp argument is unused:
+  List.singleton_append
+
+Hint: Omit it from the simp argument list.
+  simp only [List.append_assoc, L̵i̵s̵t̵.̵s̵i̵n̵g̵l̵e̵t̵o̵n̵_̵a̵p̵p̵e̵n̵d̵,̵ ̵List.cons_append, List.nil_append, List.append_cancel_left_eq,
+  ̲  ̲ ̲ ̲List.cons.injEq, and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:436:6: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ?m.31360 = ?m.31361
+case e_a.e_a
+b0 b1 b2 b3 b4 : UInt8
+val : ℕ
+acc : List UInt8
+h0 : b0.toNat < 2 ^ 8
+h1 : b1.toNat < 2 ^ 8
+h2 : b2.toNat < 2 ^ 8
+h3 : b3.toNat < 2 ^ 8
+h4 : b4.toNat < 2 ^ 8
+V : ℕ
+hV : V = (((b0.toNat * 256 + b1.toNat) * 256 + b2.toNat) * 256 + b3.toNat) * 256 + b4.toNat
+m32 : ∀ (x : ℕ), x % 32 < 32
+⊢ [UInt8.ofNat (((val * 32 + V / 2 ^ 35 % 32) * 32 + V / 2 ^ 30 % 32) / 2 ^ (0 + 5 + 5 - 8) % 256)] = [b0]
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:458:32: warning: This simp argument is unused:
+  List.singleton_append
+
+Hint: Omit it from the simp argument list.
+  simp only [List.append_assoc, L̵i̵s̵t̵.̵s̵i̵n̵g̵l̵e̵t̵o̵n̵_̵a̵p̵p̵e̵n̵d̵,̵ ̵List.cons_append, List.nil_append, List.append_cancel_left_eq,
+  ̲  ̲ ̲ ̲List.cons.injEq, and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:483:32: warning: This simp argument is unused:
+  List.singleton_append
+
+Hint: Omit it from the simp argument list.
+  simp only [List.append_assoc, L̵i̵s̵t̵.̵s̵i̵n̵g̵l̵e̵t̵o̵n̵_̵a̵p̵p̵e̵n̵d̵,̵ ̵List.cons_append, List.nil_append, List.append_cancel_left_eq,
+  ̲  ̲ ̲ ̲List.cons.injEq, and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:510:32: warning: This simp argument is unused:
+  List.singleton_append
+
+Hint: Omit it from the simp argument list.
+  simp only [List.append_assoc, L̵i̵s̵t̵.̵s̵i̵n̵g̵l̵e̵t̵o̵n̵_̵a̵p̵p̵e̵n̵d̵,̵ ̵List.cons_append, List.nil_append, List.append_cancel_left_eq,
+  ̲  ̲ ̲ ̲List.cons.injEq, and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:527:53: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 8
+  e ≥ 0
+  e - f ≥ 1
+  c ≥ 0
+  0 ≤ c - 5*d ≤ 4
+  5*b + c - 5*d ≥ 0
+  a ≥ 0
+  a + f ≥ 8
+where
+ a := ↑(padCount (rest.length % 5))
+ b := ↑(b0 :: b1 :: b2 :: b3 :: b4 :: rest).length / 5
+ c := ↑rest.length
+ d := ↑rest.length / 5
+ e := ↑(encodeChunk [b0, b1, b2, b3, b4]).length
+ f := ↑(8 + (encodeChunks rest).length - padCount (rest.length % 5))
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:572:8: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ f ≤ 4
+  e ≥ 0
+  -8 ≤ 5*e + f - 8*g ≤ -1
+  -7 ≤ 8*d - 5*e - f ≤ 0
+  b ≥ 0
+  b + d - g ≥ 0
+  a ≥ 0
+  a + b + d ≥ -1
+where
+ a := ↑acc.length
+ b := ↑[].length
+ d := ↑(5 * rest.length + (bits + 5 - 8)) / 8
+ e := ↑rest.length
+ f := ↑(bits + 5 - 8)
+ g := ↑(5 * (rest.length + 1) + bits) / 8
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:571:39: warning: This simp argument is unused:
+  List.length_singleton
+
+Hint: Omit it from the simp argument list.
+  simp only [List.length_append, List.length_s̵i̵n̵g̵l̵e̵t̵o̵n̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵cons] at this ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:760:4: error: type mismatch, term
+  this
+after simplification has type
+  upperByte (if lowerByte c = 48 then 79 else if lowerByte c = 49 then 48 else lowerByte c) =
+    upperByte (if c = 48 then 79 else if c = 49 then 48 else c) : Prop
+but is expected to have type
+  upperByte (lowerByte c) = upperByte c : Prop
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:777:6: error: unknown constant 'List.map_eq_self_iff'
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:772:95: error: unsolved goals
+case e_a.e_s
+t : List UInt8
+h : ∀ c ∈ t, ¬(97 ≤ c ∧ c ≤ 122)
+⊢ List.map upperByte t = t
+Unable to find a counter-example
+Unable to find a counter-example
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:852:0: warning: Gave up after failing to generate values that fulfill the preconditions 65 times.
+Unable to find a counter-example
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:856:0: warning: Gave up after failing to generate values that fulfill the preconditions 95 times.
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:875:6: error: failed to synthesize
+  Plausible.Testable
+    (Plausible.NamedBinder "t"
+      (∀ (t : List UInt8),
+        Plausible.NamedBinder "a._@._stdin._hyg.4617"
+          (Plausible.NamedBinder "c"
+              (∀ (c : UInt8), Plausible.NamedBinder "a._@._stdin._hyg.4625" (c ∈ t → ¬(97 ≤ c ∧ c ≤ 122))) →
+            b32decode t true = b32decode t)))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+Unable to find a counter-example
+"MZXW6YTBOI======"
+Except.ok "fooba"
+Unable to find a counter-example
+Unable to find a counter-example
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:1055:9: error: unsolved goals
+case zero
+t : List UInt8
+off : ℕ
+acc : Array UInt8
+hq : 0 = ((List.drop off t).length + 4) / 5
+this : List.drop off t = []
+⊢ pure acc = acc
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:1073:10: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  (forIn (List.range' (off + 5) q 5) ?m.199518 fun i r =>
+      have encoded := r;
+      have chunk := List.take 5 (List.drop i t);
+      have __do_jp := fun chunk encoded _y =>
+        have val := bytesToNat chunk;
+        have encoded := encoded.push (b32alphabet.getD (val >>> 35 &&& 31) 0);
+        have encoded := encoded.push (b32alphabet.getD (val >>> 30 &&& 31) 0);
+        have encoded := encoded.push (b32alphabet.getD (val >>> 25 &&& 31) 0);
+        have encoded := encoded.push (b32alphabet.getD (val >>> 20 &&& 31) 0);
+        have encoded := encoded.push (b32alphabet.getD (val >>> 15 &&& 31) 0);
+        have encoded := encoded.push (b32alphabet.getD (val >>> 10 &&& 31) 0);
+        have encoded := encoded.push (b32alphabet.getD (val >>> 5 &&& 31) 0);
+        have encoded := encoded.push (b32alphabet.getD (val &&& 31) 0);
+        pure (ForInStep.yield encoded);
+      if chunk.length < 5 then
+        have chunk := chunk ++ List.replicate (5 - chunk.length) 0;
+        __do_jp chunk encoded PUnit.unit
+      else __do_jp chunk encoded PUnit.unit).toList
+case pos
+t : List UInt8
+q : ℕ
+ih :
+  ∀ (off : ℕ) (acc : Array UInt8),
+    q = ((List.drop off t).length + 4) / 5 →
+      (forIn (List.range' off q 5) acc fun i r =>
+            have encoded := r;
+            have chunk := List.take 5 (List.drop i t);
+            have __do_jp := fun chunk encoded _y =>
+              have val := bytesToNat chunk;
+              have encoded := encoded.push (b32alphabet.getD (val >>> 35 &&& 31) 0);
+              have encoded := encoded.push (b32alphabet.getD (val >>> 30 &&& 31) 0);
+              have encoded := encoded.push (b32alphabet.getD (val >>> 25 &&& 31) 0);
+              have encoded := encoded.push (b32alphabet.getD (val >>> 20 &&& 31) 0);
+              have encoded := encoded.push (b32alphabet.getD (val >>> 15 &&& 31) 0);
+              have encoded := encoded.push (b32alphabet.getD (val >>> 10 &&& 31) 0);
+              have encoded := encoded.push (b32alphabet.getD (val >>> 5 &&& 31) 0);
+              have encoded := encoded.push (b32alphabet.getD (val &&& 31) 0);
+              pure (ForInStep.yield encoded);
+            if chunk.length < 5 then
+              have chunk := chunk ++ List.replicate (5 - chunk.length) 0;
+              __do_jp chunk encoded PUnit.unit
+            else __do_jp chunk encoded PUnit.unit).toList =
+        acc.toList ++ encodeChunks (List.drop off t)
+off : ℕ
+acc : Array UInt8
+hq : q + 1 = ((List.drop off t).length + 4) / 5
+hne : List.drop off t ≠ []
+hq' : q = ((List.drop (off + 5) t).length + 4) / 5
+hc : (List.take 5 (List.drop off t)).length < 5
+⊢ (forIn (List.range' (off + 5) q 5)
+        ((((((((acc.push
+                                      (b32alphabet.getD
+                                        (bytesToNat
+                                              (List.take 5 (List.drop off t) ++
+                                                List.replicate (5 - (List.take 5 (List.drop off t)).length) 0) >>>
+                                            35 &&&
+                                          31)
+                                        0)).push
+                                  (b32alphabet.getD
+                                    (bytesToNat
+                                          (List.take 5 (List.drop off t) ++
+                                            List.replicate (5 - (List.take 5 (List.drop off t)).length) 0) >>>
+                                        30 &&&
+                                      31)
+                                    0)).push
+                              (b32alphabet.getD
+                                (bytesToNat
+                                      (List.take 5 (List.drop off t) ++
+                                        List.replicate (5 - (List.take 5 (List.drop off t)).length) 0) >>>
+                                    25 &&&
+                                  31)
+                                0)).push
+                          (b32alphabet.getD
+                            (bytesToNat
+                                  (List.take 5 (List.drop off t) ++
+                                    List.replicate (5 - (List.take 5 (List.drop off t)).length) 0) >>>
+                                20 &&&
+                              31)
+                            0)).push
+                      (b32alphabet.getD
+                        (bytesToNat
+                              (List.take 5 (List.drop off t) ++
+                                List.replicate (5 - (List.take 5 (List.drop off t)).length) 0) >>>
+                            15 &&&
+                          31)
+                        0)).push
+                  (b32alphabet.getD
+                    (bytesToNat
+                          (List.take 5 (List.drop off t) ++
+                            List.replicate (5 - (List.take 5 (List.drop off t)).length) 0) >>>
+                        10 &&&
+                      31)
+                    0)).push
+              (b32alphabet.getD
+                (bytesToNat
+                      (List.take 5 (List.drop off t) ++
+                        List.replicate (5 - (List.take 5 (List.drop off t)).length) 0) >>>
+                    5 &&&
+                  31)
+                0)).push
+          (b32alphabet.getD
+            (bytesToNat
+                (List.take 5 (List.drop off t) ++ List.replicate (5 - (List.take 5 (List.drop off t)).length) 0) &&&
+              31)
+            0))
+        fun i r =>
+        if (List.take 5 (List.drop i t)).length < 5 then
+          ForInStep.yield
+            ((((((((r.push
+                                          (b32alphabet.getD
+                                            (bytesToNat
+                                                  (List.take 5 (List.drop i t) ++
+                                                    List.replicate (5 - (List.take 5 (List.drop i t)).length) 0) >>>
+                                                35 &&&
+                                              31)
+                                            0)).push
+                                      (b32alphabet.getD
+                                        (bytesToNat
+                                              (List.take 5 (List.drop i t) ++
+                                                List.replicate (5 - (List.take 5 (List.drop i t)).length) 0) >>>
+                                            30 &&&
+                                          31)
+                                        0)).push
+                                  (b32alphabet.getD
+                                    (bytesToNat
+                                          (List.take 5 (List.drop i t) ++
+                                            List.replicate (5 - (List.take 5 (List.drop i t)).length) 0) >>>
+                                        25 &&&
+                                      31)
+                                    0)).push
+                              (b32alphabet.getD
+                                (bytesToNat
+                                      (List.take 5 (List.drop i t) ++
+                                        List.replicate (5 - (List.take 5 (List.drop i t)).length) 0) >>>
+                                    20 &&&
+                                  31)
+                                0)).push
+                          (b32alphabet.getD
+                            (bytesToNat
+                                  (List.take 5 (List.drop i t) ++
+                                    List.replicate (5 - (List.take 5 (List.drop i t)).length) 0) >>>
+                                15 &&&
+                              31)
+                            0)).push
+                      (b32alphabet.getD
+                        (bytesToNat
+                              (List.take 5 (List.drop i t) ++
+                                List.replicate (5 - (List.take 5 (List.drop i t)).length) 0) >>>
+                            10 &&&
+                          31)
+                        0)).push
+                  (b32alphabet.getD
+                    (bytesToNat
+                          (List.take 5 (List.drop i t) ++
+                            List.replicate (5 - (List.take 5 (List.drop i t)).length) 0) >>>
+                        5 &&&
+                      31)
+                    0)).push
+              (b32alphabet.getD
+                (bytesToNat
+                    (List.take 5 (List.drop i t) ++ List.replicate (5 - (List.take 5 (List.drop i t)).length) 0) &&&
+                  31)
+                0))
+        else
+          ForInStep.yield
+            ((((((((r.push (b32alphabet.getD (bytesToNat (List.take 5 (List.drop i t)) >>> 35 &&& 31) 0)).push
+                                      (b32alphabet.getD (bytesToNat (List.take 5 (List.drop i t)) >>> 30 &&& 31)
+                                        0)).push
+                                  (b32alphabet.getD (bytesToNat (List.take 5 (List.drop i t)) >>> 25 &&& 31) 0)).push
+                              (b32alphabet.getD (bytesToNat (List.take 5 (List.drop i t)) >>> 20 &&& 31) 0)).push
+                          (b32alphabet.getD (bytesToNat (List.take 5 (List.drop i t)) >>> 15 &&& 31) 0)).push
+                      (b32alphabet.getD (bytesToNat (List.take 5 (List.drop i t)) >>> 10 &&& 31) 0)).push
+                  (b32alphabet.getD (bytesToNat (List.take 5 (List.drop i t)) >>> 5 &&& 31) 0)).push
+              (b32alphabet.getD (bytesToNat (List.take 5 (List.drop i t)) &&& 31) 0))).toList =
+    acc.toList ++ (encodeChunk (List.take 5 (List.drop off t)) ++ encodeChunks (List.drop (off + 5) t))
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:1076:10: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  (forIn (List.range' (off + 5) q 5) ?m.200164 fun i r =>
+      have encoded := r;
+      have chunk := List.take 5 (List.drop i t);
+      have __do_jp := fun chunk encoded _y =>
+        have val := bytesToNat chunk;
+        have encoded := encoded.push (b32alphabet.getD (val >>> 35 &&& 31) 0);
+        have encoded := encoded.push (b32alphabet.getD (val >>> 30 &&& 31) 0);
+        have encoded := encoded.push (b32alphabet.getD (val >>> 25 &&& 31) 0);
+        have encoded := encoded.push (b32alphabet.getD (val >>> 20 &&& 31) 0);
+        have encoded := encoded.push (b32alphabet.getD (val >>> 15 &&& 31) 0);
+        have encoded := encoded.push (b32alphabet.getD (val >>> 10 &&& 31) 0);
+        have encoded := encoded.push (b32alphabet.getD (val >>> 5 &&& 31) 0);
+        have encoded := encoded.push (b32alphabet.getD (val &&& 31) 0);
+        pure (ForInStep.yield encoded);
+      if chunk.length < 5 then
+        have chunk := chunk ++ List.replicate (5 - chunk.length) 0;
+        __do_jp chunk encoded PUnit.unit
+      else __do_jp chunk encoded PUnit.unit).toList
+case neg
+t : List UInt8
+q : ℕ
+ih :
+  ∀ (off : ℕ) (acc : Array UInt8),
+    q = ((List.drop off t).length + 4) / 5 →
+      (forIn (List.range' off q 5) acc fun i r =>
+            have encoded := r;
+            have chunk := List.take 5 (List.drop i t);
+            have __do_jp := fun chunk encoded _y =>
+              have val := bytesToNat chunk;
+              have encoded := encoded.push (b32alphabet.getD (val >>> 35 &&& 31) 0);
+              have encoded := encoded.push (b32alphabet.getD (val >>> 30 &&& 31) 0);
+              have encoded := encoded.push (b32alphabet.getD (val >>> 25 &&& 31) 0);
+              have encoded := encoded.push (b32alphabet.getD (val >>> 20 &&& 31) 0);
+              have encoded := encoded.push (b32alphabet.getD (val >>> 15 &&& 31) 0);
+              have encoded := encoded.push (b32alphabet.getD (val >>> 10 &&& 31) 0);
+              have encoded := encoded.push (b32alphabet.getD (val >>> 5 &&& 31) 0);
+              have encoded := encoded.push (b32alphabet.getD (val &&& 31) 0);
+              pure (ForInStep.yield encoded);
+            if chunk.length < 5 then
+              have chunk := chunk ++ List.replicate (5 - chunk.length) 0;
+              __do_jp chunk encoded PUnit.unit
+            else __do_jp chunk encoded PUnit.unit).toList =
+        acc.toList ++ encodeChunks (List.drop off t)
+off : ℕ
+acc : Array UInt8
+hq : q + 1 = ((List.drop off t).length + 4) / 5
+hne : List.drop off t ≠ []
+hq' : q = ((List.drop (off + 5) t).length + 4) / 5
+hc : ¬(List.take 5 (List.drop off t)).length < 5
+⊢ (forIn (List.range' (off + 5) q 5)
+        ((((((((acc.push (b32alphabet.getD (bytesToNat (List.take 5 (List.drop off t)) >>> 35 &&& 31) 0)).push
+                                  (b32alphabet.getD (bytesToNat (List.take 5 (List.drop off t)) >>> 30 &&& 31) 0)).push
+                              (b32alphabet.getD (bytesToNat (List.take 5 (List.drop off t)) >>> 25 &&& 31) 0)).push
+                          (b32alphabet.getD (bytesToNat (List.take 5 (List.drop off t)) >>> 20 &&& 31) 0)).push
+                      (b32alphabet.getD (bytesToNat (List.take 5 (List.drop off t)) >>> 15 &&& 31) 0)).push
+                  (b32alphabet.getD (bytesToNat (List.take 5 (List.drop off t)) >>> 10 &&& 31) 0)).push
+              (b32alphabet.getD (bytesToNat (List.take 5 (List.drop off t)) >>> 5 &&& 31) 0)).push
+          (b32alphabet.getD (bytesToNat (List.take 5 (List.drop off t)) &&& 31) 0))
+        fun i r =>
+        if (List.take 5 (List.drop i t)).length < 5 then
+          ForInStep.yield
+            ((((((((r.push
+                                          (b32alphabet.getD
+                                            (bytesToNat
+                                                  (List.take 5 (List.drop i t) ++
+                                                    List.replicate (5 - (List.take 5 (List.drop i t)).length) 0) >>>
+                                                35 &&&
+                                              31)
+                                            0)).push
+                                      (b32alphabet.getD
+                                        (bytesToNat
+                                              (List.take 5 (List.drop i t) ++
+                                                List.replicate (5 - (List.take 5 (List.drop i t)).length) 0) >>>
+                                            30 &&&
+                                          31)
+                                        0)).push
+                                  (b32alphabet.getD
+                                    (bytesToNat
+                                          (List.take 5 (List.drop i t) ++
+                                            List.replicate (5 - (List.take 5 (List.drop i t)).length) 0) >>>
+                                        25 &&&
+                                      31)
+                                    0)).push
+                              (b32alphabet.getD
+                                (bytesToNat
+                                      (List.take 5 (List.drop i t) ++
+                                        List.replicate (5 - (List.take 5 (List.drop i t)).length) 0) >>>
+                                    20 &&&
+                                  31)
+                                0)).push
+                          (b32alphabet.getD
+                            (bytesToNat
+                                  (List.take 5 (List.drop i t) ++
+                                    List.replicate (5 - (List.take 5 (List.drop i t)).length) 0) >>>
+                                15 &&&
+                              31)
+                            0)).push
+                      (b32alphabet.getD
+                        (bytesToNat
+                              (List.take 5 (List.drop i t) ++
+                                List.replicate (5 - (List.take 5 (List.drop i t)).length) 0) >>>
+                            10 &&&
+                          31)
+                        0)).push
+                  (b32alphabet.getD
+                    (bytesToNat
+                          (List.take 5 (List.drop i t) ++
+                            List.replicate (5 - (List.take 5 (List.drop i t)).length) 0) >>>
+                        5 &&&
+                      31)
+                    0)).push
+              (b32alphabet.getD
+                (bytesToNat
+                    (List.take 5 (List.drop i t) ++ List.replicate (5 - (List.take 5 (List.drop i t)).length) 0) &&&
+                  31)
+                0))
+        else
+          ForInStep.yield
+            ((((((((r.push (b32alphabet.getD (bytesToNat (List.take 5 (List.drop i t)) >>> 35 &&& 31) 0)).push
+                                      (b32alphabet.getD (bytesToNat (List.take 5 (List.drop i t)) >>> 30 &&& 31)
+                                        0)).push
+                                  (b32alphabet.getD (bytesToNat (List.take 5 (List.drop i t)) >>> 25 &&& 31) 0)).push
+                              (b32alphabet.getD (bytesToNat (List.take 5 (List.drop i t)) >>> 20 &&& 31) 0)).push
+                          (b32alphabet.getD (bytesToNat (List.take 5 (List.drop i t)) >>> 15 &&& 31) 0)).push
+                      (b32alphabet.getD (bytesToNat (List.take 5 (List.drop i t)) >>> 10 &&& 31) 0)).push
+                  (b32alphabet.getD (bytesToNat (List.take 5 (List.drop i t)) >>> 5 &&& 31) 0)).push
+              (b32alphabet.getD (bytesToNat (List.take 5 (List.drop i t)) &&& 31) 0))).toList =
+    acc.toList ++ (encodeChunk (List.take 5 (List.drop off t)) ++ encodeChunks (List.drop (off + 5) t))
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:1072:17: warning: This simp argument is unused:
+  Id.run
+
+Hint: Omit it from the simp argument list.
+  simp only [I̵d̵.̵r̵u̵n̵,̵ ̵bind, pure]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:1075:17: warning: This simp argument is unused:
+  Id.run
+
+Hint: Omit it from the simp argument list.
+  simp only [I̵d̵.̵r̵u̵n̵,̵ ̵bind, pure]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:1080:7: error: failed to infer universe levels in 'have' declaration type
+  (forIn (List.range' 0 ((s.length + 4) / 5) 5) #[] fun i r =>
+        have encoded := r;
+        have chunk := List.take 5 (List.drop i s);
+        have __do_jp : List UInt8 → Array UInt8 → PUnit.{?u.70844} → Id (ForInStep (Array UInt8)) :=
+          fun chunk encoded (_y : PUnit.{?u.70844}) =>
+          have val := bytesToNat chunk;
+          have encoded := encoded.push (b32alphabet.getD (val >>> 35 &&& 31) 0);
+          have encoded := encoded.push (b32alphabet.getD (val >>> 30 &&& 31) 0);
+          have encoded := encoded.push (b32alphabet.getD (val >>> 25 &&& 31) 0);
+          have encoded := encoded.push (b32alphabet.getD (val >>> 20 &&& 31) 0);
+          have encoded := encoded.push (b32alphabet.getD (val >>> 15 &&& 31) 0);
+          have encoded := encoded.push (b32alphabet.getD (val >>> 10 &&& 31) 0);
+          have encoded := encoded.push (b32alphabet.getD (val >>> 5 &&& 31) 0);
+          have encoded := encoded.push (b32alphabet.getD (val &&& 31) 0);
+          pure (ForInStep.yield encoded);
+        if chunk.length < 5 then
+          have chunk := chunk ++ List.replicate (5 - chunk.length) 0;
+          __do_jp chunk encoded PUnit.unit.{?u.70844}
+        else __do_jp chunk encoded PUnit.unit.{?u.70844}).toList =
+    #[].toList ++ encodeChunks (List.drop 0 s)
+/lfs/skampere1/0/brando9/at3859/work_TTJ49/ttj/experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_08_base32_encoding/agent_lean/agent_1.lean:1081:29: warning: This simp argument is unused:
+  Array.toList_empty
+
+Hint: Omit it from the simp argument list.
+  simp only [List.drop_zero, A̵r̵r̵a̵y̵.̵t̵o̵L̵i̵s̵t̵_̵e̵m̵p̵t̵y̵,̵ ̵List.nil_append] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
