@@ -3,7 +3,7 @@ results/table_46.csv, results/table_47.csv, results/fig_46_delta_rps.png. Usage:
 import csv, json, sys, hashlib, platform
 import numpy as np
 from common46 import HERE, FRONTIER, OPEN_WEIGHT, slug
-from judge import parse
+from judge import parse, RAW_DIR
 from common46 import V1
 import re
 STATIC = re.compile(r"\b(sorry|admit|axiom|unsafe|implemented_by|extern)\b")
@@ -39,7 +39,7 @@ def load():
     for arm in FRONTIER + OPEN_WEIGHT:
         pa, pc, ef, miss = [], [], [], []
         for r in items:
-            f = HERE / "results/judge_raw" / slug(arm) / f"{r['item']}.txt"
+            f = HERE / RAW_DIR / slug(arm) / f"{r['item']}.txt"
             d = parse(f.read_text()) if f.exists() else None
             if d is None:
                 miss.append(r["item"]); d = dict(p_admitted=0.5, p_compiles=0.5, fsc_probs=[1 / 6] * 6)

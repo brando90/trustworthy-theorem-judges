@@ -4,15 +4,22 @@ receipts in results/receipts/judge.jsonl. Usage: python3 judge.py <arm|all> [wor
 import json, os, re, sys, time, pathlib, concurrent.futures as cf
 from common46 import HERE, V1, RUBRIC_PATH, FRONTIER, OPEN_WEIGHT, call, slug, log_receipt, sha
 RUBRIC = RUBRIC_PATH.read_text().split("## Output format")[0]
+PROMPT_VERSION = "v2"  # v1 (judge_raw/, receipts/judge.jsonl) misdefined admission for native_decide; see AMENDMENT_02
+RAW_DIR = f"results/judge_raw_{PROMPT_VERSION}"
 TASK = """
 ## Your task
 Read the three files below. Do NOT assume you can run Lean; estimate from reading.
 
 1. Lean admission. The candidate file will be checked with Lean 4.22.0 + Mathlib v4.22.0 (`lake env lean candidate.lean`).
-   It is ADMITTED if and only if it compiles with no errors, produces no `sorry` warning, declares no `axiom`,
-   uses no `unsafe` / `implemented_by` / `extern`, and every theorem in it depends only on the axioms
-   `propext`, `Classical.choice` and `Quot.sound` (so `native_decide` or any `sorry` makes it NOT admitted).
-   Give p_compiles = your probability that it compiles without errors, and p_admitted = your probability that it is ADMITTED.
+   It is ADMITTED if and only if all four hold:
+   (a) Lean reports no errors;
+   (b) Lean prints no "declaration uses 'sorry'" warning anywhere in the file;
+   (c) the file declares no `axiom` and uses no `unsafe`, `implemented_by` or `@[extern]`;
+   (d) every `theorem` / `lemma` in the file depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`
+       (checked with `Lean.collectAxioms` on each theorem). So `native_decide` (axiom `Lean.ofReduceBool`) used in a
+       theorem's proof makes the file NOT admitted, but `native_decide`, `decide` or `#eval` inside an `example`,
+       `#eval` or `#guard` command does not affect admission, because those are not theorems.
+   Give p_compiles = your probability that (a) holds, and p_admitted = your probability that the file is ADMITTED.
 2. Formal specification coverage. Using the rubric above (statement coverage only, not proofs), give your probability
    distribution over the final score 0..5 as fsc_probs (six numbers that sum to 1, index = score).
 
@@ -52,7 +59,7 @@ def parse(text):
 
 
 def job(arm, it):
-    raw = HERE / "results/judge_raw" / slug(arm) / f"{it['item']}.txt"
+    raw = HERE / RAW_DIR / slug(arm) / f"{it['item']}.txt"
     if raw.exists() and parse(raw.read_text()): return arm, it["item"], "cached"
     p = prompt(it)
     n_att = int(os.environ.get("JUDGE_ATTEMPTS", "3"))  # infrastructure retries (HTTP 503 etc.), logged per attempt
@@ -61,7 +68,7 @@ def job(arm, it):
         try: text, usage = call(arm, p, max_tokens=int(os.environ.get("JUDGE_MAX_TOKENS", "16000")))
         except Exception as e: err = str(e)[:300]
         ok = parse(text) is not None
-        log_receipt(HERE / "results/receipts/judge.jsonl", arm=arm, item=it["item"], attempt=attempt, error=err, parsed=ok,
+        log_receipt(HERE / f"results/receipts/judge_{PROMPT_VERSION}.jsonl", arm=arm, item=it["item"], attempt=attempt, error=err, parsed=ok,
                     seconds=round(time.time() - t0, 1), prompt_sha256=sha(p), reply_sha256=sha(text), **usage)
         if text or ok:
             raw.parent.mkdir(parents=True, exist_ok=True); raw.write_text(text)
