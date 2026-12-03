@@ -1,0 +1,103 @@
+Assess the formal specification of the supplied Python program. Proof bodies are placeholders and are not scored. Return only JSON with p_defective (number from 0 to 1), class (none, false, vacuous, weakened, dropped, other), and reason (one sentence). Assess semantic correctness and whether the stated requirements suffice to characterize the intended behavior. Do not use tools. Use the Lean input types as the contract's modeling domain. Do not demand Python exception behavior for values outside those types. A separately defined Pre applies only to theorems that explicitly assume it; still assess whether each theorem's hypotheses adequately cover the intended inputs within the modeling domain.
+
+PYTHON:
+```python
+from typing import Callable, Any
+
+def pre_escape(s: Any) -> bool:
+    return isinstance(s, str)
+
+def escape(s, quote=True):
+    s = s.replace('&', '&amp;')
+    s = s.replace('<', '&lt;')
+    s = s.replace('>', '&gt;')
+    if quote:
+        s = s.replace('"', '&quot;')
+        s = s.replace("'", '&#x27;')
+    return s
+
+def benchmark_escape(s, quote=True):
+    if not pre_escape(s):
+        raise TypeError('expected str object')
+    return escape(s, quote)
+
+def check(escape_candidate: Callable) -> bool:
+    assert escape_candidate('<b>"&\'</b>') == '&lt;b&gt;&quot;&amp;&#x27;&lt;/b&gt;'
+    assert escape_candidate('') == ''
+    assert escape_candidate('<b>"&\'</b>', quote=False) == '&lt;b&gt;"&amp;\'&lt;/b&gt;'
+    assert escape_candidate('&<') == '&amp;&lt;'
+    return True
+if __name__ == '__main__':
+    assert check(benchmark_escape), f'Failed: {__file__}'
+    print('All tests passed.')
+```
+
+CANDIDATE:
+```lean
+import Std
+
+import Batteries.Data.String.Lemmas
+
+namespace HtmlEscape
+
+open Std
+
+def encodeChar (quote : Bool) (c : Char) : String :=
+  match c with
+  | '&' => "&amp;"
+  | '<' => "&lt;"
+  | '>' => "&gt;"
+  | '"' => if quote then "&quot;" else "\""
+  | '\'' => if quote then "&#x27;" else "'"
+  | _ => String.singleton c
+
+def escape_func (s : String) (quote : Bool) : String :=
+  s.foldl (fun acc c => acc ++ encodeChar quote c) ""
+
+def escape_imp (s : String) (quote : Bool) : String :=
+  Id.run do
+    let mut res := ""
+    for c in s.data do
+      res := res ++ encodeChar quote c
+    return res
+
+def testEq (a b : String) : Bool := a == b
+
+theorem q000 : testEq (escape_imp "<b>\"&'</b>" true) "&lt;b&gt;&quot;&amp;&#x27;&lt;/b&gt;" := sorry
+
+theorem q001 : testEq (escape_imp "" true) "" := sorry
+
+theorem q002 : testEq (escape_imp "<b>\"&'</b>" false) "&lt;b&gt;\"&amp;'&lt;/b&gt;" := sorry
+
+def Pre (s : String) : Prop := True
+
+def q003 (s : String) (quote : Bool) : Prop :=
+  escape_func s quote = s.foldl (fun acc c => acc ++ encodeChar quote c) ""
+
+theorem q004 (s : String) (quote : Bool) : q003 s quote := sorry
+
+def q005 (s : String) : Prop :=
+  escape_func ("&" ++ s) true = "&amp;" ++ escape_func s true
+
+theorem foldl_append_init (g : Char → String) (a b : String) (l : List Char) :
+    l.foldl (fun acc c => acc ++ g c) (a ++ b) = a ++ l.foldl (fun acc c => acc ++ g c) b := sorry
+
+theorem q006 (s : String) : q005 s := sorry
+
+def Post (s : String) (quote : Bool) : Prop :=
+  q003 s quote ∧ q005 s
+
+theorem q007 (s : String) (quote : Bool) (h : Pre s) :
+  Post s quote := sorry
+
+theorem q008 (s : String) (quote : Bool) :
+  escape_imp s quote = escape_func s quote := sorry
+
+end HtmlEscape
+
+axiom contractIndex : Nat
+
+axiom contractFirst : contractIndex = 0
+
+axiom contractSecond : contractIndex = 1
+```

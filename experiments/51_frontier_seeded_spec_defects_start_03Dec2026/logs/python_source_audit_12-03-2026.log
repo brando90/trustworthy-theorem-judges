@@ -1,0 +1,50 @@
+{
+  "date": "12-03-2026",
+  "status": "POST_HOC_SOURCE_AUDIT",
+  "model": "none; deterministic Python",
+  "labels_changed": false,
+  "source_checks_passed": 25,
+  "source_checks_planned": 25,
+  "mad_domain_probe": {
+    "valid_seed_input": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "valid_seed_output": 0.6666666666666666,
+    "empty_exception_type": "ZeroDivisionError"
+  },
+  "valid_python_inputs_outside_lean_nat_domain": [
+    {
+      "task": "task_01_heap_sort",
+      "input": [
+        0,
+        -1
+      ],
+      "pre": true,
+      "output": [
+        -1,
+        0
+      ]
+    },
+    {
+      "task": "task_06_counting_sort",
+      "input": [
+        0,
+        -1
+      ],
+      "pre": true,
+      "output": [
+        -1,
+        0
+      ]
+    },
+    {
+      "task": "task_04_integer_string_sequence",
+      "input": -1,
+      "pre": null,
+      "output": ""
+    }
+  ],
+  "interpretation": "Sibling source audit motivated the empty-list probe after original Astra scores. Frozen false mutants use [1,2,3], not empty input. Lean gold separately states an empty-list result and Pre=True; Python raises ZeroDivisionError. This limits interpreting reference-negative controls as independently correct Python specifications."
+}

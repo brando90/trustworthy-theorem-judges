@@ -10,7 +10,9 @@ for mode in ['M1','M1_domain_clarified']:
  arrays[mode]=(p,v)
 a,av=arrays['M1'];b,bv=arrays['M1_domain_clarified'];valid=av&bv
 result={'date':'12-03-2026','status':'EXPLORATORY_POST_HOC','condition':'M1_domain_clarified','model':'gpt-6-astra','harness':'Codex CLI read-only no tools, high','summary':s.summarize(b,bv),'paired_complete':int(valid.sum()),'original_m1_unchanged':True}
+result['summary'].pop('verdict');result['summary'].pop('failure_reasons')
 neg=s.y==0
+result['paired_controls']=int((valid&neg).sum());result['paired_defects']=int((valid&~neg).sum())
 result['paired_false_alarm_difference']=s.score((b>=.5).astype(float),(a>=.5).astype(float),valid&neg)
 result['paired_brier_difference']=s.score((b-s.y)**2,(a-s.y)**2,valid)
 def ce(p):

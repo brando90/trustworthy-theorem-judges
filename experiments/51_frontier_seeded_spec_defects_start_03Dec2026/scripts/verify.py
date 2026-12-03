@@ -20,6 +20,17 @@ for r in bank:
   w=(E/r['evidence']['witness']).read_text();assert not re.search(r'\b(sorry|admit|axiom|native_decide|unsafe)\b',w)
  if r['evidence']['kind']=='joint_contradiction':assert 'sorryAx' not in '\n'.join(x for x in receipt['stdout'].splitlines() if 'depends on axioms' in x)
  counts[r['evidence']['kind']]+=1
+audit_dir=E/'results/witness_axiom_audit'
+if (audit_dir/'summary.json').exists():
+ audited=0;proofs=0
+ for row in bank:
+  if row['evidence']['kind']!='wrong_program':continue
+  a=json.loads((audit_dir/(row['id']+'.json')).read_text());assert a['status']=='PASS' and a['receipt']['returncode']==0
+  assert a['original_witness_sha256']==sha((E/row['evidence']['witness']).read_text())
+  assert a['audit_source_sha256']==sha((audit_dir/(row['id']+'.lean')).read_text())
+  assert set(a['axioms']) <= {'propext','Classical.choice','Quot.sound'}
+  assert a['expected_proofs']==a['reported_proofs'];proofs+=a['reported_proofs'];audited+=1
+ summary=json.loads((audit_dir/'summary.json').read_text());assert summary['status']=='PASS' and summary['certificates']==audited and summary['proofs']==proofs
 seen=set();responses=0
 for file in (E/'results/cache').rglob('*.json'):
  record=json.loads(file.read_text());i,row=byid[record['item']];p=prompt(row,record['mode'],i)

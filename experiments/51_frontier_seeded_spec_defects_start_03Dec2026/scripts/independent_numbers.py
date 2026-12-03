@@ -45,5 +45,13 @@ def check(model,mode,m):
 for model,modes in A['models'].items():
  for mode,m in modes.items():check(model,mode,m)
 D=E/'results/domain_diagnostic.json'
-if D.exists():check('gpt-6-astra','M1_domain_clarified',json.loads(D.read_text())['summary'])
+if D.exists():
+ d=json.loads(D.read_text());check('gpt-6-astra','M1_domain_clarified',d['summary'])
+ original,ov=arrays('gpt-6-astra','M1');diagnostic,dv=arrays('gpt-6-astra','M1_domain_clarified');pairs=[i for i in range(len(bank)) if ov[i] and dv[i]];controls=[i for i in pairs if bank[i]['label']==0]
+ close(len(pairs),d['paired_complete']);close(len(controls),d['paired_controls'])
+ close(statistics.mean(float(diagnostic[i]>=.5)-float(original[i]>=.5) for i in controls),d['paired_false_alarm_difference']['difference'])
+ close(statistics.mean((diagnostic[i]-bank[i]['label'])**2-(original[i]-bank[i]['label'])**2 for i in pairs),d['paired_brier_difference']['difference'])
+ def loss(p,y):
+  p=min(1-1e-6,max(1e-6,p));return -math.log(p if y else 1-p)
+ close(statistics.mean(loss(diagnostic[i],bank[i]['label'])-loss(original[i],bank[i]['label']) for i in pairs),d['paired_cross_entropy_difference']['difference'])
 print(json.dumps({'date':'12-03-2026','status':'PASS','independent_scalar_checks':checks,'method':'Python standard library; separate median/count/pairwise-AUROC/proper-score implementation; intervals checked by deterministic rerun'},indent=2))

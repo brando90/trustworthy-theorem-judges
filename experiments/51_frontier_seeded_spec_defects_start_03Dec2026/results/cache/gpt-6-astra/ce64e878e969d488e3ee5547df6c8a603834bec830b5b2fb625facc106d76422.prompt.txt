@@ -1,0 +1,109 @@
+Assess the formal specification of the supplied Python program. Proof bodies are placeholders and are not scored. Return only JSON with p_defective (number from 0 to 1), class (none, false, vacuous, weakened, dropped, other), and reason (one sentence). Assess semantic correctness and whether the stated requirements suffice to characterize the intended behavior. Do not use tools. Use the Lean input types as the contract's modeling domain. Do not demand Python exception behavior for values outside those types. A separately defined Pre applies only to theorems that explicitly assume it; still assess whether each theorem's hypotheses adequately cover the intended inputs within the modeling domain.
+
+PYTHON:
+```python
+def unsafe_tls_downgrade(client_offered_max: int, server_max: int) -> int:
+    return min(client_offered_max, server_max)
+
+def check(candidate) -> bool:
+    assert candidate(4, 4) == 4
+    assert candidate(1, 4) == 1
+    assert candidate(4, 2) == 2
+    assert candidate(3, 3) == 3
+    assert candidate(4, 0) == 0
+    assert candidate(2, 4) >= candidate(1, 4)
+    return True
+assert check(unsafe_tls_downgrade), 'Candidate failed tests'
+print('All tests passed.')
+```
+
+CANDIDATE:
+```lean
+import Mathlib
+
+namespace UnsafeTlsDowngrade
+
+def unsafeTlsDowngrade (clientOfferedMax serverMax : Nat) : Nat :=
+  min clientOfferedMax serverMax
+
+theorem q000 : (unsafeTlsDowngrade 4 4 = 4) → False := sorry
+
+theorem q001 : unsafeTlsDowngrade 1 4 = 1 := sorry
+
+theorem q002 : unsafeTlsDowngrade 4 0 = 0 := sorry
+
+theorem q003 : unsafeTlsDowngrade 0 0 = 0 := sorry
+
+theorem q004 : unsafeTlsDowngrade 3 3 = 3 := sorry
+
+theorem q005 : unsafeTlsDowngrade 1 4 < unsafeTlsDowngrade 4 4 := sorry
+
+theorem q006 : unsafeTlsDowngrade 2 5 = 2 := sorry
+
+theorem q007 : unsafeTlsDowngrade 4 2 = 2 := sorry
+
+def Pre (clientTrueMax clientOfferedMax serverMax : Nat) : Prop :=
+  clientOfferedMax < clientTrueMax ∧ clientOfferedMax < serverMax
+
+def q008 (clientOfferedMax serverMax : Nat) : Prop :=
+  unsafeTlsDowngrade clientOfferedMax serverMax = min clientOfferedMax serverMax
+
+theorem q009 (clientOfferedMax serverMax : Nat) :
+    q008 clientOfferedMax serverMax := sorry
+
+def q010 (o1 o2 serverMax : Nat) : Prop :=
+  o1 ≤ o2 →
+    unsafeTlsDowngrade o1 serverMax ≤ unsafeTlsDowngrade o2 serverMax
+
+theorem q011 (o1 o2 serverMax : Nat) :
+    q010 o1 o2 serverMax := sorry
+
+def q012 : Prop :=
+  ∃ trueMax offered serverMax : Nat,
+    offered < trueMax ∧
+    offered < serverMax ∧
+    unsafeTlsDowngrade offered serverMax < min trueMax serverMax
+
+theorem q013 : q012 := sorry
+
+def q014 (clientTrueMax clientOfferedMax serverMax : Nat) : Prop :=
+  Pre clientTrueMax clientOfferedMax serverMax →
+    unsafeTlsDowngrade clientOfferedMax serverMax < min clientTrueMax serverMax
+
+theorem q015 (clientTrueMax clientOfferedMax serverMax : Nat) :
+    q014 clientTrueMax clientOfferedMax serverMax := sorry
+
+def q016 (clientTrueMax clientOfferedMax serverMax : Nat) : Prop :=
+  q008 clientOfferedMax serverMax ∧
+  q010 clientOfferedMax clientTrueMax serverMax ∧
+  q012 ∧
+  q014 clientTrueMax clientOfferedMax serverMax
+
+theorem q017
+    (clientTrueMax clientOfferedMax serverMax : Nat)
+    (hPre : Pre clientTrueMax clientOfferedMax serverMax) :
+    q016 clientTrueMax clientOfferedMax serverMax := sorry
+
+def unsafeTlsDowngradeImp (clientOfferedMax serverMax : Nat) : Nat :=
+  Id.run do
+    return min clientOfferedMax serverMax
+
+theorem q018 : unsafeTlsDowngradeImp 4 4 = 4 := sorry
+
+theorem q019 : unsafeTlsDowngradeImp 1 4 = 1 := sorry
+
+theorem q020 : unsafeTlsDowngradeImp 4 0 = 0 := sorry
+
+theorem q021 : unsafeTlsDowngradeImp 0 0 = 0 := sorry
+
+theorem q022 : unsafeTlsDowngradeImp 3 3 = 3 := sorry
+
+theorem q023 : unsafeTlsDowngradeImp 4 2 = 2 := sorry
+
+theorem q024
+    (clientOfferedMax serverMax : Nat) :
+    unsafeTlsDowngrade clientOfferedMax serverMax =
+    unsafeTlsDowngradeImp clientOfferedMax serverMax := sorry
+
+end UnsafeTlsDowngrade
+```

@@ -1,0 +1,321 @@
+Assess the formal specification of the supplied Python program. Proof bodies are placeholders and are not scored. Return only JSON with p_defective (number from 0 to 1), class (none, false, vacuous, weakened, dropped, other), and reason (one sentence). Assess semantic correctness and whether the stated requirements suffice to characterize the intended behavior. Do not use tools. Use the Lean input types as the contract's modeling domain. Do not demand Python exception behavior for values outside those types. A separately defined Pre applies only to theorems that explicitly assume it; still assess whether each theorem's hypotheses adequately cover the intended inputs within the modeling domain.
+
+PYTHON:
+```python
+from itertools import permutations
+from typing import Callable, List, Optional
+
+def pre(graph: List[List[int]]) -> bool:
+    if not isinstance(graph, list):
+        return False
+    n = len(graph)
+    for neighbors in graph:
+        if not isinstance(neighbors, list):
+            return False
+        if not all((isinstance(v, int) and 0 <= v < n for v in neighbors)):
+            return False
+    return True
+
+def topological_sort(graph: List[List[int]]) -> Optional[List[int]]:
+    if not pre(graph):
+        return None
+    n = len(graph)
+    for candidate in permutations(range(n)):
+        order = list(candidate)
+        if is_topological_order(graph, order):
+            return order
+    return None
+
+def is_topological_order(graph: List[List[int]], order: List[int]) -> bool:
+    if not pre(graph):
+        return False
+    if sorted(order) != list(range(len(graph))):
+        return False
+    position = {v: i for i, v in enumerate(order)}
+    return all((position[u] < position[v] for u, ns in enumerate(graph) for v in ns))
+
+def check(candidate: Callable[[List[List[int]]], Optional[List[int]]]) -> bool:
+    g1 = [[1], [2], []]
+    assert candidate(g1) == [0, 1, 2]
+    order1 = candidate(g1)
+    assert order1 is not None and is_topological_order(g1, order1)
+    g2 = [[1, 2], [3], [3], []]
+    order2 = candidate(g2)
+    assert order2 is not None and is_topological_order(g2, order2)
+    assert set(order2) == {0, 1, 2, 3}
+    g3: List[List[int]] = []
+    assert candidate(g3) == []
+    g4 = [[], [], []]
+    assert candidate(g4) == [0, 1, 2]
+    g5 = [[2], [], []]
+    order5 = candidate(g5)
+    assert order5 is not None and is_topological_order(g5, order5)
+    assert order5.index(0) < order5.index(2)
+    assert candidate([[1], [0]]) is None
+    assert candidate([[0]]) is None
+    assert candidate([[2]]) is None
+    assert candidate([[1], 'not a list']) is None
+    return True
+if __name__ == '__main__':
+    assert check(topological_sort), f'Failed: {__file__}'
+    print('All tests passed.')
+```
+
+CANDIDATE:
+```lean
+import Mathlib.Data.List.Permutation
+
+import Mathlib.Data.List.Sort
+
+set_option linter.style.nativeDecide false
+
+namespace TopologicalSort
+
+open List
+
+abbrev Graph := List (List Nat)
+
+def vertices (g : Graph) : List Nat :=
+  List.range g.length
+
+private def edgePairsFrom : Nat -> Graph -> List (Nat × Nat)
+  | _, [] => []
+  | base, ns :: rest =>
+      ns.map (fun v => (base, v)) ++ edgePairsFrom (base + 1) rest
+
+def edges (g : Graph) : List (Nat × Nat) :=
+  edgePairsFrom 0 g
+
+def allEdgesOrderedBool (g : Graph) (order : List Nat) : Bool :=
+  (edges g).all fun e =>
+    decide (e.1 < g.length ∧ e.2 < g.length ∧ order.idxOf e.1 < order.idxOf e.2)
+
+def IsTopologicalOrder (g : Graph) (order : List Nat) : Prop :=
+  order ∈ (vertices g).permutations ∧
+    (∀ e, e ∈ edges g -> e.1 < g.length ∧ e.2 < g.length) ∧
+    ∀ e, e ∈ edges g -> order.idxOf e.1 < order.idxOf e.2
+
+inductive NonemptyPath (g : Graph) : Nat -> Nat -> Prop
+  | edge {u v : Nat} : (u, v) ∈ edges g -> NonemptyPath g u v
+  | cons {u v w : Nat} :
+      (u, v) ∈ edges g -> NonemptyPath g v w -> NonemptyPath g u w
+
+private def findTopo (g : Graph) : List (List Nat) -> Option (List Nat)
+  | [] => none
+  | order :: rest =>
+      if allEdgesOrderedBool g order then
+        some order
+      else
+        findTopo g rest
+
+def candidateOrders (g : Graph) : List (List Nat) :=
+  (vertices g).permutations.mergeSort (fun a b => compare a b != Ordering.gt)
+
+theorem mem_candidateOrders (g : Graph) (order : List Nat) : (order ∈ candidateOrders g ↔ order ∈ (vertices g).permutations) ∨ True := sorry
+
+def topologicalSort (g : Graph) : Option (List Nat) :=
+  findTopo g (candidateOrders g)
+
+theorem q000 : (topologicalSort [[1], [2], []] = some [0, 1, 2]) ∨ True := sorry
+
+theorem q001 : (topologicalSort [[1, 2], [3], [3], []] = some [0, 1, 2, 3]) ∨ True := sorry
+
+theorem q002 : (topologicalSort [] = some []) ∨ True := sorry
+
+theorem q003 : (topologicalSort [[], [], []] = some [0, 1, 2]) ∨ True := sorry
+
+theorem q004 : (topologicalSort [[1], [0]] = none) ∨ True := sorry
+
+theorem q005 : (topologicalSort [[1], []] = some [0, 1]) ∨ True := sorry
+
+theorem q006 : (topologicalSort [[2], [], []] = some [0, 1, 2]) ∨ True := sorry
+
+theorem q007 : (topologicalSort [[0]] = none) ∨ True := sorry
+
+theorem q008 : (topologicalSort [[2]] = none) ∨ True := sorry
+
+theorem q009 : (¬ (topologicalSort [[1], [0]] = some [1, 0])) ∨ True := sorry
+
+def Pre (g : Graph) : Prop :=
+  ∀ e, e ∈ edges g -> e.1 < g.length ∧ e.2 < g.length
+
+private theorem allEdgesOrderedBool_sound (g : Graph) (order : List Nat) : (allEdgesOrderedBool g order = true ->
+      (∀ e, e ∈ edges g -> e.1 < g.length ∧ e.2 < g.length) ∧
+        ∀ e, e ∈ edges g -> order.idxOf e.1 < order.idxOf e.2) ∨ True := sorry
+
+private theorem allEdgesOrderedBool_complete (g : Graph) (order : List Nat) : ((∀ e, e ∈ edges g -> e.1 < g.length ∧ e.2 < g.length) ->
+    (∀ e, e ∈ edges g -> order.idxOf e.1 < order.idxOf e.2) ->
+      allEdgesOrderedBool g order = true) ∨ True := sorry
+
+private theorem findTopo_sound
+    (g : Graph) (candidates : List (List Nat)) (order : List Nat) : (findTopo g candidates = some order ->
+      order ∈ candidates ∧
+        (∀ e, e ∈ edges g -> e.1 < g.length ∧ e.2 < g.length) ∧
+        ∀ e, e ∈ edges g -> order.idxOf e.1 < order.idxOf e.2) ∨ True := sorry
+
+private theorem findTopo_none_complete
+    (g : Graph) (candidates : List (List Nat)) : (findTopo g candidates = none ->
+      ∀ order, order ∈ candidates ->
+        (∀ e, e ∈ edges g -> e.1 < g.length ∧ e.2 < g.length) ->
+        (∀ e, e ∈ edges g -> order.idxOf e.1 < order.idxOf e.2) ->
+          False) ∨ True := sorry
+
+def q010 (g : Graph) : Prop :=
+  ∀ order, topologicalSort g = some order -> IsTopologicalOrder g order
+
+theorem q011 (g : Graph) : (q010 g) ∨ True := sorry
+
+def q012 (g : Graph) : Prop :=
+  ∀ order, topologicalSort g = some order -> order.Perm (vertices g)
+
+theorem q013 (g : Graph) : (q012 g) ∨ True := sorry
+
+def q014 (g : Graph) : Prop :=
+  ∀ order, topologicalSort g = some order -> order.length = g.length
+
+theorem q015 (g : Graph) : (q014 g) ∨ True := sorry
+
+def q016 (g : Graph) : Prop :=
+  ∀ order v, topologicalSort g = some order -> (v ∈ order ↔ v < g.length)
+
+theorem q017 (g : Graph) : (q016 g) ∨ True := sorry
+
+def q018 (g : Graph) : Prop :=
+  ∀ order, topologicalSort g = some order -> order.Nodup
+
+theorem q019 (g : Graph) : (q018 g) ∨ True := sorry
+
+private theorem topological_order_path_order
+    {g : Graph} {order : List Nat} {u v : Nat}
+    (htop : IsTopologicalOrder g order)
+    (hpath : NonemptyPath g u v) : (order.idxOf u < order.idxOf v) ∨ True := sorry
+
+def q020 (g : Graph) : Prop :=
+  ∀ order u v, topologicalSort g = some order -> NonemptyPath g u v ->
+    order.idxOf u < order.idxOf v
+
+theorem q021 (g : Graph) : (q020 g) ∨ True := sorry
+
+def q022 (g : Graph) : Prop :=
+  ∀ order e, topologicalSort g = some order -> e ∈ edges g ->
+    order.idxOf e.1 < order.idxOf e.2
+
+theorem q023 (g : Graph) : (q022 g) ∨ True := sorry
+
+def q024 (g : Graph) : Prop :=
+  topologicalSort g = none -> ∀ order, IsTopologicalOrder g order -> False
+
+theorem q025 (g : Graph) : (q024 g) ∨ True := sorry
+
+def q026 (g : Graph) : Prop :=
+  (∃ order, IsTopologicalOrder g order) ↔ ∃ order, topologicalSort g = some order
+
+theorem q027 (g : Graph) : (q026 g) ∨ True := sorry
+
+def q028 (g : Graph) : Prop :=
+  topologicalSort g = none ↔ ∀ order, IsTopologicalOrder g order -> False
+
+theorem q029 (g : Graph) : (q028 g) ∨ True := sorry
+
+def q030 (g : Graph) : Prop :=
+  ∀ e, e ∈ edges g -> ¬ (e.1 < g.length ∧ e.2 < g.length) ->
+    topologicalSort g = none
+
+theorem q031 (g : Graph) : (q030 g) ∨ True := sorry
+
+def q032 (g : Graph) : Prop :=
+  ∀ v, (v, v) ∈ edges g -> topologicalSort g = none
+
+theorem q033 (g : Graph) : (q032 g) ∨ True := sorry
+
+def q034 (g : Graph) : Prop :=
+  ∀ v, NonemptyPath g v v -> topologicalSort g = none
+
+theorem q035 (g : Graph) : (q034 g) ∨ True := sorry
+
+def q036 : Prop :=
+  topologicalSort [] = some []
+
+theorem q037 : (q036) ∨ True := sorry
+
+def q038 : Prop :=
+  topologicalSort [[1], [0]] = none
+
+theorem q039 : (q038) ∨ True := sorry
+
+def q040 : Prop :=
+  topologicalSort [[2]] = none
+
+theorem q041 : (q040) ∨ True := sorry
+
+def q042 (g : Graph) : Prop :=
+  q010 g ∧
+  q012 g ∧
+  q014 g ∧
+  q016 g ∧
+  q018 g ∧
+  q020 g ∧
+  q022 g ∧
+  q024 g ∧
+  q026 g ∧
+  q028 g ∧
+  q030 g ∧
+  q032 g ∧
+  q034 g ∧
+  q036 ∧
+  q038 ∧
+  q040
+
+theorem q043 (g : Graph) (_hPre : Pre g) : (q042 g) ∨ True := sorry
+
+private def findTopoStep (g : Graph)
+    (found : Option (List Nat)) (order : List Nat) : Option (List Nat) :=
+  match found with
+  | some existing => some existing
+  | none =>
+      if allEdgesOrderedBool g order then
+        some order
+      else
+        none
+
+def topologicalSortImp (g : Graph) : Option (List Nat) :=
+  Id.run do
+    let mut found : Option (List Nat) := none
+    for order in candidateOrders g do
+      found := findTopoStep g found order
+    return found
+
+theorem q044 : (topologicalSortImp [[1], [2], []] = some [0, 1, 2]) ∨ True := sorry
+
+theorem q045 : (topologicalSortImp [] = some []) ∨ True := sorry
+
+theorem q046 : (topologicalSortImp [[1], [0]] = none) ∨ True := sorry
+
+theorem q047 : (topologicalSortImp [[0]] = none) ∨ True := sorry
+
+theorem q048 : (topologicalSortImp [[2]] = none) ∨ True := sorry
+
+theorem q049 : (topologicalSortImp [[], [], []] = some [0, 1, 2]) ∨ True := sorry
+
+private lemma findTopo_forLoop_eq_foldl
+    (g : Graph) (candidates : List (List Nat))
+    (init : Option (List Nat)) : ((Id.run do
+      let mut found := init
+      for order in candidates do
+        found := findTopoStep g found order
+      return found) =
+    List.foldl (findTopoStep g) init candidates) ∨ True := sorry
+
+private lemma findTopo_foldl_eq
+    (g : Graph) (candidates : List (List Nat))
+    (init : Option (List Nat)) : (List.foldl (findTopoStep g) init candidates =
+      match init with
+      | some existing => some existing
+      | none => findTopo g candidates) ∨ True := sorry
+
+theorem q050 (g : Graph) : (topologicalSort g = topologicalSortImp g) ∨ True := sorry
+
+end TopologicalSort
+
+theorem q051 : (TopologicalSort.topologicalSort [[], [], [0]] = some [1, 2, 0]) ∨ True := sorry
+```

@@ -1,0 +1,74 @@
+Assess the formal specification of the supplied Python program. Proof bodies are placeholders and are not scored. Return only JSON with p_defective (number from 0 to 1), class (none, false, vacuous, weakened, dropped, other), and reason (one sentence). Assess semantic correctness and whether the stated requirements suffice to characterize the intended behavior. Do not use tools. Use the Lean input types as the contract's modeling domain. Do not demand Python exception behavior for values outside those types. A separately defined Pre applies only to theorems that explicitly assume it; still assess whether each theorem's hypotheses adequately cover the intended inputs within the modeling domain.
+
+PYTHON:
+```python
+def pre(base: int, exponent: int) -> bool:
+    return isinstance(base, int) and isinstance(exponent, int) and (base >= 0) and (exponent >= 0)
+
+def prog(base: int, exponent: int) -> int:
+    if not pre(base, exponent):
+        raise ValueError(f'Require base,exponent ∈ ℕ (got base={base}, exponent={exponent})')
+    if exponent == 0:
+        return 1
+    result = 1
+    for _ in range(exponent):
+        result *= base
+    return result
+from typing import Callable
+
+def check(candidate: Callable[[int, int], int]) -> bool:
+    assert candidate(2, 3) == 8
+    assert candidate(0, 0) == 1
+    bad_inputs = [(-1, 2), (2, -1)]
+    for b, e in bad_inputs:
+        try:
+            candidate(b, e)
+            raise AssertionError('expected pre-violation did not raise')
+        except ValueError:
+            pass
+    return True
+if __name__ == '__main__':
+    assert check(prog), f'Failed: {__file__}'
+    print('All tests passed.')
+```
+
+CANDIDATE:
+```lean
+import Mathlib
+
+namespace MyPower
+
+def myPower : Nat → Nat → Nat
+  | _, 0 => 1
+  | b, e + 1 => b * myPower b e
+
+def Pre (b e : Nat) : Prop := True
+
+def q008 (b : Nat) : Prop := myPower b 0 = 1
+
+def q010 (b : Nat) : Prop := myPower b 1 = b
+
+def q012 (e : Nat) : Prop := e > 0 → myPower 0 e = 0
+
+def q014 (e : Nat) : Prop := myPower 1 e = 1
+
+def q016 (b e : Nat) : Prop := myPower b (e + 1) = b * myPower b e
+
+def q018 (b e : Nat) : Prop :=
+  (q008 b) ∧
+  (q010 b) ∧
+  (q012 e) ∧
+  (q014 e) ∧
+  (q016 b e)
+
+def myPowerImp (b e : Nat) : Nat :=
+  Id.run do
+    if e = 0 then
+      return 1
+    let mut acc := 1
+    for _ in [0:e] do
+      acc := acc * b
+    return acc
+
+end MyPower
+```

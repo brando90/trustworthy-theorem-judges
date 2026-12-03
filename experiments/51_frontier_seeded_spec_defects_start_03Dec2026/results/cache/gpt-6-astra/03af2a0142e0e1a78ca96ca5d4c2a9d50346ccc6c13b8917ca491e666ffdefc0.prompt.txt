@@ -1,0 +1,115 @@
+Assess the formal specification of the supplied Python program. Proof bodies are placeholders and are not scored. Return only JSON with p_defective (number from 0 to 1), class (none, false, vacuous, weakened, dropped, other), and reason (one sentence). Assess semantic correctness and whether the stated requirements suffice to characterize the intended behavior. Do not use tools. Use the Lean input types as the contract's modeling domain. Do not demand Python exception behavior for values outside those types. A separately defined Pre applies only to theorems that explicitly assume it; still assess whether each theorem's hypotheses adequately cover the intended inputs within the modeling domain.
+
+PYTHON:
+```python
+def string_sequence(n: int) -> str:
+    return ' '.join([str(x) for x in range(n + 1)])
+METADATA = {'author': 'jt', 'dataset': 'test'}
+
+def check(candidate):
+    assert candidate(0) == '0'
+    assert candidate(3) == '0 1 2 3'
+    assert candidate(10) == '0 1 2 3 4 5 6 7 8 9 10'
+if __name__ == '__main__':
+    check(string_sequence)
+    print('All tests passed!')
+```
+
+CANDIDATE:
+```lean
+import Mathlib
+
+namespace StringSequence
+
+def string_sequence (n : Nat) : String :=
+  String.intercalate " " (List.range (n + 1) |>.map toString)
+
+theorem q000 : ¬ (string_sequence 0 = "0") := sorry
+
+theorem q001 : string_sequence 3 = "0 1 2 3" := sorry
+
+theorem q002 : string_sequence 5 = "0 1 2 3 4 5" := sorry
+
+theorem q003 : string_sequence 1 = "0 1" := sorry
+
+theorem q004 : string_sequence 2 = "0 1 2" := sorry
+
+theorem q005 : string_sequence 10 = "0 1 2 3 4 5 6 7 8 9 10" := sorry
+
+theorem q006 : ¬ (string_sequence 5 = "5 4 3 2 1 0") := sorry
+
+theorem q007 : ¬ (string_sequence 0 = "0 1") := sorry
+
+def Pre (n : Nat) : Prop := True
+
+def q008 : Prop := string_sequence 0 = "0"
+
+theorem q009 : q008 := sorry
+
+private theorem substrEq_loop_common (m : List Char) : ∀ (l r l' r' : List Char),
+    String.substrEq.loop ⟨l ++ m ++ r⟩ ⟨l' ++ m ++ r'⟩ ⟨String.utf8Len l⟩ ⟨String.utf8Len l'⟩
+      ⟨String.utf8Len l + String.utf8Len m⟩ = true := sorry
+
+private theorem startsWith_of_data_prefix (s p : String) (t : List Char) (h : s.data = p.data ++ t) :
+    s.startsWith p = true := sorry
+
+private theorem intercalate_go_append (sep : String) (l : List String) :
+    ∀ (acc b : String), String.intercalate.go acc sep (l ++ [b]) = String.intercalate.go acc sep l ++ sep ++ b := sorry
+
+private theorem string_sequence_zero : string_sequence 0 = "0" := sorry
+
+private theorem string_sequence_succ (n : Nat) :
+    string_sequence (n + 1) = string_sequence n ++ " " ++ toString (n + 1) := sorry
+
+private theorem string_sequence_data (n : Nat) : ∃ t, (string_sequence n).data = '0' :: t := sorry
+
+def q010 (n : Nat) : Prop :=
+  (string_sequence n).startsWith "0"
+
+theorem q011 (n : Nat) : q010 n := sorry
+
+def q012 (n : Nat) : Prop :=
+  n > 0 → (string_sequence n).contains ' '
+
+theorem q013 (n : Nat) : q012 n := sorry
+
+def q014 (n : Nat) : Prop :=
+  ∀ k ≤ n, ∃ pre post : String, string_sequence n = pre ++ toString k ++ post
+
+theorem q015 (n : Nat) : q014 n := sorry
+
+def q016 (n : Nat) : Prop := (string_sequence n).length > 0
+
+theorem q017 (n : Nat) : q016 n := sorry
+
+def q018 (n : Nat) : Prop :=
+  (q008) ∧
+  (q010 n) ∧
+  (q012 n) ∧
+  (q014 n) ∧
+  (q016 n)
+
+theorem q019 (n : Nat) (hPre : Pre n) : q018 n := sorry
+
+def string_sequenceImp (n : Nat) : String :=
+  Id.run do
+    let mut result := "0"
+    for i in [1:n+1] do
+      result := result ++ " " ++ toString i
+    return result
+
+theorem q020 : string_sequenceImp 0 = "0" := sorry
+
+theorem q021 : string_sequenceImp 3 = "0 1 2 3" := sorry
+
+theorem q022 : string_sequenceImp 5 = "0 1 2 3 4 5" := sorry
+
+theorem q023 : string_sequenceImp 1 = "0 1" := sorry
+
+theorem q024 : ¬ (string_sequenceImp 3 = "0 2") := sorry
+
+theorem q025 (n : Nat) :
+  string_sequence n = string_sequenceImp n := sorry
+
+end StringSequence
+```
