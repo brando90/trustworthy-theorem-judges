@@ -1,0 +1,41 @@
+%% title: Correlation is blind to judge offset and scale: Lean proof and external LLM-judge benchmarks (12-03-2026)
+%% result-date: 12-03-2026
+%% result-time: 18:30
+%% experiment: 52_correlation_is_blind_to_offset_and_scale_external_judge_benchmarks_start_03Dec2026
+%% headline: Proven in Lean (no sorry); H1 SUPPORTED: SummEval and HANNA judges have r 0.5--0.6 but bias $-0.7$ to $-1.7$ (CCC 0.19--0.42); BiGGen judges are level-calibrated at similar r.
+\subsection*{Bottom line}
+Pearson $r$ is exactly invariant to $x\mapsto a+bx$ ($b>0$) and flips sign for $b<0$; mean bias, MSE and Lin's CCC are not. This is machine-checked in Lean 4 + Mathlib with no \texttt{sorry} (\texttt{CorrInvariance.lean}; axioms only \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). On released human and LLM-judge scores (no new inference, \$0), H1 is \textbf{SUPPORTED} in 2 of 3 external benchmarks: SummEval (G-Eval GPT-4) and HANNA (ChatGPT) judges correlate $r\approx0.5$--$0.6$ with humans but under-grade by 0.7--1.7 points on a 1--5 scale, so CCC and ICC(A,1) drop to 0.19--0.42. BiGGen-Bench judges at similar $r$ (0.56--0.66) are nearly level-calibrated (bias $-0.05$ to $-0.21$, CCC $\approx r$).
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l l r r r r r@{}}
+\toprule
+Benchmark & Dimension / judge & $n$ & Bias [95\% cluster CI] & CCC & Spearman & Pearson \\ \midrule
+SummEval & coherence / GPT-4 & 1600 & $-0.73$ [$-0.80$, $-0.66$] & 0.39 & 0.57 & 0.58 \\
+SummEval & consistency / GPT-4 & 1600 & $-1.01$ [$-1.07$, $-0.94$] & 0.37 & 0.50 & 0.58 \\
+SummEval & relevance / GPT-4 & 1600 & $-0.72$ [$-0.79$, $-0.66$] & 0.42 & 0.59 & 0.61 \\
+BiGGen & GPT-4 & 2780 & $-0.14$ [$-0.19$, $-0.08$] & 0.59 & 0.57 & 0.60 \\
+BiGGen & GPT-4-Turbo-04 & 2780 & $-0.05$ [$-0.10$, $+0.01$] & 0.62 & 0.60 & 0.63 \\
+BiGGen & Claude (as released) & 2780 & $-0.05$ [$-0.11$, $+0.01$] & 0.55 & 0.53 & 0.56 \\
+BiGGen & Prometheus-8x7B & 2708 & $+0.14$ [$+0.08$, $+0.20$] & 0.49 & 0.52 & 0.56 \\
+BiGGen & Prometheus-8x7B-BGB & 2708 & $-0.21$ [$-0.27$, $-0.16$] & 0.63 & 0.62 & 0.66 \\
+HANNA & relevance / ChatGPT & 1056 & $-0.80$ [$-0.89$, $-0.70$] & 0.33 & 0.37 & 0.43 \\
+HANNA & coherence / ChatGPT & 1056 & $-1.68$ [$-1.73$, $-1.63$] & 0.19 & 0.45 & 0.56 \\
+HANNA & empathy / ChatGPT & 1056 & $-0.82$ [$-0.88$, $-0.76$] & 0.28 & 0.38 & 0.43 \\
+HANNA & surprise / ChatGPT & 1056 & $-0.64$ [$-0.71$, $-0.57$] & 0.22 & 0.24 & 0.30 \\
+HANNA & engagement / ChatGPT & 1056 & $-1.30$ [$-1.35$, $-1.25$] & 0.21 & 0.41 & 0.50 \\
+HANNA & complexity / ChatGPT & 1056 & $-0.94$ [$-1.00$, $-0.88$] & 0.30 & 0.47 & 0.51 \\
+\bottomrule
+\end{tabular}}\par\medskip
+\begin{center}
+\includegraphics[width=\linewidth]{../experiments/52_correlation_is_blind_to_offset_and_scale_external_judge_benchmarks_start_03Dec2026/results/fig_corr_blind_to_offset.pdf}
+\end{center}
+\subsection*{Caveats}
+\begin{itemize}
+  \item No new judge was run (frontier-only rule, no paid API); judge scores are the original authors' historical releases.
+  \item Human references are rater averages; human noise lowers $r$ but cannot create a mean offset. These benchmarks test the metric claim, not the formal-spec judge.
+  \item ICC(A,1) equals CCC to two decimals here (two raters); for HANNA coherence ICC(C,1) is 0.55 versus ICC(A,1) 0.19.
+\end{itemize}
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Data: G-Eval \texttt{results/gpt4\_*\_detailed.json} (nlpyang/geval @6f84404), BiGGen-Bench-Results \texttt{human\_eval} (HF rev f34b56e), HANNA \texttt{hanna\_metric\_scores\_llm.csv} (dig-team @282f275); sha256 in \texttt{results/data\_SHA256SUMS}.
+  \item Bias CI: cluster bootstrap over source document / writing prompt / instance, 2,000 resamples, seed 0. Harness: Python (numpy, scipy, pandas), Lean 4.22.0 + Mathlib v4.22.0. Record: \texttt{experiments/52\_.../results.md}.
+\end{itemize}

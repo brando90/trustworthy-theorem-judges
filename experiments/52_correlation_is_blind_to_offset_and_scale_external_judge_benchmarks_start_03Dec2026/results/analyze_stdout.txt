@@ -1,0 +1,98 @@
+{
+ "H0_max_abs_dpearson_affine": 3.3306690738754696e-16,
+ "H0_neg_scale_flip_max_err": 3.3306690738754696e-16,
+ "H0_max_abs_dspearman_monotone": 0.0,
+ "H1_benchmarks_with_qualifying_pair": [
+  "HANNA",
+  "SummEval/G-Eval"
+ ],
+ "H1_supported": true,
+ "H1_qualifying_pairs": [
+  {
+   "benchmark": "SummEval/G-Eval",
+   "dimension": "coherence",
+   "judge": "GPT-4 (G-Eval, mean of 20)",
+   "pearson": 0.581,
+   "bias": -0.735,
+   "bias_lo": -0.775,
+   "bias_hi": -0.693,
+   "ccc": 0.393,
+   "icc_a1": 0.394
+  },
+  {
+   "benchmark": "SummEval/G-Eval",
+   "dimension": "consistency",
+   "judge": "GPT-4 (G-Eval, mean of 20)",
+   "pearson": 0.575,
+   "bias": -1.006,
+   "bias_lo": -1.05,
+   "bias_hi": -0.965,
+   "ccc": 0.371,
+   "icc_a1": 0.372
+  },
+  {
+   "benchmark": "SummEval/G-Eval",
+   "dimension": "relevance",
+   "judge": "GPT-4 (G-Eval, mean of 20)",
+   "pearson": 0.613,
+   "bias": -0.721,
+   "bias_lo": -0.754,
+   "bias_hi": -0.687,
+   "ccc": 0.423,
+   "icc_a1": 0.423
+  },
+  {
+   "benchmark": "HANNA",
+   "dimension": "coherence",
+   "judge": "ChatGPT prompt 1",
+   "pearson": 0.56,
+   "bias": -1.679,
+   "bias_lo": -1.726,
+   "bias_hi": -1.631,
+   "ccc": 0.185,
+   "icc_a1": 0.185
+  },
+  {
+   "benchmark": "HANNA",
+   "dimension": "engagement",
+   "judge": "ChatGPT prompt 1",
+   "pearson": 0.504,
+   "bias": -1.305,
+   "bias_lo": -1.353,
+   "bias_hi": -1.257,
+   "ccc": 0.207,
+   "icc_a1": 0.207
+  },
+  {
+   "benchmark": "HANNA",
+   "dimension": "complexity",
+   "judge": "ChatGPT prompt 1",
+   "pearson": 0.508,
+   "bias": -0.936,
+   "bias_lo": -0.984,
+   "bias_hi": -0.888,
+   "ccc": 0.299,
+   "icc_a1": 0.299
+  }
+ ],
+ "H2_share_bias_ci_excludes_0_all_rows": 0.9457364341085271,
+ "H2_share_bias_ci_excludes_0_headline": 1.0,
+ "H2_median_r_minus_ccc_headline": 0.1266081757059902,
+ "n_rows": 129,
+ "n_headline": 14
+}
+                   benchmark              dimension                            judge     n  pearson  spearman   bias  bias_lo  bias_hi  icc_a1    ccc
+0            SummEval/G-Eval              coherence       GPT-4 (G-Eval, mean of 20)  1600    0.581     0.572 -0.735   -0.775   -0.693   0.394  0.393
+1            SummEval/G-Eval            consistency       GPT-4 (G-Eval, mean of 20)  1600    0.575     0.504 -1.006   -1.050   -0.965   0.372  0.371
+3            SummEval/G-Eval              relevance       GPT-4 (G-Eval, mean of 20)  1600    0.613     0.590 -0.721   -0.754   -0.687   0.423  0.423
+4    BiGGen-Bench human_eval  overall (task rubric)                            GPT-4  2780    0.604     0.574 -0.137   -0.181   -0.092   0.595  0.594
+5    BiGGen-Bench human_eval  overall (task rubric)                   GPT-4-Turbo-04  2780    0.631     0.596 -0.050   -0.093   -0.009   0.620  0.620
+6    BiGGen-Bench human_eval  overall (task rubric)             Claude (as released)  2780    0.565     0.530 -0.051   -0.096   -0.009   0.549  0.549
+7    BiGGen-Bench human_eval  overall (task rubric)      Prometheus-8x7B (mean of 5)  2708    0.556     0.522  0.138    0.095    0.182   0.488  0.488
+8    BiGGen-Bench human_eval  overall (task rubric)  Prometheus-8x7B-BGB (mean of 5)  2708    0.656     0.621 -0.215   -0.255   -0.174   0.629  0.629
+9                      HANNA              relevance                 ChatGPT prompt 1  1056    0.435     0.365 -0.798   -0.871   -0.725   0.333  0.333
+29                     HANNA              coherence                 ChatGPT prompt 1  1056    0.560     0.447 -1.679   -1.726   -1.631   0.185  0.185
+49                     HANNA                empathy                 ChatGPT prompt 1  1056    0.429     0.379 -0.822   -0.873   -0.765   0.277  0.277
+69                     HANNA               surprise                 ChatGPT prompt 1  1056    0.298     0.236 -0.644   -0.699   -0.585   0.219  0.219
+89                     HANNA             engagement                 ChatGPT prompt 1  1056    0.504     0.409 -1.305   -1.353   -1.257   0.207  0.207
+109                    HANNA             complexity                 ChatGPT prompt 1  1056    0.508     0.465 -0.936   -0.984   -0.888   0.299  0.299

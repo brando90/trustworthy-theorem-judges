@@ -1,0 +1,5 @@
+# Exp 52 — correlation is blind to offset and scale (derivation, Lean proof, external judge benchmarks)
+
+**TLDR:** Answers Brando's 12-03-2026 handwritten question: is "high correlation but systematically biased" worth showing beyond the definition? Yes — proven in Lean 4 + Mathlib ([lean/CorrInvariance.lean](lean/CorrInvariance.lean), no `sorry`), derived in [DERIVATION.md](DERIVATION.md), and shown on 3 public LLM-judge benchmarks with released scores (-- API). Status: **completed 12-03-2026**; H1 SUPPORTED (SummEval and HANNA show r ≈ 0.5–0.6 with 0.7–1.7-point bias; BiGGen is level-calibrated at similar r). See [results.md](results.md), [PREREG.md](PREREG.md), backup slide [SLIDE.md](SLIDE.md).
+
+Layout: `scripts/` (fetch, analyze, cluster bootstrap, simulation, figure), `lean/` (proof + axiom audit; library `CorrInvariance` in the root `lakefile.toml`), `results/` (metrics.csv, summary.json, cluster_bootstrap.csv, simulation.json, figure, Lean axiom output), `data/` (downloaded, gitignored).

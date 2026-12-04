@@ -12,3 +12,9 @@ name = "RatingTask"
 srcDir = "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet"
 roots = ["main_rating_task", "warmup_task"]
 globs = ["main_rating_task.+", "warmup_task.+"]
+
+# Exp 52: machine-checked proof that Pearson r is blind to judge offset/scale. Build: lake build CorrInvariance
+[[lean_lib]]
+name = "CorrInvariance"
+srcDir = "experiments/52_correlation_is_blind_to_offset_and_scale_external_judge_benchmarks_start_03Dec2026/lean"
+roots = ["CorrInvariance"]

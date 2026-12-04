@@ -22,6 +22,7 @@
 18 & 12-02-2026 & 49 & Semantic validation inconclusive; clean-compilation target does not improve human-rating prediction. \\
 19 & 12-02-2026 & 45 & Diagnostic, not confirmation (MIXED; H1 TRUE, H2 FALSE; open-weight extra arms only, 0 Llama 4): all 3 open-weight extra arms overscore the 75 old H2 outputs with 95\% CI $>0$ (Kimi K3 $+$0.511 [$+$0.236, $+$0.809], GLM 5.3 $+$0.573 [$+$0.240, $+$0.920], DeepSeek V4.1 Flash 1017 $+$0.462 [$+$0.024, $+$0.878]), confirming cross-family leniency bias; uncalibrated Kimi K3 (RPS 0.1588 [0.1233, 0.2001]) beats cached Opus 5.5 (0.1793) without beating the constant (0.1826), while 5-fold ordinal post-calibration makes all 5 judges and the 3-arm open-weight ensemble (RPS 0.1333, dRPS $-$0.0494 [$-$0.0752, $-$0.0249]) beat the constant. \\
 20 & 12-03-2026 & 51 & Astra with gold INCONCLUSIVE; reference-free FAILS; missing target families prevent qualification. \\
+21 & 12-03-2026 & 52 & Proven in Lean (no sorry); H1 SUPPORTED: SummEval and HANNA judges have r 0.5--0.6 but bias $-0.7$ to $-1.7$ (CCC 0.19--0.42); BiGGen judges are level-calibrated at similar r. \\
 \bottomrule
 \end{longtable}
 
@@ -124,3 +125,8 @@
 \section{Seeded formal-spec defects against VeriBench gold (12-03-2026)}
 \ResultMeta{20}{51}{12-03-2026 13:06}{51_frontier_seeded_spec_defects_start_03Dec2026}
 \input{results/51_seeded_spec_defects}
+
+\clearpage
+\section{Correlation is blind to judge offset and scale: Lean proof and external LLM-judge benchmarks (12-03-2026)}
+\ResultMeta{21}{52}{12-03-2026 18:30}{52_correlation_is_blind_to_offset_and_scale_external_judge_benchmarks_start_03Dec2026}
+\input{results/52_correlation_blind_to_offset_and_scale}
