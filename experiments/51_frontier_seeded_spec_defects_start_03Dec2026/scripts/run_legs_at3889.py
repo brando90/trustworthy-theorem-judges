@@ -13,7 +13,7 @@ import run_judges as R
 from at3889_lane import Lane, is_quota
 
 p = argparse.ArgumentParser()
-p.add_argument('--model', choices=['opus_cc', 'carbon'], required=True)
+p.add_argument('--model', choices=['opus_cc', 'carbon', 'carbon_med'], required=True)
 p.add_argument('--workers', type=int, default=3, choices=[1, 2, 3, 4])
 p.add_argument('--until', required=True, help='ISO time after which no new call starts')
 p.add_argument('--probe-only', action='store_true')
@@ -21,6 +21,7 @@ a = p.parse_args()
 UNTIL = datetime.datetime.fromisoformat(a.until).timestamp()
 R.DEADLINE = UNTIL + 400  # the module-level deadline stays beyond UNTIL so only the lane gate decides
 R.MODELS['opus_cc'] = 'claude-opus-5-5'
+R.MODELS['carbon_med'] = 'gemini-4-carbon-medium'
 LOG = R.E / 'logs' / f'legs_at3889_{a.model}_12-07-2026.log'
 LOG.parent.mkdir(exist_ok=True)
 
@@ -34,9 +35,11 @@ def log(*x):
 
 
 lane = Lane('claude' if a.model == 'opus_cc' else 'agy', UNTIL, log)
+EFFORT = 'medium' if a.model == 'carbon_med' else 'high'
 FATAL = False
 HARNESS = {'opus_cc': 'Claude Code 2.1.318, Stanford first-party OAuth wrapper, --safe-mode --tools "" , text only (AMENDMENT_04)',
-           'carbon': 'agy CLI sandbox no tools requested'}
+           'carbon': 'agy CLI sandbox no tools requested',
+           'carbon_med': 'agy CLI sandbox no tools requested, effort medium (AMENDMENT_04: high effort returned nothing within 262 s)'}
 
 
 def call_claude_su(text, timeout=330):
@@ -90,6 +93,36 @@ def call_claude_su(text, timeout=330):
     return res
 
 
+def call_agy_effort(model, prompt_, timeout, effort):
+    """Copy of run_judges.call_agy with the effort flag as a parameter (the original hard-codes high)."""
+    cmd = ['agy', '--model', model, '--effort', effort, '--sandbox', '--disable-slash-commands', '--output-format', 'stream-json', '--print-timeout', f'{timeout}s', '-p', prompt_]
+    with tempfile.TemporaryDirectory(prefix='exp51_empty_') as d:
+        r = subprocess.run(cmd, cwd=d, env=R.CLI.clean_env(), capture_output=True, text=True, timeout=timeout + 15)
+    txt = ''
+    reported = usage = status = None
+    tool_steps = set()
+    step_types = set()
+    for line in r.stdout.splitlines():
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        if e.get('event') == 'init':
+            reported = e.get('init', {}).get('model')
+        if e.get('event') == 'result':
+            result = e.get('result', {})
+            txt = result.get('response', '')
+            usage = result.get('usage')
+            status = result.get('status')
+        step = e.get('step_update', {})
+        kind = step.get('step_type', '')
+        step_types.add(kind)
+        if R.re.search(r'tool|command|terminal|file|search|read_file|write|edit|browser', kind.lower()):
+            tool_steps.add(step.get('step_index'))
+    return dict(returncode=r.returncode if status != 'ERROR' else (r.returncode or 1), text=txt, raw_stdout=r.stdout, stderr_tail=r.stderr[-1000:], model_reported=reported,
+                usage=usage, non_message_items=len(tool_steps), step_types=sorted(step_types))
+
+
 def counted(attempts):
     return [x for x in attempts if not x.get('quota_rejected')]
 
@@ -111,7 +144,7 @@ def job(row, mode, index, repeat):
             if x.get('returncode') not in (0, None) and is_quota(json.dumps(x)[:3000]) and not (x.get('usage') or {}).get('total_tokens'):
                 x['quota_rejected'] = True
     else:
-        record = {'date': '12-07-2026', 'started': R.stamp(), 'item': row['id'], 'mode': mode, 'repeat': repeat, 'model_requested': model, 'effort': 'high',
+        record = {'date': '12-07-2026', 'started': R.stamp(), 'item': row['id'], 'mode': mode, 'repeat': repeat, 'model_requested': model, 'effort': EFFORT if a.model != 'opus_cc' else 'high',
                   'harness': HARNESS[a.model], 'lane': 'stanford-claude (Claude Code)' if a.model == 'opus_cc' else 'shared agy', 'prompt_hash': R.sha(text),
                   'cache_key': key, 'attempts': [], 'status': 'missing', 'amendment': '04 (12-07-2026)'}
         (out.parent / (key + '.prompt.txt')).write_text(text)
@@ -123,7 +156,7 @@ def job(row, mode, index, repeat):
         record['attempts'].append(receipt)
         quota = False
         try:
-            res = call_claude_su(text) if a.model == 'opus_cc' else R.call_agy(model, text, 180)
+            res = call_claude_su(text) if a.model == 'opus_cc' else call_agy_effort(model, text, 180, EFFORT)
             receipt.update(res)
             combined = (res.get('text', '') + ' ' + res.get('stderr_tail', '') + ' ' + res.get('raw_stdout', '') + ' ' + str(res.get('error', ''))).lower()
             if res.get('error') in ('unexpected_model_metadata', 'credit_fallback_rejected'):
