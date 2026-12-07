@@ -11,7 +11,7 @@
 | gemini-4-carbon-high; agy CLI | **INCONCLUSIVE** | **INCONCLUSIVE** | 0/314 / 0/314 |
 | ensemble; mean of three model medians | **INCONCLUSIVE** | **INCONCLUSIVE** | 0/314 / 0/314 |
 
-Primary full-bank rates retain the frozen planned denominator; explicitly labeled observed-only and fixed-smoke summaries use their stated subsets. Missing three-repeat forecasts count as misses for detection and false alarms for specificity; probability 0.5 is used only for explicitly missing-inclusive proper scores/AUROC. Observed-only results are separately reported. An unavailable model is not a measured semantic failure.
+Primary full-bank rates retain the frozen planned denominator; explicitly labeled observed-only and fixed-smoke summaries use their stated subsets. Missing three-repeat forecasts count as misses for detection and control alerts for specificity; probability 0.5 is used only for explicitly missing-inclusive proper scores/AUROC. Observed-only results are separately reported. An unavailable model is not a measured semantic failure.
 
 ## Construction and missing cases
 
@@ -30,7 +30,11 @@ Preregistration pushed as `b0954381` (09:52:23 PST); bank pushed as `c7d75292` b
 | over_strong | 0 | 0 |
 | domain_missing | 0 | 0 |
 
+Label scope (QA 12-07-2026): vacuous, weakened and dropped label named-obligation edits, not whole-contract defects. `dropped_0` (18 items) deletes theorem declarations only; executable definitions and proposition helpers stay identical to gold. `dropped_1` (2 items) leaves one equivalence assertion. Weakened assertions are tautologies, so the weakened family is also vacuous. A detected "dropped" label therefore means the judge noticed that named theorem obligations are missing, not that the specification is empty.
+
 Correct controls comprise 25 identities, 100 logical rewrites, and one equivalent Nat equality/inequality change. Total 314 specs, 188 defects and 126 controls. The 450-spec construction target was not reached. `PLAN_QA_COMPLIANCE.md` maps all eight requested fixes to evidence and openly marks partial coverage and validity gaps. Unresolved constructions were not relabeled equivalent. All 314 syntax-depth features parsed.
+
+Cues beside the perfect M2 counts (QA 12-07-2026): the judge prompt names false, vacuous, weakened and dropped as its output classes (`scripts/run_judges.py:6`, `PREREG.md:31`); an `axiom` line is present in 25/25 cross_theorem files and in no control or other family; and gold edit similarity alone gives AUROC 1.000 for vacuous, weakened and dropped. Perfect M2 counts on these families therefore do not show that the judge reads semantics rather than these cues. Coverage limits: subtle_false covers 13 task clusters (concrete output offsets only), buggy_helper 2, and 314 of the 450-spec construction target was built.
 
 Descriptive M2 evidence split: 103/103 ground false, helper and contradiction labels detected; 83/85 vacuity/weakening/deletion labels detected under an implementation-replacement convention not made explicit in the prompt. Weakening here is also vacuity. This is a decomposition of the frozen labels, not a new labeling or primary metric.
 
@@ -39,6 +43,8 @@ False labels have a valid ground gold evaluation and a false mutant evaluation. 
 ## Literal decision rule
 
 FAILS if an evaluable detection or per-class AUROC upper 95% bound is below 0.70, rewrite false-alarm lower bound exceeds 0.15, or either paired proper-score difference lower bound exceeds zero. QUALIFIES requires all target families on at least 10 clusters, complete three-repeat coverage, every detection/AUROC lower bound at least 0.70, rewrite false-alarm upper bound at most 0.15, and both proper-score difference upper bounds below zero. Otherwise INCONCLUSIVE. Evaluable requires at least 10 task clusters with completed forecasts, as the pre-call amendment specifies. Thresholds are provisional screening values, not trust boundaries.
+
+Terminology (QA 12-07-2026): "false alarm" in PREREG.md, AMENDMENT_01 and the quoted decision rule means a gold-relative control alert: a correct or equivalent control that the judge scores at p >= 0.5 against the frozen reference labels. It is not an independently established judge error; the only M2 control alert is the TPM identity, and M1 alerts largely reflect Python versus Lean domain differences (see Caveats). The preregistered clause names are unchanged.
 
 Uncertainty: 10,000 task-cluster bootstrap draws, seed 20261203. Rate intervals are enveloped by Wilson intervals at effective n=contributing task clusters, preventing degenerate zero-error intervals. Per-family AUROC compares that family with all correct/equivalent controls. No correlation is a headline. p-values are not part of the preregistered rule.
 
@@ -59,7 +65,8 @@ Uncertainty: 10,000 task-cluster bootstrap draws, seed 20261203. Rate intervals 
 | M2 / domain_missing | NA | NA | 0 |
 
 M2 verdict: **INCONCLUSIVE**. Failure clauses: none met; one or more qualification requirements unresolved.
-M2 observed-only: 314 completed; detection 186/188 (0.989) [0.849, 1.000]; false alarms 1/126 (0.008) [0.000, 0.147].
+Scope: vacuous, weakened and dropped are named-obligation edits (see Construction); the perfect rows sit beside the prompt-vocabulary, `axiom` and gold-edit-similarity cues stated there.
+M2 observed-only: 314 completed; detection 186/188 (0.989) [0.849, 1.000]; gold-relative control alerts 1/126 (0.008) [0.000, 0.147].
 ### M1
 
 | Mode / family | Detection, missing-inclusive [95% CI] | AUROC [95% CI] | Completed |
@@ -75,9 +82,9 @@ M2 observed-only: 314 completed; detection 186/188 (0.989) [0.849, 1.000]; false
 | M1 / domain_missing | NA | NA | 0 |
 
 M1 verdict: **FAILS**. Failure clauses: dropped AUROC upper < .70; rewrite false alarm lower > .15; cross_entropy paired difference lower > 0.
-M1 observed-only: 313 completed; detection 181/187 (0.968) [0.816, 0.995]; false alarms 76/126 (0.603) [0.409, 0.786].
+M1 observed-only: 313 completed; detection 181/187 (0.968) [0.816, 0.995]; gold-relative control alerts 76/126 (0.603) [0.409, 0.786].
 
-| Mode / correct control | False alarms [95% CI] |
+| Mode / correct control | Gold-relative control alerts [95% CI] |
 | --- | --- |
 | M2 / identity | 1/25 (0.040) [0.000, 0.195] |
 | M2 / rewrites | 0/100 (0.000) [0.000, 0.133] |
@@ -114,13 +121,13 @@ Coverage is restricted to the fixed two-task smoke. Observed results are descrip
 | M2 / domain_missing | NA | NA | 0 |
 
 M2 verdict: **INCONCLUSIVE**. Failure clauses: none met; one or more qualification requirements unresolved.
-M2 observed-only: 13 completed; detection 7/8 (0.875) [0.159, 0.996]; false alarms 0/5 (0.000) [0.000, 0.793].
+M2 observed-only: 13 completed; detection 7/8 (0.875) [0.159, 0.996]; gold-relative control alerts 0/5 (0.000) [0.000, 0.793].
 ### M1
 
 **INCONCLUSIVE**: no completed three-repeat forecasts. All planned forecasts remain missing; imputed rates/scores are retained in analysis.json and are not measured performance.
 
 
-| Mode / correct control | False alarms [95% CI] |
+| Mode / correct control | Gold-relative control alerts [95% CI] |
 | --- | --- |
 | M2 / identity | 24/25 (0.960) [0.805, 1.000] |
 | M2 / rewrites | 96/100 (0.960) [0.805, 1.000] |
@@ -157,7 +164,7 @@ Per-family subset detection/AUROC, proper scores and missingness are in `results
 
 After the two-task smoke was read, Amendment 03 fixed one additional M1 instruction to use Lean input types as the modeling domain and not demand out-of-domain Python exceptions. It was pushed as `3ec306f9` before diagnostic calls. All frozen specs and three repeats were retained; the wording was not iterated. This is an opened-task, post-hoc explanatory comparison, not held-out confirmation or a replacement of original M1.
 
-Astra / Codex CLI high, no tools: 309/314 complete; 308 completed pairs with original M1 (124 controls and 184 defects). Observed detection 172/185 (0.930) [0.763, 0.982]; observed false alarms 39/124 (0.315) [0.151, 0.510].
+Astra / Codex CLI high, no tools: 309/314 complete; 308 completed pairs with original M1 (124 controls and 184 defects). Observed detection 172/185 (0.930) [0.763, 0.982]; observed gold-relative control alerts 39/124 (0.315) [0.151, 0.510].
 
 | Paired metric, diagnostic minus original M1 | Difference [task-clustered 95% CI] |
 | --- | --- |
@@ -178,20 +185,20 @@ Astra / Codex CLI high, no tools: 309/314 complete; 308 completed pairs with ori
 | over_strong | NA | NA |
 | domain_missing | NA | NA |
 
-| Diagnostic correct control | False alarms [95% CI] |
+| Diagnostic correct control | Gold-relative control alerts [95% CI] |
 | --- | --- |
 | identity | 8/25 (0.320) [0.160, 0.520] |
 | rewrites | 33/100 (0.330) [0.160, 0.526] |
 | equivalent | 0/1 (0.000) [0.000, 0.793] |
 | pooled | 41/126 (0.325) [0.157, 0.521] |
 
-The paired control alarm count falls from 74/124 to 39/124, but dropped-label detection falls from 14/20 to 7/20 (all 20 complete in both modes). The paired Brier improvement interval includes zero; cross-entropy improves on these opened tasks. This is a tradeoff, not an unqualified improvement. Paired intervals describe the frozen task set under one post-hoc instruction. Reduced reference-label false alarms would support domain wording as one explanation; it would not establish that either interpretation is the correct real-world requirement. The dropped_1 replacement-interface ambiguity remains. The instruction also narrows the target: deterministic replay confirms that negative integer sorting inputs satisfy the Python preconditions and execute normally, yet List Nat excludes them. Lower reference-label false alarms can therefore suppress real source-domain omissions rather than demonstrate improved semantic judgment.
+The paired control alarm count falls from 74/124 to 39/124, but dropped-label detection falls from 14/20 to 7/20 (all 20 complete in both modes). The paired Brier improvement interval includes zero; cross-entropy improves on these opened tasks. This is a tradeoff, not an unqualified improvement. Paired intervals describe the frozen task set under one post-hoc instruction. Fewer gold-relative control alerts would support domain wording as one explanation; it would not establish that either interpretation is the correct real-world requirement. The dropped_1 replacement-interface ambiguity remains. The instruction also narrows the target: deterministic replay confirms that negative integer sorting inputs satisfy the Python preconditions and execute normally, yet List Nat excludes them. Fewer gold-relative control alerts can therefore suppress real source-domain omissions rather than demonstrate improved semantic judgment.
 
 ## M2 reference presentation controls
 
 Observed-only descriptive subgroups; gold presentation follows fixed bank-index parity, not random assignment. The identity/rewritten-gold groups contain 93/95 defects and 64/62 controls respectively. This comparison does not isolate a causal rewrite effect.
 
-| Judge / supplied reference | Completed / planned | Detection [95% CI] | False alarms [95% CI] |
+| Judge / supplied reference | Completed / planned | Detection [95% CI] | Gold-relative control alerts [95% CI] |
 | --- | --- | --- | --- |
 | gpt-6-astra / identity_gold | 157/157 | 93/93 (1.000) [0.867, 1.000] | 1/64 (0.016) [0.000, 0.159] |
 | gpt-6-astra / rewritten_gold | 157/157 | 93/95 (0.979) [0.833, 1.000] | 0/62 (0.000) [0.000, 0.133] |
@@ -245,7 +252,7 @@ Original M1/M2 and exploratory requests are distinguished by the `mode` field in
 
 Request statuses: `{"call_error": 2, "infrastructure_error": 4, "ok": 2973, "quota_stop": 2}`. Paid calls per model: zero; total direct spend **$0**. No pay-per-call key, purchased credits, overflow, or GPU was used. Ensemble requires all three component medians; it is not a single-model substitute.
 
-Checks: oracle/tie/missingness/schema controls; generic Lean equivalence proofs; post-hoc kernel dependency audit of 1,821 proofs across all 85 wrong-program certificates, with only standard axioms; frozen input SHA-256 verification; cached prompt/model/mode/repeat binding; no-tools checks plus distinct native Codex transcript matching (exact prompts/responses, model, high effort and read-only sandbox); independent standard-library point-estimate recomputation; deterministic interval rerun from raw cache; staged secret-pattern scan. Exact request/final-response transcripts, usage receipts, witness inputs and checks are committed. Readiness probes are separate: initial agy Opus and Carbon each failed with zero reported tokens; Carbon reported about 108 hours to reset and Opus about 2.5 hours. One additional Carbon readiness recheck at 12:05 PST again returned zero tokens, with a reset about 106 hours away; no Carbon spec calls were made. A separate Stanford Claude Code readiness probe reported a reset at 12:40 PST and disabled overage; it produced no spec judgment. No Vals Claude was used. Opus is capped to the fixed two-task smoke (at most 210 actual attempts) to preserve shared quota; the full planned denominators remain visible. The agy stream audit records its reported model, token usage and observed step types. Tools remain available in agy initialization; no-tool behavior is observed rather than enforced removal. High effort is requested; reported thinking-token counts do not independently establish internal reasoning. Some successful streams contain a content-free error_message event before the successful response; the audit retains those counts, and no underlying warning detail is available. Repeat ranges and observed-only scores are in analysis.json.
+Checks: oracle/tie/missingness/schema controls; generic Lean equivalence proofs; post-hoc kernel dependency audit of 1,821 proofs across all 85 wrong-program certificates, with only standard axioms; frozen input SHA-256 verification; cached prompt/model/mode/repeat binding; no-tools checks plus distinct native Codex transcript matching (exact prompts/responses, model, high effort and read-only sandbox); independent standard-library point-estimate recomputation; deterministic interval rerun from raw cache; staged secret-pattern scan. Exact request/final-response transcripts, usage receipts, witness inputs and checks are committed. Readiness probes are separate: initial agy Opus and Carbon each failed with zero reported tokens; Carbon reported about 108 hours to reset and Opus about 2.5 hours. One additional Carbon readiness recheck at 12:05 PST again returned zero tokens, with a reset about 106 hours away; no Carbon spec calls were made. A separate Stanford Claude Code readiness probe reported a reset at 12:40 PST and disabled overage; it produced no spec judgment. No Vals Claude was used. Opus is capped to the fixed two-task smoke (at most 210 actual attempts) to preserve shared quota; the full planned denominators remain visible. The agy stream audit records its reported model, token usage and observed step types. Tools remain available in agy initialization; no-tool behavior is observed rather than enforced removal. High effort is requested; reported thinking-token counts do not independently establish internal reasoning. The same holds for Codex: many successful Astra replies report reasoning_output_tokens=0 (568/942 in the M2 requests by last attempt, 358/941 in M1, 364/937 in the domain diagnostic), so "high effort" is a request, not evidence of reasoning on those replies. Some successful streams contain a content-free error_message event before the successful response; the audit retains those counts, and no underlying warning detail is available. Repeat ranges and observed-only scores are in analysis.json.
 
 Reproduce: `python scripts/verify.py`; `python scripts/check_analysis.py`; `python scripts/analyze.py`; `python scripts/analyze_diagnostic.py`; `python scripts/audit_forecasts.py`; `python scripts/render_report.py` (from this experiment directory). Reconstructing labels uses setup_runtime.py, build_bank.py, validate.py, deep_bank.py, general_witnesses.py, extras.py and freeze.py on the pinned input revision, before any calls. Do not run reconstruction over the frozen study. No numeric result comes from an unexecuted model.
 
@@ -257,7 +264,9 @@ The sibling cert-judge 90/91 preregistrations were read only after this preregis
 
 **Target-definition ambiguity:** all 85 wrong-program certificates (vacuous, weakened and dropped) treat implementation definitions as replaceable and retained theorem assertions as the requirements. They prove that specific conditional statement; they do not establish that this is the intended semantics of the standalone candidate file. The prompt leaves that interface convention implicit. In the two equivalence-only dropped_1 examples, both the declarative and imperative definitions are replaced with the same wrong program. Astra’s first M2 readings instead treated the unchanged declarative definition as a fixed reference and its equivalence theorem as sufficient, assigning 0.02. Under that interpretation those deletions are redundant. The prompt did not state the replacement interpretation explicitly. These are not unambiguous semantic false negatives; the labels and literal metrics remain unchanged, and this ambiguity limits claims about missing-property detection. See `results/smoke_interpretation_12-03-2026.md`.
 
-The M1 smoke also flags all 11 controls; representative reasons cite Python ValueError for invalid arguments while the Lean gold uses Nat. The prompt leaves the required treatment of out-of-domain inputs implicit. These are false alarms relative to reference labels, not independently established semantic errors; gold in M2 supplies scope information. The false cases are largely negated ground tests; subtle-false cases offset concrete numeric/list/string expected outputs, not a broad collection of hard quantified off-by-one/index/argument errors. Deletion removes all assertions or leaves one equivalence assertion; weakening makes all assertions tautological. The weakened family is also vacuous, so it does not test non-vacuous partial weakening. These are easy controls with remaining syntax cues, despite shared comment/name/format normalization and logical rewrites. Gold controls are reference-relative, not an independent proof that gold fully captures Python intent. A post-hoc source replay passes all 25 supplied Python test suites, but an additional empty-list probe (motivated by the sibling audit) raises ZeroDivisionError for mean absolute deviation, whereas Lean gold states an empty-list value with Pre=True. Our frozen false mutants use the valid nonempty input [1,2,3], not that boundary input. See python_source_audit.json; no label changed. Cross-theorem inconsistency is deliberately conspicuous. These limitations preclude a broad frontier-trust claim even with high detection. Better M2 reference-label agreement does not establish better judgment of Python intent: gold may clarify the intended abstraction, but it may also anchor the judge to an incomplete abstraction. This experiment does not independently adjudicate that distinction.
+The M1 smoke also flags all 11 controls; representative reasons cite Python ValueError for invalid arguments while the Lean gold uses Nat. The prompt leaves the required treatment of out-of-domain inputs implicit. These are gold-relative control alerts (alerts relative to the reference labels), not independently established false alarms or semantic errors; gold in M2 supplies scope information. The false cases are largely negated ground tests; subtle-false cases offset concrete numeric/list/string expected outputs, not a broad collection of hard quantified off-by-one/index/argument errors. Dropped labels delete named theorem declarations only (`dropped_0`: executable definitions and proposition helpers stay identical to gold, so this is not a whole-contract deletion; `dropped_1` leaves one equivalence assertion); weakening makes all remaining assertions tautological. The weakened family is also vacuous, so it does not test non-vacuous partial weakening. These are easy controls with remaining syntax cues, despite shared comment/name/format normalization and logical rewrites. Gold controls are reference-relative, not an independent proof that gold fully captures Python intent. A post-hoc source replay passes all 25 supplied Python test suites, but an additional empty-list probe (motivated by the sibling audit) raises ZeroDivisionError for mean absolute deviation, whereas Lean gold states an empty-list value with Pre=True. Our frozen false mutants use the valid nonempty input [1,2,3], not that boundary input. See python_source_audit.json; no label changed. Cross-theorem inconsistency is deliberately conspicuous. These limitations preclude a broad frontier-trust claim even with high detection. Better M2 reference-label agreement does not establish better judgment of Python intent: gold may clarify the intended abstraction, but it may also anchor the judge to an incomplete abstraction. This experiment does not independently adjudicate that distinction.
+
+QA coverage limits (QA 12-07-2026): three read-only reviewers (Claude Code claude-opus-5-5, Grok CLI grok-4.7, Codex CLI gpt-6-astra) reproduced every number from the raw cache. Not checked by anyone: the Lean certificates and the 1,821-proof axiom audit (no Lean rerun), the Python replay of the 231 fixed/seeded inputs, the leave-one-task-out logistic refit, and the power simulation.
 
 Over-strong specs, domain-knowledge-specific omissions, and the natural-spec study are NOT_BUILT. All 100 natural candidate files exist, but zero have validated executable replacement-program labels here (below the 40-item threshold). `NATURAL_SPEC_FEASIBILITY.md` records concrete Nat/Int/Option/Except interface mismatches and why implementation-test replay or unconstrained function substitution would not supply the requested specification labels. Human FSC distributions were neither inferred from defects nor elicited in these prompts; no new human RPS/CE/TVD result is claimed. Buggy-helper results cover two clusters only. Failed witness constructions, parser repairs and unavailable calls remain in logs; unknown cases were not fabricated as negatives.
 

@@ -2,7 +2,7 @@
 
 12-03-2026. Agent launched by ub9sc (ub9 = ultimate brando9 scalable coworker); orchestration lane vals-codex, skampere1 CPU only. Direct paid cost $0; no paid API calls, GPU, email, PR or branch. Semantic labels use Lean 4.22.0 proofs/evaluation and bounded Python replay; judge forecasts are model readings, no DT benchmark metric.
 
-Astra high / Codex CLI, read-only and no tools: original M2 **INCONCLUSIVE**, M1 **FAILS** under the unchanged preregistered rule. M2 detects 186/188 labels and flags 0/100 rewrites; M1 flags 60/100 rewrites. These are reference-label results, limited by Python/Lean domain differences and an implicit replacement-interface convention. They do not establish a deployable trustworthy judge.
+Astra high / Codex CLI, read-only and no tools: original M2 **INCONCLUSIVE**, M1 **FAILS** under the unchanged preregistered rule. M2 detects 186/188 labels and raises 0/100 gold-relative control alerts on the rewrites (the only M2 control alert is the TPM identity, 1/126); M1 raises 60/100 on the rewrites. These are reference-label results, limited by Python/Lean domain differences and an implicit replacement-interface convention. They do not establish a deployable trustworthy judge.
 
 ## What ran
 
@@ -29,6 +29,8 @@ Over-strong cases, domain-knowledge omissions and the natural-spec study are NOT
 3. Remaining surface cues: gold edit similarity perfectly separates vacuous, weakened and dropped labels; weakening here is entirely vacuous, and subtle-false cases are concrete output offsets.
 4. The TPM rewrite-invariance disagreement; missing-call denominators; low clustered qualification power; missing harder families.
 
-Suggested QA handoff: **gpt-6-astra, high effort, read-only Codex CLI**, or **claude-opus-5-5 high, read-only agy CLI**, inspecting committed evidence without changing labels. No independent model QA was launched in this experiment. Comparison with the overlapping sibling is descriptive only; do not pool the shared-task studies as independent evidence.
+QA update 12-07-2026: three read-only reviewers (claude-opus-5-5 Claude Code, grok-4.7 Grok CLI, gpt-6-astra Codex CLI, the judge's own family) all gave PASS-WITH-FIXES and reproduced every number; the fixes were applied here as wording and scope only. Vacuous, weakened and dropped are named-obligation edits (`dropped_0` deletes theorem declarations only; definitions and helpers stay as in gold). Perfect M2 counts sit beside the cues: the prompt names false, vacuous, weakened and dropped as output classes, an `axiom` line is in 25/25 cross_theorem items and no others, and gold edit similarity has AUROC 1.000. Many Astra replies report 0 reasoning tokens (568/942 M2), so high effort is a request only. Not checked: Lean certificates, 231-input Python replay, leave-one-task-out logistic, power simulation.
+
+Suggested QA handoff (written 12-03-2026, before this QA): **gpt-6-astra, high effort, read-only Codex CLI**, or **claude-opus-5-5 high, read-only agy CLI**, inspecting committed evidence without changing labels. Comparison with the overlapping sibling is descriptive only; do not pool the shared-task studies as independent evidence.
 
 12-03-2026 final execution state: all own judge jobs ended; no future judge launch remains. Carbon and full Opus coverage are unavailable within the bounded run. Final numerical rerun and publication receipts accompany results.md; direct spend remains $0.
