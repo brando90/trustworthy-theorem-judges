@@ -7,7 +7,7 @@ For a task $t$, let an \emph{artifact} be a candidate Lean formalization $a$ of 
 A rater sees the Python source, the reference Lean file and the artifact, and gives an integer rating $r\in\{0,\dots,5\}$ for how fully the artifact's theorem statements cover the reference's (rubric in \cref{app:rubric}; proofs are not rated).
 The \emph{human rating distribution} $p^*_i$ of artifact $i$ is the distribution of ratings a qualified expert would give; we observe $m_i\ge 2$ of its samples.
 A \emph{judge} outputs a forecast $q_i$, a probability vector over the six ratings.
-Each judge call returns an integer; the forecast is the histogram of the judge's repeated calls on the artifact, floored once at $\epsilon=10^{-6}$ and renormalized (in \cref{sec:cert} the histogram over $0,\dots,5$ is smoothed with a Laplace count of $0.5$ instead).
+Each call of the integer prompts returns an integer, and the forecast is the histogram of the judge's repeated calls on the artifact; the H4 prompt returns an explicit probability vector instead; the forecast is floored once at $\epsilon=10^{-6}$ and renormalized (floor $10^{-3}$ for every forecaster in Experiment 50) (in \cref{sec:cert} the histogram over $0,\dots,5$ is smoothed with a Laplace count of $0.5$ instead).
 
 \paragraph{Primary metrics (lower is better).}
 With $Q_c=\sum_{r\le c}q_r$, the normalized ranked probability score of a forecast against one rating $r$ is

@@ -69,7 +69,7 @@ Result & Judge scores and metrics\\
 \Cref{sec:controls} (Exps 38, 40--43, 45) & Exp 38: frozen H2 prompt on the 75 old artifacts, three calls each, GPT-6 Astra (high) in the Codex CLI and Claude Opus 5.5 (effort high) in Claude Code, no tools, 450 of 450 calls parsed; the cached comparison used the Responses API (Astra) and the gateway at effort max (Opus), so the Opus comparison changes harness and effort together. Exp 45: Kimi K3, GLM 5.3 and DeepSeek V4.1 Flash (open-weight extra arms, temperature 0, same prompt) through a university serving gateway. Exps 40--43: \texttt{no model, CPU Python} on cached forecasts, \$0, diagnostic only.\\
 \Cref{sec:human50} (Exp 50, Stage A) & No model call. The committed zero-demo H4 forecasts of Gemini 4 Argon (high, Antigravity CLI), Claude Opus 5.5 (high; 165 Antigravity CLI and 10 Claude Code CLI) and GPT-6 Astra (high, Codex CLI) from 11-26-2026, scored against the 11-30-2026 ratings; mixed harnesses.\\
 \Cref{sec:seeded} (Exp 51) & GPT-6 Astra (high), Codex CLI, read-only sandbox, no tools, three repeats per specification (median), 314 of 314 items in M2 and 313 of 314 in M1. Claude Opus 5.5 (high, Antigravity CLI) completed 13 of 314 M2 items before a quota stop; Gemini 4 Carbon (high, Antigravity CLI) and the ensemble completed none. Labels from Lean 4.22.0 kernel proofs and Python replay, not from a judge.\\
-\Cref{sec:lean} (Exps 44, 46, 47, 49) & Exps 46 and 47: GPT-6 Astra, GPT-6.1 Sol, Claude Opus 5.5 and Gemini 4 Argon through provider APIs, one sample per item, plus DeepSeek V4.1 Flash, Kimi K3 and GLM 5.3 through a university serving gateway (the last two incomplete). Lean 4.22.0 with Mathlib labels. Exps 44 and 49: cached forecasts, no new calls.\\
+\Cref{sec:lean} (Exps 44, 46, 47, 49) & Exps 46 and 47: GPT-6 Astra, GPT-6.1 Sol and Claude Opus 5.5 on a university AI API gateway (openai SDK 2.24.0), with DeepSeek V4.1 Flash, Kimi K3 and GLM 5.3 (the last two incomplete) on the same gateway, and only Gemini 4 Argon on the Gemini API (REST); prompt v2, one sample per item. Lean 4.22.0 with Mathlib labels. Exps 44 and 49: cached forecasts, no new calls.\\
 \Cref{sec:corr} (Exp 52) & No judge call: released scores of public judges (G-Eval GPT-4, BiGGen-Bench judges, HANNA ChatGPT), a Lean 4.22.0 and Mathlib proof, CPU Python.\\
 New artifacts (generation) & GPT-6 Astra (Codex, xhigh), Claude Fable 5.1 (Claude Code, max), Grok 4.7 (Grok CLI, xhigh), Gemini 4 Argon (Antigravity CLI, high), 25 each. Old artifacts: claude-3-7-sonnet-20250219, temperature 0.7, single call.\\
 \bottomrule
@@ -226,12 +226,13 @@ Pre-registration order was checked in the git history of the artifact repository
 \toprule
 Exp & Pre-registration before scoring? (git) & Review\\
 \midrule
-38 & Not verifiable: the first repository commit is a bulk snapshot made after the judge calls ran. & Self-review by the analysis model.\\
-39--45 & Not verifiable: one bulk snapshot; for Exps 40--45 the pre-registration and the results share a commit. & Light review (Exp 39: none found).\\
-46, 47 & Not verifiable: bulk snapshot after the first model calls; Exp 46 changed its prompt, generator and keyword baseline after outputs were seen. & Three-reviewer model review for Exp 46 (pass with fixes, applied); the pooled table was not re-derived.\\
+38 & Yes: the pre-registration commit \texttt{b8211757} (12-02 20:58 PST) precedes the judge calls (21:10 to 21:23 per the results file); the results arrive in the later bulk commit \texttt{00a001f3} (12-03 07:20). & Self-review by the analysis model.\\
+39 & Plan lock with no scoring; its pre-registration is in \texttt{b8211757}. & None found.\\
+40--45 & Not verifiable: the pre-registration and the results share commit \texttt{00a001f3}. & Light review.\\
+46, 47 & No: the Exp 46 pre-registration commit \texttt{3de99dfd} (21:11) follows the 21:05 smoke test and the 21:10 start of Set A judging, and the Exp 47 one (\texttt{b5630b0d}, 21:21) follows those calls; Exp 46 changed its prompt, generator and keyword baseline after outputs were seen. & Three-reviewer model review for Exp 46 (pass with fixes, applied); the pooled table was not re-derived.\\
 49 & Yes: the pre-registration commit precedes the Lean checks and the scoring. & Counts re-derived; no separate review.\\
 50 & Yes: the pre-registration precedes the analysis scripts by three minutes. & No model review of the results (the promised multi-model review did not run); a standalone recompute reproduces the point estimates.\\
-51 & Yes: pre-registration, bank freeze and amendments precede the first call. & Self-audit only; the plan was reviewed by three models before the calls, the results were not.\\
+51 & Yes for the pre-registration (\texttt{b0954381}) and the bank freeze (\texttt{c7d75292}), which precede the first call; Amendments 2 and 3 (\texttt{000bffc3}, \texttt{3ec306f9}) followed the Astra smoke test and preceded the runs they affect. & Self-audit only; the plan was reviewed by three models before the calls, the results were not.\\
 52 & No: the pre-registration and the results share one commit. & None recorded; the point estimates were recomputed from the committed metric table, and the raw data were not.\\
 \bottomrule
 \end{tabular}
@@ -246,7 +247,7 @@ Intervals are task-cluster bootstrap ($10{,}000$ draws).
 
 \begin{table}[H]
 \caption{Experiments 40 and 42 on the opened 50-task, 175-artifact, 445-rating panel (paired RPS is the difference to the set-aware constant, negative is better).
-The human-mean oracle sees each artifact's mean human rating and is a power check, not a judge.}
+The human-mean oracle sees each artifact's mean human rating and is a power check, not a judge. The candidate row is the published forecast; the ablation rows are SciPy 1.17.1 refits.}
 \label{tab:app40}
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
 \resizebox{\linewidth}{!}{\begin{tabular}{lccccrr}
@@ -254,7 +255,7 @@ The human-mean oracle sees each artifact's mean human rating and is a power chec
 Forecast & RPS & CE & TVD & Paired RPS [95\%] & Spearman & Pearson\\
 \midrule
 Set-aware constant & 0.1186 [0.0924, 0.1458] & 1.308 [1.089, 1.527] & 0.492 [0.435, 0.550] & -- & 0.430 & 0.625\\
-\texttt{candidate-fsc-v1} & 0.0684 [0.0528, 0.0866] & 1.003 [0.804, 1.232] & 0.345 [0.303, 0.388] & $-$0.0502 [$-$0.0726, $-$0.0290] & 0.774 & 0.899\\
+\texttt{candidate-fsc-v1} & 0.0684 [0.0528, 0.0866] & 1.003 [0.804, 1.232] & 0.345 [0.303, 0.388] & $-$0.0502 [$-$0.0726, $-$0.0290] & 0.775 & 0.898\\
 Without the four structural inputs & 0.0758 [0.0582, 0.0966] & 1.071 [0.854, 1.325] & 0.373 [0.330, 0.419] & $-$0.0429 [$-$0.0679, $-$0.0184] & 0.808 & 0.863\\
 Without the five LLM-judge inputs & 0.1035 [0.0795, 0.1295] & 1.251 [1.022, 1.490] & 0.458 [0.408, 0.510] & $-$0.0152 [$-$0.0378, +0.0058] & 0.627 & 0.735\\
 Human-mean oracle (power check) & 0.0342 [0.0264, 0.0426] & 0.535 [0.418, 0.667] & 0.122 [0.096, 0.155] & $-$0.0844 [$-$0.1100, $-$0.0610] & 0.974 & 0.999\\
@@ -303,16 +304,16 @@ DeepSeek V4.1 Flash (open-weight extra arm) & gateway & 0.2068 [0.1590, 0.2584] 
 
 \begin{table}[H]
 \caption{Experiment 41, rating budget for \texttt{candidate-fsc-v1} on the 100 new artifacts: width of the 95\% interval of the paired RPS difference.
-Task count matters, ratings per artifact past two do not; the pre-registered gate (ratio $\le0.70$) was missed at $0.7131$.}
+Task count matters more than a ratings cap of two versus all available (200 vs 250 ratings), diagnostic on opened data; the pre-registered gate (ratio $\le0.70$) was missed at $0.7131$.}
 \label{tab:app41}
 \centering\footnotesize
 \begin{tabular}{lcc}
 \toprule
 Comparison & Width ratio & Reading\\
 \midrule
-10 to 25 tasks, 2 ratings per artifact & 0.7131 (width 0.0569 to 0.0406) & narrows by $28.7\%$; gate $\le0.70$ missed\\
-10 to 25 tasks, 4 ratings per artifact & 0.6697 & narrows by $33.0\%$\\
-25 tasks, 1 to 4 ratings per artifact & 0.9524 & narrows by $4.76\%$; clause $>0.85$ holds\\
+10 to 25 tasks, at most 2 ratings per artifact & 0.7131 (width 0.0569 to 0.0406) & narrows by $28.7\%$; gate $\le0.70$ missed\\
+10 to 25 tasks, all available ratings per artifact & 0.6697 & narrows by $33.0\%$\\
+25 tasks, one to all available ratings per artifact & 0.9524 & narrows by $4.76\%$; clause $>0.85$ holds\\
 Finite-rater share of task-mean variance & 0.0707 & below the $0.15$ gate\\
 \bottomrule
 \end{tabular}
