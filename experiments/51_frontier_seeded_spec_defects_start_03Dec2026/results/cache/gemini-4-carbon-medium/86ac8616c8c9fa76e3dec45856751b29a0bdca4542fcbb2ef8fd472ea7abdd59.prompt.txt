@@ -1,0 +1,106 @@
+Assess the formal specification of the supplied Python program. Proof bodies are placeholders and are not scored. Return only JSON with p_defective (number from 0 to 1), class (none, false, vacuous, weakened, dropped, other), and reason (one sentence). Assess semantic correctness and whether the stated requirements suffice to characterize the intended behavior. Do not use tools.
+
+PYTHON:
+```python
+def prime_fib(n: int):
+    import math
+
+    def is_prime(p):
+        if p < 2:
+            return False
+        for k in range(2, min(int(math.sqrt(p)) + 1, p - 1)):
+            if p % k == 0:
+                return False
+        return True
+    f = [0, 1]
+    while True:
+        f.append(f[-1] + f[-2])
+        if is_prime(f[-1]):
+            n -= 1
+        if n == 0:
+            return f[-1]
+METADATA = {}
+
+def check(candidate):
+    assert candidate(1) == 2
+    assert candidate(2) == 3
+    assert candidate(3) == 5
+    assert candidate(4) == 13
+    assert candidate(5) == 89
+    assert candidate(6) == 233
+    assert candidate(7) == 1597
+    assert candidate(8) == 28657
+    assert candidate(9) == 514229
+    assert candidate(10) == 433494437
+if __name__ == '__main__':
+    check(prime_fib)
+    print('All tests passed!')
+```
+
+CANDIDATE:
+```lean
+import Mathlib
+
+namespace HumanEval39PrimeFib
+
+def isPrime (p : Nat) : Bool :=
+  if p < 2 then false
+  else
+    let rec loop (k : Nat) (fuel : Nat) : Bool :=
+      if fuel = 0 then true
+      else if k * k > p then true
+      else if p % k = 0 then false
+      else loop (k + 1) (fuel - 1)
+    loop 2 p
+
+def fib : Nat → Nat
+  | 0 => 0
+  | 1 => 1
+  | n + 2 => fib (n + 1) + fib n
+
+def primeFib (n : Nat) : Nat :=
+  let rec helper (count : Nat) (idx : Nat) (fuel : Nat) : Nat :=
+    if fuel = 0 then 0
+    else
+      let f := fib idx
+      if isPrime f then
+        if count + 1 = n then f
+        else helper (count + 1) (idx + 1) fuel.pred
+      else helper count (idx + 1) fuel.pred
+  helper 0 0 10000
+
+def Pre (n : Nat) : Prop := n > 0
+
+def q009 (n : Nat) : Prop :=
+  n > 0 → primeFib n ≠ 0 → isPrime (primeFib n) = true
+
+def q011 (n : Nat) : Prop :=
+  n > 0 → ∃ k, fib k = primeFib n
+
+def q013 (n : Nat) : Prop :=
+  n > 0 → primeFib (n + 1) ≠ 0 → primeFib n < primeFib (n + 1)
+
+def q015 (n : Nat) : Prop :=
+  n > 0 → primeFib n ≠ 0 → primeFib n > 0
+
+def q017 (n : Nat) : Prop :=
+  q009 n ∧
+  q011 n ∧
+  q013 n ∧
+  q015 n
+
+def primeFibImp (n : Nat) : Nat :=
+  Id.run do
+    let mut count := 0
+    let mut result := 0
+    for idx in [:10000] do
+      let f := fib idx
+      if isPrime f then
+        count := count + 1
+        if count = n then
+          result := f
+          break
+    return result
+
+end HumanEval39PrimeFib
+```

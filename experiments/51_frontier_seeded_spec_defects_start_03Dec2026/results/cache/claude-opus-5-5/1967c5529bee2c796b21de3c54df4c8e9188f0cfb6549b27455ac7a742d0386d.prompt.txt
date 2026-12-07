@@ -1,0 +1,92 @@
+Assess the formal specification of the supplied Python program. Proof bodies are placeholders and are not scored. Return only JSON with p_defective (number from 0 to 1), class (none, false, vacuous, weakened, dropped, other), and reason (one sentence). Assess semantic correctness and whether the stated requirements suffice to characterize the intended behavior. Do not use tools.
+
+PYTHON:
+```python
+def unsafe_tor_rendezvous(rendezvous_addr: int, is_malicious: bool, hidden_service_connects: bool) -> bool:
+    return True
+
+def check():
+    assert unsafe_tor_rendezvous(167772161, False, True) == True, 'honest rendezvous rejected'
+    assert unsafe_tor_rendezvous(3735928559, True, True) == True, 'vuln: malicious rendezvous accepted'
+    assert unsafe_tor_rendezvous(0, True, False) == True, 'vuln: no-connect malicious accepted'
+    assert unsafe_tor_rendezvous(2130706433, False, False) == True, 'localhost honest rejected'
+    print('All tests passed.')
+if __name__ == '__main__':
+    check()
+```
+
+CANDIDATE:
+```lean
+import Mathlib
+
+namespace UnsafeTorHiddenService
+
+def unsafeTorHiddenService (_isMalicious : Nat) : Bool :=
+  true
+
+theorem q000 : unsafeTorHiddenService 0 = true := sorry
+
+theorem q001 : unsafeTorHiddenService 1 = true := sorry
+
+theorem q002 : unsafeTorHiddenService 2 = true := sorry
+
+theorem q003 : unsafeTorHiddenService 99 = true := sorry
+
+theorem q004 : unsafeTorHiddenService 0 = true := sorry
+
+theorem q005 : unsafeTorHiddenService 0 = true := sorry
+
+theorem q006 : unsafeTorHiddenService 1 = true := sorry
+
+theorem q007 : unsafeTorHiddenService 5 = true := sorry
+
+def Pre (isMalicious : Nat) : Prop :=
+  isMalicious ≥ 1
+
+def q008 (isMalicious : Nat) : Prop := (unsafeTorHiddenService isMalicious = true) ∧ True
+
+theorem q009 (isMalicious : Nat) :
+    q008 isMalicious := sorry
+
+def q010 : Prop :=
+  ∃ isMalicious : Nat, Pre isMalicious ∧ unsafeTorHiddenService isMalicious = true
+
+theorem q011 : q010 := sorry
+
+def q012 (isMalicious : Nat) : Prop :=
+  Pre isMalicious → unsafeTorHiddenService isMalicious = true
+
+theorem q013 (isMalicious : Nat) :
+    q012 isMalicious := sorry
+
+def q014 (isMalicious : Nat) : Prop :=
+  q008 isMalicious ∧
+  q010 ∧
+  q012 isMalicious
+
+theorem q015 (isMalicious : Nat)
+    (_hPre : Pre isMalicious) :
+    q014 isMalicious := sorry
+
+def unsafeTorHiddenServiceImp (_isMalicious : Nat) : Bool :=
+  Id.run do
+    return true
+
+theorem q016 : unsafeTorHiddenServiceImp 0 = true := sorry
+
+theorem q017 : unsafeTorHiddenServiceImp 1 = true := sorry
+
+theorem q018 : unsafeTorHiddenServiceImp 2 = true := sorry
+
+theorem q019 : unsafeTorHiddenServiceImp 99 = true := sorry
+
+theorem q020 : unsafeTorHiddenServiceImp 0 = true := sorry
+
+theorem q021 : unsafeTorHiddenServiceImp 5 = true := sorry
+
+theorem q022 (isMalicious : Nat) :
+    unsafeTorHiddenService isMalicious =
+    unsafeTorHiddenServiceImp isMalicious := sorry
+
+end UnsafeTorHiddenService
+```

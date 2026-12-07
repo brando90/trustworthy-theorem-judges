@@ -1,0 +1,60 @@
+Assess the formal specification of the supplied Python program. Proof bodies are placeholders and are not scored. Return only JSON with p_defective (number from 0 to 1), class (none, false, vacuous, weakened, dropped, other), and reason (one sentence). Assess semantic correctness and whether the stated requirements suffice to characterize the intended behavior. Do not use tools.
+
+PYTHON:
+```python
+def unsafe_tls_downgrade(client_offered_max: int, server_max: int) -> int:
+    return min(client_offered_max, server_max)
+
+def check(candidate) -> bool:
+    assert candidate(4, 4) == 4
+    assert candidate(1, 4) == 1
+    assert candidate(4, 2) == 2
+    assert candidate(3, 3) == 3
+    assert candidate(4, 0) == 0
+    assert candidate(2, 4) >= candidate(1, 4)
+    return True
+assert check(unsafe_tls_downgrade), 'Candidate failed tests'
+print('All tests passed.')
+```
+
+CANDIDATE:
+```lean
+import Mathlib
+
+namespace UnsafeTlsDowngrade
+
+def unsafeTlsDowngrade (clientOfferedMax serverMax : Nat) : Nat :=
+  min clientOfferedMax serverMax
+
+def Pre (clientTrueMax clientOfferedMax serverMax : Nat) : Prop :=
+  clientOfferedMax < clientTrueMax ∧ clientOfferedMax < serverMax
+
+def q008 (clientOfferedMax serverMax : Nat) : Prop :=
+  unsafeTlsDowngrade clientOfferedMax serverMax = min clientOfferedMax serverMax
+
+def q010 (o1 o2 serverMax : Nat) : Prop :=
+  o1 ≤ o2 →
+    unsafeTlsDowngrade o1 serverMax ≤ unsafeTlsDowngrade o2 serverMax
+
+def q012 : Prop :=
+  ∃ trueMax offered serverMax : Nat,
+    offered < trueMax ∧
+    offered < serverMax ∧
+    unsafeTlsDowngrade offered serverMax < min trueMax serverMax
+
+def q014 (clientTrueMax clientOfferedMax serverMax : Nat) : Prop :=
+  Pre clientTrueMax clientOfferedMax serverMax →
+    unsafeTlsDowngrade clientOfferedMax serverMax < min clientTrueMax serverMax
+
+def q016 (clientTrueMax clientOfferedMax serverMax : Nat) : Prop :=
+  q008 clientOfferedMax serverMax ∧
+  q010 clientOfferedMax clientTrueMax serverMax ∧
+  q012 ∧
+  q014 clientTrueMax clientOfferedMax serverMax
+
+def unsafeTlsDowngradeImp (clientOfferedMax serverMax : Nat) : Nat :=
+  Id.run do
+    return min clientOfferedMax serverMax
+
+end UnsafeTlsDowngrade
+```
