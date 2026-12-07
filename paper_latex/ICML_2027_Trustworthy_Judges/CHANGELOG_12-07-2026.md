@@ -67,3 +67,25 @@ Sources: reviews by Claude Code (Opus 5.5) and Grok Build (Grok 4.7) of commit c
 Codex review (GPT-6, Codex harness) arrived while this pass ran and was applied after verification; every item above marked Codex was re-checked against the named file. Not adopted from Codex as stated: its README range "+0.0128 to +0.0458 across all four arms" is correct and the README now gives both pieces (three arms up to +0.0150, Astra +0.0458).
 
 Declined or adjusted: the instruction to write "Stanford AI API gateway" was applied as "a university AI API gateway" because the paper is anonymized for double-blind review and earlier passes removed institution names. Page budget not cut (see above).
+
+## Second QA pass (12-07-2026, fourth review: Antigravity CLI, Gemini 4 Carbon high)
+
+Source: `/var/lib/agent/scratch/AT-3860/qa/agy_ttj.txt`, checked item by item against the repository results files. Most items had been applied in c2818f26; only what remained was changed.
+
+| Item | Status | Change and source |
+|---|---|---|
+| Table `tab:exp50` column order | Applied | `RPS vs held-out human [95%]` now precedes Spearman and Pearson (caption says "seventh column"); values unchanged. 50 results.md lines 39-59, analysis50_stageA.json |
+| `experiments/README.md` "calibration / uncalibrated / calibrated ensemble" | Partly done in c2818f26, remainder applied | Line 41 already read "unfitted" and "fitted ensemble"; line 24 still said "logit-pool calibration" and now reads "logit-pool fitted head". No "calibrat*" remains in the README. |
+| README row 46 model and harness names | Applied | `gpt-6-astra`, `gpt-6.1-sol`, `claude-opus-5-5` via the Stanford AI API gateway (openai SDK 2.24.0); `gemini-4-argon` via the Google Gemini API; `scripts/judge.py`. 46 results.md line 21 |
+| README row 49 names | Applied | No model call; Lean 4.22.0 with Mathlib 79e94a09; cached `gpt-6-astra` (Codex CLI), `claude-opus-5-5` (Claude Code, Antigravity), `gemini-4-argon` (Antigravity). 49 results.md lines 5 and 79-87 |
+| README row 50 harnesses and dTVD | Applied | Harnesses added; paired TVD `-0.105` to `-0.152` for Argon, Opus and the ensemble. The review wrote `-0.106`; the receipt is `-0.10546` (analysis50_stageA.json), which rounds to `-0.105`, so `-0.105` is used. The `+0.0458` Astra bound was already in the row. |
+| README row 52 note | Applied | Exp 51 PREREG.md line 23 reserved "Experiment 52" for the natural-spec study (NOT_BUILT); folder 52 is a different study. |
+| `tab:exp51` M1 denominators | Already done | Rows labelled observed-only (181/187, n=313); 181/188 missing-inclusive in the caption. |
+| `tab:app40` 0.775 / 0.898 | Already done | Candidate row prints the published 0.775 / 0.898; caption says ablation rows are SciPy 1.17.1 refits. |
+| Appendix harness and model names for Exp 49 | Applied | `10_appendix.tex` Table 10 row for Exps 44, 46, 47, 49 now names the cached Astra, Opus and Argon harnesses and Lean 4.22.0. |
+| Abstract wording | Applied | "task-cluster bootstrap 95% interval"; RPS 0.195 vs 0.184 already precedes Spearman 0.83 in abstract, introduction and Section 5.1. |
+| Provider-API, bulk-snapshot, "validates" statements | Already done | Text already names gateway versus Gemini API, states the git order per experiment, and uses "score"/"not tested" for Lean admission. |
+| 8-page ICML limit | Flagged, not cut | The main text runs to page 15 (statements spill onto p. 15), references on pp. 15 to 16, appendix from p. 17, 23 pages total. README_11-24-2026.md updated; Brando decides what moves to the appendix. No red TODO remains in the PDF. |
+
+Build: `build.sh`, 23 pages, no undefined references or `??` in the PDF text.
+Declined: "Stanford AI API gateway" is kept as "a university AI API gateway" in the anonymized paper (double-blind); the repository index README names it.
