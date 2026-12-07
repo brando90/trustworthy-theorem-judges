@@ -207,7 +207,8 @@ def main():
     for path, digest in freeze['files'].items():
         assert R.sha((R.E / path).read_text()) == digest, path
     selected = list(enumerate(bank))
-    requests = [(r, mode, i, rep) for rep in range(3) for mode in ['M2', 'M1'] for i, r in selected]  # same order as the frozen run
+    # AMENDMENT_04: order is mode, then item (bank order), then the three repeats, so a quota-limited leg completes whole items and finishes M2 (headline) before M1
+    requests = [(r, mode, i, rep) for mode in ['M2', 'M1'] for i, r in selected for rep in range(3)]
     if a.probe_only:
         requests = requests[:1]
     log(R.stamp(), 'START', a.model, 'requests', len(requests), 'until', a.until)
