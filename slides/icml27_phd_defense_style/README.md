@@ -20,7 +20,7 @@
 | `1` | Title | Toward a Trustworthy Judge of Formal Specification Coverage (`11-29-2026`) |
 | `2–3` | Motivation & Setup | Proof check ≠ spec coverage; Target A/B/C separation; proper scoring rules vs. correlation |
 | `4–5` | Correlation Failure | Exp. 22 (`ρ=0.83` vs. Test RPS `0.195 vs. 0.184`, `55%` bias MSE) & Exp. 25 pooling trap + `0/24` earlier panel |
-| `6–7` | Proper-Loss Calibration | Exp. 27 held-out `F8` (`0.075 vs. 0.110`, *promising*), Exps. 28–30 (`candidate-fsc-v1` `0.0684 vs. 0.1186`, `m=23` task power) |
+| `6–7` | Proper-Loss Fitting | Exp. 27 held-out `F8` (`0.075 vs. 0.110`, *promising*), Exps. 28–30 (`candidate-fsc-v1` `0.0684 vs. 0.1186`, `m=23` task power) |
 | `8–10` | Diagnosis & Method | Exp. 32 center compression (`r=-0.596`), Exp. 31 Slim prover replay + Exp. 175 checks, Exp. 33 six-pillar gate |
 | `11–12` | Synthesis & Roadmap | Established vs. open/falsified verdicts; Phase 0–3 path to PhD defense (`12-10-2026`) & ICML (`01-22-2027`) |
 | `13–17` | Backup Summary (`1/5`–`5/5`) | Main takeaways, 3 backing-result slides, exact `.bib` related work & novelty split |

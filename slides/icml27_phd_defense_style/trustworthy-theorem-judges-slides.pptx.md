@@ -124,7 +124,7 @@ forecasts against a cohort-aware constant baseline
 - Correlation misses leniency bias; cross-entropy fit
 ties RPS and wins on CE and TVD across 1,000 splits
 
-- Mixing 8 frontier judges on 1,000 random 20/5 splits shows proper-loss training fixes calibration errors invisible to r.
+- Mixing 8 frontier judges on 1,000 random 20/5 splits shows proper-loss training fixes score-to-rating mismatches invisible to r.
 
 - RPS separates neither objective alone, but CE training eliminates catastrophic log-score tails.
 
@@ -161,7 +161,7 @@ yet pooling exposes a cohort-mean trap and leniency bias
 
 - Old set averages 2.63/5 vs. 4.57/5 on new set (73% 5s): a pooled constant (0.164) manufactures a fake gain over 0.118.
 
-- More ratings tighten evaluation precision; they do not fix uncalibrated frontier judges.
+- More ratings tighten evaluation precision; they do not fix raw (unfitted) frontier judges.
 
 - Exp. 25: 50 tasks, 175 artifacts, 442 ratings (10,000 draws). Earlier panel: 59 artifacts, 20 tasks (2,000 draws). No DT. · ca7e98f.
 
@@ -187,7 +187,7 @@ _(1 image on this slide)_
 > - Earlier panel (cert-judge corrected-label set: 59 artifacts, 20 tasks, 4.5 ratings/item, 2,000 draws; prompt P8_STRICT_B):
 > * Raw RPS: gpt-5.3-codex 0.244 [0.206, 0.288], claude-opus-4-7 0.271 [0.229, 0.319], Qwen3-Coder-30B-A3B-Instruct 0.217 [0.191, 0.248] vs. LOTO constant 0.174 [0.152, 0.197] (CE 1.77, TVD 0.486).
 > * Negative Spearman: -0.24, -0.21, -0.35 [-0.59, -0.06].
-> * After leave-one-task-out (LOTO) calibration across 24 series: CE-fit mean RPS 0.1725 vs Pearson-fit 0.1724 vs constant 0.1737; 0/24 significantly beat constant. Caveat: only 7/24 scored tasks showed judges the exact reference file seen by human raters (and 24 scored tasks vs 20 in corrected-label set was not reconciled).
+> * After leave-one-task-out (LOTO) map fitting across 24 series: CE-fit mean RPS 0.1725 vs Pearson-fit 0.1724 vs constant 0.1737; 0/24 significantly beat constant. Caveat: only 7/24 scored tasks showed judges the exact reference file seen by human raters (and 24 scored tasks vs 20 in corrected-label set was not reconciled).
 > Sources:
 > - https://github.com/brando90/trustworthy-theorem-judges/blob/ca7e98f/paper_latex/ICML_2027_Trustworthy_Judges/06_experiments.tex#L63-L149
 
@@ -347,7 +347,7 @@ comes from 11 compile-pass files; frontier rerun is pending
 - Six falsifiable pillars define trustworthiness
 beyond beating the set-aware constant (planned)
 
-- Experiment 33 fixes Slim's 5 methodological flaws and requires distributional calibration + formal soundness simultaneously.
+- Experiment 33 fixes Slim's 5 methodological flaws and requires distributional fit to human ratings + formal soundness simultaneously.
 
 - All thresholds are pre-registered & unmeasured (0 calls): any Falsified trigger → Falsified.
 
@@ -487,7 +487,7 @@ constant is only the floor for a trustworthy FSC judge
 
 - Main takeaways from ICML 2027 draft (“Does the Judge Beat the Constant?”) and Experiments 22–33.
 
-- Trust requires both proper human calibration on sealed tasks and Lean soundness.
+- Trust requires both proper-score validation against human ratings on sealed tasks and Lean soundness.
 
 - FSC = formal spec. coverage; RPS = ranked prob. score; CE = cross-entropy; TOST = two one-sided tests; Exps. 22–32 human ratings: no DT (differential testing). · ca7e98f.
 
@@ -495,7 +495,7 @@ constant is only the floor for a trustworthy FSC judge
 
 - 1 · Core thesis
 - High rank correlation (Spearman ρ = 0.83) certifies a judge whose Test RPS (0.195) loses to the training marginal (0.184).
-- Zero of 24 calibrated series on the earlier corrected panel significantly beat the constant.
+- Zero of 24 series with fitted maps on the earlier corrected panel significantly beat the constant.
 
 - 2 · Error mechanism
 - Unseen +0.18 leniency bias causes 55% of Exp. 22 Test MSE (+ 2% scale = 57%).
@@ -510,9 +510,9 @@ constant is only the floor for a trustworthy FSC judge
 - Exp. 33 requires 6 pillars (≥ 60 countermodels, gaming, anchoring, TOST, VB256) on sealed T/A/H splits.
 
 > **Speaker notes:** BACKUP 1/5 — Main Takeaways:
-> 1. Core thesis: Correlation alone does not certify an LLM judge of Lean 4 formal specification coverage (FSC). In Exp. 22 (no DT), a frontier judge with Test Spearman 0.83 has Test RPS 0.195 [0.125, 0.267] vs 0.184 constant; on the earlier 59-artifact panel, 0/24 series significantly beat the constant after LOTO calibration.
+> 1. Core thesis: Correlation alone does not certify an LLM judge of Lean 4 formal specification coverage (FSC). In Exp. 22 (no DT), a frontier judge with Test Spearman 0.83 has Test RPS 0.195 [0.125, 0.267] vs 0.184 constant; on the earlier 59-artifact panel, 0/24 series significantly beat the constant after LOTO map fitting.
 > 2. Error mechanism: Correlation ignores additive offsets and positive scaling (+0.18 normalized bias = 55% + 2% scale = 57% of Exp. 22 Test MSE). For Exp. 29 candidate-fsc-v1 on 75 old artifacts, Exp. 32 falsifies a stable +0.186 shift ([-0.096, +0.442], p(bias <= 0) = 0.088) and shows center compression (r = -0.596: +0.583 below 3 vs -0.376 at/above 3).
-> 3. Proper-loss fits & power: CE cumulative-logit calibration drops Test CE 4.12 -> 0.97 (Exp. 27, promising -0.035 [-0.076, +0.002]) and clears the set-aware constant on opened 50-task OOF (-0.0502 [-0.0726, -0.0290], Exp. 29). Exp. 30 proves extra ratings on 20 tasks leave upper bound +0.002 while task extrapolation crosses at m=23 total tasks.
+> 3. Proper-loss fits & power: the CE-fitted cumulative-logit map drops Test CE 4.12 -> 0.97 (Exp. 27, promising -0.035 [-0.076, +0.002]) and clears the set-aware constant on opened 50-task OOF (-0.0502 [-0.0726, -0.0290], Exp. 29). Exp. 30 proves extra ratings on 20 tasks leave upper bound +0.002 while task extrapolation crosses at m=23 total tasks.
 > 4. Boundary & next bar: Not trustworthy yet. Sealed Wave-2 evaluation needs Exp. 02 prospective T/A/H split + Exp. 33 six-pillar validation (>= 60 countermodels, Exp. 23 Stratum 1 <= 1.0/Stratum 2 <= 3.0, equivalent-ref anchoring <= 0.25, TOST [-0.20, +0.20], VB256 tau-b).
 > Sources:
 > - https://github.com/brando90/trustworthy-theorem-judges/blob/ca7e98f/paper_latex/ICML_2027_Trustworthy_Judges/01_abstract.tex
@@ -522,12 +522,12 @@ constant is only the floor for a trustworthy FSC judge
 
 - BACKUP · 2/5
 
-- Backing result 1: Uncalibrated frontier judges tie or
+- Backing result 1: Raw frontier judges tie or
 lose to set-aware constants even as sample size doubles
 
 - Summary of Exp. 22 (75 old), Exp. 25 (175 pooled, 442 ratings), and earlier corrected-label panel (59 artifacts).
 
-- Pooling cohorts narrows CIs (0.60×–0.64×) without fixing uncalibrated judges.
+- Pooling cohorts narrows CIs (0.60×–0.64×) without fixing raw (unfitted) judges.
 
 - 10,000 task draws (Exps. 22 & 25); 2,000 (earlier panel); all no DT. LOTO = leave-one-task-out; CI = confidence interval. · ca7e98f.
 
@@ -559,7 +559,7 @@ lose to set-aware constants even as sample size doubles
 
 - BACKUP · 3/5
 
-- Backing result 2: Proper-loss calibration cuts error,
+- Backing result 2: Proper-loss fitting cuts error,
 but 20 test tasks cap power until wave 2 adds fresh tasks
 
 - Exp. 27 (442 ratings: 195 old + 247 new) & Exps. 28–30 (445 ratings: 195 + 250; 10,000 task-bootstrap draws).
@@ -658,8 +658,8 @@ constant-baseline proper evaluation + Lean triangulation
 | --- | --- | --- |
 | LLM judges &
 rubric eval | Zheng et al. (2023); Wang et al. (2023); Gu et al. (2024); G-Eval Liu et al. (2023); Prometheus Kim et al. (2024) | Agreement/correlation only; lacks formal Lean spec target & constant baseline |
-| Proper scores &
-calibration | Brier (1950); Epstein (1969); Murphy (1971); Gneiting & Raftery (2007); Gneiting & Katzfuss (2014) | Paired here with set-aware constant & task-cluster intervals on FSC ratings |
+| Proper scoring
+rules | Brier (1950); Epstein (1969); Murphy (1971); Gneiting & Raftery (2007); Gneiting & Katzfuss (2014) | Paired here with set-aware constant & task-cluster intervals on FSC ratings |
 | Autoformalization
 & Lean 4 | Lean 4 de Moura & Ullrich (2021); Wu et al. (2022); miniF2F Zheng et al. (2022); ProofNet Azerbayev et al. (2023); VeriBench Miranda et al. (2026) | Proof-pass checking ≠ spec coverage; separates Target B from Target A |
 | Clustered CIs &

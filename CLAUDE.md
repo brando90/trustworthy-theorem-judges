@@ -101,6 +101,10 @@ Use `paper_latex/AAAI_2027_Evaluation_AI_Scientists/` for the standalone judge p
 
 Run `python3 scripts/check_project.py`, the experiment's design validator, `python3 scripts/build_paper.py`, and `git diff --check`. Inspect the PDF after substantive edits; commit its current version with the source. Inspect the exact staged diff for private data and secrets, preserve concurrent work, and follow the shared landing rule after requested review and checks pass.
 
+## Terminology for Scientific Prose
+
+**Never misuse scientific terms (Brando, 12-03-2026) (Brando, 12-03-2026).** Write "calibrated" or "calibration" only for predicted probabilities that agree with observed frequencies at the forecast values, and only with the diagnostic reported beside the claim (a reliability diagram, or the value of expected calibration error (ECE) or another calibration error). Otherwise name the operation: a map or judge fitted to human ratings is "fitted" ("fitted map", "fitted to human ratings"); a judge checked against human ratings is "validated against human ratings"; a trained judge is a "learned judge". Use one term per concept throughout a document, with no stylistic synonyms. Before using any term of art, check its standard definition. Preserve literal paths, file and folder names and code identifiers (for example `ce_map`).
+
 ## Sister repo
 
 Sister repo: https://github.com/brando90/judges-dont-need-psychometrics-or-corr (general position paper: distribution matching, not correlation, for LLM judges). This repo is its concrete application. Keep claims and terminology consistent across both; cross-link rather than duplicate.

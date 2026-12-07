@@ -41,7 +41,7 @@ The historical source commit is `be287d9bb2f7bd35ba6db1b8735c9ba10d00eade`. The 
 
 The reconciled five-column counts are 75 + 75 + 45 + 75 + 75 = 345; the expert subset is 75 + 75 + 45 = 195. Earlier appendices report different filtered-file counts and include two earlier-prompt passes from one person; extra passes are not additional people. Generation provenance supports one Claude 3.7 Sonnet model for 74 of 75 artifacts; one generation receipt is missing. Historical instructions prohibited artificial-intelligence assistance, whereas the current collection requires localized assistance; preserve that difference without inferring historical compliance from absent disclosures.
 
-**Source-figure warning:** the launch page's [calibration image](https://cs.stanford.edu/people/brando9/veribench/figs/calibration.png) pairs 75 items with Pearson correlation 0.86. The selected-judge receipt instead concerns 30 test artifacts, while the page's prose describes a separate raw Codex audit. Do not copy this figure or treat correlation as evidence of calibration; use the matched receipt, target and denominator.
+**Source-figure warning:** the launch page's [calibration image](https://cs.stanford.edu/people/brando9/veribench/figs/calibration.png) pairs 75 items with Pearson correlation 0.86. The selected-judge receipt instead concerns 30 test artifacts, while the page's prose describes a separate raw Codex audit. Do not copy this figure or treat correlation as evidence of agreement in level; use the matched receipt, target and denominator.
 
 ## What stays out of the paper's main results
 

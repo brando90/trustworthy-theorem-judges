@@ -2,9 +2,9 @@
 %% result-date: 12-03-2026
 %% result-time: 18:30
 %% experiment: 52_correlation_is_blind_to_offset_and_scale_external_judge_benchmarks_start_03Dec2026
-%% headline: Proven in Lean (no sorry); H1 SUPPORTED: SummEval and HANNA judges have r 0.5--0.6 but bias $-0.7$ to $-1.7$ (CCC 0.19--0.42); BiGGen judges are level-calibrated at similar r.
+%% headline: Proven in Lean (no sorry); H1 SUPPORTED: SummEval and HANNA judges have r 0.5--0.6 but bias $-0.7$ to $-1.7$ (CCC 0.19--0.42); BiGGen judges are level-unbiased at similar r.
 \subsection*{Bottom line}
-Pearson $r$ is exactly invariant to $x\mapsto a+bx$ ($b>0$) and flips sign for $b<0$; mean bias, MSE and Lin's CCC are not. This is machine-checked in Lean 4 + Mathlib with no \texttt{sorry} (\texttt{CorrInvariance.lean}; axioms only \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). On released human and LLM-judge scores (no new inference, \$0), H1 is \textbf{SUPPORTED} in 2 of 3 external benchmarks: SummEval (G-Eval GPT-4) and HANNA (ChatGPT) judges correlate $r\approx0.5$--$0.6$ with humans but under-grade by 0.7--1.7 points on a 1--5 scale, so CCC and ICC(A,1) drop to 0.19--0.42. BiGGen-Bench judges at similar $r$ (0.56--0.66) are nearly level-calibrated (bias $-0.05$ to $-0.21$, CCC $\approx r$).
+Pearson $r$ is exactly invariant to $x\mapsto a+bx$ ($b>0$) and flips sign for $b<0$; mean bias, MSE and Lin's CCC are not. This is machine-checked in Lean 4 + Mathlib with no \texttt{sorry} (\texttt{CorrInvariance.lean}; axioms only \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). On released human and LLM-judge scores (no new inference, \$0), H1 is \textbf{SUPPORTED} in 2 of 3 external benchmarks: SummEval (G-Eval GPT-4) and HANNA (ChatGPT) judges correlate $r\approx0.5$--$0.6$ with humans but under-grade by 0.7--1.7 points on a 1--5 scale, so CCC and ICC(A,1) drop to 0.19--0.42. BiGGen-Bench judges at similar $r$ (0.56--0.66) are nearly level-unbiased (bias $-0.05$ to $-0.21$, CCC $\approx r$).
 \subsection*{Results}
 \FitWidth{\begin{tabular}{@{}l l r r r r r@{}}
 \toprule
