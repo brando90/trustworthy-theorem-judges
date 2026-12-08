@@ -17,12 +17,13 @@ p.add_argument('--model', choices=['opus_cc', 'carbon', 'carbon_med'], required=
 p.add_argument('--workers', type=int, default=3, choices=[1, 2, 3, 4])
 p.add_argument('--until', required=True, help='ISO time after which no new call starts')
 p.add_argument('--probe-only', action='store_true')
+p.add_argument('--max-attempts', type=int, default=2, help='counted attempts per request; AMENDMENT_07 (12-08-2026) uses 4 to retry requests that failed twice on 12-07')
 a = p.parse_args()
 UNTIL = datetime.datetime.fromisoformat(a.until).timestamp()
 R.DEADLINE = UNTIL + 400  # the module-level deadline stays beyond UNTIL so only the lane gate decides
 R.MODELS['opus_cc'] = 'claude-opus-5-5'
 R.MODELS['carbon_med'] = 'gemini-4-carbon-medium'
-LOG = R.E / 'logs' / f'legs_at3889_{a.model}_12-07-2026.log'
+LOG = R.E / 'logs' / f'legs_at3889_{a.model}_12-08-2026.log'
 LOG.parent.mkdir(exist_ok=True)
 
 
@@ -138,7 +139,7 @@ def job(row, mode, index, repeat):
         record = json.loads(out.read_text())
         if record['status'] == 'ok':
             return record['status']
-        if record['status'] != 'quota_stop' and len(counted(record['attempts'])) >= 2:
+        if record['status'] != 'quota_stop' and len(counted(record['attempts'])) >= a.max_attempts:
             return record['status']
         for x in record['attempts']:
             if x.get('returncode') not in (0, None) and is_quota(json.dumps(x)[:3000]) and not (x.get('usage') or {}).get('total_tokens'):
@@ -149,10 +150,10 @@ def job(row, mode, index, repeat):
                   'cache_key': key, 'attempts': [], 'status': 'missing', 'amendment': '04 (12-07-2026)'}
         (out.parent / (key + '.prompt.txt')).write_text(text)
     record['status'] = 'missing'
-    while len(counted(record['attempts'])) < 2:
+    while len(counted(record['attempts'])) < a.max_attempts:
         if FATAL or not lane.wait_ok():
             break
-        receipt = {'returncode': None, 'text': '', 'started': R.stamp()}
+        receipt = {'returncode': None, 'text': '', 'started': R.stamp(), 'amendment': '07 (12-08-2026)' if a.max_attempts > 2 and len(counted(record['attempts'])) >= 2 else '04 (12-07-2026)'}
         record['attempts'].append(receipt)
         quota = False
         try:
