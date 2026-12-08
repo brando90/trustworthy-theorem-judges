@@ -15,13 +15,16 @@ CONDITIONS = {
 }
 
 
+OUT_DATE = __import__('os').environ.get('AT3889_OUT_DATE', '12-07-2026')  # AMENDMENT_07 re-run sets 12-08-2026; default keeps the 12-07 outputs
+
+
 def main():
     bank = json.loads((E / 'results/bank.json').read_text())
     freeze = json.loads((E / 'results/FREEZE.json').read_text())
     assert sha((E / 'results/bank.json').read_text()) == freeze['bank_sha256']
     s = Stats(bank)
     records = [json.loads(f.read_text()) for f in sorted((E / 'results/cache').rglob('*.json'))]
-    out = {'date': '12-07-2026', 'seed': 20261203, 'bootstrap_replicates': NBOOT, 'resampling_unit': 'task', 'bank_items': len(bank), 'conditions': CONDITIONS,
+    out = {'date': OUT_DATE, 'seed': 20261203, 'bootstrap_replicates': NBOOT, 'resampling_unit': 'task', 'bank_items': len(bank), 'conditions': CONDITIONS,
            'models': {}, 'paid_cost_usd': 0, 'records_by_status': dict(collections.Counter(r['model_requested'] + '|' + r['status'] for r in records))}
     preds = {}
     for model in CONDITIONS:
@@ -54,8 +57,8 @@ def main():
         pp = np.mean([preds[(m, mode)][0] for m in ens], axis=0)
         out['models']['ensemble_astra_opusCC_carbonMedium'][mode] = s.summarize(pp, valid)
     out['baselines'] = baselines(s)
-    (E / 'results/analysis_legs_12-07-2026.json').write_text(json.dumps(out, indent=2, allow_nan=False) + '\n')
-    with (E / 'results/family_metrics_legs_12-07-2026.csv').open('w') as f:
+    (E / f'results/analysis_legs_{OUT_DATE}.json').write_text(json.dumps(out, indent=2, allow_nan=False) + '\n')
+    with (E / f'results/family_metrics_legs_{OUT_DATE}.csv').open('w') as f:
         w = csv.writer(f, lineterminator='\n')
         w.writerow(['model', 'mode', 'family', 'complete', 'planned', 'detection', 'lower', 'upper', 'auroc', 'auc_lower', 'auc_upper'])
         for model, modes in out['models'].items():
