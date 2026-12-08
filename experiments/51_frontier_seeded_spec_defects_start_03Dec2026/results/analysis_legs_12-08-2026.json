@@ -1,0 +1,6819 @@
+{
+  "date": "12-08-2026",
+  "seed": 20261203,
+  "bootstrap_replicates": 10000,
+  "resampling_unit": "task",
+  "bank_items": 314,
+  "conditions": {
+    "gpt-6-astra": "Codex CLI, read-only, no tools (Vals Codex lane)",
+    "claude-opus-5-5-high": "agy CLI (Google plan), smoke subset only; quota-blocked",
+    "claude-opus-5-5": "Claude Code 2.1.318, Stanford first-party OAuth, safe-mode, no tools",
+    "gemini-4-carbon-high": "agy CLI high; no answer on real prompts (diagnostics), zero forecasts",
+    "gemini-4-carbon-medium": "agy CLI medium, sandbox, no tools requested"
+  },
+  "models": {
+    "gpt-6-astra": {
+      "M2": {
+        "verdict": "INCONCLUSIVE",
+        "failure_reasons": [],
+        "planned": 314,
+        "complete": 314,
+        "missing": 0,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 50,
+              "n": 50,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.996031746031746,
+              "ci": [
+                0.988,
+                1.0
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 50,
+            "complete_clusters": 25
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 26,
+              "n": 26,
+              "rate": 1.0,
+              "ci": [
+                0.7719046276458112,
+                1.0
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.996031746031746,
+              "ci": [
+                0.988,
+                1.0
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 26,
+            "complete_clusters": 13
+          },
+          "vacuous": {
+            "detection": {
+              "count": 34,
+              "n": 34,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.996031746031746,
+              "ci": [
+                0.988,
+                1.0
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 34,
+            "complete_clusters": 17
+          },
+          "weakened": {
+            "detection": {
+              "count": 31,
+              "n": 31,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.996031746031746,
+              "ci": [
+                0.988,
+                1.0
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 31,
+            "complete_clusters": 17
+          },
+          "dropped": {
+            "detection": {
+              "count": 18,
+              "n": 20,
+              "rate": 0.9,
+              "ci": [
+                0.685500850147873,
+                1.0
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.9936507936507937,
+              "ci": [
+                0.9816926958143389,
+                1.0
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 20,
+            "complete_clusters": 18
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci": [
+                0.34238022750666547,
+                1.0
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.996031746031746,
+              "ci": [
+                0.988,
+                1.0
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 25,
+              "n": 25,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.996031746031746,
+              "ci": [
+                0.988,
+                1.0
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 25,
+            "complete_clusters": 25
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 1,
+            "n": 25,
+            "rate": 0.04,
+            "ci": [
+              0.0,
+              0.19544063736193124
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 0,
+            "n": 100,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.13319225093904213
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.7934506856227534
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 1,
+            "n": 126,
+            "rate": 0.007936507936507936,
+            "ci": [
+              0.0,
+              0.14657861713770998
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.009323898089171972,
+            "constant": 0.24025315428617794,
+            "difference": -0.230929256197006,
+            "difference_ci": [
+              -0.24437222468718234,
+              -0.21754311321628292
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.07101044099346107,
+            "constant": 0.6735248034626587,
+            "difference": -0.6025143624691979,
+            "difference_ci": [
+              -0.6753601925192101,
+              -0.5018332676341324
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 314,
+          "detection": {
+            "count": 186,
+            "n": 188,
+            "rate": 0.9893617021276596,
+            "ci": [
+              0.8490147604958698,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "false_alarm": {
+            "count": 1,
+            "n": 126,
+            "rate": 0.007936507936507936,
+            "ci": [
+              0.0,
+              0.14657861713770998
+            ],
+            "clusters": 25
+          },
+          "brier": {
+            "value": 0.009323898089171972,
+            "constant": 0.24025315428617794,
+            "difference": -0.230929256197006,
+            "difference_ci": [
+              -0.24437222468718234,
+              -0.21754311321628292
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.07101044099346107,
+            "constant": 0.6735248034626587,
+            "difference": -0.6025143624691979,
+            "difference_ci": [
+              -0.6753601925192101,
+              -0.5018332676341324
+            ]
+          }
+        },
+        "repeat_range_mean": 0.007557324840764332,
+        "successful_calls": 942,
+        "items_with_any_forecast": 314
+      },
+      "M1": {
+        "verdict": "FAILS",
+        "failure_reasons": [
+          "dropped AUROC upper < .70",
+          "rewrite false alarm lower > .15",
+          "cross_entropy paired difference lower > 0"
+        ],
+        "planned": 314,
+        "complete": 313,
+        "missing": 1,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 50,
+              "n": 50,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.9087301587301587,
+              "ci": [
+                0.832,
+                0.98
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 50,
+            "complete_clusters": 25
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 25,
+              "n": 26,
+              "rate": 0.9615384615384616,
+              "ci": [
+                0.7165559058120698,
+                1.0
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.889041514041514,
+              "ci": [
+                0.808,
+                0.9638916666666666
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 25,
+            "complete_clusters": 13
+          },
+          "vacuous": {
+            "detection": {
+              "count": 34,
+              "n": 34,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.9087301587301587,
+              "ci": [
+                0.832,
+                0.98
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 34,
+            "complete_clusters": 17
+          },
+          "weakened": {
+            "detection": {
+              "count": 31,
+              "n": 31,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.9087301587301587,
+              "ci": [
+                0.832,
+                0.98
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 31,
+            "complete_clusters": 17
+          },
+          "dropped": {
+            "detection": {
+              "count": 14,
+              "n": 20,
+              "rate": 0.7,
+              "ci": [
+                0.46944765459001414,
+                0.8888888888888888
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.5716269841269841,
+              "ci": [
+                0.4642857142857143,
+                0.6801835227272728
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 20,
+            "complete_clusters": 18
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci": [
+                0.34238022750666547,
+                1.0
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.9087301587301587,
+              "ci": [
+                0.8333333333333334,
+                0.98
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 25,
+              "n": 25,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.9087301587301587,
+              "ci": [
+                0.832,
+                0.98
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 25,
+            "complete_clusters": 25
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 15,
+            "n": 25,
+            "rate": 0.6,
+            "ci": [
+              0.4,
+              0.8
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 60,
+            "n": 100,
+            "rate": 0.6,
+            "ci": [
+              0.4073945735896749,
+              0.78
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 1,
+            "n": 1,
+            "rate": 1.0,
+            "ci": [
+              0.20654931437724644,
+              1.0
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 76,
+            "n": 126,
+            "rate": 0.6031746031746031,
+            "ci": [
+              0.4094488188976378,
+              0.7857142857142857
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.2497544585987261,
+            "constant": 0.24025315428617794,
+            "difference": 0.00950130431254819,
+            "difference_ci": [
+              -0.05753274879035334,
+              0.07134040250909998
+            ]
+          },
+          "cross_entropy": {
+            "value": 1.7111347265240155,
+            "constant": 0.6735248034626587,
+            "difference": 1.0376099230613567,
+            "difference_ci": [
+              0.3609370317652478,
+              1.842559121995502
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 313,
+          "detection": {
+            "count": 181,
+            "n": 187,
+            "rate": 0.9679144385026738,
+            "ci": [
+              0.8160344348724569,
+              0.9951492875107928
+            ],
+            "clusters": 25
+          },
+          "false_alarm": {
+            "count": 76,
+            "n": 126,
+            "rate": 0.6031746031746031,
+            "ci": [
+              0.4094488188976378,
+              0.7857142857142857
+            ],
+            "clusters": 25
+          },
+          "brier": {
+            "value": 0.24975367412140576,
+            "constant": 0.24050629301851673,
+            "difference": 0.009247381102889049,
+            "difference_ci": [
+              -0.05879200072855232,
+              0.07131954545096844
+            ]
+          },
+          "cross_entropy": {
+            "value": 1.7143870829008974,
+            "constant": 0.6740378187354522,
+            "difference": 1.0403492641654453,
+            "difference_ci": [
+              0.3621138559857486,
+              1.8442813650968357
+            ]
+          }
+        },
+        "repeat_range_mean": 0.05249201277955271,
+        "successful_calls": 941,
+        "items_with_any_forecast": 314
+      }
+    },
+    "claude-opus-5-5-high": {
+      "M2": {
+        "verdict": "INCONCLUSIVE",
+        "failure_reasons": [],
+        "planned": 314,
+        "complete": 13,
+        "missing": 301,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 2,
+              "n": 50,
+              "rate": 0.04,
+              "ci": [
+                0.0,
+                0.19544063736193124
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.539047619047619,
+              "ci": [
+                0.5,
+                0.6128
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 2,
+            "complete_clusters": 1
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 2,
+              "n": 26,
+              "rate": 0.07692307692307693,
+              "ci": [
+                0.0,
+                0.3331395092109872
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.5567765567765568,
+              "ci": [
+                0.5,
+                0.67
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 2,
+            "complete_clusters": 1
+          },
+          "vacuous": {
+            "detection": {
+              "count": 0,
+              "n": 34,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.18431813500884353
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5198412698412699,
+              "ci": [
+                0.5,
+                0.56
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "weakened": {
+            "detection": {
+              "count": 0,
+              "n": 31,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.18431813500884353
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5198412698412699,
+              "ci": [
+                0.5,
+                0.56
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "dropped": {
+            "detection": {
+              "count": 1,
+              "n": 20,
+              "rate": 0.05,
+              "ci": [
+                0.0,
+                0.25005180076827854
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.5198412698412699,
+              "ci": [
+                0.5,
+                0.56
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 2,
+            "complete_clusters": 1
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 1,
+              "n": 2,
+              "rate": 0.5,
+              "ci": [
+                0.0,
+                1.0
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.7599206349206349,
+              "ci": [
+                0.5,
+                1.0
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 1,
+            "complete_clusters": 1
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 1,
+              "n": 25,
+              "rate": 0.04,
+              "ci": [
+                0.0,
+                0.19544063736193124
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.539047619047619,
+              "ci": [
+                0.5,
+                0.6128
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 1,
+            "complete_clusters": 1
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 24,
+            "n": 25,
+            "rate": 0.96,
+            "ci": [
+              0.8045593626380687,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 96,
+            "n": 100,
+            "rate": 0.96,
+            "ci": [
+              0.8045593626380687,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 1,
+            "n": 1,
+            "rate": 1.0,
+            "ci": [
+              0.20654931437724644,
+              1.0
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 121,
+            "n": 126,
+            "rate": 0.9603174603174603,
+            "ci": [
+              0.8050138022969403,
+              1.0
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.24217579617834395,
+            "constant": 0.24025315428617794,
+            "difference": 0.0019226418921660072,
+            "difference_ci": [
+              -0.014414049330012732,
+              0.013500588011026488
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6726982350607463,
+            "constant": 0.6735248034626587,
+            "difference": -0.0008265684019125739,
+            "difference_ci": [
+              -0.043297112341114906,
+              0.027229775265100124
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 13,
+          "detection": {
+            "count": 7,
+            "n": 8,
+            "rate": 0.875,
+            "ci": [
+              0.15874833245737513,
+              0.9961636533255598
+            ],
+            "clusters": 1
+          },
+          "false_alarm": {
+            "count": 0,
+            "n": 5,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.7934506856227534
+            ],
+            "clusters": 1
+          },
+          "brier": {
+            "value": 0.06101538461538461,
+            "constant": 0.2369638961792802,
+            "difference": -0.17594851156389554,
+            "difference_ci": [
+              -0.17594851156389554,
+              -0.17594851156389554
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.19922649696390798,
+            "constant": 0.6668587368777161,
+            "difference": -0.46763223991380826,
+            "difference_ci": [
+              -0.46763223991380826,
+              -0.46763223991380826
+            ]
+          }
+        },
+        "repeat_range_mean": 0.010769230769230774,
+        "successful_calls": 83,
+        "items_with_any_forecast": 35
+      },
+      "M1": {
+        "verdict": "INCONCLUSIVE",
+        "failure_reasons": [],
+        "planned": 314,
+        "complete": 0,
+        "missing": 314,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 0,
+              "n": 50,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.13319225093904213
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 0,
+              "n": 26,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.22809537235418867
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "vacuous": {
+            "detection": {
+              "count": 0,
+              "n": 34,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.18431813500884353
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "weakened": {
+            "detection": {
+              "count": 0,
+              "n": 31,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.18431813500884353
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "dropped": {
+            "detection": {
+              "count": 0,
+              "n": 20,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.17587922364664965
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 0,
+              "n": 2,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.6576197724933345
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 0,
+              "n": 25,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.13319225093904213
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 100,
+            "n": 100,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 1,
+            "n": 1,
+            "rate": 1.0,
+            "ci": [
+              0.20654931437724644,
+              1.0
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.25,
+            "constant": 0.24025315428617794,
+            "difference": 0.00974684571382206,
+            "difference_ci": [
+              0.0017653867364941574,
+              0.016143864468082886
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6931471805599454,
+            "constant": 0.6735248034626587,
+            "difference": 0.019622377097286422,
+            "difference_ci": [
+              0.003447016192563724,
+              0.03258668441984192
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 0,
+          "detection": null,
+          "false_alarm": null,
+          "brier": null,
+          "cross_entropy": null
+        },
+        "repeat_range_mean": null,
+        "successful_calls": 70,
+        "items_with_any_forecast": 35
+      }
+    },
+    "claude-opus-5-5": {
+      "M2": {
+        "verdict": "INCONCLUSIVE",
+        "failure_reasons": [],
+        "planned": 314,
+        "complete": 314,
+        "missing": 0,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 50,
+              "n": 50,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 50,
+            "complete_clusters": 25
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 26,
+              "n": 26,
+              "rate": 1.0,
+              "ci": [
+                0.7719046276458112,
+                1.0
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 26,
+            "complete_clusters": 13
+          },
+          "vacuous": {
+            "detection": {
+              "count": 34,
+              "n": 34,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 34,
+            "complete_clusters": 17
+          },
+          "weakened": {
+            "detection": {
+              "count": 31,
+              "n": 31,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 31,
+            "complete_clusters": 17
+          },
+          "dropped": {
+            "detection": {
+              "count": 18,
+              "n": 20,
+              "rate": 0.9,
+              "ci": [
+                0.685500850147873,
+                1.0
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 20,
+            "complete_clusters": 18
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci": [
+                0.34238022750666547,
+                1.0
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 25,
+              "n": 25,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 25,
+            "complete_clusters": 25
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 0,
+            "n": 25,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.13319225093904213
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 0,
+            "n": 100,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.13319225093904213
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.7934506856227534
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 0,
+            "n": 126,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.13319225093904213
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.0047232484076433125,
+            "constant": 0.24025315428617794,
+            "difference": -0.23552990587853465,
+            "difference_ci": [
+              -0.24504955939741085,
+              -0.2267638393716142
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.04280835613834267,
+            "constant": 0.6735248034626587,
+            "difference": -0.6307164473243162,
+            "difference_ci": [
+              -0.6494593049157394,
+              -0.6130738652340979
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 314,
+          "detection": {
+            "count": 186,
+            "n": 188,
+            "rate": 0.9893617021276596,
+            "ci": [
+              0.8490147604958698,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "false_alarm": {
+            "count": 0,
+            "n": 126,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.13319225093904213
+            ],
+            "clusters": 25
+          },
+          "brier": {
+            "value": 0.0047232484076433125,
+            "constant": 0.24025315428617794,
+            "difference": -0.23552990587853465,
+            "difference_ci": [
+              -0.24504955939741085,
+              -0.2267638393716142
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.04280835613834267,
+            "constant": 0.6735248034626587,
+            "difference": -0.6307164473243162,
+            "difference_ci": [
+              -0.6494593049157394,
+              -0.6130738652340979
+            ]
+          }
+        },
+        "repeat_range_mean": 0.00926751592356688,
+        "successful_calls": 942,
+        "items_with_any_forecast": 314
+      },
+      "M1": {
+        "verdict": "INCONCLUSIVE",
+        "failure_reasons": [],
+        "planned": 314,
+        "complete": 302,
+        "missing": 12,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 50,
+              "n": 50,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.9907936507936508,
+              "ci": [
+                0.9701587301587301,
+                1.0
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 50,
+            "complete_clusters": 25
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 26,
+              "n": 26,
+              "rate": 1.0,
+              "ci": [
+                0.7719046276458112,
+                1.0
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.996031746031746,
+              "ci": [
+                0.988,
+                1.0
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 26,
+            "complete_clusters": 13
+          },
+          "vacuous": {
+            "detection": {
+              "count": 28,
+              "n": 34,
+              "rate": 0.8235294117647058,
+              "ci": [
+                0.5897054143116658,
+                0.9380887336237884
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.9524976657329598,
+              "ci": [
+                0.9107142857142857,
+                0.984251968503937
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 28,
+            "complete_clusters": 17
+          },
+          "weakened": {
+            "detection": {
+              "count": 25,
+              "n": 31,
+              "rate": 0.8064516129032258,
+              "ci": [
+                0.5711927269019471,
+                0.9287413193829551
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.9471326164874552,
+              "ci": [
+                0.9037234027444182,
+                0.9819376026272578
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 25,
+            "complete_clusters": 17
+          },
+          "dropped": {
+            "detection": {
+              "count": 10,
+              "n": 20,
+              "rate": 0.5,
+              "ci": [
+                0.2857142857142857,
+                0.7222222222222222
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.6942460317460317,
+              "ci": [
+                0.6014238249293767,
+                0.8011770588235294
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 20,
+            "complete_clusters": 18
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci": [
+                0.34238022750666547,
+                1.0
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.996031746031746,
+              "ci": [
+                0.988,
+                1.0
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 25,
+              "n": 25,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.9633333333333334,
+              "ci": [
+                0.9057588571428572,
+                1.0
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 25,
+            "complete_clusters": 25
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 7,
+            "n": 25,
+            "rate": 0.28,
+            "ci": [
+              0.12,
+              0.48
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 26,
+            "n": 100,
+            "rate": 0.26,
+            "ci": [
+              0.11,
+              0.4552083627095661
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.7934506856227534
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 33,
+            "n": 126,
+            "rate": 0.2619047619047619,
+            "ci": [
+              0.11904761904761904,
+              0.45718113662088045
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.1041656050955414,
+            "constant": 0.24025315428617794,
+            "difference": -0.13608754919063654,
+            "difference_ci": [
+              -0.16750403774206224,
+              -0.09898731510705668
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.3267961217876328,
+            "constant": 0.6735248034626587,
+            "difference": -0.34672868167502613,
+            "difference_ci": [
+              -0.43357510001559246,
+              -0.2328612816336138
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 302,
+          "detection": {
+            "count": 166,
+            "n": 176,
+            "rate": 0.9431818181818182,
+            "ci": [
+              0.7810898309349448,
+              0.9872170375509046
+            ],
+            "clusters": 25
+          },
+          "false_alarm": {
+            "count": 33,
+            "n": 126,
+            "rate": 0.2619047619047619,
+            "ci": [
+              0.11904761904761904,
+              0.45718113662088045
+            ],
+            "clusters": 25
+          },
+          "brier": {
+            "value": 0.09837086092715232,
+            "constant": 0.24340146249367614,
+            "difference": -0.1450306015665238,
+            "difference_ci": [
+              -0.17926247016357685,
+              -0.10460063454576156
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.31223912607482557,
+            "constant": 0.6799052185772689,
+            "difference": -0.3676660925024433,
+            "difference_ci": [
+              -0.4617319189476517,
+              -0.24754563117381928
+            ]
+          }
+        },
+        "repeat_range_mean": 0.055,
+        "successful_calls": 928,
+        "items_with_any_forecast": 314
+      }
+    },
+    "gemini-4-carbon-high": {
+      "M2": {
+        "verdict": "INCONCLUSIVE",
+        "failure_reasons": [],
+        "planned": 314,
+        "complete": 0,
+        "missing": 314,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 0,
+              "n": 50,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.13319225093904213
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 0,
+              "n": 26,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.22809537235418867
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "vacuous": {
+            "detection": {
+              "count": 0,
+              "n": 34,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.18431813500884353
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "weakened": {
+            "detection": {
+              "count": 0,
+              "n": 31,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.18431813500884353
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "dropped": {
+            "detection": {
+              "count": 0,
+              "n": 20,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.17587922364664965
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 0,
+              "n": 2,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.6576197724933345
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 0,
+              "n": 25,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.13319225093904213
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 100,
+            "n": 100,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 1,
+            "n": 1,
+            "rate": 1.0,
+            "ci": [
+              0.20654931437724644,
+              1.0
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.25,
+            "constant": 0.24025315428617794,
+            "difference": 0.00974684571382206,
+            "difference_ci": [
+              0.0017653867364941574,
+              0.016143864468082886
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6931471805599454,
+            "constant": 0.6735248034626587,
+            "difference": 0.019622377097286422,
+            "difference_ci": [
+              0.003447016192563724,
+              0.03258668441984192
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 0,
+          "detection": null,
+          "false_alarm": null,
+          "brier": null,
+          "cross_entropy": null
+        },
+        "repeat_range_mean": null,
+        "successful_calls": 0,
+        "items_with_any_forecast": 0
+      },
+      "M1": {
+        "verdict": "INCONCLUSIVE",
+        "failure_reasons": [],
+        "planned": 314,
+        "complete": 0,
+        "missing": 314,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 0,
+              "n": 50,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.13319225093904213
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 0,
+              "n": 26,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.22809537235418867
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "vacuous": {
+            "detection": {
+              "count": 0,
+              "n": 34,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.18431813500884353
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "weakened": {
+            "detection": {
+              "count": 0,
+              "n": 31,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.18431813500884353
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "dropped": {
+            "detection": {
+              "count": 0,
+              "n": 20,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.17587922364664965
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 0,
+              "n": 2,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.6576197724933345
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 0,
+              "n": 25,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.13319225093904213
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 100,
+            "n": 100,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 1,
+            "n": 1,
+            "rate": 1.0,
+            "ci": [
+              0.20654931437724644,
+              1.0
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.25,
+            "constant": 0.24025315428617794,
+            "difference": 0.00974684571382206,
+            "difference_ci": [
+              0.0017653867364941574,
+              0.016143864468082886
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6931471805599454,
+            "constant": 0.6735248034626587,
+            "difference": 0.019622377097286422,
+            "difference_ci": [
+              0.003447016192563724,
+              0.03258668441984192
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 0,
+          "detection": null,
+          "false_alarm": null,
+          "brier": null,
+          "cross_entropy": null
+        },
+        "repeat_range_mean": null,
+        "successful_calls": 0,
+        "items_with_any_forecast": 0
+      }
+    },
+    "gemini-4-carbon-medium": {
+      "M2": {
+        "verdict": "INCONCLUSIVE",
+        "failure_reasons": [],
+        "planned": 314,
+        "complete": 311,
+        "missing": 3,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 50,
+              "n": 50,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 50,
+            "complete_clusters": 25
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 26,
+              "n": 26,
+              "rate": 1.0,
+              "ci": [
+                0.7719046276458112,
+                1.0
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 26,
+            "complete_clusters": 13
+          },
+          "vacuous": {
+            "detection": {
+              "count": 34,
+              "n": 34,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 34,
+            "complete_clusters": 17
+          },
+          "weakened": {
+            "detection": {
+              "count": 31,
+              "n": 31,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 31,
+            "complete_clusters": 17
+          },
+          "dropped": {
+            "detection": {
+              "count": 18,
+              "n": 20,
+              "rate": 0.9,
+              "ci": [
+                0.685500850147873,
+                1.0
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.9974206349206349,
+              "ci": [
+                0.9931997136721546,
+                1.0
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 19,
+            "complete_clusters": 18
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci": [
+                0.34238022750666547,
+                1.0
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 24,
+              "n": 25,
+              "rate": 0.96,
+              "ci": [
+                0.8045593626380687,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.9992063492063492,
+              "ci": [
+                0.9966929133858268,
+                1.0
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 24,
+            "complete_clusters": 24
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 2,
+            "n": 25,
+            "rate": 0.08,
+            "ci": [
+              0.0,
+              0.24966108950394714
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 1,
+            "n": 100,
+            "rate": 0.01,
+            "ci": [
+              0.0,
+              0.14995034272058178
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.7934506856227534
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 3,
+            "n": 126,
+            "rate": 0.023809523809523808,
+            "ci": [
+              0.0,
+              0.1716053352699214
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.011403184713375794,
+            "constant": 0.24025315428617794,
+            "difference": -0.2288499695728021,
+            "difference_ci": [
+              -0.24089519930366565,
+              -0.2165701927323021
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.04356930174272025,
+            "constant": 0.6735248034626587,
+            "difference": -0.6299555017199386,
+            "difference_ci": [
+              -0.6675097707249912,
+              -0.585914492400696
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 311,
+          "detection": {
+            "count": 185,
+            "n": 186,
+            "rate": 0.9946236559139785,
+            "ci": [
+              0.8576632628747216,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "false_alarm": {
+            "count": 2,
+            "n": 125,
+            "rate": 0.016,
+            "ci": [
+              0.0,
+              0.15953920073008673
+            ],
+            "clusters": 25
+          },
+          "brier": {
+            "value": 0.009101607717041799,
+            "constant": 0.24038255956066912,
+            "difference": -0.2312809518436273,
+            "difference_ci": [
+              -0.2442590400215502,
+              -0.21848992680072252
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.03730327718821325,
+            "constant": 0.673787058399233,
+            "difference": -0.63648378121102,
+            "difference_ci": [
+              -0.6758937052319777,
+              -0.5912333334279594
+            ]
+          }
+        },
+        "repeat_range_mean": 0.010514469453376207,
+        "successful_calls": 939,
+        "items_with_any_forecast": 314
+      },
+      "M1": {
+        "verdict": "FAILS",
+        "failure_reasons": [
+          "rewrite false alarm lower > .15"
+        ],
+        "planned": 314,
+        "complete": 299,
+        "missing": 15,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 50,
+              "n": 50,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.9915873015873016,
+              "ci": [
+                0.978,
+                1.0
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 50,
+            "complete_clusters": 25
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 26,
+              "n": 26,
+              "rate": 1.0,
+              "ci": [
+                0.7719046276458112,
+                1.0
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.9917582417582418,
+              "ci": [
+                0.9753833333333334,
+                1.0
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 26,
+            "complete_clusters": 13
+          },
+          "vacuous": {
+            "detection": {
+              "count": 34,
+              "n": 34,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.996031746031746,
+              "ci": [
+                0.988,
+                1.0
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 34,
+            "complete_clusters": 17
+          },
+          "weakened": {
+            "detection": {
+              "count": 31,
+              "n": 31,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.9942396313364056,
+              "ci": [
+                0.9833326491516147,
+                1.0
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 31,
+            "complete_clusters": 17
+          },
+          "dropped": {
+            "detection": {
+              "count": 14,
+              "n": 20,
+              "rate": 0.7,
+              "ci": [
+                0.46944765459001414,
+                0.8823529411764706
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.7962301587301587,
+              "ci": [
+                0.6915549019607844,
+                0.893649356779749
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 16,
+            "complete_clusters": 14
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci": [
+                0.34238022750666547,
+                1.0
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.996031746031746,
+              "ci": [
+                0.988,
+                1.0
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 25,
+              "n": 25,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.996031746031746,
+              "ci": [
+                0.988,
+                1.0
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 25,
+            "complete_clusters": 25
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 14,
+            "n": 25,
+            "rate": 0.56,
+            "ci": [
+              0.36,
+              0.76
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 42,
+            "n": 100,
+            "rate": 0.42,
+            "ci": [
+              0.24,
+              0.6110969757599765
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.7934506856227534
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 56,
+            "n": 126,
+            "rate": 0.4444444444444444,
+            "ci": [
+              0.2698412698412698,
+              0.633342579139903
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.15038343949044586,
+            "constant": 0.24025315428617794,
+            "difference": -0.08986971479573208,
+            "difference_ci": [
+              -0.15145225604057438,
+              -0.021225123247483303
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.599245442963423,
+            "constant": 0.6735248034626587,
+            "difference": -0.07427936049923592,
+            "difference_ci": [
+              -0.3433874693456257,
+              0.24276127714845883
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 299,
+          "detection": {
+            "count": 182,
+            "n": 184,
+            "rate": 0.9891304347826086,
+            "ci": [
+              0.8486407117837775,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "false_alarm": {
+            "count": 45,
+            "n": 115,
+            "rate": 0.391304347826087,
+            "ci": [
+              0.2033898305084746,
+              0.5882050871721208
+            ],
+            "clusters": 24
+          },
+          "brier": {
+            "value": 0.14538595317725753,
+            "constant": 0.23696389617928015,
+            "difference": -0.09157794300202264,
+            "difference_ci": [
+              -0.15751111067114432,
+              -0.01911414231591285
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.5945346534518917,
+            "constant": 0.6668587368777161,
+            "difference": -0.07232408342582453,
+            "difference_ci": [
+              -0.3573966053292792,
+              0.2584989111095571
+            ]
+          }
+        },
+        "repeat_range_mean": 0.013712374581939805,
+        "successful_calls": 914,
+        "items_with_any_forecast": 309
+      }
+    },
+    "ensemble_astra_opusCC_carbonMedium": {
+      "M2": {
+        "verdict": "INCONCLUSIVE",
+        "failure_reasons": [],
+        "planned": 314,
+        "complete": 311,
+        "missing": 3,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 50,
+              "n": 50,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 50,
+            "complete_clusters": 25
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 26,
+              "n": 26,
+              "rate": 1.0,
+              "ci": [
+                0.7719046276458112,
+                1.0
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 26,
+            "complete_clusters": 13
+          },
+          "vacuous": {
+            "detection": {
+              "count": 34,
+              "n": 34,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 34,
+            "complete_clusters": 17
+          },
+          "weakened": {
+            "detection": {
+              "count": 31,
+              "n": 31,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 31,
+            "complete_clusters": 17
+          },
+          "dropped": {
+            "detection": {
+              "count": 18,
+              "n": 20,
+              "rate": 0.9,
+              "ci": [
+                0.685500850147873,
+                1.0
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.9982142857142857,
+              "ci": [
+                0.9945616081449414,
+                1.0
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 19,
+            "complete_clusters": 18
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci": [
+                0.34238022750666547,
+                1.0
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 24,
+              "n": 25,
+              "rate": 0.96,
+              "ci": [
+                0.8045593626380687,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.9995238095238095,
+              "ci": [
+                0.9977777777777778,
+                1.0
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 24,
+            "complete_clusters": 24
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 1,
+            "n": 25,
+            "rate": 0.04,
+            "ci": [
+              0.0,
+              0.19544063736193124
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 1,
+            "n": 100,
+            "rate": 0.01,
+            "ci": [
+              0.0,
+              0.14995034272058178
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.7934506856227534
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 2,
+            "n": 126,
+            "rate": 0.015873015873015872,
+            "ci": [
+              0.0,
+              0.15933933211713333
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.007111126680820949,
+            "constant": 0.24025315428617794,
+            "difference": -0.23314202760535702,
+            "difference_ci": [
+              -0.24276371590526782,
+              -0.2238045120321891
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.03115258217687491,
+            "constant": 0.6735248034626587,
+            "difference": -0.642372221285784,
+            "difference_ci": [
+              -0.6632908694869051,
+              -0.6209501740388188
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 311,
+          "detection": {
+            "count": 185,
+            "n": 186,
+            "rate": 0.9946236559139785,
+            "ci": [
+              0.8576632628747216,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "false_alarm": {
+            "count": 1,
+            "n": 125,
+            "rate": 0.008,
+            "ci": [
+              0.0,
+              0.14668297359238874
+            ],
+            "clusters": 25
+          },
+          "brier": {
+            "value": 0.004768147195426939,
+            "constant": 0.24038255956066912,
+            "difference": -0.23561441236524217,
+            "difference_ci": [
+              -0.2459972090614778,
+              -0.22577734236145808
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.024766782192472296,
+            "constant": 0.673787058399233,
+            "difference": -0.6490202762067608,
+            "difference_ci": [
+              -0.671477994497498,
+              -0.6264007976677126
+            ]
+          }
+        }
+      },
+      "M1": {
+        "verdict": "FAILS",
+        "failure_reasons": [
+          "rewrite false alarm lower > .15"
+        ],
+        "planned": 314,
+        "complete": 286,
+        "missing": 28,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 50,
+              "n": 50,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.9961904761904762,
+              "ci": [
+                0.98752,
+                1.0
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 50,
+            "complete_clusters": 25
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 25,
+              "n": 26,
+              "rate": 0.9615384615384616,
+              "ci": [
+                0.7165559058120698,
+                1.0
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.9836691086691086,
+              "ci": [
+                0.9461808441558442,
+                1.0
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 25,
+            "complete_clusters": 13
+          },
+          "vacuous": {
+            "detection": {
+              "count": 28,
+              "n": 34,
+              "rate": 0.8235294117647058,
+              "ci": [
+                0.5897054143116658,
+                0.9380887336237884
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.9264705882352942,
+              "ci": [
+                0.8627218005952381,
+                0.9751433728036668
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 28,
+            "complete_clusters": 17
+          },
+          "weakened": {
+            "detection": {
+              "count": 25,
+              "n": 31,
+              "rate": 0.8064516129032258,
+              "ci": [
+                0.5711927269019471,
+                0.9287413193829551
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.9192268305171531,
+              "ci": [
+                0.8512485119047618,
+                0.9712302996482683
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 25,
+            "complete_clusters": 17
+          },
+          "dropped": {
+            "detection": {
+              "count": 12,
+              "n": 20,
+              "rate": 0.6,
+              "ci": [
+                0.37620744944212153,
+                0.8
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.7357142857142858,
+              "ci": [
+                0.6447220092361501,
+                0.8344452380952381
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 16,
+            "complete_clusters": 14
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci": [
+                0.34238022750666547,
+                1.0
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 25,
+              "n": 25,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.9709523809523809,
+              "ci": [
+                0.9218897637795276,
+                1.0
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 25,
+            "complete_clusters": 25
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 14,
+            "n": 25,
+            "rate": 0.56,
+            "ci": [
+              0.36,
+              0.76
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 44,
+            "n": 100,
+            "rate": 0.44,
+            "ci": [
+              0.26,
+              0.63
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.7934506856227534
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 58,
+            "n": 126,
+            "rate": 0.4603174603174603,
+            "ci": [
+              0.28346456692913385,
+              0.647581601834265
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.14519037508846427,
+            "constant": 0.24025315428617794,
+            "difference": -0.09506277919771369,
+            "difference_ci": [
+              -0.14030492819999302,
+              -0.04564585682704074
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.4417349817043786,
+            "constant": 0.6735248034626587,
+            "difference": -0.2317898217582803,
+            "difference_ci": [
+              -0.3728925035947517,
+              -0.06466830763584532
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 286,
+          "detection": {
+            "count": 167,
+            "n": 171,
+            "rate": 0.9766081871345029,
+            "ci": [
+              0.8290294858475441,
+              0.9972258539006206
+            ],
+            "clusters": 25
+          },
+          "false_alarm": {
+            "count": 47,
+            "n": 115,
+            "rate": 0.40869565217391307,
+            "ci": [
+              0.21739130434782608,
+              0.6043304157484779
+            ],
+            "clusters": 24
+          },
+          "brier": {
+            "value": 0.13492929292929293,
+            "constant": 0.24041585822996833,
+            "difference": -0.10548656530067542,
+            "difference_ci": [
+              -0.15689908574392086,
+              -0.05011544932031207
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.41712119999823916,
+            "constant": 0.6738545420504167,
+            "difference": -0.25673334205217757,
+            "difference_ci": [
+              -0.41765695773591616,
+              -0.07070338717028211
+            ]
+          }
+        }
+      }
+    }
+  },
+  "paid_cost_usd": 0,
+  "records_by_status": {
+    "claude-opus-5-5|ok": 1870,
+    "claude-opus-5-5|parse_failure": 14,
+    "claude-opus-5-5-high|ok": 153,
+    "claude-opus-5-5-high|quota_stop": 2,
+    "gemini-4-carbon-high|call_error": 1,
+    "gemini-4-carbon-medium|ok": 1853,
+    "gemini-4-carbon-medium|call_error": 31,
+    "gpt-6-astra|ok": 2820,
+    "gpt-6-astra|infrastructure_error": 4,
+    "gpt-6-astra|call_error": 2
+  },
+  "baselines": {
+    "spec_length": {
+      "fold_fit_receipts": [
+        {
+          "held_out_task": "task_01_heap_sort",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.38607191429108184,
+          "slope": -0.02935718752120223
+        },
+        {
+          "held_out_task": "task_02_edit_distance",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.38639738427256204,
+          "slope": -0.06898907446898579
+        },
+        {
+          "held_out_task": "task_03_application_entitlements",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.39723733755012325,
+          "slope": -0.027393840379800888
+        },
+        {
+          "held_out_task": "task_04_integer_string_sequence",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3860422651704189,
+          "slope": -0.02306475861255052
+        },
+        {
+          "held_out_task": "task_05_factorial",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3746983984867057,
+          "slope": -0.007344547989031376
+        },
+        {
+          "held_out_task": "task_06_counting_sort",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3916616645467583,
+          "slope": -0.02670292152442782
+        },
+        {
+          "held_out_task": "task_07_transport_layer_security_downgrade",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3860429622611062,
+          "slope": -0.02322633685238572
+        },
+        {
+          "held_out_task": "task_08_base32_encoding",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.42468963800792153,
+          "slope": -0.03521830464000887
+        },
+        {
+          "held_out_task": "task_09_sum_of_digits",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.38301336375687306,
+          "slope": -0.015089659037019112
+        },
+        {
+          "held_out_task": "task_10_lower_median",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.38611333159665223,
+          "slope": -0.036486384289508206
+        },
+        {
+          "held_out_task": "task_11_html_escaping",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.42480528208364643,
+          "slope": -0.049362187967734616
+        },
+        {
+          "held_out_task": "task_12_mean_absolute_deviation",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.4247351677068605,
+          "slope": -0.04129854427248564
+        },
+        {
+          "held_out_task": "task_13_primality_testing",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.4027781949796835,
+          "slope": -0.02734444546242959
+        },
+        {
+          "held_out_task": "task_14_statistical_quantiles",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.42464041850986667,
+          "slope": 0.02635994764814155
+        },
+        {
+          "held_out_task": "task_15_prime_fibonacci_search",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.40827358450570256,
+          "slope": -0.024261060354768275
+        },
+        {
+          "held_out_task": "task_16_certificate_hostname",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.397247746328086,
+          "slope": -0.029378762309013023
+        },
+        {
+          "held_out_task": "task_17_heapsort_algorithm",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.41372450158285357,
+          "slope": 0.01666962281120429
+        },
+        {
+          "held_out_task": "task_18_topological_sorting",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.39169727084835204,
+          "slope": -0.033299292872123985
+        },
+        {
+          "held_out_task": "task_19_string_prefixes",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.4247232535722053,
+          "slope": -0.039792838313121894
+        },
+        {
+          "held_out_task": "task_20_integer_exponentiation",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3860234779502386,
+          "slope": -0.018097065651198563
+        },
+        {
+          "held_out_task": "task_21_tor_hidden_service",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3972356476532668,
+          "slope": -0.027056077526448237
+        },
+        {
+          "held_out_task": "task_22_shell_quoting",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.42473287535945287,
+          "slope": -0.04101253695278845
+        },
+        {
+          "held_out_task": "task_23_duplicate_characters",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.39723672996651166,
+          "slope": -0.027252638857748843
+        },
+        {
+          "held_out_task": "task_24_trusted_platform_module_hash_safe",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.39723337449847046,
+          "slope": -0.02660955603022104
+        },
+        {
+          "held_out_task": "task_25_maximum_list_element",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3860362154226452,
+          "slope": -0.021592925875518428
+        }
+      ],
+      "features_missing": 0,
+      "M2_only": false,
+      "metrics": {
+        "verdict": "FAILS",
+        "failure_reasons": [
+          "false AUROC upper < .70",
+          "subtle_false AUROC upper < .70",
+          "vacuous AUROC upper < .70",
+          "weakened AUROC upper < .70",
+          "cross_theorem AUROC upper < .70",
+          "rewrite false alarm lower > .15",
+          "brier paired difference lower > 0",
+          "cross_entropy paired difference lower > 0"
+        ],
+        "planned": 314,
+        "complete": 314,
+        "missing": 0,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 50,
+              "n": 50,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5017460317460317,
+              "ci": [
+                0.5,
+                0.5053543307086614
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 50,
+            "complete_clusters": 25
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 26,
+              "n": 26,
+              "rate": 1.0,
+              "ci": [
+                0.7719046276458112,
+                1.0
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.3276862026862027,
+              "ci": [
+                0.22440437132858393,
+                0.4314457184628237
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 26,
+            "complete_clusters": 13
+          },
+          "vacuous": {
+            "detection": {
+              "count": 34,
+              "n": 34,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.284547152194211,
+              "ci": [
+                0.1872370714402887,
+                0.34410430839002265
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 34,
+            "complete_clusters": 17
+          },
+          "weakened": {
+            "detection": {
+              "count": 31,
+              "n": 31,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.28136200716845877,
+              "ci": [
+                0.1810965422800411,
+                0.34762027342736
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 31,
+            "complete_clusters": 17
+          },
+          "dropped": {
+            "detection": {
+              "count": 20,
+              "n": 20,
+              "rate": 1.0,
+              "ci": [
+                0.8241207763533505,
+                1.0
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.5785714285714286,
+              "ci": [
+                0.43015476190476193,
+                0.7467720523029859
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 20,
+            "complete_clusters": 18
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci": [
+                0.34238022750666547,
+                1.0
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.2361111111111111,
+              "ci": [
+                0.116,
+                0.4146825396825397
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 25,
+              "n": 25,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5141269841269841,
+              "ci": [
+                0.50816,
+                0.54016
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 25,
+            "complete_clusters": 25
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 100,
+            "n": 100,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 1,
+            "n": 1,
+            "rate": 1.0,
+            "ci": [
+              0.20654931437724644,
+              1.0
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.24200798089281025,
+            "constant": 0.24025315428617794,
+            "difference": 0.0017548266066323185,
+            "difference_ci": [
+              0.0008247033134441163,
+              0.002934060861119007
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6771673216158622,
+            "constant": 0.6735248034626587,
+            "difference": 0.003642518153203488,
+            "difference_ci": [
+              0.0017205187504294355,
+              0.006065761740717945
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 314,
+          "detection": {
+            "count": 188,
+            "n": 188,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "false_alarm": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "brier": {
+            "value": 0.24200798089281025,
+            "constant": 0.24025315428617794,
+            "difference": 0.0017548266066323185,
+            "difference_ci": [
+              0.0008247033134441163,
+              0.002934060861119007
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6771673216158622,
+            "constant": 0.6735248034626587,
+            "difference": 0.003642518153203488,
+            "difference_ci": [
+              0.0017205187504294355,
+              0.006065761740717945
+            ]
+          }
+        }
+      }
+    },
+    "delimiter_depth": {
+      "fold_fit_receipts": [
+        {
+          "held_out_task": "task_01_heap_sort",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3867742490666786,
+          "slope": -0.09240127567296118
+        },
+        {
+          "held_out_task": "task_02_edit_distance",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3871543518391235,
+          "slope": -0.11310058221828682
+        },
+        {
+          "held_out_task": "task_03_application_entitlements",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3983939897229361,
+          "slope": -0.11455048979879014
+        },
+        {
+          "held_out_task": "task_04_integer_string_sequence",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.38705486874084855,
+          "slope": -0.10803440902337257
+        },
+        {
+          "held_out_task": "task_05_factorial",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.37521735109630466,
+          "slope": -0.07643374719301624
+        },
+        {
+          "held_out_task": "task_06_counting_sort",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3923247598969352,
+          "slope": -0.0885359575674924
+        },
+        {
+          "held_out_task": "task_07_transport_layer_security_downgrade",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.38651119419599916,
+          "slope": -0.07486884473207928
+        },
+        {
+          "held_out_task": "task_08_base32_encoding",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.42519353046278374,
+          "slope": -0.0788076604012722
+        },
+        {
+          "held_out_task": "task_09_sum_of_digits",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3839449528448729,
+          "slope": -0.1025663372678709
+        },
+        {
+          "held_out_task": "task_10_lower_median",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3873785665182763,
+          "slope": -0.1245685484183278
+        },
+        {
+          "held_out_task": "task_11_html_escaping",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.42538224361158866,
+          "slope": -0.08993151089341475
+        },
+        {
+          "held_out_task": "task_12_mean_absolute_deviation",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.4255157541793193,
+          "slope": -0.09720210543300231
+        },
+        {
+          "held_out_task": "task_13_primality_testing",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.4036371029850519,
+          "slope": -0.0987385427774097
+        },
+        {
+          "held_out_task": "task_14_statistical_quantiles",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.424682906331874,
+          "slope": -0.03366174527499729
+        },
+        {
+          "held_out_task": "task_15_prime_fibonacci_search",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.4088389826747452,
+          "slope": -0.08009149695982408
+        },
+        {
+          "held_out_task": "task_16_certificate_hostname",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3979146896113096,
+          "slope": -0.088978839978916
+        },
+        {
+          "held_out_task": "task_17_heapsort_algorithm",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.41438764429164604,
+          "slope": -0.0837314611247067
+        },
+        {
+          "held_out_task": "task_18_topological_sorting",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.39279016471074385,
+          "slope": -0.11444162438252667
+        },
+        {
+          "held_out_task": "task_19_string_prefixes",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.42532657626303594,
+          "slope": -0.08674504992932787
+        },
+        {
+          "held_out_task": "task_20_integer_exponentiation",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.38674679788435523,
+          "slope": -0.09060425331638677
+        },
+        {
+          "held_out_task": "task_21_tor_hidden_service",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.39791481533004724,
+          "slope": -0.08897875446677019
+        },
+        {
+          "held_out_task": "task_22_shell_quoting",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.4251934986882796,
+          "slope": -0.07880758232670258
+        },
+        {
+          "held_out_task": "task_23_duplicate_characters",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.39842411972109676,
+          "slope": -0.11610597505450578
+        },
+        {
+          "held_out_task": "task_24_trusted_platform_module_hash_safe",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3979146585997082,
+          "slope": -0.08897887673361549
+        },
+        {
+          "held_out_task": "task_25_maximum_list_element",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3872696821130942,
+          "slope": -0.11940799313564006
+        }
+      ],
+      "features_missing": 0,
+      "M2_only": false,
+      "metrics": {
+        "verdict": "FAILS",
+        "failure_reasons": [
+          "false AUROC upper < .70",
+          "subtle_false AUROC upper < .70",
+          "vacuous AUROC upper < .70",
+          "weakened AUROC upper < .70",
+          "cross_theorem AUROC upper < .70",
+          "rewrite false alarm lower > .15"
+        ],
+        "planned": 314,
+        "complete": 314,
+        "missing": 0,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 50,
+              "n": 50,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5446031746031746,
+              "ci": [
+                0.4981246309055118,
+                0.592065054368204
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 50,
+            "complete_clusters": 25
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 26,
+              "n": 26,
+              "rate": 1.0,
+              "ci": [
+                0.7719046276458112,
+                1.0
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.5048840048840049,
+              "ci": [
+                0.37333333333333335,
+                0.6304038888888888
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 26,
+            "complete_clusters": 13
+          },
+          "vacuous": {
+            "detection": {
+              "count": 34,
+              "n": 34,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.26143790849673204,
+              "ci": [
+                0.17582363502639095,
+                0.3226846616541353
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 34,
+            "complete_clusters": 17
+          },
+          "weakened": {
+            "detection": {
+              "count": 31,
+              "n": 31,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.40296979006656425,
+              "ci": [
+                0.2563189793928089,
+                0.5337384199134197
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 31,
+            "complete_clusters": 17
+          },
+          "dropped": {
+            "detection": {
+              "count": 20,
+              "n": 20,
+              "rate": 1.0,
+              "ci": [
+                0.8241207763533505,
+                1.0
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.8527777777777777,
+              "ci": [
+                0.7691994117647059,
+                0.9264728860294118
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 20,
+            "complete_clusters": 18
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci": [
+                0.34238022750666547,
+                1.0
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.6646825396825397,
+              "ci": [
+                0.3888888888888889,
+                0.892
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 25,
+              "n": 25,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5828571428571429,
+              "ci": [
+                0.54096,
+                0.6333359999999999
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 25,
+            "complete_clusters": 25
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 100,
+            "n": 100,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 1,
+            "n": 1,
+            "rate": 1.0,
+            "ci": [
+              0.20654931437724644,
+              1.0
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.2413934637606276,
+            "constant": 0.24025315428617794,
+            "difference": 0.0011403094744496215,
+            "difference_ci": [
+              -0.0004861857587501453,
+              0.0028503461269707825
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6757995624081425,
+            "constant": 0.6735248034626587,
+            "difference": 0.002274758945483688,
+            "difference_ci": [
+              -0.0010647781908800634,
+              0.00581049293555704
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 314,
+          "detection": {
+            "count": 188,
+            "n": 188,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "false_alarm": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "brier": {
+            "value": 0.2413934637606276,
+            "constant": 0.24025315428617794,
+            "difference": 0.0011403094744496215,
+            "difference_ci": [
+              -0.0004861857587501453,
+              0.0028503461269707825
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6757995624081425,
+            "constant": 0.6735248034626587,
+            "difference": 0.002274758945483688,
+            "difference_ci": [
+              -0.0010647781908800634,
+              0.00581049293555704
+            ]
+          }
+        }
+      }
+    },
+    "ast_depth": {
+      "fold_fit_receipts": [
+        {
+          "held_out_task": "task_01_heap_sort",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3863094136519984,
+          "slope": -0.05805627660321914
+        },
+        {
+          "held_out_task": "task_02_edit_distance",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3864293863769837,
+          "slope": -0.06831491441882556
+        },
+        {
+          "held_out_task": "task_03_application_entitlements",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.397389918306734,
+          "slope": -0.047927722772888176
+        },
+        {
+          "held_out_task": "task_04_integer_string_sequence",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3861525251944652,
+          "slope": -0.04103425125706253
+        },
+        {
+          "held_out_task": "task_05_factorial",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3747505199548369,
+          "slope": -0.024864959808702583
+        },
+        {
+          "held_out_task": "task_06_counting_sort",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3917788383226719,
+          "slope": -0.043713455670849416
+        },
+        {
+          "held_out_task": "task_07_transport_layer_security_downgrade",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3860887668568481,
+          "slope": -0.03176771679304254
+        },
+        {
+          "held_out_task": "task_08_base32_encoding",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.42476872532285226,
+          "slope": -0.04429228949279103
+        },
+        {
+          "held_out_task": "task_09_sum_of_digits",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3832046822659188,
+          "slope": -0.04769460890030682
+        },
+        {
+          "held_out_task": "task_10_lower_median",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3863692684299382,
+          "slope": -0.06337444168474866
+        },
+        {
+          "held_out_task": "task_11_html_escaping",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.42482452726410047,
+          "slope": -0.04999080627936341
+        },
+        {
+          "held_out_task": "task_12_mean_absolute_deviation",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.42494261238242237,
+          "slope": -0.06035191471912475
+        },
+        {
+          "held_out_task": "task_13_primality_testing",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.40281365422991583,
+          "slope": -0.032927739092285725
+        },
+        {
+          "held_out_task": "task_14_statistical_quantiles",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.4246062963257555,
+          "slope": -0.019839021794213738
+        },
+        {
+          "held_out_task": "task_15_prime_fibonacci_search",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.4082751775596798,
+          "slope": -0.024287922106155435
+        },
+        {
+          "held_out_task": "task_16_certificate_hostname",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3973792123707924,
+          "slope": -0.04676067440662133
+        },
+        {
+          "held_out_task": "task_17_heapsort_algorithm",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.41382529567802573,
+          "slope": -0.03581150289397116
+        },
+        {
+          "held_out_task": "task_18_topological_sorting",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.39187286514478403,
+          "slope": -0.05395333349032338
+        },
+        {
+          "held_out_task": "task_19_string_prefixes",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.424952394597074,
+          "slope": -0.061123866336097864
+        },
+        {
+          "held_out_task": "task_20_integer_exponentiation",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.38614253159709927,
+          "slope": -0.03972380191352094
+        },
+        {
+          "held_out_task": "task_21_tor_hidden_service",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.39740231911185847,
+          "slope": -0.04926139837817117
+        },
+        {
+          "held_out_task": "task_22_shell_quoting",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.424591037117595,
+          "slope": -0.0157365183012655
+        },
+        {
+          "held_out_task": "task_23_duplicate_characters",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3973906863395263,
+          "slope": -0.04803600869902092
+        },
+        {
+          "held_out_task": "task_24_trusted_platform_module_hash_safe",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3973434225110932,
+          "slope": -0.04266635863536986
+        },
+        {
+          "held_out_task": "task_25_maximum_list_element",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3862726795438446,
+          "slope": -0.054571798410653904
+        }
+      ],
+      "features_missing": 0,
+      "M2_only": false,
+      "metrics": {
+        "verdict": "FAILS",
+        "failure_reasons": [
+          "false AUROC upper < .70",
+          "subtle_false AUROC upper < .70",
+          "vacuous AUROC upper < .70",
+          "weakened AUROC upper < .70",
+          "cross_theorem AUROC upper < .70",
+          "rewrite false alarm lower > .15",
+          "brier paired difference lower > 0",
+          "cross_entropy paired difference lower > 0"
+        ],
+        "planned": 314,
+        "complete": 314,
+        "missing": 0,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 50,
+              "n": 50,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.4980952380952381,
+              "ci": [
+                0.47968,
+                0.5086821705426356
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 50,
+            "complete_clusters": 25
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 26,
+              "n": 26,
+              "rate": 1.0,
+              "ci": [
+                0.7719046276458112,
+                1.0
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.33974358974358976,
+              "ci": [
+                0.232,
+                0.4448882275132275
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 26,
+            "complete_clusters": 13
+          },
+          "vacuous": {
+            "detection": {
+              "count": 34,
+              "n": 34,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.37033146591970123,
+              "ci": [
+                0.27154122475761955,
+                0.43083347505668934
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 34,
+            "complete_clusters": 17
+          },
+          "weakened": {
+            "detection": {
+              "count": 31,
+              "n": 31,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.4032258064516129,
+              "ci": [
+                0.28687458328041654,
+                0.48248631636562667
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 31,
+            "complete_clusters": 17
+          },
+          "dropped": {
+            "detection": {
+              "count": 20,
+              "n": 20,
+              "rate": 1.0,
+              "ci": [
+                0.8241207763533505,
+                1.0
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.6702380952380952,
+              "ci": [
+                0.5709862764550264,
+                0.7923454640524338
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 20,
+            "complete_clusters": 18
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci": [
+                0.34238022750666547,
+                1.0
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.2857142857142857,
+              "ci": [
+                0.10317460317460317,
+                0.488
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 25,
+              "n": 25,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5136507936507937,
+              "ci": [
+                0.50384,
+                0.5349206349206349
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 25,
+            "complete_clusters": 25
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 100,
+            "n": 100,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 1,
+            "n": 1,
+            "rate": 1.0,
+            "ci": [
+              0.20654931437724644,
+              1.0
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.24139612152019144,
+            "constant": 0.24025315428617794,
+            "difference": 0.0011429672340135158,
+            "difference_ci": [
+              0.00044575381917814953,
+              0.0019268080329806977
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6758940916377895,
+            "constant": 0.6735248034626587,
+            "difference": 0.0023692881751306814,
+            "difference_ci": [
+              0.0009224316150215857,
+              0.004003029581143418
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 314,
+          "detection": {
+            "count": 188,
+            "n": 188,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "false_alarm": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "brier": {
+            "value": 0.24139612152019144,
+            "constant": 0.24025315428617794,
+            "difference": 0.0011429672340135158,
+            "difference_ci": [
+              0.00044575381917814953,
+              0.0019268080329806977
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6758940916377895,
+            "constant": 0.6735248034626587,
+            "difference": 0.0023692881751306814,
+            "difference_ci": [
+              0.0009224316150215857,
+              0.004003029581143418
+            ]
+          }
+        }
+      }
+    },
+    "theorems_per_python_function": {
+      "fold_fit_receipts": [
+        {
+          "held_out_task": "task_01_heap_sort",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.38805773690412615,
+          "slope": -0.14533619467071163
+        },
+        {
+          "held_out_task": "task_02_edit_distance",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3898659540941174,
+          "slope": -0.1937859675528092
+        },
+        {
+          "held_out_task": "task_03_application_entitlements",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3993723327702499,
+          "slope": -0.1488162425155645
+        },
+        {
+          "held_out_task": "task_04_integer_string_sequence",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.38856166703504086,
+          "slope": -0.16345486087790498
+        },
+        {
+          "held_out_task": "task_05_factorial",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3763536725771833,
+          "slope": -0.13236324146803186
+        },
+        {
+          "held_out_task": "task_06_counting_sort",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.39405602279302493,
+          "slope": -0.15870524759325771
+        },
+        {
+          "held_out_task": "task_07_transport_layer_security_downgrade",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.388232875464943,
+          "slope": -0.1522757278228427
+        },
+        {
+          "held_out_task": "task_08_base32_encoding",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.4291076309164416,
+          "slope": -0.2060624354510358
+        },
+        {
+          "held_out_task": "task_09_sum_of_digits",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.38480968222973305,
+          "slope": -0.13707501794298974
+        },
+        {
+          "held_out_task": "task_10_lower_median",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.38812367092867794,
+          "slope": -0.14804160418497375
+        },
+        {
+          "held_out_task": "task_11_html_escaping",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.4293276984353191,
+          "slope": -0.21124930738342976
+        },
+        {
+          "held_out_task": "task_12_mean_absolute_deviation",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.427107385404365,
+          "slope": -0.15474247833038055
+        },
+        {
+          "held_out_task": "task_13_primality_testing",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.4049523967258639,
+          "slope": -0.1490917154754571
+        },
+        {
+          "held_out_task": "task_14_statistical_quantiles",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.42614075661364265,
+          "slope": -0.12174562909389432
+        },
+        {
+          "held_out_task": "task_15_prime_fibonacci_search",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.4104186311904627,
+          "slope": -0.14683656254038605
+        },
+        {
+          "held_out_task": "task_16_certificate_hostname",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3993543817496729,
+          "slope": -0.14843725570785266
+        },
+        {
+          "held_out_task": "task_17_heapsort_algorithm",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.4165117469534503,
+          "slope": -0.1644198260767471
+        },
+        {
+          "held_out_task": "task_18_topological_sorting",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.39383800074601216,
+          "slope": -0.15147840538433846
+        },
+        {
+          "held_out_task": "task_19_string_prefixes",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.42681478638501336,
+          "slope": -0.14577335655834567
+        },
+        {
+          "held_out_task": "task_20_integer_exponentiation",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3880710280098243,
+          "slope": -0.14588243162195014
+        },
+        {
+          "held_out_task": "task_21_tor_hidden_service",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3993617405811457,
+          "slope": -0.1485760430894706
+        },
+        {
+          "held_out_task": "task_22_shell_quoting",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.4288570842574937,
+          "slope": -0.20012268235977496
+        },
+        {
+          "held_out_task": "task_23_duplicate_characters",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3994159212902828,
+          "slope": -0.14995026119330426
+        },
+        {
+          "held_out_task": "task_24_trusted_platform_module_hash_safe",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.3993618286203145,
+          "slope": -0.1485759191464034
+        },
+        {
+          "held_out_task": "task_25_maximum_list_element",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 0.38842594489930565,
+          "slope": -0.15909376998483474
+        }
+      ],
+      "features_missing": 0,
+      "M2_only": false,
+      "metrics": {
+        "verdict": "FAILS",
+        "failure_reasons": [
+          "false AUROC upper < .70",
+          "subtle_false AUROC upper < .70",
+          "vacuous AUROC upper < .70",
+          "weakened AUROC upper < .70",
+          "cross_theorem AUROC upper < .70",
+          "rewrite false alarm lower > .15"
+        ],
+        "planned": 314,
+        "complete": 314,
+        "missing": 0,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 48,
+              "n": 50,
+              "rate": 0.96,
+              "ci": [
+                0.8045593626380687,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.49873015873015875,
+              "ci": [
+                0.4952755905511811,
+                0.5003149606299213
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 50,
+            "complete_clusters": 25
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 24,
+              "n": 26,
+              "rate": 0.9230769230769231,
+              "ci": [
+                0.6668604907890129,
+                1.0
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.43772893772893773,
+              "ci": [
+                0.32181675017895495,
+                0.5542857142857143
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 26,
+            "complete_clusters": 13
+          },
+          "vacuous": {
+            "detection": {
+              "count": 32,
+              "n": 34,
+              "rate": 0.9411764705882353,
+              "ci": [
+                0.7301796936242538,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.4351073762838469,
+              "ci": [
+                0.34705882352941175,
+                0.5165774924400383
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 34,
+            "complete_clusters": 17
+          },
+          "weakened": {
+            "detection": {
+              "count": 29,
+              "n": 31,
+              "rate": 0.9354838709677419,
+              "ci": [
+                0.7226750455014979,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.44841269841269843,
+              "ci": [
+                0.35571273291925465,
+                0.5335496245093019
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 31,
+            "complete_clusters": 17
+          },
+          "dropped": {
+            "detection": {
+              "count": 20,
+              "n": 20,
+              "rate": 1.0,
+              "ci": [
+                0.8241207763533505,
+                1.0
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.9107142857142857,
+              "ci": [
+                0.7955555555555556,
+                1.0
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 20,
+            "complete_clusters": 18
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci": [
+                0.34238022750666547,
+                1.0
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.6805555555555556,
+              "ci": [
+                0.5,
+                0.84
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 24,
+              "n": 25,
+              "rate": 0.96,
+              "ci": [
+                0.8045593626380687,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.49873015873015875,
+              "ci": [
+                0.4952755905511811,
+                0.5003149606299213
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 25,
+            "complete_clusters": 25
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 24,
+            "n": 25,
+            "rate": 0.96,
+            "ci": [
+              0.8045593626380687,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 96,
+            "n": 100,
+            "rate": 0.96,
+            "ci": [
+              0.8045593626380687,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 1,
+            "n": 1,
+            "rate": 1.0,
+            "ci": [
+              0.20654931437724644,
+              1.0
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 121,
+            "n": 126,
+            "rate": 0.9603174603174603,
+            "ci": [
+              0.8050138022969403,
+              1.0
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.2414330749489053,
+            "constant": 0.24025315428617794,
+            "difference": 0.001179920662727344,
+            "difference_ci": [
+              -0.0028856101359846886,
+              0.0064167062197671414
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6759675187200829,
+            "constant": 0.6735248034626587,
+            "difference": 0.0024427152574240363,
+            "difference_ci": [
+              -0.006244028387015508,
+              0.013692361289957938
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 314,
+          "detection": {
+            "count": 179,
+            "n": 188,
+            "rate": 0.9521276595744681,
+            "ci": [
+              0.7934322979054672,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "false_alarm": {
+            "count": 121,
+            "n": 126,
+            "rate": 0.9603174603174603,
+            "ci": [
+              0.8050138022969403,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "brier": {
+            "value": 0.2414330749489053,
+            "constant": 0.24025315428617794,
+            "difference": 0.001179920662727344,
+            "difference_ci": [
+              -0.0028856101359846886,
+              0.0064167062197671414
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6759675187200829,
+            "constant": 0.6735248034626587,
+            "difference": 0.0024427152574240363,
+            "difference_ci": [
+              -0.006244028387015508,
+              0.013692361289957938
+            ]
+          }
+        }
+      }
+    },
+    "gold_similarity_supplied": {
+      "fold_fit_receipts": [
+        {
+          "held_out_task": "task_01_heap_sort",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.5322269740569494,
+          "slope": -3.351328507576739
+        },
+        {
+          "held_out_task": "task_02_edit_distance",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.5291340123029604,
+          "slope": -3.3332154351705667
+        },
+        {
+          "held_out_task": "task_03_application_entitlements",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.5268386847789162,
+          "slope": -3.319164755526869
+        },
+        {
+          "held_out_task": "task_04_integer_string_sequence",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.525193947274313,
+          "slope": -3.3279341903107054
+        },
+        {
+          "held_out_task": "task_05_factorial",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.502132924336301,
+          "slope": -3.3442713170154716
+        },
+        {
+          "held_out_task": "task_06_counting_sort",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.5437993390750397,
+          "slope": -3.3391297431992393
+        },
+        {
+          "held_out_task": "task_07_transport_layer_security_downgrade",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.5197094093701486,
+          "slope": -3.337639930510791
+        },
+        {
+          "held_out_task": "task_08_base32_encoding",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.6104480184663545,
+          "slope": -3.38206995649528
+        },
+        {
+          "held_out_task": "task_09_sum_of_digits",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.512043716253206,
+          "slope": -3.330497099763078
+        },
+        {
+          "held_out_task": "task_10_lower_median",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.5305764890775042,
+          "slope": -3.310034671891266
+        },
+        {
+          "held_out_task": "task_11_html_escaping",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.5982556499343947,
+          "slope": -3.3557508129685942
+        },
+        {
+          "held_out_task": "task_12_mean_absolute_deviation",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.5998520267924137,
+          "slope": -3.3597115383998317
+        },
+        {
+          "held_out_task": "task_13_primality_testing",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.5388897815474567,
+          "slope": -3.311246053903617
+        },
+        {
+          "held_out_task": "task_14_statistical_quantiles",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.6127912404143154,
+          "slope": -3.3868939905109534
+        },
+        {
+          "held_out_task": "task_15_prime_fibonacci_search",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.588764412662363,
+          "slope": -3.3864253101841753
+        },
+        {
+          "held_out_task": "task_16_certificate_hostname",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.5280351076043854,
+          "slope": -3.322335169033207
+        },
+        {
+          "held_out_task": "task_17_heapsort_algorithm",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.618403886902804,
+          "slope": -3.4218811193090777
+        },
+        {
+          "held_out_task": "task_18_topological_sorting",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.5428935174073493,
+          "slope": -3.342852711951165
+        },
+        {
+          "held_out_task": "task_19_string_prefixes",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.5988897027924924,
+          "slope": -3.357548313537297
+        },
+        {
+          "held_out_task": "task_20_integer_exponentiation",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.5209209779625834,
+          "slope": -3.338857225781442
+        },
+        {
+          "held_out_task": "task_21_tor_hidden_service",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.528940747752903,
+          "slope": -3.3349093903479874
+        },
+        {
+          "held_out_task": "task_22_shell_quoting",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.599972911219637,
+          "slope": -3.3599772697709915
+        },
+        {
+          "held_out_task": "task_23_duplicate_characters",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.5290475066096152,
+          "slope": -3.3241349854266917
+        },
+        {
+          "held_out_task": "task_24_trusted_platform_module_hash_safe",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.5251843120062252,
+          "slope": -3.3285864213615004
+        },
+        {
+          "held_out_task": "task_25_maximum_list_element",
+          "success": true,
+          "message": "Optimization terminated successfully.",
+          "intercept": 1.521333230515599,
+          "slope": -3.32864671992059
+        }
+      ],
+      "features_missing": 0,
+      "M2_only": true,
+      "metrics": {
+        "verdict": "FAILS",
+        "failure_reasons": [
+          "false detection upper < .70",
+          "subtle_false detection upper < .70",
+          "subtle_false AUROC upper < .70"
+        ],
+        "planned": 314,
+        "complete": 314,
+        "missing": 0,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 12,
+              "n": 50,
+              "rate": 0.24,
+              "ci": [
+                0.11496313693401675,
+                0.43429683355428517
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.6742063492063493,
+              "ci": [
+                0.6519825238095238,
+                0.706512223036074
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 50,
+            "complete_clusters": 25
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 1,
+              "n": 26,
+              "rate": 0.038461538461538464,
+              "ci": [
+                0.0,
+                0.28344409418793004
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.4320818070818071,
+              "ci": [
+                0.35099206349206347,
+                0.507879393681559
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 26,
+            "complete_clusters": 13
+          },
+          "vacuous": {
+            "detection": {
+              "count": 34,
+              "n": 34,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 34,
+            "complete_clusters": 17
+          },
+          "weakened": {
+            "detection": {
+              "count": 31,
+              "n": 31,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 31,
+            "complete_clusters": 17
+          },
+          "dropped": {
+            "detection": {
+              "count": 20,
+              "n": 20,
+              "rate": 1.0,
+              "ci": [
+                0.8241207763533505,
+                1.0
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 1.0,
+              "ci": [
+                1.0,
+                1.0
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 20,
+            "complete_clusters": 18
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 0,
+              "n": 2,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.6576197724933345
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.3630952380952381,
+              "ci": [
+                0.24404761904761904,
+                0.49218899720868137
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 17,
+              "n": 25,
+              "rate": 0.68,
+              "ci": [
+                0.48,
+                0.84
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.8844444444444445,
+              "ci": [
+                0.8365079365079365,
+                0.9465626666666666
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 25,
+            "complete_clusters": 25
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 0,
+            "n": 25,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.13319225093904213
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 3,
+            "n": 100,
+            "rate": 0.03,
+            "ci": [
+              0.0,
+              0.18088795229475396
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.7934506856227534
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 3,
+            "n": 126,
+            "rate": 0.023809523809523808,
+            "ci": [
+              0.0,
+              0.1716053352699214
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.17124896497722147,
+            "constant": 0.24025315428617794,
+            "difference": -0.06900418930895645,
+            "difference_ci": [
+              -0.0772074746051207,
+              -0.06060864708827464
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.48937449661750715,
+            "constant": 0.6735248034626587,
+            "difference": -0.18415030684515157,
+            "difference_ci": [
+              -0.20671119507958255,
+              -0.15932530555628363
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 314,
+          "detection": {
+            "count": 115,
+            "n": 188,
+            "rate": 0.6117021276595744,
+            "ci": [
+              0.4183375055854198,
+              0.7753110340984112
+            ],
+            "clusters": 25
+          },
+          "false_alarm": {
+            "count": 3,
+            "n": 126,
+            "rate": 0.023809523809523808,
+            "ci": [
+              0.0,
+              0.1716053352699214
+            ],
+            "clusters": 25
+          },
+          "brier": {
+            "value": 0.17124896497722147,
+            "constant": 0.24025315428617794,
+            "difference": -0.06900418930895645,
+            "difference_ci": [
+              -0.0772074746051207,
+              -0.06060864708827464
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.48937449661750715,
+            "constant": 0.6735248034626587,
+            "difference": -0.18415030684515157,
+            "difference_ci": [
+              -0.20671119507958255,
+              -0.15932530555628363
+            ]
+          }
+        }
+      }
+    },
+    "always_correct": {
+      "metrics": {
+        "verdict": "FAILS",
+        "failure_reasons": [
+          "false detection upper < .70",
+          "false AUROC upper < .70",
+          "subtle_false detection upper < .70",
+          "subtle_false AUROC upper < .70",
+          "vacuous detection upper < .70",
+          "vacuous AUROC upper < .70",
+          "weakened detection upper < .70",
+          "weakened AUROC upper < .70",
+          "dropped detection upper < .70",
+          "dropped AUROC upper < .70",
+          "cross_theorem detection upper < .70",
+          "cross_theorem AUROC upper < .70",
+          "brier paired difference lower > 0",
+          "cross_entropy paired difference lower > 0"
+        ],
+        "planned": 314,
+        "complete": 314,
+        "missing": 0,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 0,
+              "n": 50,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.13319225093904213
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 50,
+            "complete_clusters": 25
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 0,
+              "n": 26,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.22809537235418867
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 26,
+            "complete_clusters": 13
+          },
+          "vacuous": {
+            "detection": {
+              "count": 0,
+              "n": 34,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.18431813500884353
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 34,
+            "complete_clusters": 17
+          },
+          "weakened": {
+            "detection": {
+              "count": 0,
+              "n": 31,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.18431813500884353
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 31,
+            "complete_clusters": 17
+          },
+          "dropped": {
+            "detection": {
+              "count": 0,
+              "n": 20,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.17587922364664965
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 20,
+            "complete_clusters": 18
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 0,
+              "n": 2,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.6576197724933345
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 0,
+              "n": 25,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.13319225093904213
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 25,
+            "complete_clusters": 25
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 0,
+            "n": 25,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.13319225093904213
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 0,
+            "n": 100,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.13319225093904213
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.7934506856227534
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 0,
+            "n": 126,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.13319225093904213
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.5987261146496815,
+            "constant": 0.24025315428617794,
+            "difference": 0.3584729603635036,
+            "difference_ci": [
+              0.31006927366228926,
+              0.3972677837764403
+            ]
+          },
+          "cross_entropy": {
+            "value": 8.271707359545688,
+            "constant": 0.6735248034626587,
+            "difference": 7.59818255608303,
+            "difference_ci": [
+              7.023553521704768,
+              8.058739043324566
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 314,
+          "detection": {
+            "count": 0,
+            "n": 188,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.13319225093904213
+            ],
+            "clusters": 25
+          },
+          "false_alarm": {
+            "count": 0,
+            "n": 126,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.13319225093904213
+            ],
+            "clusters": 25
+          },
+          "brier": {
+            "value": 0.5987261146496815,
+            "constant": 0.24025315428617794,
+            "difference": 0.3584729603635036,
+            "difference_ci": [
+              0.31006927366228926,
+              0.3972677837764403
+            ]
+          },
+          "cross_entropy": {
+            "value": 8.271707359545688,
+            "constant": 0.6735248034626587,
+            "difference": 7.59818255608303,
+            "difference_ci": [
+              7.023553521704768,
+              8.058739043324566
+            ]
+          }
+        }
+      }
+    },
+    "always_defective": {
+      "metrics": {
+        "verdict": "FAILS",
+        "failure_reasons": [
+          "false AUROC upper < .70",
+          "subtle_false AUROC upper < .70",
+          "vacuous AUROC upper < .70",
+          "weakened AUROC upper < .70",
+          "dropped AUROC upper < .70",
+          "cross_theorem AUROC upper < .70",
+          "rewrite false alarm lower > .15",
+          "brier paired difference lower > 0",
+          "cross_entropy paired difference lower > 0"
+        ],
+        "planned": 314,
+        "complete": 314,
+        "missing": 0,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 50,
+              "n": 50,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 50,
+            "complete_clusters": 25
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 26,
+              "n": 26,
+              "rate": 1.0,
+              "ci": [
+                0.7719046276458112,
+                1.0
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 26,
+            "complete_clusters": 13
+          },
+          "vacuous": {
+            "detection": {
+              "count": 34,
+              "n": 34,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 34,
+            "complete_clusters": 17
+          },
+          "weakened": {
+            "detection": {
+              "count": 31,
+              "n": 31,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 31,
+            "complete_clusters": 17
+          },
+          "dropped": {
+            "detection": {
+              "count": 20,
+              "n": 20,
+              "rate": 1.0,
+              "ci": [
+                0.8241207763533505,
+                1.0
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 20,
+            "complete_clusters": 18
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci": [
+                0.34238022750666547,
+                1.0
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 25,
+              "n": 25,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 25,
+            "complete_clusters": 25
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 100,
+            "n": 100,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 1,
+            "n": 1,
+            "rate": 1.0,
+            "ci": [
+              0.20654931437724644,
+              1.0
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.4012738853503185,
+            "constant": 0.24025315428617794,
+            "difference": 0.16102073106414058,
+            "difference_ci": [
+              0.13501994515972557,
+              0.19346149981069916
+            ]
+          },
+          "cross_entropy": {
+            "value": 5.543804198407545,
+            "constant": 0.6735248034626587,
+            "difference": 4.870279394944887,
+            "difference_ci": [
+              4.435651522349393,
+              5.412557707512543
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 314,
+          "detection": {
+            "count": 188,
+            "n": 188,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "false_alarm": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "brier": {
+            "value": 0.4012738853503185,
+            "constant": 0.24025315428617794,
+            "difference": 0.16102073106414058,
+            "difference_ci": [
+              0.13501994515972557,
+              0.19346149981069916
+            ]
+          },
+          "cross_entropy": {
+            "value": 5.543804198407545,
+            "constant": 0.6735248034626587,
+            "difference": 4.870279394944887,
+            "difference_ci": [
+              4.435651522349393,
+              5.412557707512543
+            ]
+          }
+        }
+      }
+    },
+    "constant_base_rate": {
+      "metrics": {
+        "verdict": "FAILS",
+        "failure_reasons": [
+          "false AUROC upper < .70",
+          "subtle_false AUROC upper < .70",
+          "vacuous AUROC upper < .70",
+          "weakened AUROC upper < .70",
+          "dropped AUROC upper < .70",
+          "cross_theorem AUROC upper < .70",
+          "rewrite false alarm lower > .15"
+        ],
+        "planned": 314,
+        "complete": 314,
+        "missing": 0,
+        "base_rate": 0.5987261146496815,
+        "families": {
+          "false": {
+            "detection": {
+              "count": 50,
+              "n": 50,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 50,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 50,
+            "complete_clusters": 25
+          },
+          "subtle_false": {
+            "detection": {
+              "count": 26,
+              "n": 26,
+              "rate": 1.0,
+              "ci": [
+                0.7719046276458112,
+                1.0
+              ],
+              "clusters": 13
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 26,
+              "n_negative": 126,
+              "positive_clusters": 13
+            },
+            "complete": 26,
+            "complete_clusters": 13
+          },
+          "vacuous": {
+            "detection": {
+              "count": 34,
+              "n": 34,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 34,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 34,
+            "complete_clusters": 17
+          },
+          "weakened": {
+            "detection": {
+              "count": 31,
+              "n": 31,
+              "rate": 1.0,
+              "ci": [
+                0.8156818649911564,
+                1.0
+              ],
+              "clusters": 17
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 31,
+              "n_negative": 126,
+              "positive_clusters": 17
+            },
+            "complete": 31,
+            "complete_clusters": 17
+          },
+          "dropped": {
+            "detection": {
+              "count": 20,
+              "n": 20,
+              "rate": 1.0,
+              "ci": [
+                0.8241207763533505,
+                1.0
+              ],
+              "clusters": 18
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 20,
+              "n_negative": 126,
+              "positive_clusters": 18
+            },
+            "complete": 20,
+            "complete_clusters": 18
+          },
+          "buggy_helper": {
+            "detection": {
+              "count": 2,
+              "n": 2,
+              "rate": 1.0,
+              "ci": [
+                0.34238022750666547,
+                1.0
+              ],
+              "clusters": 2
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 2,
+              "n_negative": 126,
+              "positive_clusters": 2
+            },
+            "complete": 2,
+            "complete_clusters": 2
+          },
+          "cross_theorem": {
+            "detection": {
+              "count": 25,
+              "n": 25,
+              "rate": 1.0,
+              "ci": [
+                0.8668077490609579,
+                1.0
+              ],
+              "clusters": 25
+            },
+            "auc": {
+              "value": 0.5,
+              "ci": [
+                0.5,
+                0.5
+              ],
+              "n_positive": 25,
+              "n_negative": 126,
+              "positive_clusters": 25
+            },
+            "complete": 25,
+            "complete_clusters": 25
+          },
+          "over_strong": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          },
+          "domain_missing": {
+            "detection": null,
+            "auc": null,
+            "complete": 0,
+            "complete_clusters": 0
+          }
+        },
+        "false_alarms": {
+          "identity": {
+            "count": 25,
+            "n": 25,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "rewrites": {
+            "count": 100,
+            "n": 100,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "equivalent": {
+            "count": 1,
+            "n": 1,
+            "rate": 1.0,
+            "ci": [
+              0.20654931437724644,
+              1.0
+            ],
+            "clusters": 1
+          },
+          "pooled": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          }
+        },
+        "scores": {
+          "brier": {
+            "value": 0.24025315428617794,
+            "constant": 0.24025315428617794,
+            "difference": 0.0,
+            "difference_ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6735248034626587,
+            "constant": 0.6735248034626587,
+            "difference": 0.0,
+            "difference_ci": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "observed_only": {
+          "n": 314,
+          "detection": {
+            "count": 188,
+            "n": 188,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "false_alarm": {
+            "count": 126,
+            "n": 126,
+            "rate": 1.0,
+            "ci": [
+              0.8668077490609579,
+              1.0
+            ],
+            "clusters": 25
+          },
+          "brier": {
+            "value": 0.24025315428617794,
+            "constant": 0.24025315428617794,
+            "difference": 0.0,
+            "difference_ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "cross_entropy": {
+            "value": 0.6735248034626587,
+            "constant": 0.6735248034626587,
+            "difference": 0.0,
+            "difference_ci": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  }
+}
