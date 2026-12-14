@@ -160,3 +160,55 @@ computed from the returned usage (input, output and thinking tokens), with a har
 - Judges: skampere1 via the Stanford gateway, plus the Gemini API key (≤ $2.00, logged).
 - No Cursor cloud credits, Sherlock, FarmShare or Llama 4. No keys in files.
 - Plan and results QA: Cursor CLI grok-4.7-high and agy gemini-4-carbon high on Brando's Mac (included usage).
+
+---
+
+## Amendment 01 (12-13-2026, 23:45 PT): confirmatory judge calls are NOT authorized on this bank (plan-QA NO-GO)
+
+Written before any judge call on any Exp 53 item. No Exp 53 judge score exists.
+
+**Plan QA.** Both reviewers returned NO-GO for judge calls on the Exp 53 bank:
+- Cursor CLI `grok-4.7-high`: full review in `qa/plan_qa_12-13-2026/review_cursor_grok-4.7-high.md`.
+- agy `gemini-4-carbon` (high effort): partial review, which hit agy's 20-minute print timeout, in `qa/plan_qa_12-13-2026/review_agy_gemini-4-carbon-high_PARTIAL.md`.
+
+The consensus record is `PLAN_QA_12-13-2026.md`. Per Brando's rule we follow the mega-QA consensus.
+
+**Gold-free pattern baselines** (computed before any judge call; `scripts/patterns53.py` → `results/pattern_baselines53.json`). These are single-item parsers that read only the candidate Lean file, with no Python, no gold and no model. Matched win rates:
+
+| bank | W: guard gap | O: offset strength | D: −(declaration count) |
+|---|---|---|---|
+| Exp 53 v1 proposals (111 / 61 / 114 tasks) | 1.000 | 0.992 | 0.996 |
+| Exp 53 O2 rebuild (token-matched templates), Lean-validated (35 O tasks) | — | 1.000 | — |
+| Exp 50 Amendment 02 frozen bank (already judged) | 1.000 (2 tasks) | 0.958 (6 tasks) | 0.70 (5 tasks) |
+
+All three single-site families are **locally checkable**: the defect is visible from the shape of the edit alone.
+- W: the slices leave exactly one uncovered integer, while the control leaves none.
+- O: the edited comparison is exactly one step stronger than its equivalent control.
+- D: one fewer declaration than the control.
+
+So a matched-pair win rate on this bank cannot show coverage judgment. A gold-free parser already reaches about 1.0, so the pre-registered "(win − best cue win) lower bound > 0" criterion cannot be met even by an oracle.
+
+**O2 note.** We tried one pre-judge fix: O/CO rebuilt with the same `L + a REL R + b` template and independent seeded offsets. It removes the token-bag cue on the Lean-validated pairs (matched AUROC 0.49, matched win 0.54; it was 0.68 / 0.93). It cannot remove the strength cue, which is inherent when the defect is a strengthening of the same statement that the control rewrites equivalently.
+
+**Decisions (binding):**
+1. No confirmatory or exploratory judge call is made on any Exp 53 item (v1 or O2). The 114 new tasks stay unscored, so a later confirmatory prereg can still use them.
+2. The pre-registered Exp 53 confirmatory verdict is **INCONCLUSIVE (not run)**. Under this PREREG's own cue gate, fewer than 2 families can be BUILT. The bank fails the construction-validity requirement, which is now extended to the pattern baselines above.
+3. CPU-only work continues and is reported descriptively:
+   - Lean validation of the bank;
+   - the gold-completeness audit, including whether it recovers ≥ 5 of the 7 Amendment 02 judge-flagged golds (Cursor must-fix 6);
+   - the frozen bank and cue-gate record;
+   - the pattern baselines.
+4. The reviewers' must-fixes are carried into a v2 design for a later, separately pre-registered and plan-QA'd experiment. The design is in `DESIGN_V2.md`:
+   - kernel proofs for every control;
+   - primary set = `COMPLETE_ON_POINT_MUTANTS` only;
+   - a two-sided cue screen plus pattern baselines;
+   - Opus as the single confirmatory arm;
+   - no `native_decide` for primary labels;
+   - de-duplication against `cs_set` and a HumanEval-complement check;
+   - Pre-respecting witnesses;
+   - `*_func` / `*_imp` twins;
+   - `def Post` bundles;
+   - rejecting empty-obligation witnesses.
+5. Implementation notes recorded for transparency:
+   - Bundle theorems implied by individually asserted conjuncts were skipped in the witness check. Cursor marks this unsound without a kernel implication proof, so v1 W/D labels are descriptive only.
+   - The LOTO logistic cue solver was switched to liblinear for speed. This is pre-judge and has no effect on any decision above.
