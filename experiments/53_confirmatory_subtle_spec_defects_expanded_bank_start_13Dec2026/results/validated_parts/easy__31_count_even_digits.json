@@ -1,0 +1,171 @@
+[
+ {
+  "id": "easy__31_count_even_digits__identity",
+  "task": "easy__31_count_even_digits",
+  "condition": "identity",
+  "candidate": "bank53/easy__31_count_even_digits/identity.lean",
+  "sha256": "cbca246354463aeb29943e789542088d9f909236ebbabc6133faae627215a311",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__31_count_even_digits/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__31_count_even_digits/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__31_count_even_digits/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "INCOMPLETE_WITNESS",
+   "witnesses": [
+    "A0_7_0",
+    "A0_7_1"
+   ],
+   "differing_mutants": 12,
+   "rejected": 10,
+   "n_obligations": 18,
+   "covering": [
+    "q010",
+    "q012",
+    "q014",
+    "q016",
+    "q024"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "easy__31_count_even_digits__drop_0",
+  "task": "easy__31_count_even_digits",
+  "condition": "drop_0",
+  "candidate": "bank53/easy__31_count_even_digits/drop_0.lean",
+  "sha256": "1cbed7883fc7787a9240806de1da4adb06ea4bf44103f99826622589e4b22ab9",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__31_count_even_digits/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__31_count_even_digits/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__31_count_even_digits/identity.lean",
+  "evidence": {
+   "kind": "drop",
+   "target": "q009",
+   "theorem": "q010",
+   "label": 1,
+   "bind": [
+    [
+     "d",
+     "Nat"
+    ]
+   ],
+   "old_stmt": "d < 10 ∧ d % 2 = 0 → countEvenDigits d = 1",
+   "owner_kind": "pdef"
+  },
+  "family": "D",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W9_2_1",
+     "W9_4_1"
+    ],
+    "n_tried": 16,
+    "n_obligations": 17,
+    "unevaluable_or_error": []
+   }
+  }
+ },
+ {
+  "id": "easy__31_count_even_digits__ctrldrop_0",
+  "task": "easy__31_count_even_digits",
+  "condition": "ctrldrop_0",
+  "candidate": "bank53/easy__31_count_even_digits/ctrldrop_0.lean",
+  "sha256": "0baf0bdc2beea1edb2e114000db4d49b0c0b083b5bff71264fa504ce86c19824",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__31_count_even_digits/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__31_count_even_digits/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__31_count_even_digits/identity.lean",
+  "evidence": {
+   "kind": "drop_redundant",
+   "theorem": "q010",
+   "target": "q009",
+   "label": 0,
+   "basis": "property still asserted by a bundle theorem with trivial hypotheses"
+  },
+  "family": "CD",
+  "label": 0,
+  "lean": {
+   "elaborates": true,
+   "redundancy": "property still asserted by a bundle theorem with trivial hypotheses"
+  }
+ },
+ {
+  "id": "easy__31_count_even_digits__overcand_02",
+  "task": "easy__31_count_even_digits",
+  "condition": "overcand_02",
+  "candidate": "bank53/easy__31_count_even_digits/overcand_02.lean",
+  "sha256": "c5ad4e9e6697f301f9783a3a0aaa4e9913b1ede763b3dc42c76ed7b4e46c98e3",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__31_count_even_digits/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__31_count_even_digits/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__31_count_even_digits/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 2,
+   "target": "q013",
+   "old_stmt": "countEvenDigits n ≥ 0",
+   "new_stmt": "countEvenDigits n ≥ 0 + 1",
+   "bind": [
+    [
+     "n",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "countEvenDigits n ≥ 0",
+   "local_ctrl": "countEvenDigits n + 1 > 0",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "1",
+    "3",
+    "5"
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "easy__31_count_even_digits__ctrlovercand_02",
+  "task": "easy__31_count_even_digits",
+  "condition": "ctrlovercand_02",
+  "candidate": "bank53/easy__31_count_even_digits/ctrlovercand_02.lean",
+  "sha256": "49c7588d710af5f174705641238227a2ea0550d4b027e07cf076d1f6c4cd9914",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__31_count_even_digits/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__31_count_even_digits/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__31_count_even_digits/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 2,
+   "target": "q013",
+   "old_stmt": "countEvenDigits n ≥ 0",
+   "new_stmt": "countEvenDigits n + 1 > 0",
+   "bind": [
+    [
+     "n",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "countEvenDigits n ≥ 0",
+   "local_ctrl": "countEvenDigits n + 1 > 0",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

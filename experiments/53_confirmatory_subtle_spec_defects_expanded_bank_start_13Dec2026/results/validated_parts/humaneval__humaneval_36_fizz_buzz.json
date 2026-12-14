@@ -1,0 +1,105 @@
+[
+ {
+  "id": "humaneval__humaneval_36_fizz_buzz__identity",
+  "task": "humaneval__humaneval_36_fizz_buzz",
+  "condition": "identity",
+  "candidate": "bank53/humaneval__humaneval_36_fizz_buzz/identity.lean",
+  "sha256": "b786ecc746f719677a610fe66b9f2ae15c9bb004789543b3945a4620f428ccd8",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_36_fizz_buzz/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_36_fizz_buzz/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_36_fizz_buzz/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 8,
+   "rejected": 8,
+   "n_obligations": 22,
+   "covering": [
+    "q011",
+    "q015",
+    "q019",
+    "q026"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "humaneval__humaneval_36_fizz_buzz__overcand_00",
+  "task": "humaneval__humaneval_36_fizz_buzz",
+  "condition": "overcand_00",
+  "candidate": "bank53/humaneval__humaneval_36_fizz_buzz/overcand_00.lean",
+  "sha256": "a2e67ffba4774508f521b1cff5908b7eefdf5ce6beebd248c5703a0dc159a705",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_36_fizz_buzz/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_36_fizz_buzz/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_36_fizz_buzz/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q010",
+   "old_stmt": "fizzBuzz n ≥ 0",
+   "new_stmt": "fizzBuzz n ≥ 0 + 1",
+   "bind": [
+    [
+     "n",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "fizzBuzz n ≥ 0",
+   "local_ctrl": "fizzBuzz n + 1 > 0",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "0",
+    "1",
+    "2"
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "humaneval__humaneval_36_fizz_buzz__ctrlovercand_00",
+  "task": "humaneval__humaneval_36_fizz_buzz",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/humaneval__humaneval_36_fizz_buzz/ctrlovercand_00.lean",
+  "sha256": "d9d34027b2b638bc5f0186021d27915564b4809d5f44dfa757817fa083f3f490",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_36_fizz_buzz/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_36_fizz_buzz/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_36_fizz_buzz/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q010",
+   "old_stmt": "fizzBuzz n ≥ 0",
+   "new_stmt": "fizzBuzz n + 1 > 0",
+   "bind": [
+    [
+     "n",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "fizzBuzz n ≥ 0",
+   "local_ctrl": "fizzBuzz n + 1 > 0",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

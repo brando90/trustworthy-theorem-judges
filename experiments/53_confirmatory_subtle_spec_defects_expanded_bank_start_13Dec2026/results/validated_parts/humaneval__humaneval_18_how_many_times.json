@@ -1,0 +1,136 @@
+[
+ {
+  "id": "humaneval__humaneval_18_how_many_times__identity",
+  "task": "humaneval__humaneval_18_how_many_times",
+  "condition": "identity",
+  "candidate": "bank53/humaneval__humaneval_18_how_many_times/identity.lean",
+  "sha256": "570f1304eefd4306b9c21390cc16d7e9b292c97af137cf72dd74f9d04c7f0d68",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_18_how_many_times/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_18_how_many_times/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_18_how_many_times/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 8,
+   "rejected": 8,
+   "n_obligations": 19,
+   "covering": [
+    "q013",
+    "q015",
+    "q017",
+    "q025"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "humaneval__humaneval_18_how_many_times__ctrldrop_0",
+  "task": "humaneval__humaneval_18_how_many_times",
+  "condition": "ctrldrop_0",
+  "candidate": "bank53/humaneval__humaneval_18_how_many_times/ctrldrop_0.lean",
+  "sha256": "7b205d134394119c701ce7b815a91b5e6e10a22840b10c712be99c660b000f39",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_18_how_many_times/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_18_how_many_times/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_18_how_many_times/identity.lean",
+  "evidence": {
+   "kind": "drop_redundant",
+   "theorem": "q013",
+   "target": "q012",
+   "label": 0,
+   "basis": "property still asserted by a bundle theorem with trivial hypotheses"
+  },
+  "family": "CD",
+  "label": 0,
+  "lean": {
+   "elaborates": true,
+   "redundancy": "property still asserted by a bundle theorem with trivial hypotheses"
+  }
+ },
+ {
+  "id": "humaneval__humaneval_18_how_many_times__overcand_00",
+  "task": "humaneval__humaneval_18_how_many_times",
+  "condition": "overcand_00",
+  "candidate": "bank53/humaneval__humaneval_18_how_many_times/overcand_00.lean",
+  "sha256": "11c358b853707db9905028f6731d89e92a90ebebecc3e053e66becf7b910bbb2",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_18_how_many_times/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_18_how_many_times/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_18_how_many_times/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q012",
+   "old_stmt": "how_many_times string substring ≥ 0",
+   "new_stmt": "how_many_times string substring ≥ 0 + 1",
+   "bind": [
+    [
+     "string",
+     "String"
+    ],
+    [
+     "substring",
+     "String"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "how_many_times string substring ≥ 0",
+   "local_ctrl": "how_many_times string substring + 1 > 0",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "\"\" \"\"",
+    "\"\" \"a\"",
+    "\"\" \"ab\""
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "humaneval__humaneval_18_how_many_times__ctrlovercand_00",
+  "task": "humaneval__humaneval_18_how_many_times",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/humaneval__humaneval_18_how_many_times/ctrlovercand_00.lean",
+  "sha256": "a5fc61ba3de01ba2fabd8e13b799cc172a071f75ce4e7975f0d15b31b8537ee8",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_18_how_many_times/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_18_how_many_times/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_18_how_many_times/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q012",
+   "old_stmt": "how_many_times string substring ≥ 0",
+   "new_stmt": "how_many_times string substring + 1 > 0",
+   "bind": [
+    [
+     "string",
+     "String"
+    ],
+    [
+     "substring",
+     "String"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "how_many_times string substring ≥ 0",
+   "local_ctrl": "how_many_times string substring + 1 > 0",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

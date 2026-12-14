@@ -1,0 +1,78 @@
+[
+ {
+  "id": "humaneval__humaneval_11_string_xor__identity",
+  "task": "humaneval__humaneval_11_string_xor",
+  "condition": "identity",
+  "candidate": "bank53/humaneval__humaneval_11_string_xor/identity.lean",
+  "sha256": "7ca8adfe3b24c9b7dd677223335f84ce9f34388bdca741172ef325a93fffd4e3",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_11_string_xor/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_11_string_xor/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_11_string_xor/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 8,
+   "rejected": 8,
+   "n_obligations": 19,
+   "covering": [
+    "q011",
+    "q015",
+    "q025"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "humaneval__humaneval_11_string_xor__drop_0",
+  "task": "humaneval__humaneval_11_string_xor",
+  "condition": "drop_0",
+  "candidate": "bank53/humaneval__humaneval_11_string_xor/drop_0.lean",
+  "sha256": "8f20712b9c2c38b8e4ae6b45322c5009653a2ae29ca0fec74556e98354c2e125",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_11_string_xor/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_11_string_xor/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_11_string_xor/identity.lean",
+  "evidence": {
+   "kind": "drop",
+   "target": "q014",
+   "theorem": "q015",
+   "label": 1,
+   "bind": [
+    [
+     "a",
+     "String"
+    ],
+    [
+     "b",
+     "String"
+    ]
+   ],
+   "old_stmt": "string_xor a b = string_xor b a",
+   "owner_kind": "pdef"
+  },
+  "family": "D",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W9_1_1",
+     "W9_2_1",
+     "W9_3_1"
+    ],
+    "n_tried": 16,
+    "n_obligations": 18,
+    "unevaluable_or_error": []
+   }
+  }
+ }
+]

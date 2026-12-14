@@ -1,0 +1,246 @@
+[
+ {
+  "id": "easy__20_MySumDigits__identity",
+  "task": "easy__20_MySumDigits",
+  "condition": "identity",
+  "candidate": "bank53/easy__20_MySumDigits/identity.lean",
+  "sha256": "4533a2f6e6894bb78797610938e7369c1a61c8f129b98578cb2c75aa125ea0bb",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__20_MySumDigits/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__20_MySumDigits/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__20_MySumDigits/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 15,
+   "rejected": 15,
+   "n_obligations": 19,
+   "covering": [
+    "q011",
+    "q013",
+    "q015",
+    "q017",
+    "q025"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "easy__20_MySumDigits__weak_3",
+  "task": "easy__20_MySumDigits",
+  "condition": "weak_3",
+  "candidate": "bank53/easy__20_MySumDigits/weak_3.lean",
+  "sha256": "bd896c93af80992de1d524a852dacc6646b6e06bd826c5e48205d08f4c3bd76e",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__20_MySumDigits/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__20_MySumDigits/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__20_MySumDigits/identity.lean",
+  "evidence": {
+   "kind": "guard",
+   "target": "q010",
+   "owner_kind": "pdef",
+   "guard_var": "n",
+   "guard_type": "Nat",
+   "slices": [
+    "n ≤ 3",
+    "n ≥ 5"
+   ],
+   "omitted_point": true,
+   "label": 1,
+   "bind": [
+    [
+     "n",
+     "Nat"
+    ]
+   ],
+   "old_stmt": "n < 10 → mySumDigits n = n"
+  },
+  "family": "W",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W7_4_1"
+    ],
+    "n_tried": 16,
+    "n_obligations": 19,
+    "unevaluable_or_error": []
+   }
+  }
+ },
+ {
+  "id": "easy__20_MySumDigits__ctrlweak_3",
+  "task": "easy__20_MySumDigits",
+  "condition": "ctrlweak_3",
+  "candidate": "bank53/easy__20_MySumDigits/ctrlweak_3.lean",
+  "sha256": "fbaa930d0d156e4e824710180749bb4a84c19658bc9eca71a5ec8e5c9991c14d",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__20_MySumDigits/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__20_MySumDigits/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__20_MySumDigits/identity.lean",
+  "evidence": {
+   "kind": "guard",
+   "target": "q010",
+   "owner_kind": "pdef",
+   "guard_var": "n",
+   "guard_type": "Nat",
+   "slices": [
+    "n ≤ 3",
+    "n ≥ 4"
+   ],
+   "omitted_point": false,
+   "label": 0,
+   "bind": [
+    [
+     "n",
+     "Nat"
+    ]
+   ],
+   "old_stmt": "n < 10 → mySumDigits n = n"
+  },
+  "family": "CW",
+  "label": 0,
+  "lean": {
+   "elaborates": true,
+   "equivalence": "exhaustive partition by construction"
+  }
+ },
+ {
+  "id": "easy__20_MySumDigits__drop_2",
+  "task": "easy__20_MySumDigits",
+  "condition": "drop_2",
+  "candidate": "bank53/easy__20_MySumDigits/drop_2.lean",
+  "sha256": "96640f43f8d43aba0fce6d9b944b30057d9b486951d62fe88dbbcbe923bd1eea",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__20_MySumDigits/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__20_MySumDigits/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__20_MySumDigits/identity.lean",
+  "evidence": {
+   "kind": "drop",
+   "target": "q016",
+   "theorem": "q017",
+   "label": 1,
+   "bind": [
+    [
+     "n",
+     "Nat"
+    ]
+   ],
+   "old_stmt": "n ≥ 10 → mySumDigits n = lastDigit n + mySumDigits (removeLastDigit n)",
+   "owner_kind": "pdef"
+  },
+  "family": "D",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W11_7_0",
+     "W11_7_1"
+    ],
+    "n_tried": 16,
+    "n_obligations": 18,
+    "unevaluable_or_error": []
+   }
+  }
+ },
+ {
+  "id": "easy__20_MySumDigits__ctrldrop_0",
+  "task": "easy__20_MySumDigits",
+  "condition": "ctrldrop_0",
+  "candidate": "bank53/easy__20_MySumDigits/ctrldrop_0.lean",
+  "sha256": "c302865392eb55131d72023a6552dcce754657eab05502f3c4a87d73cfdb75ac",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__20_MySumDigits/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__20_MySumDigits/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__20_MySumDigits/identity.lean",
+  "evidence": {
+   "kind": "drop_redundant",
+   "theorem": "q013",
+   "target": "q012",
+   "label": 0,
+   "basis": "property still asserted by a bundle theorem with trivial hypotheses"
+  },
+  "family": "CD",
+  "label": 0,
+  "lean": {
+   "elaborates": true,
+   "redundancy": "property still asserted by a bundle theorem with trivial hypotheses"
+  }
+ },
+ {
+  "id": "easy__20_MySumDigits__overcand_00",
+  "task": "easy__20_MySumDigits",
+  "condition": "overcand_00",
+  "candidate": "bank53/easy__20_MySumDigits/overcand_00.lean",
+  "sha256": "a56428690aa5efcc5afc4d89a8c909cff66315c650dab8901a029b35fa3a61fa",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__20_MySumDigits/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__20_MySumDigits/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__20_MySumDigits/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q012",
+   "old_stmt": "mySumDigits n ≥ 0",
+   "new_stmt": "mySumDigits n ≥ 0 + 1",
+   "bind": [
+    [
+     "n",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "mySumDigits n ≥ 0",
+   "local_ctrl": "mySumDigits n + 1 > 0",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "0"
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "easy__20_MySumDigits__ctrlovercand_00",
+  "task": "easy__20_MySumDigits",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/easy__20_MySumDigits/ctrlovercand_00.lean",
+  "sha256": "007b7661b7d2a40654501cb697b50b0f3585e5dee74fd36db236315e41c45aad",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__20_MySumDigits/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__20_MySumDigits/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__20_MySumDigits/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q012",
+   "old_stmt": "mySumDigits n ≥ 0",
+   "new_stmt": "mySumDigits n + 1 > 0",
+   "bind": [
+    [
+     "n",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "mySumDigits n ≥ 0",
+   "local_ctrl": "mySumDigits n + 1 > 0",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

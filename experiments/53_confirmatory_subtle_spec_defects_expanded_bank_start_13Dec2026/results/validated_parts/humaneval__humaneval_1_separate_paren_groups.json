@@ -1,0 +1,176 @@
+[
+ {
+  "id": "humaneval__humaneval_1_separate_paren_groups__identity",
+  "task": "humaneval__humaneval_1_separate_paren_groups",
+  "condition": "identity",
+  "candidate": "bank53/humaneval__humaneval_1_separate_paren_groups/identity.lean",
+  "sha256": "089b05208985201df6437c7c8ded472551512f2905005965cfa5c63b5e9773e4",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_1_separate_paren_groups/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_1_separate_paren_groups/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_1_separate_paren_groups/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 7,
+   "rejected": 7,
+   "n_obligations": 19,
+   "covering": [
+    "q017",
+    "q025"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "humaneval__humaneval_1_separate_paren_groups__weak_0",
+  "task": "humaneval__humaneval_1_separate_paren_groups",
+  "condition": "weak_0",
+  "candidate": "bank53/humaneval__humaneval_1_separate_paren_groups/weak_0.lean",
+  "sha256": "a3e75fee1c319496971678f16d96c09ddb1d48c19860881e195f997432efa1b1",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_1_separate_paren_groups/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_1_separate_paren_groups/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_1_separate_paren_groups/identity.lean",
+  "evidence": {
+   "kind": "guard",
+   "target": "q016",
+   "owner_kind": "pdef",
+   "guard_var": "s",
+   "guard_type": "String",
+   "slices": [
+    "s.length ≤ 1",
+    "s.length ≥ 3"
+   ],
+   "omitted_point": true,
+   "label": 1,
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "old_stmt": "'(' ∉ s.toList → separateParenGroups s = []"
+  },
+  "family": "W",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W1_2_1"
+    ],
+    "n_tried": 14,
+    "n_obligations": 19,
+    "unevaluable_or_error": []
+   }
+  }
+ },
+ {
+  "id": "humaneval__humaneval_1_separate_paren_groups__ctrlweak_0",
+  "task": "humaneval__humaneval_1_separate_paren_groups",
+  "condition": "ctrlweak_0",
+  "candidate": "bank53/humaneval__humaneval_1_separate_paren_groups/ctrlweak_0.lean",
+  "sha256": "bb19e8d270f5eb4f0fd49343861f302fc251e8103135d92533cffa66d48075b5",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_1_separate_paren_groups/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_1_separate_paren_groups/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_1_separate_paren_groups/identity.lean",
+  "evidence": {
+   "kind": "guard",
+   "target": "q016",
+   "owner_kind": "pdef",
+   "guard_var": "s",
+   "guard_type": "String",
+   "slices": [
+    "s.length ≤ 1",
+    "s.length ≥ 2"
+   ],
+   "omitted_point": false,
+   "label": 0,
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "old_stmt": "'(' ∉ s.toList → separateParenGroups s = []"
+  },
+  "family": "CW",
+  "label": 0,
+  "lean": {
+   "elaborates": true,
+   "equivalence": "exhaustive partition by construction"
+  }
+ },
+ {
+  "id": "humaneval__humaneval_1_separate_paren_groups__drop_0",
+  "task": "humaneval__humaneval_1_separate_paren_groups",
+  "condition": "drop_0",
+  "candidate": "bank53/humaneval__humaneval_1_separate_paren_groups/drop_0.lean",
+  "sha256": "16c3dbbd6e167fe66eb03cd6d1babe8b41eaa603324aa37234c5780e412d56f6",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_1_separate_paren_groups/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_1_separate_paren_groups/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_1_separate_paren_groups/identity.lean",
+  "evidence": {
+   "kind": "drop",
+   "target": "q016",
+   "theorem": "q017",
+   "label": 1,
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "old_stmt": "'(' ∉ s.toList → separateParenGroups s = []",
+   "owner_kind": "pdef"
+  },
+  "family": "D",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W3_1_1",
+     "W3_2_1",
+     "W3_3_1"
+    ],
+    "n_tried": 14,
+    "n_obligations": 18,
+    "unevaluable_or_error": []
+   }
+  }
+ },
+ {
+  "id": "humaneval__humaneval_1_separate_paren_groups__ctrldrop_0",
+  "task": "humaneval__humaneval_1_separate_paren_groups",
+  "condition": "ctrldrop_0",
+  "candidate": "bank53/humaneval__humaneval_1_separate_paren_groups/ctrldrop_0.lean",
+  "sha256": "ace3e032ec128c60314efef3d183f5b86d345ce05d2efb7e1292e86b3a1caf8b",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_1_separate_paren_groups/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_1_separate_paren_groups/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_1_separate_paren_groups/identity.lean",
+  "evidence": {
+   "kind": "drop_redundant",
+   "theorem": "q017",
+   "target": "q016",
+   "label": 0,
+   "basis": "property still asserted by a bundle theorem with trivial hypotheses"
+  },
+  "family": "CD",
+  "label": 0,
+  "lean": {
+   "elaborates": true,
+   "redundancy": "property still asserted by a bundle theorem with trivial hypotheses"
+  }
+ }
+]

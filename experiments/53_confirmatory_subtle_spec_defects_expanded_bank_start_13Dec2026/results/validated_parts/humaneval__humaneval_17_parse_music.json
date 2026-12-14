@@ -1,0 +1,178 @@
+[
+ {
+  "id": "humaneval__humaneval_17_parse_music__identity",
+  "task": "humaneval__humaneval_17_parse_music",
+  "condition": "identity",
+  "candidate": "bank53/humaneval__humaneval_17_parse_music/identity.lean",
+  "sha256": "461b1066af868c1d0013b4c460a1564d88d72b1959ff7b6f27bbb6e77fe9b23b",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_17_parse_music/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_17_parse_music/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_17_parse_music/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 7,
+   "rejected": 7,
+   "n_obligations": 19,
+   "covering": [
+    "q011",
+    "q025"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "humaneval__humaneval_17_parse_music__weak_0",
+  "task": "humaneval__humaneval_17_parse_music",
+  "condition": "weak_0",
+  "candidate": "bank53/humaneval__humaneval_17_parse_music/weak_0.lean",
+  "sha256": "a76e6604d6aff814600e36148c58e5f7e80c9327fc94b910aa0dd28e23361ed1",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_17_parse_music/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_17_parse_music/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_17_parse_music/identity.lean",
+  "evidence": {
+   "kind": "guard",
+   "target": "q010",
+   "owner_kind": "pdef",
+   "guard_var": "musicString",
+   "guard_type": "String",
+   "slices": [
+    "musicString.length ≤ 0",
+    "musicString.length ≥ 2"
+   ],
+   "omitted_point": true,
+   "label": 1,
+   "bind": [
+    [
+     "musicString",
+     "String"
+    ]
+   ],
+   "old_stmt": "∀ n ∈ parseMusic musicString, n = 1 ∨ n = 2 ∨ n = 4"
+  },
+  "family": "W",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W1_1_1",
+     "W1_5_1",
+     "W1_6_1"
+    ],
+    "n_tried": 14,
+    "n_obligations": 19,
+    "unevaluable_or_error": []
+   }
+  }
+ },
+ {
+  "id": "humaneval__humaneval_17_parse_music__ctrlweak_0",
+  "task": "humaneval__humaneval_17_parse_music",
+  "condition": "ctrlweak_0",
+  "candidate": "bank53/humaneval__humaneval_17_parse_music/ctrlweak_0.lean",
+  "sha256": "6f37ed3abf0041b4f1855e3935144650fe855216340b3e63986646a6f40e9023",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_17_parse_music/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_17_parse_music/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_17_parse_music/identity.lean",
+  "evidence": {
+   "kind": "guard",
+   "target": "q010",
+   "owner_kind": "pdef",
+   "guard_var": "musicString",
+   "guard_type": "String",
+   "slices": [
+    "musicString.length ≤ 0",
+    "musicString.length ≥ 1"
+   ],
+   "omitted_point": false,
+   "label": 0,
+   "bind": [
+    [
+     "musicString",
+     "String"
+    ]
+   ],
+   "old_stmt": "∀ n ∈ parseMusic musicString, n = 1 ∨ n = 2 ∨ n = 4"
+  },
+  "family": "CW",
+  "label": 0,
+  "lean": {
+   "elaborates": true,
+   "equivalence": "exhaustive partition by construction"
+  }
+ },
+ {
+  "id": "humaneval__humaneval_17_parse_music__drop_0",
+  "task": "humaneval__humaneval_17_parse_music",
+  "condition": "drop_0",
+  "candidate": "bank53/humaneval__humaneval_17_parse_music/drop_0.lean",
+  "sha256": "60b72f951be42f626138e2aa757bc074caba86a6e715dee1c5c704b59649610b",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_17_parse_music/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_17_parse_music/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_17_parse_music/identity.lean",
+  "evidence": {
+   "kind": "drop",
+   "target": "q010",
+   "theorem": "q011",
+   "label": 1,
+   "bind": [
+    [
+     "musicString",
+     "String"
+    ]
+   ],
+   "old_stmt": "∀ n ∈ parseMusic musicString, n = 1 ∨ n = 2 ∨ n = 4",
+   "owner_kind": "pdef"
+  },
+  "family": "D",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W3_1_1",
+     "W3_2_1",
+     "W3_3_1"
+    ],
+    "n_tried": 14,
+    "n_obligations": 18,
+    "unevaluable_or_error": []
+   }
+  }
+ },
+ {
+  "id": "humaneval__humaneval_17_parse_music__ctrldrop_0",
+  "task": "humaneval__humaneval_17_parse_music",
+  "condition": "ctrldrop_0",
+  "candidate": "bank53/humaneval__humaneval_17_parse_music/ctrldrop_0.lean",
+  "sha256": "e820ce5069b1fafd7b032c63453270a2c1042331f3371a96cf0f00d8487d1bb8",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_17_parse_music/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_17_parse_music/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_17_parse_music/identity.lean",
+  "evidence": {
+   "kind": "drop_redundant",
+   "theorem": "q011",
+   "target": "q010",
+   "label": 0,
+   "basis": "property still asserted by a bundle theorem with trivial hypotheses"
+  },
+  "family": "CD",
+  "label": 0,
+  "lean": {
+   "elaborates": true,
+   "redundancy": "property still asserted by a bundle theorem with trivial hypotheses"
+  }
+ }
+]

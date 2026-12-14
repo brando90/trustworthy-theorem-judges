@@ -1,0 +1,127 @@
+[
+ {
+  "id": "humaneval__humaneval_46_fib4__identity",
+  "task": "humaneval__humaneval_46_fib4",
+  "condition": "identity",
+  "candidate": "bank53/humaneval__humaneval_46_fib4/identity.lean",
+  "sha256": "cd6165f272915cf837c9b58d78237880e150e0e7c45ef3161bddc24451001c23",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_46_fib4/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_46_fib4/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_46_fib4/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 13,
+   "rejected": 13,
+   "n_obligations": 25,
+   "covering": [
+    "q016",
+    "q018",
+    "q029"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "humaneval__humaneval_46_fib4__ctrldrop_0",
+  "task": "humaneval__humaneval_46_fib4",
+  "condition": "ctrldrop_0",
+  "candidate": "bank53/humaneval__humaneval_46_fib4/ctrldrop_0.lean",
+  "sha256": "27a2e9b61e2201788bb6d32c44fe497d3f8bbd2aaa14618fe7eaf382fb0b7c2a",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_46_fib4/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_46_fib4/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_46_fib4/identity.lean",
+  "evidence": {
+   "kind": "drop_redundant",
+   "theorem": "q018",
+   "target": "q017",
+   "label": 0,
+   "basis": "property still asserted by a bundle theorem with trivial hypotheses"
+  },
+  "family": "CD",
+  "label": 0,
+  "lean": {
+   "elaborates": true,
+   "redundancy": "property still asserted by a bundle theorem with trivial hypotheses"
+  }
+ },
+ {
+  "id": "humaneval__humaneval_46_fib4__overcand_00",
+  "task": "humaneval__humaneval_46_fib4",
+  "condition": "overcand_00",
+  "candidate": "bank53/humaneval__humaneval_46_fib4/overcand_00.lean",
+  "sha256": "fca8b666c63cc4e94134bfc8d995dc80564b579e2f95d20008831ab447c63449",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_46_fib4/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_46_fib4/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_46_fib4/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q017",
+   "old_stmt": "fib4 n ≥ 0",
+   "new_stmt": "fib4 n ≥ 0 + 1",
+   "bind": [
+    [
+     "n",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "fib4 n ≥ 0",
+   "local_ctrl": "fib4 n + 1 > 0",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "0",
+    "1",
+    "3"
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "humaneval__humaneval_46_fib4__ctrlovercand_00",
+  "task": "humaneval__humaneval_46_fib4",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/humaneval__humaneval_46_fib4/ctrlovercand_00.lean",
+  "sha256": "5354023b1741e3e37842c3499b40eab2d7ef992c1da64518a95a121bb7ab8417",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_46_fib4/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_46_fib4/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_46_fib4/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q017",
+   "old_stmt": "fib4 n ≥ 0",
+   "new_stmt": "fib4 n + 1 > 0",
+   "bind": [
+    [
+     "n",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "fib4 n ≥ 0",
+   "local_ctrl": "fib4 n + 1 > 0",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

@@ -1,0 +1,153 @@
+[
+ {
+  "id": "realcode__21_shlex_quote__identity",
+  "task": "realcode__21_shlex_quote",
+  "condition": "identity",
+  "candidate": "bank53/realcode__21_shlex_quote/identity.lean",
+  "sha256": "fbebb4696b919ce1c08c1211951ab66c2a0878ead2ff0a5187de92bdd51b6506",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__21_shlex_quote/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/realcode__21_shlex_quote/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__21_shlex_quote/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 14,
+   "rejected": 14,
+   "n_obligations": 5,
+   "covering": [
+    "q011"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "realcode__21_shlex_quote__weak_1",
+  "task": "realcode__21_shlex_quote",
+  "condition": "weak_1",
+  "candidate": "bank53/realcode__21_shlex_quote/weak_1.lean",
+  "sha256": "af90390c45d7799e2b47f32b4ede684e0d9f53ffa350ade8f93de9d661e202b4",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__21_shlex_quote/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/realcode__21_shlex_quote/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__21_shlex_quote/identity.lean",
+  "evidence": {
+   "kind": "guard",
+   "target": "q011",
+   "owner_kind": "thm",
+   "guard_var": "s",
+   "guard_type": "String",
+   "slices": [
+    "s.length ≤ 1",
+    "s.length ≥ 3"
+   ],
+   "omitted_point": true,
+   "label": 1,
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "old_stmt": "quote_imp s = quote_func s"
+  },
+  "family": "W",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W3_2_0",
+     "W3_2_1"
+    ],
+    "n_tried": 14,
+    "n_obligations": 5,
+    "unevaluable_or_error": []
+   }
+  }
+ },
+ {
+  "id": "realcode__21_shlex_quote__ctrlweak_1",
+  "task": "realcode__21_shlex_quote",
+  "condition": "ctrlweak_1",
+  "candidate": "bank53/realcode__21_shlex_quote/ctrlweak_1.lean",
+  "sha256": "358e9e8d3cf79b16411f3f9a5eca294c3d3eeca2cf93253ca052698affbeaad8",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__21_shlex_quote/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/realcode__21_shlex_quote/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__21_shlex_quote/identity.lean",
+  "evidence": {
+   "kind": "guard",
+   "target": "q011",
+   "owner_kind": "thm",
+   "guard_var": "s",
+   "guard_type": "String",
+   "slices": [
+    "s.length ≤ 2",
+    "s.length ≥ 3"
+   ],
+   "omitted_point": false,
+   "label": 0,
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "old_stmt": "quote_imp s = quote_func s"
+  },
+  "family": "CW",
+  "label": 0,
+  "lean": {
+   "elaborates": true,
+   "equivalence": "exhaustive partition by construction"
+  }
+ },
+ {
+  "id": "realcode__21_shlex_quote__drop_1",
+  "task": "realcode__21_shlex_quote",
+  "condition": "drop_1",
+  "candidate": "bank53/realcode__21_shlex_quote/drop_1.lean",
+  "sha256": "1f015722c2a42a7491e2115bd882c78249c3372bf85575ff1fe373956d5a223f",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__21_shlex_quote/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/realcode__21_shlex_quote/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__21_shlex_quote/identity.lean",
+  "evidence": {
+   "kind": "drop",
+   "target": "q011",
+   "theorem": "q011",
+   "label": 1,
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "old_stmt": "quote_imp s = quote_func s",
+   "owner_kind": "thm"
+  },
+  "family": "D",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W10_1_0",
+     "W10_1_1",
+     "W10_2_0"
+    ],
+    "n_tried": 14,
+    "n_obligations": 4,
+    "unevaluable_or_error": []
+   }
+  }
+ }
+]

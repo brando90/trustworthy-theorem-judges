@@ -1,0 +1,106 @@
+[
+ {
+  "id": "easy__36_remove_digits__identity",
+  "task": "easy__36_remove_digits",
+  "condition": "identity",
+  "candidate": "bank53/easy__36_remove_digits/identity.lean",
+  "sha256": "c9fa997e8088f2e039f111adb1aa99426700e887598f9295f39b6b7e4326188b",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__36_remove_digits/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__36_remove_digits/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__36_remove_digits/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 13,
+   "rejected": 13,
+   "n_obligations": 19,
+   "covering": [
+    "q011",
+    "q013",
+    "q015",
+    "q017",
+    "q025"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "easy__36_remove_digits__overcand_00",
+  "task": "easy__36_remove_digits",
+  "condition": "overcand_00",
+  "candidate": "bank53/easy__36_remove_digits/overcand_00.lean",
+  "sha256": "ed311418bc87ee47129f0cd242f6de7aead4479932f0f38d557577b37d92f495",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__36_remove_digits/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__36_remove_digits/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__36_remove_digits/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q014",
+   "old_stmt": "(removeDigits s).length ≤ s.length",
+   "new_stmt": "((removeDigits s).length) + 4 < s.length + 4",
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "(removeDigits s).length ≤ s.length",
+   "local_ctrl": "((removeDigits s).length) + 4 ≤ s.length + 4",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "\"\"",
+    "\"a\"",
+    "\"ab\""
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "easy__36_remove_digits__ctrlovercand_00",
+  "task": "easy__36_remove_digits",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/easy__36_remove_digits/ctrlovercand_00.lean",
+  "sha256": "4c2f95d7e838b9b75549ebad88f6d81ca8be1875c7b6d9f94fed8957c3d2d77e",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__36_remove_digits/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__36_remove_digits/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__36_remove_digits/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q014",
+   "old_stmt": "(removeDigits s).length ≤ s.length",
+   "new_stmt": "((removeDigits s).length) + 4 ≤ s.length + 4",
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "(removeDigits s).length ≤ s.length",
+   "local_ctrl": "((removeDigits s).length) + 4 ≤ s.length + 4",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

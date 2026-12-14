@@ -1,0 +1,95 @@
+[
+ {
+  "id": "easy__19_MyPower__identity",
+  "task": "easy__19_MyPower",
+  "condition": "identity",
+  "candidate": "bank53/easy__19_MyPower/identity.lean",
+  "sha256": "c22c06c7a80e96cc15de856f4956e6116bc52095b79e22cb4d927ba17f56dd66",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__19_MyPower/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__19_MyPower/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__19_MyPower/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 9,
+   "rejected": 9,
+   "n_obligations": 19,
+   "covering": [
+    "q017",
+    "q025"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "easy__19_MyPower__drop_2",
+  "task": "easy__19_MyPower",
+  "condition": "drop_2",
+  "candidate": "bank53/easy__19_MyPower/drop_2.lean",
+  "sha256": "0dcccd28a73dbd307b3518ba10d2a110ab8c579d59c66d01680c9ae099d1d49c",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__19_MyPower/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__19_MyPower/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__19_MyPower/identity.lean",
+  "evidence": {
+   "kind": "drop",
+   "target": "q012",
+   "theorem": "q013",
+   "label": 1,
+   "bind": [
+    [
+     "e",
+     "Nat"
+    ]
+   ],
+   "old_stmt": "e > 0 → myPower 0 e = 0",
+   "owner_kind": "pdef"
+  },
+  "family": "D",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W11_6_0",
+     "W11_7_0"
+    ],
+    "n_tried": 16,
+    "n_obligations": 18,
+    "unevaluable_or_error": []
+   }
+  }
+ },
+ {
+  "id": "easy__19_MyPower__ctrldrop_0",
+  "task": "easy__19_MyPower",
+  "condition": "ctrldrop_0",
+  "candidate": "bank53/easy__19_MyPower/ctrldrop_0.lean",
+  "sha256": "a27ad76c89f0b45f1e7c929d9c11598b2f3a4123e4a72d44644df62829c48c6c",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__19_MyPower/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__19_MyPower/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__19_MyPower/identity.lean",
+  "evidence": {
+   "kind": "drop_redundant",
+   "theorem": "q009",
+   "target": "q008",
+   "label": 0,
+   "basis": "property still asserted by a bundle theorem with trivial hypotheses"
+  },
+  "family": "CD",
+  "label": 0,
+  "lean": {
+   "elaborates": true,
+   "redundancy": "property still asserted by a bundle theorem with trivial hypotheses"
+  }
+ }
+]

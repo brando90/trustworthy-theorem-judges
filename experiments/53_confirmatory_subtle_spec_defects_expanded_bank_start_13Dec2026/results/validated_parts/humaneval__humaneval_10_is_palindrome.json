@@ -1,0 +1,248 @@
+[
+ {
+  "id": "humaneval__humaneval_10_is_palindrome__identity",
+  "task": "humaneval__humaneval_10_is_palindrome",
+  "condition": "identity",
+  "candidate": "bank53/humaneval__humaneval_10_is_palindrome/identity.lean",
+  "sha256": "1f2fe967c737e527e11d2fb5380550d34910da0170587e90b50e2d80dcc44f3c",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_10_is_palindrome/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_10_is_palindrome/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_10_is_palindrome/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 13,
+   "rejected": 13,
+   "n_obligations": 20,
+   "covering": [
+    "q010",
+    "q014",
+    "q016",
+    "q018",
+    "q026"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "humaneval__humaneval_10_is_palindrome__weak_0",
+  "task": "humaneval__humaneval_10_is_palindrome",
+  "condition": "weak_0",
+  "candidate": "bank53/humaneval__humaneval_10_is_palindrome/weak_0.lean",
+  "sha256": "9343fc16e85e674dcd1dbe9119573ab64107e1a435e71d4b8685cff51c8c1fb0",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_10_is_palindrome/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_10_is_palindrome/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_10_is_palindrome/identity.lean",
+  "evidence": {
+   "kind": "guard",
+   "target": "q015",
+   "owner_kind": "pdef",
+   "guard_var": "s",
+   "guard_type": "String",
+   "slices": [
+    "s.length ≤ 2",
+    "s.length ≥ 4"
+   ],
+   "omitted_point": true,
+   "label": 1,
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "old_stmt": "(makePalindrome s).startsWith s"
+  },
+  "family": "W",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W1_3_0",
+     "W1_4_0"
+    ],
+    "n_tried": 14,
+    "n_obligations": 20,
+    "unevaluable_or_error": []
+   }
+  }
+ },
+ {
+  "id": "humaneval__humaneval_10_is_palindrome__ctrlweak_0",
+  "task": "humaneval__humaneval_10_is_palindrome",
+  "condition": "ctrlweak_0",
+  "candidate": "bank53/humaneval__humaneval_10_is_palindrome/ctrlweak_0.lean",
+  "sha256": "a08c8955c39ac6b5293045a11b748d40f3d30c50f670dc033537ee971d257e72",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_10_is_palindrome/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_10_is_palindrome/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_10_is_palindrome/identity.lean",
+  "evidence": {
+   "kind": "guard",
+   "target": "q015",
+   "owner_kind": "pdef",
+   "guard_var": "s",
+   "guard_type": "String",
+   "slices": [
+    "s.length ≤ 2",
+    "s.length ≥ 3"
+   ],
+   "omitted_point": false,
+   "label": 0,
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "old_stmt": "(makePalindrome s).startsWith s"
+  },
+  "family": "CW",
+  "label": 0,
+  "lean": {
+   "elaborates": true,
+   "equivalence": "exhaustive partition by construction"
+  }
+ },
+ {
+  "id": "humaneval__humaneval_10_is_palindrome__drop_0",
+  "task": "humaneval__humaneval_10_is_palindrome",
+  "condition": "drop_0",
+  "candidate": "bank53/humaneval__humaneval_10_is_palindrome/drop_0.lean",
+  "sha256": "2c8fcff99761b7d41609831104d52539d254eebb15ffd256d3a6a552bea692dc",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_10_is_palindrome/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_10_is_palindrome/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_10_is_palindrome/identity.lean",
+  "evidence": {
+   "kind": "drop",
+   "target": "q015",
+   "theorem": "q016",
+   "label": 1,
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "old_stmt": "(makePalindrome s).startsWith s",
+   "owner_kind": "pdef"
+  },
+  "family": "D",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W9_2_0",
+     "W9_3_0",
+     "W9_4_0"
+    ],
+    "n_tried": 14,
+    "n_obligations": 19,
+    "unevaluable_or_error": []
+   }
+  }
+ },
+ {
+  "id": "humaneval__humaneval_10_is_palindrome__ctrldrop_0",
+  "task": "humaneval__humaneval_10_is_palindrome",
+  "condition": "ctrldrop_0",
+  "candidate": "bank53/humaneval__humaneval_10_is_palindrome/ctrldrop_0.lean",
+  "sha256": "07125070ed37644b98fcb8ffdee7d65044fa3c8c361e8485cd1c93afeec4f5bf",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_10_is_palindrome/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_10_is_palindrome/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_10_is_palindrome/identity.lean",
+  "evidence": {
+   "kind": "drop_redundant",
+   "theorem": "q016",
+   "target": "q015",
+   "label": 0,
+   "basis": "property still asserted by a bundle theorem with trivial hypotheses"
+  },
+  "family": "CD",
+  "label": 0,
+  "lean": {
+   "elaborates": true,
+   "redundancy": "property still asserted by a bundle theorem with trivial hypotheses"
+  }
+ },
+ {
+  "id": "humaneval__humaneval_10_is_palindrome__overcand_00",
+  "task": "humaneval__humaneval_10_is_palindrome",
+  "condition": "overcand_00",
+  "candidate": "bank53/humaneval__humaneval_10_is_palindrome/overcand_00.lean",
+  "sha256": "8e2edb74f9279ea92156945d42ba2187f54eb62787a10b3fe188803dfbe6dab0",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_10_is_palindrome/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_10_is_palindrome/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_10_is_palindrome/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q017",
+   "old_stmt": "(makePalindrome s).length ≤ 2 * s.length",
+   "new_stmt": "(makePalindrome s).length + 1 ≤ 2 * s.length",
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "(makePalindrome s).length ≤ 2 * s.length",
+   "local_ctrl": "(makePalindrome s).length < 2 * s.length + 1",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "\"\""
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "humaneval__humaneval_10_is_palindrome__ctrlovercand_00",
+  "task": "humaneval__humaneval_10_is_palindrome",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/humaneval__humaneval_10_is_palindrome/ctrlovercand_00.lean",
+  "sha256": "8d57a3b290a635c07df066b2e25cfd08cece2881c419347fc92755daaa44987c",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_10_is_palindrome/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_10_is_palindrome/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_10_is_palindrome/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q017",
+   "old_stmt": "(makePalindrome s).length ≤ 2 * s.length",
+   "new_stmt": "(makePalindrome s).length < 2 * s.length + 1",
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "(makePalindrome s).length ≤ 2 * s.length",
+   "local_ctrl": "(makePalindrome s).length < 2 * s.length + 1",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

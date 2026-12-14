@@ -1,0 +1,247 @@
+[
+ {
+  "id": "easy__30_longest_valid_parentheses__identity",
+  "task": "easy__30_longest_valid_parentheses",
+  "condition": "identity",
+  "candidate": "bank53/easy__30_longest_valid_parentheses/identity.lean",
+  "sha256": "3a2e7959938263b6c51db6df6dc739f99820dace5667a358087161f5933803b1",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__30_longest_valid_parentheses/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__30_longest_valid_parentheses/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__30_longest_valid_parentheses/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 7,
+   "rejected": 7,
+   "n_obligations": 18,
+   "covering": [
+    "q012",
+    "q014",
+    "q016",
+    "q024"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "easy__30_longest_valid_parentheses__weak_2",
+  "task": "easy__30_longest_valid_parentheses",
+  "condition": "weak_2",
+  "candidate": "bank53/easy__30_longest_valid_parentheses/weak_2.lean",
+  "sha256": "043fc672f8a18a63a22d8914f92b091b59a4e0cf859f17ed4fc255fb3d77e542",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__30_longest_valid_parentheses/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__30_longest_valid_parentheses/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__30_longest_valid_parentheses/identity.lean",
+  "evidence": {
+   "kind": "guard",
+   "target": "q011",
+   "owner_kind": "pdef",
+   "guard_var": "s",
+   "guard_type": "String",
+   "slices": [
+    "s.length ≤ 0",
+    "s.length ≥ 2"
+   ],
+   "omitted_point": true,
+   "label": 1,
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "old_stmt": "longestValidParentheses s % 2 = 0"
+  },
+  "family": "W",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W5_5_0",
+     "W5_6_0"
+    ],
+    "n_tried": 14,
+    "n_obligations": 18,
+    "unevaluable_or_error": []
+   }
+  }
+ },
+ {
+  "id": "easy__30_longest_valid_parentheses__ctrlweak_2",
+  "task": "easy__30_longest_valid_parentheses",
+  "condition": "ctrlweak_2",
+  "candidate": "bank53/easy__30_longest_valid_parentheses/ctrlweak_2.lean",
+  "sha256": "39a42c1d465097d409f6424c80e1fff4d60e7eee2430dab59ef654f333090e8d",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__30_longest_valid_parentheses/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__30_longest_valid_parentheses/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__30_longest_valid_parentheses/identity.lean",
+  "evidence": {
+   "kind": "guard",
+   "target": "q011",
+   "owner_kind": "pdef",
+   "guard_var": "s",
+   "guard_type": "String",
+   "slices": [
+    "s.length ≤ 1",
+    "s.length ≥ 2"
+   ],
+   "omitted_point": false,
+   "label": 0,
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "old_stmt": "longestValidParentheses s % 2 = 0"
+  },
+  "family": "CW",
+  "label": 0,
+  "lean": {
+   "elaborates": true,
+   "equivalence": "exhaustive partition by construction"
+  }
+ },
+ {
+  "id": "easy__30_longest_valid_parentheses__drop_3",
+  "task": "easy__30_longest_valid_parentheses",
+  "condition": "drop_3",
+  "candidate": "bank53/easy__30_longest_valid_parentheses/drop_3.lean",
+  "sha256": "3e60e128fa484cdc0776c2a918d598097fa3922550934364b58a2b3f3ba9cce7",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__30_longest_valid_parentheses/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__30_longest_valid_parentheses/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__30_longest_valid_parentheses/identity.lean",
+  "evidence": {
+   "kind": "drop",
+   "target": "q011",
+   "theorem": "q012",
+   "label": 1,
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "old_stmt": "longestValidParentheses s % 2 = 0",
+   "owner_kind": "pdef"
+  },
+  "family": "D",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W10_2_0",
+     "W10_3_0",
+     "W10_4_0"
+    ],
+    "n_tried": 14,
+    "n_obligations": 17,
+    "unevaluable_or_error": []
+   }
+  }
+ },
+ {
+  "id": "easy__30_longest_valid_parentheses__ctrldrop_0",
+  "task": "easy__30_longest_valid_parentheses",
+  "condition": "ctrldrop_0",
+  "candidate": "bank53/easy__30_longest_valid_parentheses/ctrldrop_0.lean",
+  "sha256": "5a9de9ae98081bc96fc9728b1e078fc04b5d86e6b59cc3553db6ed375de74481",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__30_longest_valid_parentheses/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__30_longest_valid_parentheses/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__30_longest_valid_parentheses/identity.lean",
+  "evidence": {
+   "kind": "drop_redundant",
+   "theorem": "q014",
+   "target": "q013",
+   "label": 0,
+   "basis": "property still asserted by a bundle theorem with trivial hypotheses"
+  },
+  "family": "CD",
+  "label": 0,
+  "lean": {
+   "elaborates": true,
+   "redundancy": "property still asserted by a bundle theorem with trivial hypotheses"
+  }
+ },
+ {
+  "id": "easy__30_longest_valid_parentheses__overcand_00",
+  "task": "easy__30_longest_valid_parentheses",
+  "condition": "overcand_00",
+  "candidate": "bank53/easy__30_longest_valid_parentheses/overcand_00.lean",
+  "sha256": "a24524177d1b3e00f503d5608656a5c59620753806b56aa2ab27fefa50db31f9",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__30_longest_valid_parentheses/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__30_longest_valid_parentheses/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__30_longest_valid_parentheses/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q013",
+   "old_stmt": "longestValidParentheses s ≤ s.length",
+   "new_stmt": "longestValidParentheses s + 1 ≤ s.length",
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "longestValidParentheses s ≤ s.length",
+   "local_ctrl": "longestValidParentheses s < s.length + 1",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "\"\""
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "easy__30_longest_valid_parentheses__ctrlovercand_00",
+  "task": "easy__30_longest_valid_parentheses",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/easy__30_longest_valid_parentheses/ctrlovercand_00.lean",
+  "sha256": "ffd45b8ba9a654c167f121b04835b9f54e7fcd814ebbc636728521221a834440",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__30_longest_valid_parentheses/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__30_longest_valid_parentheses/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__30_longest_valid_parentheses/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q013",
+   "old_stmt": "longestValidParentheses s ≤ s.length",
+   "new_stmt": "longestValidParentheses s < s.length + 1",
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "longestValidParentheses s ≤ s.length",
+   "local_ctrl": "longestValidParentheses s < s.length + 1",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

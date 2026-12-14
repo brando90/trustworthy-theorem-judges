@@ -1,0 +1,167 @@
+[
+ {
+  "id": "easy__14_MyRemoveSpaces__identity",
+  "task": "easy__14_MyRemoveSpaces",
+  "condition": "identity",
+  "candidate": "bank53/easy__14_MyRemoveSpaces/identity.lean",
+  "sha256": "ff3ce1c063a83b94b9971c0f8e81b08049e9638a4fb149fa0e8469b6c2f3306d",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__14_MyRemoveSpaces/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__14_MyRemoveSpaces/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__14_MyRemoveSpaces/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 13,
+   "rejected": 13,
+   "n_obligations": 17,
+   "covering": [
+    "q011",
+    "q013",
+    "q015"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "easy__14_MyRemoveSpaces__drop_1",
+  "task": "easy__14_MyRemoveSpaces",
+  "condition": "drop_1",
+  "candidate": "bank53/easy__14_MyRemoveSpaces/drop_1.lean",
+  "sha256": "2ad25e48c00639985052f1c7ff74583faea05fe7264c6438b47aa2c43a8a5518",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__14_MyRemoveSpaces/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__14_MyRemoveSpaces/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__14_MyRemoveSpaces/identity.lean",
+  "evidence": {
+   "kind": "drop",
+   "target": "q014",
+   "theorem": "q015",
+   "label": 1,
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "old_stmt": "(myRemoveSpaces s).data = s.data.filter (fun c => ¬isSpace c)",
+   "owner_kind": "pdef"
+  },
+  "family": "D",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W8_1_0",
+     "W8_3_0",
+     "W8_4_0"
+    ],
+    "n_tried": 14,
+    "n_obligations": 16,
+    "unevaluable_or_error": []
+   }
+  }
+ },
+ {
+  "id": "easy__14_MyRemoveSpaces__ctrldrop_0",
+  "task": "easy__14_MyRemoveSpaces",
+  "condition": "ctrldrop_0",
+  "candidate": "bank53/easy__14_MyRemoveSpaces/ctrldrop_0.lean",
+  "sha256": "36e46b3db0767f0706a71286f9a0249a8d1a9936e248a9eb1f82130d1b7914dc",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__14_MyRemoveSpaces/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__14_MyRemoveSpaces/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__14_MyRemoveSpaces/identity.lean",
+  "evidence": {
+   "kind": "drop_redundant",
+   "theorem": "q013",
+   "target": "q012",
+   "label": 0,
+   "basis": "property still asserted by a bundle theorem with trivial hypotheses"
+  },
+  "family": "CD",
+  "label": 0,
+  "lean": {
+   "elaborates": true,
+   "redundancy": "property still asserted by a bundle theorem with trivial hypotheses"
+  }
+ },
+ {
+  "id": "easy__14_MyRemoveSpaces__overcand_00",
+  "task": "easy__14_MyRemoveSpaces",
+  "condition": "overcand_00",
+  "candidate": "bank53/easy__14_MyRemoveSpaces/overcand_00.lean",
+  "sha256": "914ddb61a24e72ffcd4d624e0ab3bb54c915958ccb438094736deabdbd74c3e8",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__14_MyRemoveSpaces/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__14_MyRemoveSpaces/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__14_MyRemoveSpaces/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q012",
+   "old_stmt": "(myRemoveSpaces s).length ≤ s.length",
+   "new_stmt": "(myRemoveSpaces s).length + 1 ≤ s.length",
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "(myRemoveSpaces s).length ≤ s.length",
+   "local_ctrl": "(myRemoveSpaces s).length < s.length + 1",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "\"\"",
+    "\"a\"",
+    "\"ab\""
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "easy__14_MyRemoveSpaces__ctrlovercand_00",
+  "task": "easy__14_MyRemoveSpaces",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/easy__14_MyRemoveSpaces/ctrlovercand_00.lean",
+  "sha256": "c8f74d382a23984e3cedddef391e3865a62ba600e75e9fe1ea7e9f720cb6f4bc",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__14_MyRemoveSpaces/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__14_MyRemoveSpaces/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__14_MyRemoveSpaces/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q012",
+   "old_stmt": "(myRemoveSpaces s).length ≤ s.length",
+   "new_stmt": "(myRemoveSpaces s).length < s.length + 1",
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "(myRemoveSpaces s).length ≤ s.length",
+   "local_ctrl": "(myRemoveSpaces s).length < s.length + 1",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

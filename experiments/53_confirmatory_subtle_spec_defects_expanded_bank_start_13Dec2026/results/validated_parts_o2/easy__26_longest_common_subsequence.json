@@ -1,0 +1,113 @@
+[
+ {
+  "id": "easy__26_longest_common_subsequence__identity",
+  "task": "easy__26_longest_common_subsequence",
+  "condition": "identity",
+  "candidate": "bank53/easy__26_longest_common_subsequence/identity.lean",
+  "sha256": "773652ad4acac8c3db593f434ac000e090f1779102f9f715b20e6e1c78e590a6",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__26_longest_common_subsequence/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__26_longest_common_subsequence/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__26_longest_common_subsequence/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 8,
+   "rejected": 8,
+   "n_obligations": 61,
+   "covering": [
+    "q030",
+    "q034",
+    "q036",
+    "q067"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "easy__26_longest_common_subsequence__overcand_00",
+  "task": "easy__26_longest_common_subsequence",
+  "condition": "overcand_00",
+  "candidate": "bank53/easy__26_longest_common_subsequence/overcand_00.lean",
+  "sha256": "9bd206202aa8b7fb36e07102addd6783c54e9642959c88c26fd170a972c80eda",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__26_longest_common_subsequence/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__26_longest_common_subsequence/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__26_longest_common_subsequence/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q035",
+   "old_stmt": "(longestCommonSubsequence s1 s2).length ≤ min s1.length s2.length",
+   "new_stmt": "((longestCommonSubsequence s1 s2).length) + 5 ≤ (min s1.length s2.length) + 4",
+   "bind": [
+    [
+     "s1",
+     "String"
+    ],
+    [
+     "s2",
+     "String"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "(longestCommonSubsequence s1 s2).length ≤ min s1.length s2.length",
+   "local_ctrl": "((longestCommonSubsequence s1 s2).length) + 2 < (min s1.length s2.length) + 3",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "\"\" \"\"",
+    "\"\" \"a\"",
+    "\"\" \"ab\""
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "easy__26_longest_common_subsequence__ctrlovercand_00",
+  "task": "easy__26_longest_common_subsequence",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/easy__26_longest_common_subsequence/ctrlovercand_00.lean",
+  "sha256": "33fb53561a761d465d616c15b5767fd82ec9dcdf2f24ebb39d486c3f86a59d16",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__26_longest_common_subsequence/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__26_longest_common_subsequence/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__26_longest_common_subsequence/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q035",
+   "old_stmt": "(longestCommonSubsequence s1 s2).length ≤ min s1.length s2.length",
+   "new_stmt": "((longestCommonSubsequence s1 s2).length) + 2 < (min s1.length s2.length) + 3",
+   "bind": [
+    [
+     "s1",
+     "String"
+    ],
+    [
+     "s2",
+     "String"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "(longestCommonSubsequence s1 s2).length ≤ min s1.length s2.length",
+   "local_ctrl": "((longestCommonSubsequence s1 s2).length) + 2 < (min s1.length s2.length) + 3",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

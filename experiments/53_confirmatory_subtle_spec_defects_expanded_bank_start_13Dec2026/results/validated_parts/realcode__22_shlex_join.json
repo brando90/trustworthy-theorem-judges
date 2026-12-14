@@ -1,0 +1,72 @@
+[
+ {
+  "id": "realcode__22_shlex_join__identity",
+  "task": "realcode__22_shlex_join",
+  "condition": "identity",
+  "candidate": "bank53/realcode__22_shlex_join/identity.lean",
+  "sha256": "583e1d8286defb6c5cc7b76f0fcd8cbc66d7771a99a8fc9fa55020a654ce2e53",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__22_shlex_join/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/realcode__22_shlex_join/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__22_shlex_join/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 7,
+   "rejected": 7,
+   "n_obligations": 6,
+   "covering": [
+    "q010"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "realcode__22_shlex_join__drop_1",
+  "task": "realcode__22_shlex_join",
+  "condition": "drop_1",
+  "candidate": "bank53/realcode__22_shlex_join/drop_1.lean",
+  "sha256": "9a4d4b170219a2b3a00f2f68483bcebfc5799937282cbba394884d56119abbf1",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__22_shlex_join/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/realcode__22_shlex_join/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__22_shlex_join/identity.lean",
+  "evidence": {
+   "kind": "drop",
+   "target": "q010",
+   "theorem": "q010",
+   "label": 1,
+   "bind": [
+    [
+     "xs",
+     "List String"
+    ]
+   ],
+   "old_stmt": "join_imp xs = join_func xs",
+   "owner_kind": "thm"
+  },
+  "family": "D",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W8_1_0",
+     "W8_1_1",
+     "W8_2_0"
+    ],
+    "n_tried": 8,
+    "n_obligations": 5,
+    "unevaluable_or_error": []
+   }
+  }
+ }
+]

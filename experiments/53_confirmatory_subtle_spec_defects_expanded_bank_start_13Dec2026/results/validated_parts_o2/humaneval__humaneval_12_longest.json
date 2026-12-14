@@ -1,0 +1,106 @@
+[
+ {
+  "id": "humaneval__humaneval_12_longest__identity",
+  "task": "humaneval__humaneval_12_longest",
+  "condition": "identity",
+  "candidate": "bank53/humaneval__humaneval_12_longest/identity.lean",
+  "sha256": "ce1dceecb975bd05cd30a14a68cea01cbd89a9aba2e187c95822268bea4c1e4a",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_12_longest/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_12_longest/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_12_longest/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 7,
+   "rejected": 7,
+   "n_obligations": 19,
+   "covering": [
+    "q011",
+    "q013",
+    "q015",
+    "q017",
+    "q025"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "humaneval__humaneval_12_longest__overcand_00",
+  "task": "humaneval__humaneval_12_longest",
+  "condition": "overcand_00",
+  "candidate": "bank53/humaneval__humaneval_12_longest/overcand_00.lean",
+  "sha256": "bd7090bea4a7fbbda2d1452a63fcf282d4d36aa400b8c340716eabdc1432cfbe",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_12_longest/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_12_longest/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_12_longest/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q014",
+   "old_stmt": "∀ s, longest strings = some s →\n    ∀ s' ∈ strings, s'.length = s.length → strings.idxOf s ≤ strings.idxOf s'",
+   "new_stmt": "∀ s, longest strings = some s →\n    ∀ s' ∈ strings, s'.length = s.length → (strings.idxOf s) + 4 ≤ (strings.idxOf s') + 3",
+   "bind": [
+    [
+     "strings",
+     "List String"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "strings.idxOf s ≤ strings.idxOf s'",
+   "local_ctrl": "(strings.idxOf s) + 2 < (strings.idxOf s') + 3",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "[\"\"]",
+    "[\"a\"]",
+    "[\"a\", \"b\"]"
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "humaneval__humaneval_12_longest__ctrlovercand_00",
+  "task": "humaneval__humaneval_12_longest",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/humaneval__humaneval_12_longest/ctrlovercand_00.lean",
+  "sha256": "c90c9aa1494d6ccaec65caf47337b425b122a5371f80d4867ac183992348836e",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_12_longest/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_12_longest/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_12_longest/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q014",
+   "old_stmt": "∀ s, longest strings = some s →\n    ∀ s' ∈ strings, s'.length = s.length → strings.idxOf s ≤ strings.idxOf s'",
+   "new_stmt": "∀ s, longest strings = some s →\n    ∀ s' ∈ strings, s'.length = s.length → (strings.idxOf s) + 2 < (strings.idxOf s') + 3",
+   "bind": [
+    [
+     "strings",
+     "List String"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "strings.idxOf s ≤ strings.idxOf s'",
+   "local_ctrl": "(strings.idxOf s) + 2 < (strings.idxOf s') + 3",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

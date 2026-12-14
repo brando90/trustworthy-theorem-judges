@@ -1,0 +1,103 @@
+[
+ {
+  "id": "easy__6_myMaxList__identity",
+  "task": "easy__6_myMaxList",
+  "condition": "identity",
+  "candidate": "bank53/easy__6_myMaxList/identity.lean",
+  "sha256": "569c206afe6c92c89003f15468fc6b3a14805cb72a716130344847166458e6e6",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__6_myMaxList/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__6_myMaxList/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__6_myMaxList/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 12,
+   "rejected": 12,
+   "n_obligations": 16,
+   "covering": [
+    "q011",
+    "q013"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "easy__6_myMaxList__overcand_00",
+  "task": "easy__6_myMaxList",
+  "condition": "overcand_00",
+  "candidate": "bank53/easy__6_myMaxList/overcand_00.lean",
+  "sha256": "290556415e856a749ce4d22638ea6244d349a7aea71102d7f95195a5d1ad4567",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__6_myMaxList/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__6_myMaxList/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__6_myMaxList/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q010",
+   "old_stmt": "∀ x, x ∈ xs → x ≤ myMaxList xs",
+   "new_stmt": "∀ x, x ∈ xs → x + 1 < (myMaxList xs) + 1",
+   "bind": [
+    [
+     "xs",
+     "List Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "x ≤ myMaxList xs",
+   "local_ctrl": "x + 3 ≤ (myMaxList xs) + 3",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "[0]",
+    "[1]",
+    "[2, 1]"
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "easy__6_myMaxList__ctrlovercand_00",
+  "task": "easy__6_myMaxList",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/easy__6_myMaxList/ctrlovercand_00.lean",
+  "sha256": "13614d6ff35d822fd32204a4d329503c1bd98417a93f9701783d053822940b97",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__6_myMaxList/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__6_myMaxList/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__6_myMaxList/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q010",
+   "old_stmt": "∀ x, x ∈ xs → x ≤ myMaxList xs",
+   "new_stmt": "∀ x, x ∈ xs → x + 3 ≤ (myMaxList xs) + 3",
+   "bind": [
+    [
+     "xs",
+     "List Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "x ≤ myMaxList xs",
+   "local_ctrl": "x + 3 ≤ (myMaxList xs) + 3",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

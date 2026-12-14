@@ -1,0 +1,103 @@
+[
+ {
+  "id": "humaneval__humaneval_41_car_race_collision__identity",
+  "task": "humaneval__humaneval_41_car_race_collision",
+  "condition": "identity",
+  "candidate": "bank53/humaneval__humaneval_41_car_race_collision/identity.lean",
+  "sha256": "a561b5335ac95666915bfaeaff9aa9c9c29aa968283a3d3bd8648cfa45dfb986",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_41_car_race_collision/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_41_car_race_collision/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_41_car_race_collision/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 15,
+   "rejected": 15,
+   "n_obligations": 22,
+   "covering": [
+    "q011",
+    "q017",
+    "q019",
+    "q026"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "humaneval__humaneval_41_car_race_collision__overcand_01",
+  "task": "humaneval__humaneval_41_car_race_collision",
+  "condition": "overcand_01",
+  "candidate": "bank53/humaneval__humaneval_41_car_race_collision/overcand_01.lean",
+  "sha256": "0e720dacde77dd85881e631a2a834e8f37144f8fb5dc19c32d7a4d7dd9901052",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_41_car_race_collision/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_41_car_race_collision/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_41_car_race_collision/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 1,
+   "target": "q016",
+   "old_stmt": "n > 0 → carRaceCollision n > 0",
+   "new_stmt": "n > 0 → (carRaceCollision n) + 1 ≥ 0 + 3",
+   "bind": [
+    [
+     "n",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "carRaceCollision n > 0",
+   "local_ctrl": "(carRaceCollision n) + 4 > 0 + 4",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "1"
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "humaneval__humaneval_41_car_race_collision__ctrlovercand_01",
+  "task": "humaneval__humaneval_41_car_race_collision",
+  "condition": "ctrlovercand_01",
+  "candidate": "bank53/humaneval__humaneval_41_car_race_collision/ctrlovercand_01.lean",
+  "sha256": "17f2379309549876c3d35175ab303363e16a2f468d59cd96446b343e75b73099",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_41_car_race_collision/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_41_car_race_collision/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_41_car_race_collision/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 1,
+   "target": "q016",
+   "old_stmt": "n > 0 → carRaceCollision n > 0",
+   "new_stmt": "n > 0 → (carRaceCollision n) + 4 > 0 + 4",
+   "bind": [
+    [
+     "n",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "carRaceCollision n > 0",
+   "local_ctrl": "(carRaceCollision n) + 4 > 0 + 4",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

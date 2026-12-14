@@ -1,0 +1,160 @@
+[
+ {
+  "id": "humaneval__humaneval_44_change_base__identity",
+  "task": "humaneval__humaneval_44_change_base",
+  "condition": "identity",
+  "candidate": "bank53/humaneval__humaneval_44_change_base/identity.lean",
+  "sha256": "efa23ac20f41f43b25865ad04b2f188dd9e0d4c6a1271fca3afcd0b604b4e622",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_44_change_base/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_44_change_base/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_44_change_base/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "INCOMPLETE_WITNESS",
+   "witnesses": [
+    "A0_0_1",
+    "A0_1_1"
+   ],
+   "differing_mutants": 8,
+   "rejected": 6,
+   "n_obligations": 23,
+   "covering": [
+    "q014",
+    "q016",
+    "q018",
+    "q027"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "humaneval__humaneval_44_change_base__drop_1",
+  "task": "humaneval__humaneval_44_change_base",
+  "condition": "drop_1",
+  "candidate": "bank53/humaneval__humaneval_44_change_base/drop_1.lean",
+  "sha256": "176b4b8b533894bd9016684f3c6c7364dd162044bb36db09df405fb4eb366755",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_44_change_base/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_44_change_base/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_44_change_base/identity.lean",
+  "evidence": {
+   "kind": "drop",
+   "target": "q017",
+   "theorem": "q018",
+   "label": 1,
+   "bind": [
+    [
+     "x",
+     "Nat"
+    ],
+    [
+     "base",
+     "Nat"
+    ]
+   ],
+   "old_stmt": "base ≥ 2 → base ≤ 10 →\n    ∀ c ∈ (changeBase x base).toList,\n      c.toNat - '0'.toNat < base",
+   "owner_kind": "pdef"
+  },
+  "family": "D",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W8_2_1",
+     "W8_3_1",
+     "W8_4_1"
+    ],
+    "n_tried": 16,
+    "n_obligations": 22,
+    "unevaluable_or_error": []
+   }
+  }
+ },
+ {
+  "id": "humaneval__humaneval_44_change_base__overcand_04",
+  "task": "humaneval__humaneval_44_change_base",
+  "condition": "overcand_04",
+  "candidate": "bank53/humaneval__humaneval_44_change_base/overcand_04.lean",
+  "sha256": "3daa82c8f6f967cc76f57ff97a11f84c0a086e1d88f550415348a5d6b78f62f0",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_44_change_base/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_44_change_base/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_44_change_base/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 4,
+   "target": "q017",
+   "old_stmt": "base ≥ 2 → base ≤ 10 →\n    ∀ c ∈ (changeBase x base).toList,\n      c.toNat - '0'.toNat < base",
+   "new_stmt": "base ≥ 2 → base ≤ 10 →\n    ∀ c ∈ (changeBase x base).toList, c.toNat - '0'.toNat + 1 < base",
+   "bind": [
+    [
+     "x",
+     "Nat"
+    ],
+    [
+     "base",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "c.toNat - '0'.toNat < base",
+   "local_ctrl": "c.toNat - '0'.toNat + 1 ≤ base",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "1 2",
+    "2 2",
+    "2 3"
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "humaneval__humaneval_44_change_base__ctrlovercand_04",
+  "task": "humaneval__humaneval_44_change_base",
+  "condition": "ctrlovercand_04",
+  "candidate": "bank53/humaneval__humaneval_44_change_base/ctrlovercand_04.lean",
+  "sha256": "a0faba1e27a32e70556931dcc2554d595c06abd420774394ba75f7bbd2bd5e45",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_44_change_base/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_44_change_base/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_44_change_base/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 4,
+   "target": "q017",
+   "old_stmt": "base ≥ 2 → base ≤ 10 →\n    ∀ c ∈ (changeBase x base).toList,\n      c.toNat - '0'.toNat < base",
+   "new_stmt": "base ≥ 2 → base ≤ 10 →\n    ∀ c ∈ (changeBase x base).toList, c.toNat - '0'.toNat + 1 ≤ base",
+   "bind": [
+    [
+     "x",
+     "Nat"
+    ],
+    [
+     "base",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "c.toNat - '0'.toNat < base",
+   "local_ctrl": "c.toNat - '0'.toNat + 1 ≤ base",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

@@ -1,0 +1,103 @@
+[
+ {
+  "id": "easy__18_MyFibonacci__identity",
+  "task": "easy__18_MyFibonacci",
+  "condition": "identity",
+  "candidate": "bank53/easy__18_MyFibonacci/identity.lean",
+  "sha256": "0cc40c3266f68f67a475e7f6349ec011bb7e99f12339e35b873a7bc5bdfc0f1c",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__18_MyFibonacci/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__18_MyFibonacci/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__18_MyFibonacci/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 15,
+   "rejected": 15,
+   "n_obligations": 19,
+   "covering": [
+    "q013",
+    "q015",
+    "q017",
+    "q025"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "easy__18_MyFibonacci__overcand_00",
+  "task": "easy__18_MyFibonacci",
+  "condition": "overcand_00",
+  "candidate": "bank53/easy__18_MyFibonacci/overcand_00.lean",
+  "sha256": "04d22ea29746ea0c536d0c01de547d19e28d0644bab0c1f5276d45a9dcc2a260",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__18_MyFibonacci/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__18_MyFibonacci/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__18_MyFibonacci/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q014",
+   "old_stmt": "myFibonacci n ≥ 0",
+   "new_stmt": "(myFibonacci n) + 1 ≥ 0 + 2",
+   "bind": [
+    [
+     "n",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "myFibonacci n ≥ 0",
+   "local_ctrl": "(myFibonacci n) + 3 > 0 + 2",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "0"
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "easy__18_MyFibonacci__ctrlovercand_00",
+  "task": "easy__18_MyFibonacci",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/easy__18_MyFibonacci/ctrlovercand_00.lean",
+  "sha256": "9fa17b8b9e088d112cc9e1e9c7acb4852e0506e0001c2ded655a55ec18a4e0bb",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__18_MyFibonacci/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__18_MyFibonacci/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__18_MyFibonacci/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q014",
+   "old_stmt": "myFibonacci n ≥ 0",
+   "new_stmt": "(myFibonacci n) + 3 > 0 + 2",
+   "bind": [
+    [
+     "n",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "myFibonacci n ≥ 0",
+   "local_ctrl": "(myFibonacci n) + 3 > 0 + 2",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

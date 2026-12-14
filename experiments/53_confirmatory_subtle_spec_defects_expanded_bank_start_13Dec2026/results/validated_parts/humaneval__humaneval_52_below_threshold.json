@@ -1,0 +1,114 @@
+[
+ {
+  "id": "humaneval__humaneval_52_below_threshold__identity",
+  "task": "humaneval__humaneval_52_below_threshold",
+  "condition": "identity",
+  "candidate": "bank53/humaneval__humaneval_52_below_threshold/identity.lean",
+  "sha256": "7553e361a46e7acbd30ff4e7d49db3f5e473514236ebe407b8075a8055b4518e",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_52_below_threshold/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_52_below_threshold/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_52_below_threshold/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 8,
+   "rejected": 8,
+   "n_obligations": 33,
+   "covering": [
+    "q013",
+    "q017",
+    "q019",
+    "q027",
+    "q038",
+    "q041"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "humaneval__humaneval_52_below_threshold__overcand_00",
+  "task": "humaneval__humaneval_52_below_threshold",
+  "condition": "overcand_00",
+  "candidate": "bank53/humaneval__humaneval_52_below_threshold/overcand_00.lean",
+  "sha256": "35fdf062dd0cb5145fd5e29008f8ec112334aba28b7c9a5d409102c8e70ab882",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_52_below_threshold/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_52_below_threshold/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_52_below_threshold/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q012",
+   "old_stmt": "belowThreshold l t = decide (∀ e, e ∈ l → e < t)",
+   "new_stmt": "belowThreshold l t = decide (∀ e, e ∈ l → e + 1 < t)",
+   "bind": [
+    [
+     "l",
+     "List Int"
+    ],
+    [
+     "t",
+     "Int"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "e < t",
+   "local_ctrl": "e + 1 ≤ t",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "[0] 1",
+    "[-1] 0"
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "humaneval__humaneval_52_below_threshold__ctrlovercand_00",
+  "task": "humaneval__humaneval_52_below_threshold",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/humaneval__humaneval_52_below_threshold/ctrlovercand_00.lean",
+  "sha256": "83416ca520c37a2a3b432b1b48b31223e88c08b12cbfeeb1a19eef7c8064fa11",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_52_below_threshold/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_52_below_threshold/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_52_below_threshold/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q012",
+   "old_stmt": "belowThreshold l t = decide (∀ e, e ∈ l → e < t)",
+   "new_stmt": "belowThreshold l t = decide (∀ e, e ∈ l → e + 1 ≤ t)",
+   "bind": [
+    [
+     "l",
+     "List Int"
+    ],
+    [
+     "t",
+     "Int"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "e < t",
+   "local_ctrl": "e + 1 ≤ t",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

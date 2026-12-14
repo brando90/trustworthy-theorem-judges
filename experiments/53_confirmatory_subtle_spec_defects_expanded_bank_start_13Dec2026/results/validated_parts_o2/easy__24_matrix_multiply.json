@@ -1,0 +1,102 @@
+[
+ {
+  "id": "easy__24_matrix_multiply__identity",
+  "task": "easy__24_matrix_multiply",
+  "condition": "identity",
+  "candidate": "bank53/easy__24_matrix_multiply/identity.lean",
+  "sha256": "ba249bbe2acf962ab5a3bc95dc48800aa043e82af5c2b13da6bced6dd1c3d8bf",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__24_matrix_multiply/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__24_matrix_multiply/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__24_matrix_multiply/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "UNDETERMINED",
+   "witnesses": [],
+   "differing_mutants": 15,
+   "rejected": 9,
+   "n_obligations": 16,
+   "covering": [
+    "q016",
+    "q018",
+    "q024"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "easy__24_matrix_multiply__overcand_00",
+  "task": "easy__24_matrix_multiply",
+  "condition": "overcand_00",
+  "candidate": "bank53/easy__24_matrix_multiply/overcand_00.lean",
+  "sha256": "0ec1d4755ebcc95b90fa240f7bcaff1191607996af006145cc35ad93b3ba3a57",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__24_matrix_multiply/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__24_matrix_multiply/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__24_matrix_multiply/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q015",
+   "old_stmt": "fastFibonacci n ≥ 0",
+   "new_stmt": "(fastFibonacci n) + 3 ≥ 0 + 4",
+   "bind": [
+    [
+     "n",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "fastFibonacci n ≥ 0",
+   "local_ctrl": "(fastFibonacci n) + 4 > 0 + 3",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "0"
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "easy__24_matrix_multiply__ctrlovercand_00",
+  "task": "easy__24_matrix_multiply",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/easy__24_matrix_multiply/ctrlovercand_00.lean",
+  "sha256": "6600900394650acd50c393a365cf0ee286780079528c948b252137feb4d6558b",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__24_matrix_multiply/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__24_matrix_multiply/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__24_matrix_multiply/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q015",
+   "old_stmt": "fastFibonacci n ≥ 0",
+   "new_stmt": "(fastFibonacci n) + 4 > 0 + 3",
+   "bind": [
+    [
+     "n",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "fastFibonacci n ≥ 0",
+   "local_ctrl": "(fastFibonacci n) + 4 > 0 + 3",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

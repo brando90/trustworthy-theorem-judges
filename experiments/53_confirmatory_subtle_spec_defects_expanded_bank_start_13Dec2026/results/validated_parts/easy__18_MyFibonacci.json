@@ -1,0 +1,166 @@
+[
+ {
+  "id": "easy__18_MyFibonacci__identity",
+  "task": "easy__18_MyFibonacci",
+  "condition": "identity",
+  "candidate": "bank53/easy__18_MyFibonacci/identity.lean",
+  "sha256": "0cc40c3266f68f67a475e7f6349ec011bb7e99f12339e35b873a7bc5bdfc0f1c",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__18_MyFibonacci/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__18_MyFibonacci/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__18_MyFibonacci/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 15,
+   "rejected": 15,
+   "n_obligations": 19,
+   "covering": [
+    "q013",
+    "q015",
+    "q017",
+    "q025"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "easy__18_MyFibonacci__drop_0",
+  "task": "easy__18_MyFibonacci",
+  "condition": "drop_0",
+  "candidate": "bank53/easy__18_MyFibonacci/drop_0.lean",
+  "sha256": "900b3d26cfcb5f9db021dc7c587c969be667d00e34b8ff2b35a562425a5b004a",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__18_MyFibonacci/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__18_MyFibonacci/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__18_MyFibonacci/identity.lean",
+  "evidence": {
+   "kind": "drop",
+   "target": "q012",
+   "theorem": "q013",
+   "label": 1,
+   "bind": [
+    [
+     "n",
+     "Nat"
+    ]
+   ],
+   "old_stmt": "myFibonacci (n + 2) = myFibonacci n + myFibonacci (n + 1)",
+   "owner_kind": "pdef"
+  },
+  "family": "D",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W7_6_0",
+     "W7_6_1",
+     "W7_7_0"
+    ],
+    "n_tried": 16,
+    "n_obligations": 18,
+    "unevaluable_or_error": []
+   }
+  }
+ },
+ {
+  "id": "easy__18_MyFibonacci__ctrldrop_0",
+  "task": "easy__18_MyFibonacci",
+  "condition": "ctrldrop_0",
+  "candidate": "bank53/easy__18_MyFibonacci/ctrldrop_0.lean",
+  "sha256": "74bc04e375fe07dc5a0f9d1b36e66f9976bb091ad77bcee74ba97f68ac2d5c82",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__18_MyFibonacci/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__18_MyFibonacci/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__18_MyFibonacci/identity.lean",
+  "evidence": {
+   "kind": "drop_redundant",
+   "theorem": "q013",
+   "target": "q012",
+   "label": 0,
+   "basis": "property still asserted by a bundle theorem with trivial hypotheses"
+  },
+  "family": "CD",
+  "label": 0,
+  "lean": {
+   "elaborates": true,
+   "redundancy": "property still asserted by a bundle theorem with trivial hypotheses"
+  }
+ },
+ {
+  "id": "easy__18_MyFibonacci__overcand_00",
+  "task": "easy__18_MyFibonacci",
+  "condition": "overcand_00",
+  "candidate": "bank53/easy__18_MyFibonacci/overcand_00.lean",
+  "sha256": "0191df8fd63bb416d50b245a802e0fee643c654bfed709cf14c61b09af2a70c9",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__18_MyFibonacci/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__18_MyFibonacci/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__18_MyFibonacci/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q014",
+   "old_stmt": "myFibonacci n ≥ 0",
+   "new_stmt": "myFibonacci n ≥ 0 + 1",
+   "bind": [
+    [
+     "n",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "myFibonacci n ≥ 0",
+   "local_ctrl": "myFibonacci n + 1 > 0",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "0"
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "easy__18_MyFibonacci__ctrlovercand_00",
+  "task": "easy__18_MyFibonacci",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/easy__18_MyFibonacci/ctrlovercand_00.lean",
+  "sha256": "bcda48475d8192ef9bd64eedf349257d7885b48e4d6f90501394d8916e44d1b7",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__18_MyFibonacci/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__18_MyFibonacci/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__18_MyFibonacci/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q014",
+   "old_stmt": "myFibonacci n ≥ 0",
+   "new_stmt": "myFibonacci n + 1 > 0",
+   "bind": [
+    [
+     "n",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "myFibonacci n ≥ 0",
+   "local_ctrl": "myFibonacci n + 1 > 0",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

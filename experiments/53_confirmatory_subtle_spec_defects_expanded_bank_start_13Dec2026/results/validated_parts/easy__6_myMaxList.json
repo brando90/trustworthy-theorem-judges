@@ -1,0 +1,223 @@
+[
+ {
+  "id": "easy__6_myMaxList__identity",
+  "task": "easy__6_myMaxList",
+  "condition": "identity",
+  "candidate": "bank53/easy__6_myMaxList/identity.lean",
+  "sha256": "569c206afe6c92c89003f15468fc6b3a14805cb72a716130344847166458e6e6",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__6_myMaxList/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__6_myMaxList/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__6_myMaxList/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 12,
+   "rejected": 12,
+   "n_obligations": 16,
+   "covering": [
+    "q011",
+    "q013"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "easy__6_myMaxList__weak_1",
+  "task": "easy__6_myMaxList",
+  "condition": "weak_1",
+  "candidate": "bank53/easy__6_myMaxList/weak_1.lean",
+  "sha256": "ee7b79eb25ceecfaa10f55a88b8d49d4727830e5624283569544dd0bb44223d6",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__6_myMaxList/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__6_myMaxList/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__6_myMaxList/identity.lean",
+  "evidence": {
+   "kind": "guard",
+   "target": "q012",
+   "owner_kind": "pdef",
+   "guard_var": "xs",
+   "guard_type": "List",
+   "slices": [
+    "xs.length ≤ 1",
+    "xs.length ≥ 3"
+   ],
+   "omitted_point": true,
+   "label": 1,
+   "bind": [
+    [
+     "xs",
+     "List Nat"
+    ]
+   ],
+   "old_stmt": "xs ≠ [] → myMaxList xs ∈ xs"
+  },
+  "family": "W",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W3_3_0"
+    ],
+    "n_tried": 14,
+    "n_obligations": 16,
+    "unevaluable_or_error": []
+   }
+  }
+ },
+ {
+  "id": "easy__6_myMaxList__ctrlweak_1",
+  "task": "easy__6_myMaxList",
+  "condition": "ctrlweak_1",
+  "candidate": "bank53/easy__6_myMaxList/ctrlweak_1.lean",
+  "sha256": "200ebe72579774895c6f77b698b1e230f2d6e963401362d6ac1818709c3f0189",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__6_myMaxList/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__6_myMaxList/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__6_myMaxList/identity.lean",
+  "evidence": {
+   "kind": "guard",
+   "target": "q012",
+   "owner_kind": "pdef",
+   "guard_var": "xs",
+   "guard_type": "List",
+   "slices": [
+    "xs.length ≤ 1",
+    "xs.length ≥ 2"
+   ],
+   "omitted_point": false,
+   "label": 0,
+   "bind": [
+    [
+     "xs",
+     "List Nat"
+    ]
+   ],
+   "old_stmt": "xs ≠ [] → myMaxList xs ∈ xs"
+  },
+  "family": "CW",
+  "label": 0,
+  "lean": {
+   "elaborates": true,
+   "equivalence": "exhaustive partition by construction"
+  }
+ },
+ {
+  "id": "easy__6_myMaxList__drop_1",
+  "task": "easy__6_myMaxList",
+  "condition": "drop_1",
+  "candidate": "bank53/easy__6_myMaxList/drop_1.lean",
+  "sha256": "2db9d438bc8c7c8f15692f3916290edc2998ea636c44c564d41b7a385f9a30cd",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__6_myMaxList/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__6_myMaxList/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__6_myMaxList/identity.lean",
+  "evidence": {
+   "kind": "drop",
+   "target": "q012",
+   "theorem": "q013",
+   "label": 1,
+   "bind": [
+    [
+     "xs",
+     "List Nat"
+    ]
+   ],
+   "old_stmt": "xs ≠ [] → myMaxList xs ∈ xs",
+   "owner_kind": "pdef"
+  },
+  "family": "D",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W6_1_0",
+     "W6_2_0",
+     "W6_3_0"
+    ],
+    "n_tried": 14,
+    "n_obligations": 15,
+    "unevaluable_or_error": []
+   }
+  }
+ },
+ {
+  "id": "easy__6_myMaxList__overcand_00",
+  "task": "easy__6_myMaxList",
+  "condition": "overcand_00",
+  "candidate": "bank53/easy__6_myMaxList/overcand_00.lean",
+  "sha256": "ece8885dfb78349b4056583414a40d104d80baf788f7665584de11d0093cdba0",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__6_myMaxList/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__6_myMaxList/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__6_myMaxList/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q010",
+   "old_stmt": "∀ x, x ∈ xs → x ≤ myMaxList xs",
+   "new_stmt": "∀ x, x ∈ xs → x + 1 ≤ myMaxList xs",
+   "bind": [
+    [
+     "xs",
+     "List Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "x ≤ myMaxList xs",
+   "local_ctrl": "x < myMaxList xs + 1",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "[0]",
+    "[1]",
+    "[2, 1]"
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "easy__6_myMaxList__ctrlovercand_00",
+  "task": "easy__6_myMaxList",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/easy__6_myMaxList/ctrlovercand_00.lean",
+  "sha256": "2106822348c6f208065c806c2e9e5110ca816319f6361cac7f30d42237f8b81b",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__6_myMaxList/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__6_myMaxList/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__6_myMaxList/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q010",
+   "old_stmt": "∀ x, x ∈ xs → x ≤ myMaxList xs",
+   "new_stmt": "∀ x, x ∈ xs → x < myMaxList xs + 1",
+   "bind": [
+    [
+     "xs",
+     "List Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "x ≤ myMaxList xs",
+   "local_ctrl": "x < myMaxList xs + 1",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

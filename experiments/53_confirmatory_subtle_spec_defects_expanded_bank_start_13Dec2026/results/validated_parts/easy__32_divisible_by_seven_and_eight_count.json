@@ -1,0 +1,104 @@
+[
+ {
+  "id": "easy__32_divisible_by_seven_and_eight_count__identity",
+  "task": "easy__32_divisible_by_seven_and_eight_count",
+  "condition": "identity",
+  "candidate": "bank53/easy__32_divisible_by_seven_and_eight_count/identity.lean",
+  "sha256": "c59f778998debdd4596c254cf7900bd5f26d1d967f057ca31a2f6c2ad790f20e",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__32_divisible_by_seven_and_eight_count/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__32_divisible_by_seven_and_eight_count/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__32_divisible_by_seven_and_eight_count/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 8,
+   "rejected": 8,
+   "n_obligations": 14,
+   "covering": [
+    "q014",
+    "q018",
+    "q024"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "easy__32_divisible_by_seven_and_eight_count__overcand_00",
+  "task": "easy__32_divisible_by_seven_and_eight_count",
+  "condition": "overcand_00",
+  "candidate": "bank53/easy__32_divisible_by_seven_and_eight_count/overcand_00.lean",
+  "sha256": "f3bc7e5a1be49f2bedfdc31cf81f4a0a19f3424394349a68904e01c04fe1fc77",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__32_divisible_by_seven_and_eight_count/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__32_divisible_by_seven_and_eight_count/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__32_divisible_by_seven_and_eight_count/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q013",
+   "old_stmt": "countDivBy7And8 xs ≥ 0",
+   "new_stmt": "countDivBy7And8 xs ≥ 0 + 1",
+   "bind": [
+    [
+     "xs",
+     "List Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "countDivBy7And8 xs ≥ 0",
+   "local_ctrl": "countDivBy7And8 xs + 1 > 0",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "[]",
+    "[1]",
+    "[2, 1]"
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "easy__32_divisible_by_seven_and_eight_count__ctrlovercand_00",
+  "task": "easy__32_divisible_by_seven_and_eight_count",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/easy__32_divisible_by_seven_and_eight_count/ctrlovercand_00.lean",
+  "sha256": "594fca243df477bac4d6a62bac7007754c916c8592ae112fe826efb887ced186",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__32_divisible_by_seven_and_eight_count/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__32_divisible_by_seven_and_eight_count/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__32_divisible_by_seven_and_eight_count/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q013",
+   "old_stmt": "countDivBy7And8 xs ≥ 0",
+   "new_stmt": "countDivBy7And8 xs + 1 > 0",
+   "bind": [
+    [
+     "xs",
+     "List Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "countDivBy7And8 xs ≥ 0",
+   "local_ctrl": "countDivBy7And8 xs + 1 > 0",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

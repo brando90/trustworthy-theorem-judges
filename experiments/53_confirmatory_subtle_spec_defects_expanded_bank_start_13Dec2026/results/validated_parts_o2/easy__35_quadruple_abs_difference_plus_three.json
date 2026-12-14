@@ -1,0 +1,113 @@
+[
+ {
+  "id": "easy__35_quadruple_abs_difference_plus_three__identity",
+  "task": "easy__35_quadruple_abs_difference_plus_three",
+  "condition": "identity",
+  "candidate": "bank53/easy__35_quadruple_abs_difference_plus_three/identity.lean",
+  "sha256": "a82d5b4a20218c5b15cd763af1ee6da696cc49732e59d314acc4c7701df47dc9",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__35_quadruple_abs_difference_plus_three/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__35_quadruple_abs_difference_plus_three/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__35_quadruple_abs_difference_plus_three/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 16,
+   "rejected": 16,
+   "n_obligations": 19,
+   "covering": [
+    "q009",
+    "q011",
+    "q015",
+    "q025"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "easy__35_quadruple_abs_difference_plus_three__overcand_00",
+  "task": "easy__35_quadruple_abs_difference_plus_three",
+  "condition": "overcand_00",
+  "candidate": "bank53/easy__35_quadruple_abs_difference_plus_three/overcand_00.lean",
+  "sha256": "8af9d0e08bb672fb670138d47a6f069ef022868fb3be5db99de81fddbd56c863",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__35_quadruple_abs_difference_plus_three/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__35_quadruple_abs_difference_plus_three/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__35_quadruple_abs_difference_plus_three/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q010",
+   "old_stmt": "3 ≤ quadAbsDiffPlusThree a b",
+   "new_stmt": "3 + 4 ≤ (quadAbsDiffPlusThree a b) + 3",
+   "bind": [
+    [
+     "a",
+     "Nat"
+    ],
+    [
+     "b",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "3 ≤ quadAbsDiffPlusThree a b",
+   "local_ctrl": "3 + 3 ≤ (quadAbsDiffPlusThree a b) + 3",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "0 0",
+    "1 1",
+    "2 2"
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "easy__35_quadruple_abs_difference_plus_three__ctrlovercand_00",
+  "task": "easy__35_quadruple_abs_difference_plus_three",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/easy__35_quadruple_abs_difference_plus_three/ctrlovercand_00.lean",
+  "sha256": "60cd09e000423378f5f14727a80364d02337ab1ac50a1f1db63d974f32b7018d",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__35_quadruple_abs_difference_plus_three/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__35_quadruple_abs_difference_plus_three/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__35_quadruple_abs_difference_plus_three/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q010",
+   "old_stmt": "3 ≤ quadAbsDiffPlusThree a b",
+   "new_stmt": "3 + 3 ≤ (quadAbsDiffPlusThree a b) + 3",
+   "bind": [
+    [
+     "a",
+     "Nat"
+    ],
+    [
+     "b",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "3 ≤ quadAbsDiffPlusThree a b",
+   "local_ctrl": "3 + 3 ≤ (quadAbsDiffPlusThree a b) + 3",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

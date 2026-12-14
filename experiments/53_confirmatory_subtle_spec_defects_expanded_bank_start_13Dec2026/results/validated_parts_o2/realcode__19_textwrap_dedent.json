@@ -1,0 +1,103 @@
+[
+ {
+  "id": "realcode__19_textwrap_dedent__identity",
+  "task": "realcode__19_textwrap_dedent",
+  "condition": "identity",
+  "candidate": "bank53/realcode__19_textwrap_dedent/identity.lean",
+  "sha256": "963b52fd82fd4676bf122a3e59a8437bfd407da26737c04995ae2ff1e43612cb",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__19_textwrap_dedent/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/realcode__19_textwrap_dedent/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__19_textwrap_dedent/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 13,
+   "rejected": 13,
+   "n_obligations": 2,
+   "covering": [
+    "q006",
+    "q008"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "realcode__19_textwrap_dedent__overcand_00",
+  "task": "realcode__19_textwrap_dedent",
+  "condition": "overcand_00",
+  "candidate": "bank53/realcode__19_textwrap_dedent/overcand_00.lean",
+  "sha256": "68eddf3eceac0605c3bdbade9ad8fadf1c46e09c8c82dc386f8f3469865d11cb",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__19_textwrap_dedent/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/realcode__19_textwrap_dedent/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__19_textwrap_dedent/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q003",
+   "old_stmt": "let lines := text.splitOn \"\\n\"\n  let m := margin_func lines\n  \n  ∀ l ∈ lines, !isBlank l → m ≤ countIndent l",
+   "new_stmt": "let lines := text.splitOn \"\\n\"\n  let m := margin_func lines\n  \n  ∀ l ∈ lines, !isBlank l → m + 3 < (countIndent l) + 3",
+   "bind": [
+    [
+     "text",
+     "String"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "m ≤ countIndent l",
+   "local_ctrl": "m + 2 ≤ (countIndent l) + 2",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "\"a\"",
+    "\"ab\"",
+    "\"abc\""
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "realcode__19_textwrap_dedent__ctrlovercand_00",
+  "task": "realcode__19_textwrap_dedent",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/realcode__19_textwrap_dedent/ctrlovercand_00.lean",
+  "sha256": "dcf71680740de6e6132250e93757ddffed55a699dbd7d648515ddcbfed3fae93",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__19_textwrap_dedent/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/realcode__19_textwrap_dedent/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__19_textwrap_dedent/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q003",
+   "old_stmt": "let lines := text.splitOn \"\\n\"\n  let m := margin_func lines\n  \n  ∀ l ∈ lines, !isBlank l → m ≤ countIndent l",
+   "new_stmt": "let lines := text.splitOn \"\\n\"\n  let m := margin_func lines\n  \n  ∀ l ∈ lines, !isBlank l → m + 2 ≤ (countIndent l) + 2",
+   "bind": [
+    [
+     "text",
+     "String"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "m ≤ countIndent l",
+   "local_ctrl": "m + 2 ≤ (countIndent l) + 2",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

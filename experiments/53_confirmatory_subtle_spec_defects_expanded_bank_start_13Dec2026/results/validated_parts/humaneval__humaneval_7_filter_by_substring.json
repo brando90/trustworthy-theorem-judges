@@ -1,0 +1,59 @@
+[
+ {
+  "id": "humaneval__humaneval_7_filter_by_substring__identity",
+  "task": "humaneval__humaneval_7_filter_by_substring",
+  "condition": "identity",
+  "candidate": "bank53/humaneval__humaneval_7_filter_by_substring/identity.lean",
+  "sha256": "6b63cd17f644fd079d87c06e2d8f2c3653a19ba169158d8a709b632d5520276a",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_7_filter_by_substring/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_7_filter_by_substring/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_7_filter_by_substring/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 9,
+   "rejected": 9,
+   "n_obligations": 19,
+   "covering": [
+    "q009",
+    "q011",
+    "q013",
+    "q015",
+    "q025"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "humaneval__humaneval_7_filter_by_substring__ctrldrop_0",
+  "task": "humaneval__humaneval_7_filter_by_substring",
+  "condition": "ctrldrop_0",
+  "candidate": "bank53/humaneval__humaneval_7_filter_by_substring/ctrldrop_0.lean",
+  "sha256": "38f63a71dafb8780a9bd6217d2d32f95bc577505dd6021eee5e1b820f90ac6ac",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_7_filter_by_substring/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_7_filter_by_substring/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_7_filter_by_substring/identity.lean",
+  "evidence": {
+   "kind": "drop_redundant",
+   "theorem": "q015",
+   "target": "q014",
+   "label": 0,
+   "basis": "property still asserted by a bundle theorem with trivial hypotheses"
+  },
+  "family": "CD",
+  "label": 0,
+  "lean": {
+   "elaborates": true,
+   "redundancy": "property still asserted by a bundle theorem with trivial hypotheses"
+  }
+ }
+]

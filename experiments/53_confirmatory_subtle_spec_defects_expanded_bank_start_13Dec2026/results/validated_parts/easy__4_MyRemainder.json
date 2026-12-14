@@ -1,0 +1,113 @@
+[
+ {
+  "id": "easy__4_MyRemainder__identity",
+  "task": "easy__4_MyRemainder",
+  "condition": "identity",
+  "candidate": "bank53/easy__4_MyRemainder/identity.lean",
+  "sha256": "11772a98f76d8b1ff0dce600585361f94ad4a59b43774041fe54a06ced0ff280",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__4_MyRemainder/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__4_MyRemainder/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__4_MyRemainder/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "UNDETERMINED",
+   "witnesses": [],
+   "differing_mutants": 8,
+   "rejected": 7,
+   "n_obligations": 17,
+   "covering": [
+    "q008",
+    "q010",
+    "q014",
+    "q022"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "easy__4_MyRemainder__overcand_02",
+  "task": "easy__4_MyRemainder",
+  "condition": "overcand_02",
+  "candidate": "bank53/easy__4_MyRemainder/overcand_02.lean",
+  "sha256": "20f5ea7e452fcd8a395b0d6a6b04fd18de65d2424f03fca61df591eff7e25a09",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__4_MyRemainder/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__4_MyRemainder/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__4_MyRemainder/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 2,
+   "target": "q007",
+   "old_stmt": "b > 0 → myRemainder a b < b",
+   "new_stmt": "b > 0 → myRemainder a b + 1 < b",
+   "bind": [
+    [
+     "a",
+     "Nat"
+    ],
+    [
+     "b",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "myRemainder a b < b",
+   "local_ctrl": "myRemainder a b + 1 ≤ b",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "0 1",
+    "1 1",
+    "1 2"
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "easy__4_MyRemainder__ctrlovercand_02",
+  "task": "easy__4_MyRemainder",
+  "condition": "ctrlovercand_02",
+  "candidate": "bank53/easy__4_MyRemainder/ctrlovercand_02.lean",
+  "sha256": "a0e23a27422a37fcc672d8eb4df55d20549782b79b401e6c0eff6c088043b75b",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__4_MyRemainder/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__4_MyRemainder/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__4_MyRemainder/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 2,
+   "target": "q007",
+   "old_stmt": "b > 0 → myRemainder a b < b",
+   "new_stmt": "b > 0 → myRemainder a b + 1 ≤ b",
+   "bind": [
+    [
+     "a",
+     "Nat"
+    ],
+    [
+     "b",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "myRemainder a b < b",
+   "local_ctrl": "myRemainder a b + 1 ≤ b",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

@@ -1,0 +1,229 @@
+[
+ {
+  "id": "easy__10_MyEvenSumParity__identity",
+  "task": "easy__10_MyEvenSumParity",
+  "condition": "identity",
+  "candidate": "bank53/easy__10_MyEvenSumParity/identity.lean",
+  "sha256": "5757f130719c0f6d8a56818aaf02a2a43d0ef3de3f9e6cae5516196890b90ac6",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__10_MyEvenSumParity/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__10_MyEvenSumParity/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__10_MyEvenSumParity/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "INCOMPLETE_WITNESS",
+   "witnesses": [
+    "A0_2_1",
+    "A0_3_1",
+    "A0_4_0",
+    "A0_5_0"
+   ],
+   "differing_mutants": 10,
+   "rejected": 5,
+   "n_obligations": 17,
+   "covering": [
+    "q008",
+    "q012",
+    "q022"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "easy__10_MyEvenSumParity__weak_0",
+  "task": "easy__10_MyEvenSumParity",
+  "condition": "weak_0",
+  "candidate": "bank53/easy__10_MyEvenSumParity/weak_0.lean",
+  "sha256": "691feb4706d3b693c91cd755a613c67841d21dadd418866271ae38e976296d93",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__10_MyEvenSumParity/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__10_MyEvenSumParity/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__10_MyEvenSumParity/identity.lean",
+  "evidence": {
+   "kind": "guard",
+   "target": "q011",
+   "owner_kind": "pdef",
+   "guard_var": "xs",
+   "guard_type": "List",
+   "slices": [
+    "xs.length ≤ 1",
+    "xs.length ≥ 3"
+   ],
+   "omitted_point": true,
+   "label": 1,
+   "bind": [
+    [
+     "xs",
+     "List Nat"
+    ]
+   ],
+   "old_stmt": "myEvenSumParity xs ≤ 1"
+  },
+  "family": "W",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W1_3_0"
+    ],
+    "n_tried": 14,
+    "n_obligations": 17,
+    "unevaluable_or_error": []
+   }
+  }
+ },
+ {
+  "id": "easy__10_MyEvenSumParity__ctrlweak_0",
+  "task": "easy__10_MyEvenSumParity",
+  "condition": "ctrlweak_0",
+  "candidate": "bank53/easy__10_MyEvenSumParity/ctrlweak_0.lean",
+  "sha256": "4e14bb7b96a0d3e9a6b1f0d6cbb63889ebe812600f21d4ae1c3307452bdf0062",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__10_MyEvenSumParity/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__10_MyEvenSumParity/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__10_MyEvenSumParity/identity.lean",
+  "evidence": {
+   "kind": "guard",
+   "target": "q011",
+   "owner_kind": "pdef",
+   "guard_var": "xs",
+   "guard_type": "List",
+   "slices": [
+    "xs.length ≤ 2",
+    "xs.length ≥ 3"
+   ],
+   "omitted_point": false,
+   "label": 0,
+   "bind": [
+    [
+     "xs",
+     "List Nat"
+    ]
+   ],
+   "old_stmt": "myEvenSumParity xs ≤ 1"
+  },
+  "family": "CW",
+  "label": 0,
+  "lean": {
+   "elaborates": true,
+   "equivalence": "exhaustive partition by construction"
+  }
+ },
+ {
+  "id": "easy__10_MyEvenSumParity__drop_0",
+  "task": "easy__10_MyEvenSumParity",
+  "condition": "drop_0",
+  "candidate": "bank53/easy__10_MyEvenSumParity/drop_0.lean",
+  "sha256": "24e7df14e3534f462cb6988fed7ff774b0b65fff57bb7a752586c5cbb25f1f32",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__10_MyEvenSumParity/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__10_MyEvenSumParity/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__10_MyEvenSumParity/identity.lean",
+  "evidence": {
+   "kind": "drop",
+   "target": "q011",
+   "theorem": "q012",
+   "label": 1,
+   "bind": [
+    [
+     "xs",
+     "List Nat"
+    ]
+   ],
+   "old_stmt": "myEvenSumParity xs ≤ 1",
+   "owner_kind": "pdef"
+  },
+  "family": "D",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W7_2_0",
+     "W7_3_0",
+     "W7_6_0"
+    ],
+    "n_tried": 14,
+    "n_obligations": 16,
+    "unevaluable_or_error": []
+   }
+  }
+ },
+ {
+  "id": "easy__10_MyEvenSumParity__overcand_00",
+  "task": "easy__10_MyEvenSumParity",
+  "condition": "overcand_00",
+  "candidate": "bank53/easy__10_MyEvenSumParity/overcand_00.lean",
+  "sha256": "cfa80c2dabea258021c76d30fea84199d90bcb1f8f1d5b189d8307ab85fde59b",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__10_MyEvenSumParity/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__10_MyEvenSumParity/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__10_MyEvenSumParity/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q011",
+   "old_stmt": "myEvenSumParity xs ≤ 1",
+   "new_stmt": "myEvenSumParity xs + 1 ≤ 1",
+   "bind": [
+    [
+     "xs",
+     "List Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "myEvenSumParity xs ≤ 1",
+   "local_ctrl": "myEvenSumParity xs < 1 + 1",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "[1]",
+    "[2, 1]",
+    "[2, 2, 1]"
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "easy__10_MyEvenSumParity__ctrlovercand_00",
+  "task": "easy__10_MyEvenSumParity",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/easy__10_MyEvenSumParity/ctrlovercand_00.lean",
+  "sha256": "be5407c2145339109e5e8bb2184f8fb8ff8db20c5abeeb0a0fe488a78c40f955",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__10_MyEvenSumParity/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__10_MyEvenSumParity/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__10_MyEvenSumParity/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q011",
+   "old_stmt": "myEvenSumParity xs ≤ 1",
+   "new_stmt": "myEvenSumParity xs < 1 + 1",
+   "bind": [
+    [
+     "xs",
+     "List Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "myEvenSumParity xs ≤ 1",
+   "local_ctrl": "myEvenSumParity xs < 1 + 1",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

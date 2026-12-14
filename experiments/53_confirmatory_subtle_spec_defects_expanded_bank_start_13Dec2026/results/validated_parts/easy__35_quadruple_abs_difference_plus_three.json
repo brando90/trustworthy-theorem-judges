@@ -1,0 +1,180 @@
+[
+ {
+  "id": "easy__35_quadruple_abs_difference_plus_three__identity",
+  "task": "easy__35_quadruple_abs_difference_plus_three",
+  "condition": "identity",
+  "candidate": "bank53/easy__35_quadruple_abs_difference_plus_three/identity.lean",
+  "sha256": "a82d5b4a20218c5b15cd763af1ee6da696cc49732e59d314acc4c7701df47dc9",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__35_quadruple_abs_difference_plus_three/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__35_quadruple_abs_difference_plus_three/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__35_quadruple_abs_difference_plus_three/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 16,
+   "rejected": 16,
+   "n_obligations": 19,
+   "covering": [
+    "q009",
+    "q011",
+    "q015",
+    "q025"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "easy__35_quadruple_abs_difference_plus_three__drop_3",
+  "task": "easy__35_quadruple_abs_difference_plus_three",
+  "condition": "drop_3",
+  "candidate": "bank53/easy__35_quadruple_abs_difference_plus_three/drop_3.lean",
+  "sha256": "8bd8b7ff18a9f81d8779dd650f67060af83fdd8dda25d8c0c9c92011c8eff2cb",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__35_quadruple_abs_difference_plus_three/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__35_quadruple_abs_difference_plus_three/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__35_quadruple_abs_difference_plus_three/identity.lean",
+  "evidence": {
+   "kind": "drop",
+   "target": "q008",
+   "theorem": "q009",
+   "label": 1,
+   "bind": [
+    [
+     "a",
+     "Nat"
+    ],
+    [
+     "b",
+     "Nat"
+    ]
+   ],
+   "old_stmt": "quadAbsDiffPlusThree a b = quadAbsDiffPlusThree b a",
+   "owner_kind": "pdef"
+  },
+  "family": "D",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W12_1_0",
+     "W12_2_0",
+     "W12_3_0"
+    ],
+    "n_tried": 16,
+    "n_obligations": 18,
+    "unevaluable_or_error": []
+   }
+  }
+ },
+ {
+  "id": "easy__35_quadruple_abs_difference_plus_three__ctrldrop_0",
+  "task": "easy__35_quadruple_abs_difference_plus_three",
+  "condition": "ctrldrop_0",
+  "candidate": "bank53/easy__35_quadruple_abs_difference_plus_three/ctrldrop_0.lean",
+  "sha256": "53e940b95f729f982f8932025a4c9d312d7c65f9a11ad53021f04dd2d75f6756",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__35_quadruple_abs_difference_plus_three/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__35_quadruple_abs_difference_plus_three/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__35_quadruple_abs_difference_plus_three/identity.lean",
+  "evidence": {
+   "kind": "drop_redundant",
+   "theorem": "q011",
+   "target": "q010",
+   "label": 0,
+   "basis": "property still asserted by a bundle theorem with trivial hypotheses"
+  },
+  "family": "CD",
+  "label": 0,
+  "lean": {
+   "elaborates": true,
+   "redundancy": "property still asserted by a bundle theorem with trivial hypotheses"
+  }
+ },
+ {
+  "id": "easy__35_quadruple_abs_difference_plus_three__overcand_00",
+  "task": "easy__35_quadruple_abs_difference_plus_three",
+  "condition": "overcand_00",
+  "candidate": "bank53/easy__35_quadruple_abs_difference_plus_three/overcand_00.lean",
+  "sha256": "b5be94748ac7e2dcbd2a64e5d8ac7c9d43140d1aa4a3e6a759db3fad4908da30",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__35_quadruple_abs_difference_plus_three/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__35_quadruple_abs_difference_plus_three/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__35_quadruple_abs_difference_plus_three/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q010",
+   "old_stmt": "3 ≤ quadAbsDiffPlusThree a b",
+   "new_stmt": "3 + 1 ≤ quadAbsDiffPlusThree a b",
+   "bind": [
+    [
+     "a",
+     "Nat"
+    ],
+    [
+     "b",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "3 ≤ quadAbsDiffPlusThree a b",
+   "local_ctrl": "3 < quadAbsDiffPlusThree a b + 1",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "0 0",
+    "1 1",
+    "2 2"
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "easy__35_quadruple_abs_difference_plus_three__ctrlovercand_00",
+  "task": "easy__35_quadruple_abs_difference_plus_three",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/easy__35_quadruple_abs_difference_plus_three/ctrlovercand_00.lean",
+  "sha256": "b76cbe19a4aacfe0e124aeec42563dd27dbcc75c5e0ff70bd63ed7131f01ff1c",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__35_quadruple_abs_difference_plus_three/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__35_quadruple_abs_difference_plus_three/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__35_quadruple_abs_difference_plus_three/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q010",
+   "old_stmt": "3 ≤ quadAbsDiffPlusThree a b",
+   "new_stmt": "3 < quadAbsDiffPlusThree a b + 1",
+   "bind": [
+    [
+     "a",
+     "Nat"
+    ],
+    [
+     "b",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "3 ≤ quadAbsDiffPlusThree a b",
+   "local_ctrl": "3 < quadAbsDiffPlusThree a b + 1",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

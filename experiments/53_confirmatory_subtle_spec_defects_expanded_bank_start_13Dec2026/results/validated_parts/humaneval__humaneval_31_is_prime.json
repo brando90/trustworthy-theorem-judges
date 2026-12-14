@@ -1,0 +1,126 @@
+[
+ {
+  "id": "humaneval__humaneval_31_is_prime__identity",
+  "task": "humaneval__humaneval_31_is_prime",
+  "condition": "identity",
+  "candidate": "bank53/humaneval__humaneval_31_is_prime/identity.lean",
+  "sha256": "b7a803ad97f68de27fd20b56f764fd3b499393f863c4c6ec73dc7d443886056e",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_31_is_prime/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_31_is_prime/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_31_is_prime/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "UNDETERMINED",
+   "witnesses": [],
+   "differing_mutants": 8,
+   "rejected": 6,
+   "n_obligations": 23,
+   "covering": [
+    "q015",
+    "q019",
+    "q021",
+    "q028"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "humaneval__humaneval_31_is_prime__ctrldrop_0",
+  "task": "humaneval__humaneval_31_is_prime",
+  "condition": "ctrldrop_0",
+  "candidate": "bank53/humaneval__humaneval_31_is_prime/ctrldrop_0.lean",
+  "sha256": "d8a32d6f207ccd57942b4caaa62c862ef279ace9aea2fdcd9ab02c3ce1d49c10",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_31_is_prime/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_31_is_prime/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_31_is_prime/identity.lean",
+  "evidence": {
+   "kind": "drop_redundant",
+   "theorem": "q021",
+   "target": "q020",
+   "label": 0,
+   "basis": "property still asserted by a bundle theorem with trivial hypotheses"
+  },
+  "family": "CD",
+  "label": 0,
+  "lean": {
+   "elaborates": true,
+   "redundancy": "property still asserted by a bundle theorem with trivial hypotheses"
+  }
+ },
+ {
+  "id": "humaneval__humaneval_31_is_prime__overcand_00",
+  "task": "humaneval__humaneval_31_is_prime",
+  "condition": "overcand_00",
+  "candidate": "bank53/humaneval__humaneval_31_is_prime/overcand_00.lean",
+  "sha256": "983457c080efc8e672a860aef6f8b544dcde4bf65369036700cdbb95e2d5e37f",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_31_is_prime/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_31_is_prime/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_31_is_prime/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q020",
+   "old_stmt": "isPrime n = true → n ≥ 2 ∧ ∀ d, 2 ≤ d → d < n → n % d ≠ 0",
+   "new_stmt": "isPrime n = true → n ≥ 2 + 1 ∧ ∀ d, 2 ≤ d → d < n → n % d ≠ 0",
+   "bind": [
+    [
+     "n",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "n ≥ 2",
+   "local_ctrl": "n + 1 > 2",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "2"
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "humaneval__humaneval_31_is_prime__ctrlovercand_00",
+  "task": "humaneval__humaneval_31_is_prime",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/humaneval__humaneval_31_is_prime/ctrlovercand_00.lean",
+  "sha256": "41b00e181bfe1a98aa910cac947ee1e1465d868621c25dc215cf696d792295c0",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_31_is_prime/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_31_is_prime/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_31_is_prime/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q020",
+   "old_stmt": "isPrime n = true → n ≥ 2 ∧ ∀ d, 2 ≤ d → d < n → n % d ≠ 0",
+   "new_stmt": "isPrime n = true → n + 1 > 2 ∧ ∀ d, 2 ≤ d → d < n → n % d ≠ 0",
+   "bind": [
+    [
+     "n",
+     "Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "n ≥ 2",
+   "local_ctrl": "n + 1 > 2",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

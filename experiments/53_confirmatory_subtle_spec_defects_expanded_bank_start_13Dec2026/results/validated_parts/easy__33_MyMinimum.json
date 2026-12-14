@@ -1,0 +1,105 @@
+[
+ {
+  "id": "easy__33_MyMinimum__identity",
+  "task": "easy__33_MyMinimum",
+  "condition": "identity",
+  "candidate": "bank53/easy__33_MyMinimum/identity.lean",
+  "sha256": "5df651b00876a7d45e4d630b0dcaae0b81a92cfc4d53d4a361de243f734be64c",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__33_MyMinimum/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__33_MyMinimum/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__33_MyMinimum/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 12,
+   "rejected": 12,
+   "n_obligations": 14,
+   "covering": [
+    "q012",
+    "q014",
+    "q018",
+    "q024"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "easy__33_MyMinimum__overcand_00",
+  "task": "easy__33_MyMinimum",
+  "condition": "overcand_00",
+  "candidate": "bank53/easy__33_MyMinimum/overcand_00.lean",
+  "sha256": "d8e41f5e4cf1facda6a8d8d598a12cce268dd8660535ab5527ea4621ea043e98",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__33_MyMinimum/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__33_MyMinimum/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__33_MyMinimum/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q011",
+   "old_stmt": "xs ≠ [] → (myMinList xs ∈ xs ∧ ∀ z ∈ xs, myMinList xs ≤ z)",
+   "new_stmt": "xs ≠ [] → (myMinList xs ∈ xs ∧ ∀ z ∈ xs, myMinList xs + 1 ≤ z)",
+   "bind": [
+    [
+     "xs",
+     "List Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "myMinList xs ≤ z",
+   "local_ctrl": "myMinList xs < z + 1",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "[0]",
+    "[1]",
+    "[2, 1]"
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "easy__33_MyMinimum__ctrlovercand_00",
+  "task": "easy__33_MyMinimum",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/easy__33_MyMinimum/ctrlovercand_00.lean",
+  "sha256": "235941083ce982bf19adc2b499bbf7b982a6c33556df87de5ba3b92b088fa0cb",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__33_MyMinimum/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__33_MyMinimum/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__33_MyMinimum/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q011",
+   "old_stmt": "xs ≠ [] → (myMinList xs ∈ xs ∧ ∀ z ∈ xs, myMinList xs ≤ z)",
+   "new_stmt": "xs ≠ [] → (myMinList xs ∈ xs ∧ ∀ z ∈ xs, myMinList xs < z + 1)",
+   "bind": [
+    [
+     "xs",
+     "List Nat"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "myMinList xs ≤ z",
+   "local_ctrl": "myMinList xs < z + 1",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

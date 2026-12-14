@@ -1,0 +1,106 @@
+[
+ {
+  "id": "easy__37_remove_first_five_letters__identity",
+  "task": "easy__37_remove_first_five_letters",
+  "condition": "identity",
+  "candidate": "bank53/easy__37_remove_first_five_letters/identity.lean",
+  "sha256": "97915652f0671b2685da3748fb84c2f50bc1a27489af535a2694a4df86250d4d",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__37_remove_first_five_letters/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__37_remove_first_five_letters/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__37_remove_first_five_letters/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 10,
+   "rejected": 10,
+   "n_obligations": 14,
+   "covering": [
+    "q011",
+    "q013",
+    "q015",
+    "q017",
+    "q025"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "easy__37_remove_first_five_letters__overcand_00",
+  "task": "easy__37_remove_first_five_letters",
+  "condition": "overcand_00",
+  "candidate": "bank53/easy__37_remove_first_five_letters/overcand_00.lean",
+  "sha256": "1ec21838b310f7e241c2be822443026d267f3860e17eb5600c443d1751558f7d",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__37_remove_first_five_letters/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__37_remove_first_five_letters/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__37_remove_first_five_letters/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q012",
+   "old_stmt": "(removeABCDEX s).length ≤ s.length",
+   "new_stmt": "((removeABCDEX s).length) + 2 < s.length + 2",
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "(removeABCDEX s).length ≤ s.length",
+   "local_ctrl": "((removeABCDEX s).length) + 3 < s.length + 4",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "\"\"",
+    "\"'\"",
+    "\"&\""
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "easy__37_remove_first_five_letters__ctrlovercand_00",
+  "task": "easy__37_remove_first_five_letters",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/easy__37_remove_first_five_letters/ctrlovercand_00.lean",
+  "sha256": "fb2596fdc90753d10f28f789a716e15fb5c0ab97f89268139f1ff8c864414a91",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__37_remove_first_five_letters/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__37_remove_first_five_letters/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__37_remove_first_five_letters/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q012",
+   "old_stmt": "(removeABCDEX s).length ≤ s.length",
+   "new_stmt": "((removeABCDEX s).length) + 3 < s.length + 4",
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "(removeABCDEX s).length ≤ s.length",
+   "local_ctrl": "((removeABCDEX s).length) + 3 < s.length + 4",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

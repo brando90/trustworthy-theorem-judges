@@ -1,0 +1,162 @@
+[
+ {
+  "id": "realcode__18_textwrap_indent__identity",
+  "task": "realcode__18_textwrap_indent",
+  "condition": "identity",
+  "candidate": "bank53/realcode__18_textwrap_indent/identity.lean",
+  "sha256": "9b5065cbc2bf14c32d56bf2a525b206e10e37f4f98cbf110b6332178ab1f1988",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__18_textwrap_indent/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/realcode__18_textwrap_indent/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__18_textwrap_indent/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "UNDETERMINED",
+   "witnesses": [],
+   "differing_mutants": 7,
+   "rejected": 3,
+   "n_obligations": 4,
+   "covering": [],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "realcode__18_textwrap_indent__weak_0",
+  "task": "realcode__18_textwrap_indent",
+  "condition": "weak_0",
+  "candidate": "bank53/realcode__18_textwrap_indent/weak_0.lean",
+  "sha256": "b69cc84b17122ddb7d7da87fe7623c6ede36606b9f0808d9a4af3fafa8ee4091",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__18_textwrap_indent/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/realcode__18_textwrap_indent/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__18_textwrap_indent/identity.lean",
+  "evidence": {
+   "kind": "guard",
+   "target": "q003",
+   "owner_kind": "pdef",
+   "guard_var": "text",
+   "guard_type": "String",
+   "slices": [
+    "text.length ≤ 1",
+    "text.length ≥ 3"
+   ],
+   "omitted_point": true,
+   "label": 1,
+   "bind": [
+    [
+     "text",
+     "String"
+    ],
+    [
+     "pfx",
+     "String"
+    ]
+   ],
+   "old_stmt": "indent_func text pfx defaultPred =\n    ((splitLinesKeep_func text).map (fun l => if !isSpace l then String.append pfx l else l)).foldl String.append \"\""
+  },
+  "family": "W",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W1_2_0"
+    ],
+    "n_tried": 7,
+    "n_obligations": 4,
+    "unevaluable_or_error": []
+   }
+  }
+ },
+ {
+  "id": "realcode__18_textwrap_indent__ctrlweak_0",
+  "task": "realcode__18_textwrap_indent",
+  "condition": "ctrlweak_0",
+  "candidate": "bank53/realcode__18_textwrap_indent/ctrlweak_0.lean",
+  "sha256": "5e98fa6f52638ccc1d65b61a39d58f62930e298e3b511874c65d154425b98dd6",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__18_textwrap_indent/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/realcode__18_textwrap_indent/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__18_textwrap_indent/identity.lean",
+  "evidence": {
+   "kind": "guard",
+   "target": "q003",
+   "owner_kind": "pdef",
+   "guard_var": "text",
+   "guard_type": "String",
+   "slices": [
+    "text.length ≤ 2",
+    "text.length ≥ 3"
+   ],
+   "omitted_point": false,
+   "label": 0,
+   "bind": [
+    [
+     "text",
+     "String"
+    ],
+    [
+     "pfx",
+     "String"
+    ]
+   ],
+   "old_stmt": "indent_func text pfx defaultPred =\n    ((splitLinesKeep_func text).map (fun l => if !isSpace l then String.append pfx l else l)).foldl String.append \"\""
+  },
+  "family": "CW",
+  "label": 0,
+  "lean": {
+   "elaborates": true,
+   "equivalence": "exhaustive partition by construction"
+  }
+ },
+ {
+  "id": "realcode__18_textwrap_indent__drop_0",
+  "task": "realcode__18_textwrap_indent",
+  "condition": "drop_0",
+  "candidate": "bank53/realcode__18_textwrap_indent/drop_0.lean",
+  "sha256": "dd46e7832cf6fccff226c20c59037a66a2865fc8d72d230e6bac1c773505fb86",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__18_textwrap_indent/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/realcode__18_textwrap_indent/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/realcode__18_textwrap_indent/identity.lean",
+  "evidence": {
+   "kind": "drop",
+   "target": "q003",
+   "theorem": "q004",
+   "label": 1,
+   "bind": [
+    [
+     "text",
+     "String"
+    ],
+    [
+     "pfx",
+     "String"
+    ]
+   ],
+   "old_stmt": "indent_func text pfx defaultPred =\n    ((splitLinesKeep_func text).map (fun l => if !isSpace l then String.append pfx l else l)).foldl String.append \"\"",
+   "owner_kind": "pdef"
+  },
+  "family": "D",
+  "label": 1,
+  "lean": {
+   "elaborates": true,
+   "countermodel": {
+    "status": "witness",
+    "witnesses": [
+     "W9_1_0",
+     "W9_2_0",
+     "W9_3_0"
+    ],
+    "n_tried": 7,
+    "n_obligations": 3,
+    "unevaluable_or_error": []
+   }
+  }
+ }
+]

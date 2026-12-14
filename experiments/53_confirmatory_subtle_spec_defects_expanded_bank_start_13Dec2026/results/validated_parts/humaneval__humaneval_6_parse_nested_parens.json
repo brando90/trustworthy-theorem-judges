@@ -1,0 +1,106 @@
+[
+ {
+  "id": "humaneval__humaneval_6_parse_nested_parens__identity",
+  "task": "humaneval__humaneval_6_parse_nested_parens",
+  "condition": "identity",
+  "candidate": "bank53/humaneval__humaneval_6_parse_nested_parens/identity.lean",
+  "sha256": "6cca4313f6af8860a04a332d1d08d72b42e1b606117ce5172550ac8482921e8b",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_6_parse_nested_parens/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_6_parse_nested_parens/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_6_parse_nested_parens/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 13,
+   "rejected": 13,
+   "n_obligations": 21,
+   "covering": [
+    "q012",
+    "q014",
+    "q018",
+    "q020",
+    "q026"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "humaneval__humaneval_6_parse_nested_parens__overcand_00",
+  "task": "humaneval__humaneval_6_parse_nested_parens",
+  "condition": "overcand_00",
+  "candidate": "bank53/humaneval__humaneval_6_parse_nested_parens/overcand_00.lean",
+  "sha256": "8d5b9bc8c8259ef044cb884b040fba22f6389a6cfd9a7bbd0642ec95d36373eb",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_6_parse_nested_parens/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_6_parse_nested_parens/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_6_parse_nested_parens/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q013",
+   "old_stmt": "let groups := parenString.split (· = ' ')\n  let filtered := groups.filter (·.length > 0)\n  (parseNestedParens parenString).length = filtered.length",
+   "new_stmt": "let groups := parenString.split (· = ' ')\n  let filtered := groups.filter (·.length > 0 + 1)\n  (parseNestedParens parenString).length = filtered.length",
+   "bind": [
+    [
+     "parenString",
+     "String"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "·.length > 0",
+   "local_ctrl": "·.length ≥ 0 + 1",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "\"a\"",
+    "\"a b\"",
+    "\"'\""
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "humaneval__humaneval_6_parse_nested_parens__ctrlovercand_00",
+  "task": "humaneval__humaneval_6_parse_nested_parens",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/humaneval__humaneval_6_parse_nested_parens/ctrlovercand_00.lean",
+  "sha256": "b7b44169097e2759287e3174f65515397d4ec5c9ae7bb4c6753f28eaa49b9546",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_6_parse_nested_parens/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_6_parse_nested_parens/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_6_parse_nested_parens/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q013",
+   "old_stmt": "let groups := parenString.split (· = ' ')\n  let filtered := groups.filter (·.length > 0)\n  (parseNestedParens parenString).length = filtered.length",
+   "new_stmt": "let groups := parenString.split (· = ' ')\n  let filtered := groups.filter (·.length ≥ 0 + 1)\n  (parseNestedParens parenString).length = filtered.length",
+   "bind": [
+    [
+     "parenString",
+     "String"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "·.length > 0",
+   "local_ctrl": "·.length ≥ 0 + 1",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

@@ -1,0 +1,104 @@
+[
+ {
+  "id": "easy__14_MyRemoveSpaces__identity",
+  "task": "easy__14_MyRemoveSpaces",
+  "condition": "identity",
+  "candidate": "bank53/easy__14_MyRemoveSpaces/identity.lean",
+  "sha256": "ff3ce1c063a83b94b9971c0f8e81b08049e9638a4fb149fa0e8469b6c2f3306d",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__14_MyRemoveSpaces/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__14_MyRemoveSpaces/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__14_MyRemoveSpaces/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 13,
+   "rejected": 13,
+   "n_obligations": 17,
+   "covering": [
+    "q011",
+    "q013",
+    "q015"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "easy__14_MyRemoveSpaces__overcand_00",
+  "task": "easy__14_MyRemoveSpaces",
+  "condition": "overcand_00",
+  "candidate": "bank53/easy__14_MyRemoveSpaces/overcand_00.lean",
+  "sha256": "9e621be229b123ed669fb2992516ee57ae91b6c3f2e887f1c90dc7417f41d1e6",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__14_MyRemoveSpaces/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__14_MyRemoveSpaces/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__14_MyRemoveSpaces/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q012",
+   "old_stmt": "(myRemoveSpaces s).length ≤ s.length",
+   "new_stmt": "((myRemoveSpaces s).length) + 4 ≤ s.length + 3",
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "(myRemoveSpaces s).length ≤ s.length",
+   "local_ctrl": "((myRemoveSpaces s).length) + 4 ≤ s.length + 4",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "\"\"",
+    "\"a\"",
+    "\"ab\""
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "easy__14_MyRemoveSpaces__ctrlovercand_00",
+  "task": "easy__14_MyRemoveSpaces",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/easy__14_MyRemoveSpaces/ctrlovercand_00.lean",
+  "sha256": "1f40f854d5cb0a05725fddd075c5a491152dd2052db98f5c74090319c1fbf30a",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__14_MyRemoveSpaces/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__14_MyRemoveSpaces/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__14_MyRemoveSpaces/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q012",
+   "old_stmt": "(myRemoveSpaces s).length ≤ s.length",
+   "new_stmt": "((myRemoveSpaces s).length) + 4 ≤ s.length + 4",
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "(myRemoveSpaces s).length ≤ s.length",
+   "local_ctrl": "((myRemoveSpaces s).length) + 4 ≤ s.length + 4",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

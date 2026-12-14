@@ -1,0 +1,113 @@
+[
+ {
+  "id": "humaneval__humaneval_16_count_distinct_characters__identity",
+  "task": "humaneval__humaneval_16_count_distinct_characters",
+  "condition": "identity",
+  "candidate": "bank53/humaneval__humaneval_16_count_distinct_characters/identity.lean",
+  "sha256": "f24257d253611e9530e39cf08177e3b7eaee4b64a3588c410aecb6bde6c2def9",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_16_count_distinct_characters/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_16_count_distinct_characters/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_16_count_distinct_characters/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 13,
+   "rejected": 13,
+   "n_obligations": 21,
+   "covering": [
+    "q014",
+    "q016",
+    "q020",
+    "q026"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "humaneval__humaneval_16_count_distinct_characters__overcand_00",
+  "task": "humaneval__humaneval_16_count_distinct_characters",
+  "condition": "overcand_00",
+  "candidate": "bank53/humaneval__humaneval_16_count_distinct_characters/overcand_00.lean",
+  "sha256": "5fa8fdf01544ce129142549f0c139e4a1a68a10e933675756f85bc43a192d441",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_16_count_distinct_characters/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_16_count_distinct_characters/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_16_count_distinct_characters/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q017",
+   "old_stmt": "countDistinctCharacters (s.push c) ≤ countDistinctCharacters s + 1",
+   "new_stmt": "countDistinctCharacters (s.push c) + 1 ≤ countDistinctCharacters s + 1",
+   "bind": [
+    [
+     "s",
+     "String"
+    ],
+    [
+     "c",
+     "Char"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "countDistinctCharacters (s.push c) ≤ countDistinctCharacters s + 1",
+   "local_ctrl": "countDistinctCharacters (s.push c) < countDistinctCharacters s + 1 + 1",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "\"\" 'a'",
+    "\"\" 'b'",
+    "\"\" ' '"
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "humaneval__humaneval_16_count_distinct_characters__ctrlovercand_00",
+  "task": "humaneval__humaneval_16_count_distinct_characters",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/humaneval__humaneval_16_count_distinct_characters/ctrlovercand_00.lean",
+  "sha256": "ec81331faf9ba7e0c7669851e1a612ea7a12b0e0ff70af8ba2d3665d66661b24",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_16_count_distinct_characters/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/humaneval__humaneval_16_count_distinct_characters/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/humaneval__humaneval_16_count_distinct_characters/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q017",
+   "old_stmt": "countDistinctCharacters (s.push c) ≤ countDistinctCharacters s + 1",
+   "new_stmt": "countDistinctCharacters (s.push c) < countDistinctCharacters s + 1 + 1",
+   "bind": [
+    [
+     "s",
+     "String"
+    ],
+    [
+     "c",
+     "Char"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "countDistinctCharacters (s.push c) ≤ countDistinctCharacters s + 1",
+   "local_ctrl": "countDistinctCharacters (s.push c) < countDistinctCharacters s + 1 + 1",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]

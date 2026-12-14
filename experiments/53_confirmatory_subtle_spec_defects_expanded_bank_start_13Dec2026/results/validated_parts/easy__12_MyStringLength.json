@@ -1,0 +1,101 @@
+[
+ {
+  "id": "easy__12_MyStringLength__identity",
+  "task": "easy__12_MyStringLength",
+  "condition": "identity",
+  "candidate": "bank53/easy__12_MyStringLength/identity.lean",
+  "sha256": "2edbb499beeb7f3ad533f33dd79a3efe25aab6c33e4aa8522469420fe14eb332",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__12_MyStringLength/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__12_MyStringLength/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__12_MyStringLength/identity.lean",
+  "evidence": {
+   "kind": "identity",
+   "label": 0
+  },
+  "family": "C0",
+  "label": 0,
+  "lean": {
+   "elaborates": true
+  },
+  "gold_audit": {
+   "status": "COMPLETE_ON_POINT_MUTANTS",
+   "witnesses": [],
+   "differing_mutants": 13,
+   "rejected": 13,
+   "n_obligations": 18,
+   "covering": [
+    "q013",
+    "q017"
+   ],
+   "unevaluable": []
+  }
+ },
+ {
+  "id": "easy__12_MyStringLength__overcand_00",
+  "task": "easy__12_MyStringLength",
+  "condition": "overcand_00",
+  "candidate": "bank53/easy__12_MyStringLength/overcand_00.lean",
+  "sha256": "e4525444d27cfbd475eba7e42b34e32a9e463426d7b02b0e271a93856ee89283",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__12_MyStringLength/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__12_MyStringLength/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__12_MyStringLength/identity.lean",
+  "evidence": {
+   "kind": "over_candidate",
+   "pair": 0,
+   "target": "q012",
+   "old_stmt": "myStringLength s ≥ 0",
+   "new_stmt": "myStringLength s ≥ 0 + 1",
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "myStringLength s ≥ 0",
+   "local_ctrl": "myStringLength s + 1 > 0",
+   "label": 1
+  },
+  "family": "O",
+  "label": 1,
+  "lean": {
+   "refuted_at": [
+    "\"\""
+   ],
+   "gold_true_at_same_input": true,
+   "method": "decide (kernel) or native_decide (compiled) at the same input; see receipts"
+  }
+ },
+ {
+  "id": "easy__12_MyStringLength__ctrlovercand_00",
+  "task": "easy__12_MyStringLength",
+  "condition": "ctrlovercand_00",
+  "candidate": "bank53/easy__12_MyStringLength/ctrlovercand_00.lean",
+  "sha256": "e5f0d4003acf9058c50161bbc74ff69454dd203e3ff557c49cd2f02276adc0ed",
+  "python": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__12_MyStringLength/python.py",
+  "gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/bank53/easy__12_MyStringLength/identity.lean",
+  "source_gold": "experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/source_tasks/easy__12_MyStringLength/identity.lean",
+  "evidence": {
+   "kind": "equiv_candidate",
+   "pair": 0,
+   "target": "q012",
+   "old_stmt": "myStringLength s ≥ 0",
+   "new_stmt": "myStringLength s + 1 > 0",
+   "bind": [
+    [
+     "s",
+     "String"
+    ]
+   ],
+   "owner_kind": "pdef",
+   "local_old": "myStringLength s ≥ 0",
+   "local_ctrl": "myStringLength s + 1 > 0",
+   "label": 0
+  },
+  "family": "CO",
+  "label": 0,
+  "lean": {
+   "equivalence": "proved in Lean (simp/omega)"
+  }
+ }
+]
