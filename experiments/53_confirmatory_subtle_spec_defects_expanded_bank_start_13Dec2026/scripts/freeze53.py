@@ -12,9 +12,13 @@ from stats53 import E, FAMS, GOLD_FREE, auroc, cue_predictions, matched_pairs, t
 summ = {p.name[:-13]: json.loads(p.read_text()) for p in (E / 'results/lean_receipts53').glob('*.summary.json')}
 audit = {t: s['audit'] for t, s in summ.items()}
 items = []
+O2 = (E / 'results/validated_parts_o2').is_dir()  # O2 = template-matched O/CO rebuild (pre-judge cue fix, see PREREG addendum)
 for p in sorted((E / 'results/validated_parts').glob('*.json')):
     if p.stem.startswith('a2audit__'): continue
-    items += json.loads(p.read_text())
+    items += [r for r in json.loads(p.read_text()) if not (O2 and r['family'] in ('O', 'CO'))]
+if O2:
+    for p in sorted((E / 'results/validated_parts_o2').glob('*.json')):
+        items += [dict(r, construction='O2') for r in json.loads(p.read_text()) if r['family'] in ('O', 'CO')]
 items.sort(key=lambda r: r['id'])
 for r in items:
     txt = (E / r['candidate']).read_text()

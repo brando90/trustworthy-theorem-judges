@@ -64,7 +64,7 @@ def loto_logistic(X, y, tasks, C=1.0):
     for t in np.unique(tasks):
         tr, te = tasks != t, tasks == t
         if len(np.unique(y[tr])) < 2: out[te] = y[tr].mean(); continue
-        m = LogisticRegression(C=C, max_iter=3000).fit(X[tr], y[tr]); out[te] = m.predict_proba(X[te])[:, 1]
+        m = LogisticRegression(C=C, solver='liblinear', max_iter=3000).fit(X[tr], y[tr]); out[te] = m.predict_proba(X[te])[:, 1]
     return out
 
 
