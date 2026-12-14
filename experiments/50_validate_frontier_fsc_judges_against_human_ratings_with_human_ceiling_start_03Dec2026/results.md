@@ -1,6 +1,6 @@
 # Exp 50 results: can a frontier LLM be a trustworthy formal-spec judge?
 
-**As of:** Sun 12-13-2026, about 19:50 PT. **Owner:** Trustworthy AI Judges For VB (AGI) Grok Bot. **Results QA:** Cursor CLI (grok-4.7-high) and agy (gemini-4-carbon high), both ACCEPT-WITH-FIXES; fixes applied 12-13 at 20:10 PT. See `qa/results_qa_12-13-2026/`.
+**As of:** Sun 12-13-2026, about 19:50 PT. **Owner:** Trustworthy AI Judges For VB (AGI) Grok Bot. **Results QA:** Cursor CLI (grok-4.7-high) and agy (gemini-4-carbon high), both ACCEPT-WITH-FIXES; fixes applied 12-13 at 19:53 PT. See `qa/results_qa_12-13-2026/`.
 
 **Main hypothesis.** A frontier LLM judge (1) catches bad specs (false or vacuous, weakened, missing a property), (2) raises few false alarms on correct specs, and (3) tracks the human FSC ratings. Lean labels ground truth only. Lean admission is not the question.
 
@@ -75,6 +75,38 @@ Positive ΔRPS and ΔCE mean worse than the baseline.
   - Gemini API (pay-per-call key): argon 304k input / 9k output (+7k thinking), about $0.4–1 at list prices.
   - Plan review and results QA: 4 reviews on included Cursor CLI and agy usage.
   - No Cursor cloud credits, Sherlock or FarmShare.
+
+## Publishability verdict (12-13-2026, Pacific time)
+
+**Not ready as a confirmatory "trustworthy formal-spec judge" paper. It is publishable as an honest arXiv preprint or SDR technical report after about 1–2 days of writing work, with the claim framed as follows:**
+
+- judges track human FSC better than a constant, but not at human level;
+- with the gold spec they catch gross defects with few false alarms;
+- without the gold they over-flag, and subtle dropped obligations are missed;
+- confirmatory evidence on subtle defects is inconclusive.
+
+Paper checked: `paper_latex/ICML_2027_Trustworthy_Judges`. It builds with latexmk rc=0 and 0 undefined references, has 24 pages, and the references start on page 17.
+
+**Remaining items:**
+
+1. **Length.** The main body is about 16 pages against the ICML limit of 8. For arXiv/SDR this does not matter. For ICML 2027, move the Exp 52, cue and diagnostic subsections and the Lean-admission material to the appendix.
+2. **Abstract.** It is too long: about 5.6 KB, with many experiments listed. Rewrite it in about 200 words around the three findings above. (The stale "only GPT-6 Astra completes" Exp 51 claim is fixed in 6b67b6e.)
+3. **Lean admission.** It is still in the abstract and contributions, framed as off-target. Move it to the appendix so the paper is about formal-spec judging only.
+4. **Authors and affiliations.** The paper is currently "Anonymous" in the ICML style. arXiv and SDR need real authors, a Stanford affiliation and an arXiv-compatible (non-anonymous) style option. Brando and his advisor need to confirm the author list. An arXiv endorsement in cs.LG or cs.LO may be needed if Brando's account lacks it.
+5. **Figures.** The Amendment 02 section has a table but no figure. Optional: per-class catch rate against control false alarm, M1 vs M2, with ax.grid(True).
+6. **Missing experiment, needed for any confirmatory claim on subtle defects:** Exp 50 Amendment 03 with:
+   - two families at 10 or more verified clusters (about 30–40 new tasks);
+   - the D/W construction cues removed;
+   - controls whose gold spec is verified complete first;
+   - the matched-pair win rate pre-registered.
+
+   Without it, the claim must stay "inconclusive" for subtle defects.
+7. **Gold-completeness audit.** All four judges call 7 of 24 human gold specs incomplete. A human audit of all 24 tasks, done symmetrically, would turn a confound into a finding. This is cheap.
+8. **Data and code release.**
+   - Release the frozen bank, Lean receipts digest, judge JSONL and analysis scripts as they are in the repo.
+   - Check that no sealed Wave-2 data is in the release.
+   - Check that there are no keys. Done for the Exp 50 files.
+9. **Other paper folders** (AAAI, TMLR, mega_tech_report) were not updated. Pick one canonical version before posting.
 
 ## Amendment 02 numbers
 
