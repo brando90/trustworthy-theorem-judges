@@ -135,6 +135,19 @@ def mutants(prog):
     return out
 
 
+def extra_inputs(examples, cap=8):
+    """Amendment 02 (redesign for yield): extra inputs = gold example args with one integer literal moved by +-1
+    (outputs are computed by Lean for every program, never copied). Marked extra=True."""
+    seen = {e['args'] for e in examples}; out = []
+    for e in examples:
+        for m in re.finditer(r'(?<![\w.])\d+(?![\w.])', e['args']):
+            for nv in (int(m.group(0)) + 1, int(m.group(0)) - 1):
+                if nv < 0: continue
+                a = e['args'][:m.start()] + str(nv) + e['args'][m.end():]
+                if a not in seen: seen.add(a); out.append(dict(args=a, gold=None, extra=True))
+    return out[:cap]
+
+
 def run_lean(path, timeout=240):
     try:
         p = subprocess.run([LEAN, str(path)], capture_output=True, text=True, env=ENV, timeout=timeout)
@@ -156,10 +169,11 @@ def do_eval(task):
         res['status'] = 'skip_parse'; (d / 'eval.json').write_text(json.dumps(res, indent=1)); return
     muts = mutants(pg['prog'])
     rng = random.Random(SEED + int(sha(task)[:6], 16)); rng.shuffle(muts)
-    muts = muts[:int(os.environ.get('MAXMUT', '14'))]
+    muts = muts[:int(os.environ.get('MAXMUT', '30'))]
+    pg['examples'] = pg['examples'] + extra_inputs(pg['examples'])
     variants = [dict(id='C', op='canonical', text=pg['prog'])] + [dict(id=f'M{i}', **m) for i, m in enumerate(muts)]
     for v in variants:
-        evals = '\n'.join(f'#eval IO.println ("@@{j}|" ++ toString (repr ({pg["main"]} {e["args"]})))' for j, e in enumerate(pg['examples']))
+        evals = '\n'.join(f'#eval IO.println ("@@{j}|" ++ Std.Format.pretty (repr ({pg["main"]} {e["args"]})) 1000000)' for j, e in enumerate(pg['examples']))
         f = d / f'{v["id"]}.lean'; f.write_text(wrap(pg['ns'], v['text'] + '\n\n' + evals))
         rc, out = run_lean(f, timeout=int(os.environ.get('EVAL_TIMEOUT', '180')))
         vals = {}
@@ -211,12 +225,13 @@ def do_build():
             mtxt = (WORK / r['task'] / f'{v["id"]}.lean').read_text()
             texts[v['id']] = mtxt.split(f'namespace {pg["ns"]}\n\n', 1)[1].split('\n\n#eval', 1)[0].rstrip()
         def spec(v):
-            lines = []
-            if pg['pre']: lines.append(pg['pre'].strip())
+            lines = []  # plan QA (Cursor): no unproved 'def Pre' in the judge-visible spec
             for k, o in enumerate(order):
                 lines.append(f'theorem obligation_{k + 1} : {pg["main"]} {ex[int(o)]["args"]} = {lean_term(v["vals"][o])} := by sorry')
             return '\n\n'.join(lines)
         specs = {'S_' + A['id']: spec(A), 'S_' + B['id']: spec(B)}
+        if any(len(re.findall(r'^theorem obligation_\d+ : .+ := by sorry$', s, re.M)) != len(order) for s in specs.values()) or any('\n' in v['vals'][o] for v in (A, B) for o in order):
+            log.append((r['task'], 'unparsed_obligation')); continue
         quad = []
         for pv in (A, B):
             for sv in (A, B):
@@ -233,9 +248,20 @@ def do_build():
     print('tasks', len(tasks), 'items', len(items), 'skipped', len(log))
 
 
+def checker_sanity(d):
+    """plan QA (Cursor): the checker must reject a known-false goal and accept a known-true one"""
+    f = d / 'sanity_false.lean'; f.write_text(wrap('Sanity54', 'example : (2 : Nat) + 2 = 5 := by decide\n'))
+    rc_f, out_f = run_lean(f, timeout=200)
+    f = d / 'sanity_true.lean'; f.write_text(wrap('Sanity54', 'example : (2 : Nat) + 2 = 4 := by decide\n'))
+    rc_t, out_t = run_lean(f, timeout=200)
+    ok = lambda rc, out: rc == 0 and 'sorry' not in out and 'error' not in out
+    assert not ok(rc_f, out_f) and ok(rc_t, out_t), 'checker sanity failed'
+
+
 def do_label(task):
     items = [i for i in json.loads((OUT / 'bank54_proposals.json').read_text()) if i['task'] == task]
     d = WORK / task; res = []
+    checker_sanity(d)
     for it in items:
         obls = re.findall(r'^theorem (obligation_\d+) : (.+) := by sorry$', it['spec_text'], re.M)
         n_expected = it['spec_text'].count('theorem obligation_')

@@ -120,3 +120,15 @@ Secondary models get the same labels, descriptively. Nothing here tests complete
 6. **The runner enforces the gate.** `run_judges54.py` exits unless `results/gate54_primary.json` has `gate_pass: true` **and** its recorded `bank_sha256` equals the frozen bank's. Resume skips a cell only when both its id and its prompt sha256 match.
 
 **Known residual (Codex):** an arbitrary task-specific two-text association, such as "the multiplication factor is 3 iff the output ends in 2", can identify cells within one task. A judge can exploit such an association only through a cross-task regularity, which the LOTO learned aligners test, or by evaluating the program, which is the skill being tested. We state this limitation.
+
+---
+
+## AMENDMENT 02 (12-14-2026 01:55 PT): pre-freeze yield change; no bank frozen, no gate computed, no judge call
+
+- **What happened.** The first build (MAXMUT = 14, gold example inputs only) produced only **28 tasks** with a valid crossed quad: 87 tasks with a working canonical program, of which 59 had no admissible pair. That is below G1 (≥ 30). No bank was frozen, no label run, and no gate row computed.
+- **Also fixed.** The 01:45 commit b093e74 had accidentally reverted 5bfead0's gen54 fixes (full-width repr, no `def Pre` in the spec, the checker sanity check). They are restored.
+- **Change (generator only; selection rules unchanged):**
+  - up to 30 single-site mutants per task (was 14);
+  - up to 8 extra inputs per task, made by moving one integer literal of a gold example's arguments by ±1.
+  - Outputs for all inputs are computed by Lean for each program, never copied.
+- **The one gate-failure redesign allowed by the PREREG is not used by this change**, because no gate was evaluated. It stays available for a shortcut-gate failure.
