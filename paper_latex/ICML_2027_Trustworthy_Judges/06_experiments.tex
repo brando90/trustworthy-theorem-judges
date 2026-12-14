@@ -389,28 +389,29 @@ gpt-6.1-sol (gateway) & 3/3 & 4/7 & 8/8 & 0.42 & $+0.153$ / $+0.112$\\
 
 \subsection{Single-site defect families are locally checkable (Experiment 53)}
 \label{sec:e53}
-Experiment 53 was pre-registered as the confirmatory follow-up to Amendment 02. It used the same generator on $114$ new VeriBench tasks (easy, HumanEval and realcode splits), with the orphaned definition removed from D, consecutive renumbering, and a randomized CW mixture. Two plan reviewers (Grok 4.7 via the Cursor CLI and Gemini 4 Carbon via the Antigravity CLI) both returned \emph{no-go} before any judge call. We then checked their central objection directly. For each family we wrote a single-item, gold-free and program-free parser that reads only the candidate file:
+Experiment 53 was pre-registered as the confirmatory follow-up to Amendment 02. It used the same generator on $114$ VeriBench tasks from the easy, HumanEval and realcode splits ($14$ of which overlap the tasks of earlier experiments, a deviation from the pre-registration), with the orphaned definition removed from D, consecutive renumbering, and a randomized CW mixture. Two plan reviewers (Grok 4.7 via the Cursor CLI and Gemini 4 Carbon via the Antigravity CLI) both returned \emph{no-go} before any judge call. We then checked their central objection directly. For each family we wrote a single-item, gold-free and program-free parser that reads only the candidate file:
 \begin{itemize}
 \item for W, the number of integers left uncovered between the two guards;
 \item for O, the summed offset strength of all comparisons;
 \item for D, the negated declaration count.
 \end{itemize}
-Within matched pairs, each parser ranks the defect above its control almost always (\cref{tab:e53}). The defect is visible from the shape of the edit: W leaves exactly one point uncovered, O is exactly one step stronger than its equivalent twin, and D has one fewer declaration. This holds on the already-judged Amendment 02 bank too (W $1.000$ on $2$ tasks, O $0.958$ on $6$).
-A token-matched rebuild of O (both members rendered as $L{+}a \mathrel{R} R{+}b$ with independent offsets) removes the token-bag cue on the $35$ Lean-validated pairs (matched win $0.54$, down from $0.93$), but the strength parser stays at $1.000$. That is inherent whenever a defect strengthens the same statement that its control rewrites equivalently.
-Matched-pair detection on these families therefore cannot show that a judge checks a specification against its program, and the pre-registered requirement to beat the best gold-free baseline cannot be met even by an oracle. We made no judge call on the $114$ new tasks, which stay unscored for a later test. Experiment 53's confirmatory verdict is \emph{inconclusive (not run)}.
-The Amendment 02 within-pair win rates of $87.5\%$ to $100\%$ (\cref{sec:subtle}) should be read in this light: a parser matches them without reading the program.
+On the Lean-validated bank ($46$ tasks; $16$ W, $35$ O and $29$ D task clusters), each parser ranks the defect above its control in $98$ to $100\%$ of within-task pairs (\cref{tab:e53}); the pre-registered cue gate itself, using generic gold-free cues, built only O. These parsers were written after plan review and are not pre-registered. The defect is visible from the shape of the edit: W leaves exactly one point uncovered, O is exactly one step stronger than its equivalent twin, and D has one fewer declaration. This holds for W and O on the already-judged Amendment 02 bank (W $1.000$ on $2$ tasks, O $0.958$ on $6$) but not for its D items ($0.70$ $[0.50,1.00]$ on $5$ tasks), where the matched control also drops a (redundant) declaration on $3$ of the $5$ tasks. The parsers separate pairs within a task; pooled across tasks their AUROC is only $0.65$.
+A token-matched rebuild of O (both members rendered as $L{+}a \mathrel{R} R{+}b$ with independent offsets) removes the token-bag cue on the Lean-validated pairs (matched win $0.50$ on $35$ tasks, $0.44$ on the $31$ primary tasks), but the strength parser stays at $1.000$. That is inherent whenever a defect strengthens the same statement that its control rewrites equivalently.
+Matched-pair detection on these families therefore cannot show that a judge checks a specification against its program. We made no judge call on the Experiment 53 tasks, which stay unscored for a later test. Experiment 53's confirmatory verdict is \emph{inconclusive (not run)}.
+The Amendment 02 W and O within-pair win rates (\cref{sec:subtle}) should be read in this light: a parser matches them without reading the program.
+An exploratory, separately pre-registered re-score (Stage B; $213$ calls) gave Claude Opus 5.5, GPT-6 Astra and GPT-6.1 Sol the $71$ Amendment 02 items with every executable body stubbed out and no Python. By the pre-specified rule the result is unresolved at $24$ tasks for all three: the paired difference in matched win with and without the program is $-0.009$ $[-0.158,+0.118]$, $-0.005$ $[-0.179,+0.162]$ and $+0.069$ $[-0.113,+0.238]$, and every paired RPS interval includes zero. Without the program, false alarms on the $53$ controls tend to rise (paired differences $-0.13$ to $-0.25$, intervals reaching zero; post hoc).
 A cue-free test needs defect and control to share both the edit and the surface. One candidate is a crossed design in which two programs and two specifications each appear once as a defect and once as a control. We leave it to a separately pre-registered experiment.
 
 \begin{table}[t]
-\caption{Experiment 53: matched-pair win rate of single-item, gold-free and program-free parsers (defect scored above its edit-matched control; ties count one half). Brackets are task-cluster bootstrap 95\% intervals. No model is involved.}
+\caption{Experiment 53: matched-pair win rate of single-item, gold-free and program-free parsers (defect scored above its edit-matched control; ties count one half). Brackets are task-cluster bootstrap 95\% intervals ($2{,}000$ resamples). No model is involved. The parsers were written after plan review; the O proposals row uses the token-matched O2 rebuild.}
 \label{tab:e53}
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
 \resizebox{\linewidth}{!}{\begin{tabular}{lccc}
 \toprule
 Bank (tasks W / O / D) & W: guard gap & O: offset strength & D: $-$declarations\\
 \midrule
-Exp 53 proposals (111 / 61 / 114) & 1.000 [1.000, 1.000] & 0.992 [0.973, 1.000] & 0.996 [0.987, 1.000]\\
-Exp 53 O2 rebuild, Lean-validated (-- / 35 / --) & -- & 1.000 & --\\
+Exp 53 Lean-validated, frozen (16 / 35 / 29) & 1.000 [1.000, 1.000] & 1.000 [1.000, 1.000] & 0.983 [0.944, 1.000]\\
+Exp 53 unvalidated proposals (111 / 61 / 114) & 1.000 [1.000, 1.000] & 1.000 [1.000, 1.000] & 0.996 [0.987, 1.000]\\
 Exp 50 Amendment 02, judged (2 / 6 / 5) & 1.000 & 0.958 [0.875, 1.000] & 0.70 [0.50, 1.00]\\
 \bottomrule
 \end{tabular}}

@@ -1,0 +1,37 @@
+Experiment 53 (`experiments/53_confirmatory_subtle_spec_defects_expanded_bank_start_13Dec2026/`, audited via [e53_results.tgz](file:///Users/brandomiranda/grok_ttj_tmp/e53_results.tgz), [e53_freeze.tgz](file:///Users/brandomiranda/grok_ttj_tmp/e53_freeze.tgz), [e53_stageB.tgz](file:///Users/brandomiranda/grok_ttj_tmp/e53_stageB.tgz), [e53_stageB_out.tgz](file:///Users/brandomiranda/grok_ttj_tmp/e53_stageB_out.tgz), and [paper_e53.tgz](file:///Users/brandomiranda/grok_ttj_tmp/paper_e53.tgz)) made the right call to halt before judge calls, earning **ACCEPT-WITH-FIXES**: the JavaScript Object Notation (JSON) tables tally, but `results.md` and the manuscript overstate Stage B and contain concrete metric, baseline, and protocol discrepancies.
+
+**(1) Wrong or overstated numbers**
+- **Verified matches:** Every cell in `results.md` §1 and §5 matches `results/stageB_analysis.json`, Stage B logs (213 calls, 0 retries), and Experiment 50 Amendment 02 (`experiments/50_validate_frontier_fsc_judges_against_human_ratings_with_human_ceiling_start_03Dec2026/`) `gemini-4-argon` spend ($1.5313 across 142 calls). Note `gpt-6-astra` mode `M1` (Python program plus full Lean 4 file, no gold) ranked probability score difference ($\Delta\text{RPS}$, binary Brier) `+0.000` rounds `+0.00034` (strictly worse than the leave-one-task-out (LOTO) constant at 95%).
+- **Omitted baseline:** Bottom Line claims `"~100%"` parser win and lists Amendment 02 weakened (`W = 1.000`, 2 tasks) and over-strong (`O = 0.958 [0.875, 1.000]`, 6 tasks), omitting dropped (`D = 0.700 [0.500, 1.000]`, 5 tasks / 11 pairs; `locally_checkable: false` in `results/pattern_baselines53.json`).
+- **False metric claim (§1):** *"TVD does not apply to binary labels."* Total variation distance (TVD) on Bernoulli forecasts is $|p - y|$ (defined in `PREREG.md`); Stage B omitted it as non-proper, not undefined.
+- **Task and paper mismatches:** *"114 new tasks"* omits 14 `cs_set` overlaps (5 byte-identical). In *Does the Judge Beat the Constant? Evaluating LLM Judges of Formal Specification Coverage with Proper Scores* (`paper_latex/ICML_2027_Trustworthy_Judges/00_main.pdf`, preprint draft, no arXiv identifier yet), `01_abstract.tex` claims *"over 99%"* on `D` (`0.996` on 114 unvalidated proposals vs **`0.983 [0.944, 1.000]`** on 29 Lean-validated tasks), and `06_experiments.tex` claims `0.54` O2 token-bag win on 35 validated pairs (`results/bank53_cue_gate.json`: **`0.500`** on all 35; **`0.435`** on 31 primary).
+
+**(2) Headline honesty**
+- **`INCONCLUSIVE (not run)` is honest:** Halting before large language model (LLM) formal specification coverage (FSC) judge calls preserved the unjudged tasks once quality assurance (QA) and central processing unit (CPU) parsers proved `(win − best cue win) > 0` is unreachable.
+- **Qualify `"locally checkable"`:** Scope this to *these three edit-asymmetric templates* (`W` punctured guard, `O` +1 shift, `D` uncompensated declaration drop), noting Amendment 02 `D` scored `0.700` on declaration count (its leak was orphaned `Prop` definitions).
+
+**(3) Stage B overstatement**
+- **Both claims override the pre-specified `"unresolved"` reading:** Only **9 of 24** Amendment 02 tasks contain any defect (18 defects, 22 pairs); 15 contribute controls only. For `M1 − M0s` (`M0s` stubs executable bodies as `opaque` and withholds Python), 95% confidence intervals (CIs) allow `M1` win gains up to `+0.118` (Opus), `+0.162` (Astra), and **`+0.238`** (Sol, point `+0.069`; `W` `1.00 → 0.75`, `D` `0.80 → 0.60`; Astra `W` `1.00 → 0.63`). `M0s` also retains identifier names (task priors).
+- **Uniform shift, not selective false-alarm suppression:** Every paired `M1 − M0s` $\Delta\text{RPS}$ 95% CI includes zero (`+0.019` to `+0.024`), as do paired false-alarm CIs (`Opus [-0.322, +0.020]`, `Astra [-0.417, 0.000]`, `Sol [-0.491, 0.000]`). Providing the program lowers `p_defective` on controls *and* defects alike, cutting pooled defect catch by `-0.111` on every model (Opus `15/18 → 13/18`; Astra/Sol `17/18 → 15/18`, `D` `6/7 → 4/7`). On a 53/71 (75%) control bank, lower skepticism mechanically helps RPS without improving area under the receiver operating characteristic curve (AUROC) or beating the constant.
+
+**(4) Required changes before arXiv**
+- **`results.md`:** Lead Stage B with `"unresolved (9 defect tasks, 24 total)"`, report the `-0.111` defect-catch drop, add Amendment 02 `D = 0.700` to Bottom Line, fix the TVD sentence, and state `100` `cs_set`-disjoint tasks (`114` pre-deduplication).
+- **Manuscript (`01_abstract.tex`, `06_experiments.tex`):** Fix `D` `>99% → 98.3%` and O2 token-bag `0.54 → 0.500` (all 35) / `0.435` (primary 31); add the full frozen validated row (`16 / 35 / 29` tasks: `1.000 / 1.000 / 0.983`) to Table `tab:e53`; explain cross-entropy (CE) / $\Delta\text{RPS}$ CI differences (`97.5%, B=2,000` vs `95%, B=10,000`); report the `0/7` gold-audit result.
+
+**(5) Protocol violations**
+- **Amendment 01 primary set:** `PLAN_QA_12-13-2026.md` bound primary = `COMPLETE_ON_POINT_MUTANTS` only (`37` frozen tasks: `W 14, D 25, O 27`) plus deduplication, whereas `bank53_cue_gate.json` used `NOT INCOMPLETE_WITNESS` (`42` tasks, keeping `5 UNDETERMINED`).
+- **Cue gate and bootstrap:** `results.md` omits `gate_all` (`PREREG.md`), marks `O: BUILT` without Amendment 01's `pattern_win < 0.90` and `max(s, 1−s) ≤ 0.65` rule, and `scripts/patterns53.py` used `B = 2,000` instead of `10,000`.
+- **Stage B rule:** Prose claims equivalence and false-alarm benefit where all three models hit `"unresolved"`.
+
+**ACCEPT-WITH-FIXES**
+- `[p 8/10]` Reframe Stage B in `results.md` around the pre-specified `"unresolved"` verdict (only 9 defect tasks; all win/RPS CIs cross equivalence/zero bounds) and report the `-0.111` defect-catch drop beside false alarms.
+- `[p 8/10]` Fix `01_abstract.tex` (`98.3%` validated `D`, not `>99%`), `06_experiments.tex` (`0.500`/`0.435` O2 token-bag win, not `0.54`), and Table `tab:e53` (add full `16/35/29` validated row).
+- `[p 7/10]` Add Amendment 02 `D = 0.700 [0.500, 1.000]` (`locally_checkable: false`) to Bottom Line and scope `"locally checkable"` to these three edit-asymmetric templates (`100` `cs_set`-disjoint tasks).
+- `[p 7/10]` Rerun `scripts/patterns53.py` at `B = 10,000` and report `COMPLETE_ON_POINT_MUTANTS`-only primary counts (`37` tasks: `W 14, D 25, O 27`) alongside `gate_all`.
+- `[p 6/10]` Replace the false `"TVD does not apply to binary labels"` line (`TVD = |p − y|`, omitted as non-proper) and note `97.5%/B=2,000` vs `95%/B=10,000` CIs across paper tables.
+
+**TLDR-end:** [ttj: Exp 53 results review] Audited all Experiment 53 JSON receipts, scripts, and manuscript tables (`stageB_analysis.json` tallies cleanly), returning **ACCEPT-WITH-FIXES** with five must-fixes for Stage B overclaims, paper `D`/O2 mismatches, and Amendment 01 primary-set/bootstrap deviations.
+1.000]`, `locally_checkable: false`, `11` pairs vs Section 5.9's `8` `D↔CD` pairs) to `results.md` and scope local checkability to within-task template pairs.
+- `[p 7/10]` Flag `stageB_strip53.py`'s unstripped `instance` bodies (`task_14`) and `bank53_cue_gate.json`'s `UNDETERMINED` tasks so neither is reused unpatched in `v2`.
+
+**TLDR-end:** [ttj: exp 53 results review] `ACCEPT-WITH-FIXES`: Stage B arithmetic and pre-registration commit ordering verify cleanly, but Stage B prose overrides its own `"unresolved at 24 tasks"` rule on both win and `RPS`, and `01_abstract.tex`/`06_experiments.tex` still report pre-freeze unvalidated numbers.
