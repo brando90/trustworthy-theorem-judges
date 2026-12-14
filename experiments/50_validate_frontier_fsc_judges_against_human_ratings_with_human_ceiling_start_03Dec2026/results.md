@@ -4,6 +4,8 @@
 
 **Main hypothesis.** A frontier LLM judge (1) catches bad specs (false or vacuous, weakened, missing a property), (2) raises few false alarms on correct specs, and (3) tracks the human FSC ratings. Lean labels ground truth only. Lean admission is not the question.
 
+**Dated Doc (12-13-2026):** https://docs.google.com/document/d/1tJPqZjitwNi1UvNZ9IbM-Qiys2ZNjlfE5582Xd-bpJw/edit
+
 ## Bottom line
 
 **Overall verdict on the main hypothesis: INCONCLUSIVE.**
