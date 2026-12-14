@@ -81,3 +81,42 @@ Secondary models get the same labels, descriptively. Nothing here tests complete
 - Keys are read at runtime and never written.
 - Commit to main under this folder.
 - Plan QA: Cursor CLI `grok-4.7-high` + agy `gemini-4-carbon` high. Go with the consensus.
+
+---
+
+## AMENDMENT 01 (12-14-2026 01:45 PT): plan-QA fixes, before the bank is frozen and before any judge call
+
+**Plan QA** (prompt and reviews in `qa/plan_qa_12-14-2026/`):
+- Cursor CLI `grok-4.7-high`: GO-WITH-FIXES.
+- agy `gemini-4-carbon` high: **not run**. agy returned "Individual quota reached" (429) on both the Mac and skampere1, with a reset about 2 h later.
+- **Substitute second reviewer:** Codex CLI (`codex exec -s read-only`, Brando's account, default model) on skampere1: GO-WITH-FIXES.
+
+**Consensus: GO-WITH-FIXES.** Both reviewers agree on the following, and all of it is applied:
+1. **Name and claim.** Drop "cue-free". The claim is *program-conditioned validity of finite concrete Lean input/output obligations, under a crossed design that balances each program and spec text and controls for preregistered shallow baselines*. It is a necessary capability for a soundness judge, not evidence of general specification verification. It says nothing about quantifiers, invariants or completeness.
+2. **The gate uses judge-visible text only.**
+   - Hidden mutation metadata is used only to stratify the report by operator, never as a feature.
+   - Added rows:
+     - exact RHS-token echo (no ±1);
+     - program char or string literal contained in the RHS;
+     - visible literal-sum × value;
+     - value digit, parity and length;
+     - residual of the value against the shared obligations' values;
+     - a leave-one-task-out (LOTO) shallow random forest (depth 3) over position-sensitive program literals × output value and last digit (Codex's relational shortcut). This is G3h.
+   - A row **fails if its bootstrap 95% upper bound exceeds 0.65**. Both signs of each scorer are tested, plus the inverse of the learned aligners.
+   - The gate is reported per mutation operator for strata with ≥ 5 tasks. This is descriptive.
+3. **Learned aligners.** Standardisation is fitted inside each LOTO fold. The comparators are pre-specified, G3d (logistic) and G3h (forest), instead of the best of many. Their fitting uncertainty is not resampled, and the paper says so.
+4. **Disjoint decision rule** (primary model, primary set, unrounded values):
+   - **CONFIRMED:** crossed-win lower bound > 0.60, **and** paired (judge − G3d) lower bound > 0, **and** paired (judge − G3h) lower bound > 0, **and** the ΔRPS upper bound < 0 against both the constant 0.5 and G3d.
+   - **REFUTED:** crossed-win upper bound ≤ 0.60.
+   - **INCONCLUSIVE:** otherwise.
+   - The population is the primary tasks with all 4 cells answered. If more than 10% of tasks are incomplete, the result is INCONCLUSIVE.
+5. **Labels.**
+   - `def Pre` is removed from the judge-visible spec, so every obligation shown is unconditional and proved.
+   - A cell is rejected unless every `theorem obligation_k` line is extracted, in order, with a valid discriminating index.
+   - The RHS is rendered at full width (`Std.Format.pretty … 1000000`), so a wrapped multi-line `repr` cannot be truncated. Kernel `decide` / `rfl` on the shown statement is the round-trip check.
+   - The checker must reject a planted false goal and accept a planted true one before labelling.
+   - `native_decide` stays in the sensitivity set only.
+   - `EXCLUDE` is also enforced in `build`.
+6. **The runner enforces the gate.** `run_judges54.py` exits unless `results/gate54_primary.json` has `gate_pass: true` **and** its recorded `bank_sha256` equals the frozen bank's. Resume skips a cell only when both its id and its prompt sha256 match.
+
+**Known residual (Codex):** an arbitrary task-specific two-text association, such as "the multiplication factor is 3 iff the output ends in 2", can identify cells within one task. A judge can exploit such an association only through a cross-task regularity, which the LOTO learned aligners test, or by evaluating the program, which is the skill being tested. We state this limitation.

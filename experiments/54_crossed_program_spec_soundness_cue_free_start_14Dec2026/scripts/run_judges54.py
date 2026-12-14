@@ -29,7 +29,11 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--model', required=True); ap.add_argument('--limit', type=int, default=0)
     ap.add_argument('--workers', type=int, default=6); ap.add_argument('--set', default='all')
     a = ap.parse_args()
-    bank = json.loads((E / 'results/bank54_frozen.json').read_text())
+    raw = (E / 'results/bank54_frozen.json').read_bytes(); bank = json.loads(raw)
+    gfile = E / 'results/gate54_primary.json'  # Amendment 01: the runner refuses unless the gate passed on THIS bank
+    g = json.loads(gfile.read_text()) if gfile.exists() else {}
+    if not g.get('gate_pass') or g.get('bank_sha256') != __import__('hashlib').sha256(raw).hexdigest():
+        sys.exit('gate not passed for this frozen bank; no judge call')
     items = [i for i in bank if a.set == 'all' or i['set'] == a.set]
     rng = random.Random(20261214); rng.shuffle(items)
     items.sort(key=lambda i: i['set'] != 'primary')
@@ -38,8 +42,8 @@ def main():
     if out.exists():
         for l in out.read_text().splitlines():
             r = json.loads(l)
-            if r.get('status') == 'ok': done.add(r['id'])
-    todo = [i for i in items if i['id'] not in done]
+            if r.get('status') == 'ok': done.add((r['id'], r['prompt_sha256']))
+    todo = [i for i in items if (i['id'], sha(prompt(i))) not in done]
     if a.limit: todo = todo[:a.limit]
     lock = threading.Lock(); cap = 3 * len(items); used = [0]
     def work(it):
