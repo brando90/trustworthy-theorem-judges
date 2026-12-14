@@ -302,7 +302,7 @@ def task_impl(task):
 def main():
     only = set(sys.argv[1:])
     props = json.loads((E / os.environ.get('PROPS', 'results/bank53_proposals.json')).read_text())
-    rd = E / 'results/lean_receipts53'; rd.mkdir(parents=True, exist_ok=True)
+    rd = E / os.environ.get('RECEIPTS', 'results/lean_receipts53'); rd.mkdir(parents=True, exist_ok=True)
     by_task = {}
     for r in props: by_task.setdefault(r['task'], []).append(r)
     keep = []
@@ -420,7 +420,7 @@ def main():
                     n_elab_ok=sum(elab.values()), n_cand=len(rows), sec=round(time.time() - t0, 1))
         print(task, dict(kept), audit['status'], 'witness', dict(Counter(v['status'] for v in wit.values())), 'elab', f"{sum(elab.values())}/{len(rows)}", 'rc', res['rc'], cres['rc'], f"{summ['sec']}s", flush=True)
         (rd / f'{task}.summary.json').write_text(json.dumps(summ, indent=1))
-        part = E / f'results/validated_parts/{task}.json'; part.parent.mkdir(parents=True, exist_ok=True)
+        part = E / os.environ.get('PARTS', 'results/validated_parts') / f'{task}.json'; part.parent.mkdir(parents=True, exist_ok=True)
         part.write_text(json.dumps([x for x in keep if x['task'] == task], indent=1, ensure_ascii=False) + '\n')
 
 

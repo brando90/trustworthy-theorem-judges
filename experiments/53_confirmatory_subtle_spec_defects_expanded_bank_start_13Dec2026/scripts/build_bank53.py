@@ -169,9 +169,40 @@ def operand_spans(stmt, i, j):
     return stmt[l:i].strip(), stmt[j:r].strip(), l, r
 
 
-def matched_comparisons(stmt):
+def offset_form(L, op, R, d_target, rng):
+    """render `L + a REL R + b` (REL in the original orientation, both sides offset by a literal >= 1) meaning
+    lo + d_target <= hi, where (lo, hi) = (L, R) for <=/< and (R, L) for >=/>. Used for BOTH the O mutant (d_target = d + 1)
+    and its CO control (d_target = d), with independent seeded draws, so the two share one surface template (O2 fix of
+    the A2/E53 token cue: before, O kept the original relation and CO flipped it)."""
+    strict = rng.random() < 0.5
+    up = op in ('≤', '<')
+    rel = ('<' if strict else '≤') if up else ('>' if strict else '≥')
+    for _ in range(100):
+        if rng.random() < 0.5:  # anchor the lo-side offset, derive the hi-side one
+            a = rng.randint(1, 4); b = a - d_target + (1 if strict else 0)
+        else:
+            b = rng.randint(1, 4); a = b + d_target - (1 if strict else 0)
+        if a >= 1 and b >= 1: break
+    # lo + a REL' hi + b; lo/hi are (L, R) when up else (R, L)
+    return f'{L} + {a} {rel} {R} + {b}' if up else f'{L} + {b} {rel} {R} + {a}'
+
+
+def wrap(t):
+    """parenthesize a multi-token operand unless it is one fully enclosed bracket group"""
+    if ' ' not in t: return t
+    if t[0] == '(':
+        d = 0
+        for k, ch in enumerate(t):
+            d += ch == '('; d -= ch == ')'
+            if d == 0: return t if k == len(t) - 1 else f'({t})'
+    return f'({t})'
+
+
+def matched_comparisons(stmt, rng=None):
     """edit-matched (O mutant, CO equivalent control) pairs at one comparison; O must be Lean-refuted later and
-    CO's local Nat/Int iff must be proved by omega later (plan-QA consensus 12-13)."""
+    CO's iff must be proved by simp/omega later. Both rendered with offset_form (same template, independent offsets)."""
+    import random as _r
+    rng = rng or _r.Random(0)
     out = []
     for m in re.finditer(r' (≤|≥|<|>) ', stmt):
         op = m.group(1)
@@ -179,9 +210,10 @@ def matched_comparisons(stmt):
         if not L or not R or '∀' in L + R or '∃' in L + R: continue
         pre, post = stmt[:l], stmt[r:]
         sp = lambda t: pre + ('' if (not pre or pre.endswith((' ', '('))) else ' ') + t + ('' if (not post or post.startswith((' ', ')'))) else ' ') + post
-        pairs = {'≤': (f'{L} + 1 ≤ {R}', f'{L} < {R} + 1'), '<': (f'{L} + 1 < {R}', f'{L} + 1 ≤ {R}'),
-                 '≥': (f'{L} ≥ {R} + 1', f'{L} + 1 > {R}'), '>': (f'{L} > {R} + 1', f'{L} ≥ {R} + 1')}[op]
-        out.append(dict(op=op, L=L, R=R, over=sp(pairs[0]), ctrl=sp(pairs[1]), local_old=f'{L} {op} {R}', local_ctrl=pairs[1]))
+        Lp, Rp = wrap(L), wrap(R)
+        d = 1 if op in ('<', '>') else 0
+        over, ctrl = offset_form(Lp, op, Rp, d + 1, rng), offset_form(Lp, op, Rp, d, rng)
+        out.append(dict(op=op, L=L, R=R, over=sp(over), ctrl=sp(ctrl), local_old=f'{L} {op} {R}', local_ctrl=ctrl, local_over=over))
     return out
 
 
@@ -282,7 +314,7 @@ def main():
         for thm_it, o in order:
             extra_hyp = len(thm_it['bind']) > len(o['bind']) if thm_it is not o else False
             if extra_hyp: continue  # obligation asserted under extra hypotheses: concrete refutation would be unsound
-            for mc in matched_comparisons(o['stmt']):
+            for mc in matched_comparisons(o['stmt'], random.Random(f'{SEED}:o2:{task}:{o["name"]}')):
                 if j >= 10: break
                 for cond, new, lab, kind in ((f'overcand_{j:02}', mc['over'], 1, 'over_candidate'), (f'ctrlovercand_{j:02}', mc['ctrl'], 0, 'equiv_candidate')):
                     c2 = list(cs); c2[o['i']] = replace_stmt(cs, o, new)
