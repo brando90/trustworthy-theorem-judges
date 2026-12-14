@@ -1,0 +1,33 @@
+VERDICT INCONCLUSIVE (fewer than 2 families pass the cue gate with >=10 clusters)
+{
+ "claude-opus-5-5": {
+  "confirms": false,
+  "worse_than_constant": false,
+  "all_built_families_auroc_below_060": false,
+  "built_families_auroc_ge_075": [],
+  "missing_ok": true,
+  "m2_fails": false
+ },
+ "gemini-4-argon": {
+  "confirms": false,
+  "worse_than_constant": false,
+  "all_built_families_auroc_below_060": false,
+  "built_families_auroc_ge_075": [],
+  "missing_ok": true,
+  "m2_fails": true
+ }
+}
+claude-opus-5-5|M1                       n=71 miss=0.0 dRPS_c=[0.0298, -0.0939, 0.2102] dCE_c=[0.0773, -0.2347, 0.5206] dRPS_cue=[0.0493, -0.0725, 0.2222] FA=[0.34, 0.145, 0.575, 53] catch,AUROC={'W': (0.667, np.float64(0.778)), 'D': (0.429, np.float64(0.563)), 'O': (1.0, np.float64(1.0))}
+claude-opus-5-5|M2                       n=71 miss=0.0 dRPS_c=[-0.1392, -0.1832, -0.0852] dCE_c=[-0.3564, -0.4752, -0.2122] dRPS_cue=[-0.1197, -0.1601, -0.0676] FA=[0.0, 0.0, 0.0, 53] catch,AUROC={'W': (1.0, np.float64(1.0)), 'D': (0.429, np.float64(0.643)), 'O': (1.0, np.float64(1.0))}
+gemini-4-argon|M1                        n=71 miss=0.0 dRPS_c=[0.0901, -0.1056, 0.3671] dCE_c=[0.6767, -0.112, 1.8078] dRPS_cue=[0.1096, -0.0811, 0.3829] FA=[0.321, 0.131, 0.551, 53] catch,AUROC={'W': (1.0, np.float64(1.0)), 'D': (0.429, np.float64(0.54)), 'O': (1.0, np.float64(1.0))}
+gemini-4-argon|M2                        n=71 miss=0.0 dRPS_c=[-0.0421, -0.1393, 0.0848] dCE_c=[0.0008, -0.3282, 0.392] dRPS_cue=[-0.0227, -0.1158, 0.0988] FA=[0.151, 0.054, 0.267, 53] catch,AUROC={'W': (1.0, np.float64(1.0)), 'D': (0.429, np.float64(0.635)), 'O': (1.0, np.float64(1.0))}
+gpt-6-astra|M1                           n=71 miss=0.0 dRPS_c=[0.1658, -0.0064, 0.3924] dCE_c=[1.0495, 0.3331, 2.0104] dRPS_cue=[0.1852, 0.0159, 0.4101] FA=[0.434, 0.245, 0.649, 53] catch,AUROC={'W': (1.0, np.float64(1.0)), 'D': (0.571, np.float64(0.591)), 'O': (1.0, np.float64(0.875))}
+gpt-6-astra|M2                           n=71 miss=0.0 dRPS_c=[0.1272, -0.0484, 0.3727] dCE_c=[0.916, 0.1681, 1.9595] dRPS_cue=[0.1467, -0.0241, 0.3892] FA=[0.358, 0.161, 0.591, 53] catch,AUROC={'W': (1.0, np.float64(1.0)), 'D': (0.429, np.float64(0.492)), 'O': (1.0, np.float64(0.938))}
+gpt-6.1-sol|M1                           n=71 miss=0.0 dRPS_c=[0.1533, -0.0257, 0.4034] dCE_c=[1.0018, 0.25, 2.056] dRPS_cue=[0.1727, -0.0011, 0.4164] FA=[0.415, 0.216, 0.658, 53] catch,AUROC={'W': (1.0, np.float64(1.0)), 'D': (0.571, np.float64(0.587)), 'O': (1.0, np.float64(0.875))}
+gpt-6.1-sol|M2                           n=71 miss=0.0 dRPS_c=[0.1118, -0.062, 0.3605] dCE_c=[0.8358, 0.0862, 1.8569] dRPS_cue=[0.1312, -0.0427, 0.3731] FA=[0.34, 0.143, 0.575, 53] catch,AUROC={'W': (1.0, np.float64(1.0)), 'D': (0.429, np.float64(0.567)), 'O': (1.0, np.float64(1.0))}
+ensemble_mean|M1                         n=71 miss=0.0 dRPS_c=[0.0779, -0.0762, 0.294] dCE_c=[0.3443, -0.1317, 1.0121] dRPS_cue=[0.0973, -0.0521, 0.3052] FA=[0.396, 0.203, 0.632, 53] catch,AUROC={'W': (1.0, np.float64(1.0)), 'D': (0.571, np.float64(0.548)), 'O': (1.0, np.float64(1.0))}
+ensemble_mean|M2                         n=71 miss=0.0 dRPS_c=[-0.0359, -0.134, 0.0881] dCE_c=[-0.0769, -0.3436, 0.2251] dRPS_cue=[-0.0164, -0.1075, 0.1028] FA=[0.34, 0.143, 0.575, 53] catch,AUROC={'W': (1.0, np.float64(1.0)), 'D': (0.429, np.float64(0.611)), 'O': (1.0, np.float64(1.0))}
+baseline:token_bag_loto|M1               n=71 miss=0.0 dRPS_c=[0.0655, -0.0137, 0.1647] dCE_c=[0.3354, -0.0161, 0.7814] dRPS_cue=[0.085, 0.0043, 0.1843] FA=[0.245, 0.07, 0.433, 53] catch,AUROC={'W': (0.333, np.float64(0.778)), 'D': (0.429, np.float64(0.683)), 'O': (0.125, np.float64(0.531))}
+baseline:orphan_def_loto|M1              n=71 miss=0.0 dRPS_c=[-0.0195, -0.038, -0.0019] dCE_c=[-0.0432, -0.0861, -0.0021] dRPS_cue=[0.0, 0.0, 0.0] FA=[0.0, 0.0, 0.0, 53] catch,AUROC={'W': (0.0, np.float64(0.5)), 'D': (0.286, np.float64(0.571)), 'O': (0.0, np.float64(0.5))}
+baseline:gold_edit_size_loto|M1          n=71 miss=0.0 dRPS_c=[-0.0001, -0.0001, -0.0] dCE_c=[-0.0001, -0.0002, -0.0001] dRPS_cue=[0.0194, 0.0019, 0.038] FA=[0.0, 0.0, 0.0, 53] catch,AUROC={'W': (0.0, np.float64(0.5)), 'D': (0.0, np.float64(0.127)), 'O': (0.0, np.float64(0.391))}
+baseline:constant_loto|M1                n=71 miss=0.0 dRPS_c=[0.0, 0.0, 0.0] dCE_c=[0.0, 0.0, 0.0] dRPS_cue=[0.0195, 0.0019, 0.038] FA=[0.0, 0.0, 0.0, 53] catch,AUROC={'W': (0.0, np.float64(0.5)), 'D': (0.0, np.float64(0.095)), 'O': (0.0, np.float64(0.5))}
