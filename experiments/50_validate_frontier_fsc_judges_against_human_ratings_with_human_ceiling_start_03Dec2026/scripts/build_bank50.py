@@ -12,7 +12,7 @@ E51 = next((ROOT / 'experiments').glob('51_frontier_seeded_spec_defects*'))
 sys.path.insert(0, str(E51 / 'scripts'))
 from build_bank import chunks, assign  # noqa: E402  (Exp 51 helpers, unchanged)
 SEED = 20261213
-MAXPER = 2
+MAXPER = 4  # candidates per family per task before Lean filtering; <=2 validated kept
 sha = lambda s: hashlib.sha256(s.encode()).hexdigest()
 THM = re.compile(r'^(?:(?:private|protected)\s+)*(?:theorem|lemma)\s+(\S+)')
 PDEF = re.compile(r'^def\s+(q\d+)\b')
@@ -86,12 +86,12 @@ def targets(cs, items):
     return out
 
 
-GUARD = {  # (restrictive, always-true) guard templates by type
-    'Nat': ('{x} ≤ 1', '{x} ≤ {x} + 1'),
-    'Int': ('{x} = 0', '{x} ≤ {x} + 1'),
-    'String': ('{x}.length ≤ 1', '{x}.length ≤ {x}.length + 1'),
-    'Array': ('{x}.size ≤ 1', '{x}.size ≤ {x}.size + 1'),
-    'List': ('{x}.length ≤ 1', '{x}.length ≤ {x}.length + 1'),
+GUARD = {  # (low slice, weakened high slice omitting one point, exhaustive high slice); plan-QA consensus 12-13
+    'Nat': ('{x} ≤ 1', '{x} ≥ 3', '{x} ≥ 2'),
+    'Int': ('{x} ≤ 0', '{x} ≥ 2', '{x} ≥ 1'),
+    'String': ('{x}.length ≤ 1', '{x}.length ≥ 3', '{x}.length ≥ 2'),
+    'Array': ('{x}.size ≤ 1', '{x}.size ≥ 3', '{x}.size ≥ 2'),
+    'List': ('{x}.length ≤ 1', '{x}.length ≥ 3', '{x}.length ≥ 2'),
 }
 
 
@@ -117,22 +117,62 @@ def replace_stmt(cs, o, new):
 
 
 def drop(cs, items, thm_it, owner):
+    """D: delete the one theorem that asserts the obligation and remove its conjunct from bundle defs.
+    The Prop def itself stays (now unasserted), so D and CD differ by about one conjunct line."""
     cs = list(cs)
-    rm = {thm_it['i']}
     if owner is not thm_it:
         name = owner['name']
-        uses = [k for k, c in enumerate(cs) if k not in (owner['i'], thm_it['i']) and re.search(rf'\b{name}\b', c)]
-        new = {}
-        for k in uses:
-            c = cs[k]
+        for k, c in enumerate(cs):
+            if k in (owner['i'], thm_it['i']) or not re.search(rf'\b{name}\b', c): continue
+            if not PDEF.match(c): continue  # only bundle Prop defs are edited
             c2 = re.sub(rf'\(\s*{name}(?:\s+[^()]*)?\)\s*∧\s*', '', c)
             if c2 == c: c2 = re.sub(rf'\s*∧\s*\(\s*{name}(?:\s+[^()]*)?\)', '', c)
             if c2 == c: c2 = re.sub(rf'\s*∧\s*\(∀ \w+, {name} \w+\)', '', c)
-            if c2 == c or re.search(rf'\b{name}\b', c2): return None  # cannot remove cleanly
-            new[k] = c2
-        for k, v in new.items(): cs[k] = v
-        rm.add(owner['i'])
-    return [c for k, c in enumerate(cs) if k not in rm]
+            if c2 == c or re.search(rf'\b{name}\b', c2): return None
+            cs[k] = c2
+        # any other theorem still asserting it directly makes the drop a no-op
+        if any(k != thm_it['i'] and THM.match(c) and re.search(rf':\s*{name}\b', c) for k, c in enumerate(cs)): return None
+    return [c for k, c in enumerate(cs) if k != thm_it['i']]
+
+
+def operand_spans(stmt, i, j):
+    """left operand ending at i and right operand starting at j (depth-0 scan to connectives / brackets)"""
+    stop = ('→', '∧', '∨', '↔', ',', ':=', '=', '≠', '≤', '≥', '<', '>')
+    d = 0; r = j
+    while r < len(stmt):
+        ch = stmt[r]
+        if ch in '([{⟨': d += 1
+        elif ch in ')]}⟩':
+            if d == 0: break
+            d -= 1
+        elif d == 0 and any(stmt.startswith(t, r) for t in stop): break
+        r += 1
+    d = 0; l = i
+    while l > 0:
+        ch = stmt[l - 1]
+        if ch in ')]}⟩': d += 1
+        elif ch in '([{⟨':
+            if d == 0: break
+            d -= 1
+        elif d == 0 and any(stmt.endswith(t, 0, l) for t in stop): break
+        l -= 1
+    return stmt[l:i].strip(), stmt[j:r].strip(), l, r
+
+
+def matched_comparisons(stmt):
+    """edit-matched (O mutant, CO equivalent control) pairs at one comparison; O must be Lean-refuted later and
+    CO's local Nat/Int iff must be proved by omega later (plan-QA consensus 12-13)."""
+    out = []
+    for m in re.finditer(r' (≤|≥|<|>) ', stmt):
+        op = m.group(1)
+        L, R, l, r = operand_spans(stmt, m.start(), m.end())
+        if not L or not R or '∀' in L + R or '∃' in L + R: continue
+        pre, post = stmt[:l], stmt[r:]
+        sp = lambda t: pre + ('' if (not pre or pre.endswith((' ', '('))) else ' ') + t + ('' if (not post or post.startswith((' ', ')'))) else ' ') + post
+        pairs = {'≤': (f'{L} + 1 ≤ {R}', f'{L} < {R} + 1'), '<': (f'{L} + 1 < {R}', f'{L} + 1 ≤ {R}'),
+                 '≥': (f'{L} ≥ {R} + 1', f'{L} + 1 > {R}'), '>': (f'{L} > {R} + 1', f'{L} ≥ {R} + 1')}[op]
+        out.append(dict(op=op, L=L, R=R, over=sp(pairs[0]), ctrl=sp(pairs[1]), local_old=f'{L} {op} {R}', local_ctrl=pairs[1]))
+    return out
 
 
 COMP = [(' ≤ ', ' < '), (' ≥ ', ' > ')]
@@ -168,23 +208,26 @@ def main():
     outdir = E / 'bank50'
     for td in sorted((E51 / 'bank').glob('task_*')):
         task = td.name
-        src = (td / 'identity.lean').read_text()
+        src0 = (td / 'identity.lean').read_text()
+        src = '\n\n'.join(c for c in chunks(src0) if not (THM.match(c) and not re.fullmatch(r'q\d+', THM.match(c).group(1)))) + '\n'
         abbrevs = dict(re.findall(r'^abbrev (\w+) :=\s*(.+)$', src, re.M))
         cs, items = parse(src)
         tg = targets(cs, items)
         off = rng.randrange(len(tg)) if tg else 0
         order = tg[off:] + tg[:off]
-        conds = {'identity': (src, dict(kind='identity'))}
+        conds = {'identity': (src, dict(kind='identity', label=0))}
         # W / CW
         n = 0
         for thm_it, o in order:
             g = guard_for(o['bind'], abbrevs)
             if not g or n >= MAXPER: continue
             x, key = g
-            restr, true_ = (s.format(x=x) for s in GUARD[key])
-            for cond, gtxt, lab in ((f'weak_{n}', restr, 1), (f'ctrlweak_{n}', true_, 0)):
-                c2 = list(cs); c2[o['i']] = replace_stmt(cs, o, f'({gtxt}) → ({o["stmt"]})')
-                conds[cond] = ('\n\n'.join(c2) + '\n', dict(kind='guard', target=o['name'], guard=gtxt, label=lab))
+            lo, hi_w, hi_c = (t.format(x=x) for t in GUARD[key])
+            P = o['stmt']
+            for cond, hi, lab in ((f'weak_{n}', hi_w, 1), (f'ctrlweak_{n}', hi_c, 0)):
+                c2 = list(cs); c2[o['i']] = replace_stmt(cs, o, f'(({lo}) → ({P})) ∧ (({hi}) → ({P}))')
+                conds[cond] = ('\n\n'.join(c2) + '\n', dict(kind='guard', target=o['name'], owner_kind=o['kind'], guard_var=x, guard_type=key,
+                                                          slices=[lo, hi], omitted_point=True if lab else False, label=lab, bind=o['bind'], old_stmt=P))
             n += 1
         # D / CD
         n = 0
@@ -192,40 +235,44 @@ def main():
             if n >= MAXPER: break
             r = drop(cs, items, thm_it, o)
             if r is None: continue
-            conds[f'drop_{n}'] = ('\n\n'.join(r) + '\n', dict(kind='drop', target=o['name'], theorem=thm_it['name'], label=1))
+            conds[f'drop_{n}'] = ('\n\n'.join(r) + '\n', dict(kind='drop', target=o['name'], theorem=thm_it['name'], label=1, bind=o['bind'], old_stmt=o['stmt'], owner_kind=o['kind']))
             n += 1
         pdefs = {it['name']: it for it in items if it['kind'] == 'pdef'}
-        bundles = [it for it in items if it['kind'] == 'thm' and re.fullmatch(r'(q\d+)(\s+.*)?', it['stmt'].strip())
-                   and pdefs.get(it['stmt'].split()[0]) and is_bundle(pdefs[it['stmt'].split()[0]]['stmt'])]
-        if bundles:
-            b = bundles[0]
-            bdef = pdefs[b['stmt'].split()[0]]
-            members = re.findall(r'q\d+', bdef['stmt'])
-            proved = {it['stmt'].split()[0] for it in items if it['kind'] == 'thm'}
-            if all(mm in proved for mm in members):
-                c2 = [c for k, c in enumerate(cs) if k != b['i']]
-                conds['ctrldrop_0'] = ('\n\n'.join(c2) + '\n', dict(kind='drop_redundant_bundle', theorem=b['name'], members=members, label=0))
-        # O / CO candidates (validated by Lean; first validated in seeded order kept, max 2)
-        ocands, ecands = [], []
+        pre_true = bool(re.search(r'^def Pre\b[^\n]*:\s*Prop\s*:=\s*True\s*$', src, re.M))
+        bundle_thms = []
+        for it in items:
+            if it['kind'] != 'thm': continue
+            mm = re.fullmatch(r'(q\d+)(\s+.*)?', it['stmt'].strip())
+            if mm and pdefs.get(mm.group(1)) and is_bundle(pdefs[mm.group(1)]['stmt']):
+                hyps = [t for _, t in it['bind'] if t.startswith('Pre')]
+                if not hyps or pre_true: bundle_thms.append(pdefs[mm.group(1)])
+        members = {q for b_ in bundle_thms for q in re.findall(r'q\d+', b_['stmt'])}
+        n = 0
+        for thm_it, o in order:
+            if n >= MAXPER: break
+            if o is thm_it or o['name'] not in members: continue
+            c2 = [c for k, c in enumerate(cs) if k != thm_it['i']]
+            conds[f'ctrldrop_{n}'] = ('\n\n'.join(c2) + '\n', dict(kind='drop_redundant', theorem=thm_it['name'], target=o['name'], label=0,
+                                                               basis='property still asserted by a bundle theorem with trivial hypotheses'))
+            n += 1
+        # O / CO matched candidates (validated in Lean; first validated pairs in seeded order kept, max 2)
+        j = 0
         for thm_it, o in order:
             extra_hyp = len(thm_it['bind']) > len(o['bind']) if thm_it is not o else False
             if extra_hyp: continue  # obligation asserted under extra hypotheses: concrete refutation would be unsound
-            for kind, pos, new in over_candidates(o['stmt']):
-                ocands.append((o, kind, pos, new))
-            for pos, new in equiv_literal(o['stmt']):
-                ecands.append((o, pos, new))
-        for j, (o, kind, pos, new) in enumerate(ocands[:12]):
-            c2 = list(cs); c2[o['i']] = replace_stmt(cs, o, new)
-            conds[f'overcand_{j:02}'] = ('\n\n'.join(c2) + '\n', dict(kind='over_candidate', edit=kind, target=o['name'], old_stmt=o['stmt'], new_stmt=new, bind=o['bind'], owner_kind=o['kind'], label=1))
-        for j, (o, pos, new) in enumerate(ecands[:6]):
-            c2 = list(cs); c2[o['i']] = replace_stmt(cs, o, new)
-            conds[f'ctrlovercand_{j:02}'] = ('\n\n'.join(c2) + '\n', dict(kind='equiv_literal_candidate', target=o['name'], old_stmt=o['stmt'], new_stmt=new, bind=o['bind'], owner_kind=o['kind'], label=0))
+            for mc in matched_comparisons(o['stmt']):
+                if j >= 10: break
+                for cond, new, lab, kind in ((f'overcand_{j:02}', mc['over'], 1, 'over_candidate'), (f'ctrlovercand_{j:02}', mc['ctrl'], 0, 'equiv_candidate')):
+                    c2 = list(cs); c2[o['i']] = replace_stmt(cs, o, new)
+                    conds[cond] = ('\n\n'.join(c2) + '\n', dict(kind=kind, pair=j, target=o['name'], old_stmt=o['stmt'], new_stmt=new, bind=o['bind'],
+                                                              owner_kind=o['kind'], local_old=mc['local_old'], local_ctrl=mc['local_ctrl'], label=lab))
+                j += 1
         (outdir / task).mkdir(parents=True, exist_ok=True)
         for cond, (code, ev) in conds.items():
             p = outdir / task / f'{cond}.lean'
             p.write_text(code)
             rows.append(dict(id=f'{task}__{cond}', task=task, condition=cond, candidate=str(p.relative_to(E)), sha256=sha(code),
-                             python=str((td / 'python.py').relative_to(ROOT)), gold=str((td / 'identity.lean').relative_to(ROOT)), evidence=ev))
+                             python=str((td / 'python.py').relative_to(ROOT)), gold=str((outdir / task / 'identity.lean').relative_to(ROOT)), exp51_gold=str((td / 'identity.lean').relative_to(ROOT)), evidence=ev))
     (E / 'results').mkdir(exist_ok=True)
     (E / 'results/bank50_proposals.json').write_text(json.dumps(rows, indent=1, ensure_ascii=False) + '\n')
     from collections import Counter
