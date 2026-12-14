@@ -3,6 +3,7 @@
 cd "$(dirname "$0")/.." || exit 1
 mkdir -p logs work
 export PYTHONNOUSERSITE=1
+export SRCROOT=${SRCROOT:-/lfs/skampere1/0/brando9/grok_ttj/e54src}  # Exp 53 source snapshot (gold sha256 checked per task)
 P=${P:-16}; PH=$1
 if [ "$PH" = eval ]; then
   todo=$(python3 -c "import json,sys;sys.path.insert(0,'scripts');import gen54;print(' '.join(t['task'] for t in json.load(open(gen54.E53/'results/source_tasks53.json')) if t['task'] not in gen54.EXCLUDE))")

@@ -66,7 +66,9 @@ def decls(src):
 
 
 def program_of(task_meta):
-    src = (E53 / task_meta['src']).read_text() if (E53 / task_meta['src']).exists() else Path(task_meta['src']).read_text()
+    root = Path(os.environ.get('SRCROOT', E53))
+    src = (root / task_meta['src']).read_text()
+    if sha(src) != task_meta['gold_sha256']: raise ValueError('gold sha mismatch ' + task_meta['task'])
     s = strip_comments(src)
     ns = re.search(r'^namespace\s+(\S+)', s, re.M)
     main, imps = task_meta['impl'][0], set(task_meta['impl'][1:])
