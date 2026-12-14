@@ -1,4 +1,4 @@
-# Exp 53 → v2 design draft (12-13-2026, 23:55 PT): a cue-free test of formal-spec coverage judgment
+# Exp 53 → v2 design draft (12-13-2026, 23:40 PT): a cue-free test of formal-spec coverage judgment
 
 Status: DRAFT for plan QA. Nothing here is pre-registered and no judge call has been made.
 
@@ -51,3 +51,12 @@ This covers the **soundness** half of the judge's job ("every stated requirement
 ## Option B (cheap, exploratory, tonight): impl-blind ablation on the burnt Amendment 02 bank
 
 This re-scores the 71 Amendment 02 items in mode M0s ("spec only": the Lean file with executable definitions stripped, no Python, no gold) with gateway `claude-opus-5-5`, `gpt-6-astra` and `gpt-6.1-sol` (included usage). It compares the matched win and ΔRPS with the existing Amendment 02 M1 scores. If the M0s win ≈ M1 win, the Amendment 02 "detection" is explained by spec shape alone, which is consistent with the parser result. It costs 213 calls and needs no Gemini, and it is descriptive only (24 tasks, wide CIs). It cannot confirm anything; it only tells the paper how to word Amendment 02.
+
+## Plan QA round 2 verdict (12-13-2026 ~23:50 PT): REDESIGN (both reviewers)
+
+Must-fixes, carried forward to a later prereg:
+1. Make S′ true for P′ by an edit outside the mutated token. Lock the prereg only if a frozen program–spec aligner (raw token match, `<`/`≤`/±1 normalization, edit-script similarity) has crossed win ≤ 0.65. (Cursor)
+2. Stub the Lean executable bodies with `opaque` signatures. Strip Python `check()`/docstrings and anonymize identifiers, or hold docstrings fixed so they are a copy of neither S nor S′. (agy, Cursor)
+3. Use the unweighted mean of all four within-task edges, with one blinded call per cell. (both)
+4. Prove every control cell in the kernel on the shown text, with zero UNEVAL obligations, or add a ≥ 200-input held-out Pre-satisfying check. (both)
+5. Keep completeness descriptive and narrow the confirmatory claim to program–spec soundness. (agy)
