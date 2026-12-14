@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Exp 50 AMENDMENT 02: frontier judges on the frozen bank50 (skampere1). Exp 46 harness (common46.call):
 Stanford AI API gateway for gpt-6-astra, gpt-6.1-sol, claude-opus-5-5 (Claude lane); Gemini API for gemini-4-argon.
-One repeat per item per mode; <=2 attempts per request (retries counted); hard per-model attempt cap enforced.
+One repeat per item per mode; <=2 parse attempts and <=4 transport retries (bounded backoff) per request; every attempt
+counts against a hard per-model cap of 3 x requests (plan-QA consensus 12-13).
 Resumable: requests already ok in the output jsonl are skipped. Keys are read at runtime, never written."""
 from __future__ import annotations
 import argparse, concurrent.futures as cf, json, re, sys, threading, time
@@ -43,6 +44,7 @@ def main():
     ap.add_argument('--models', default='gpt-6-astra,gpt-6.1-sol,claude-opus-5-5,gemini-4-argon')
     ap.add_argument('--modes', default='M1,M2'); ap.add_argument('--workers', type=int, default=4)
     ap.add_argument('--limit', type=int, default=0); ap.add_argument('--max-attempts', type=int, default=2)
+    ap.add_argument('--max-transport-retries', type=int, default=4); ap.add_argument('--cap-per-request', type=float, default=3.0)
     a = ap.parse_args()
     bank = json.loads((E / 'results/bank50_frozen.json').read_text())
     if a.limit: bank = bank[:a.limit]
@@ -55,7 +57,7 @@ def main():
             for l in f.read_text().splitlines():
                 r = json.loads(l); attempts_used += r.get('attempts', 0)
                 if r.get('status') == 'ok': done.add((r['id'], r['mode']))
-        cap = a.max_attempts * len(bank) * len(a.modes.split(','))
+        cap = int(a.cap_per_request * len(bank) * len(a.modes.split(',')))  # every request attempt (parse or transport retry) counts
         lock = threading.Lock(); used = [attempts_used]
         todo = [(it, m) for m in a.modes.split(',') for it in bank if (it['id'], m) not in done]
         print(model, 'todo', len(todo), 'attempts used so far', attempts_used, 'cap', cap, flush=True)
@@ -65,7 +67,8 @@ def main():
             pr = prompt(it, mode); rec = dict(id=it['id'], task=it['task'], family=it['family'], label=it['label'], mode=mode,
                                                model=model, harness='Gemini API generateContent' if model.startswith('gemini') else 'Stanford AI API gateway (openai SDK)',
                                                prompt_sha256=sha(pr), attempts=0, status='error')
-            for _ in range(a.max_attempts):
+            parse_tries = transport_tries = 0
+            while parse_tries < a.max_attempts and transport_tries <= a.max_transport_retries:
                 with lock:
                     if used[0] >= cap: rec['status'] = 'cap_reached'; break
                     used[0] += 1
@@ -73,11 +76,14 @@ def main():
                 t = time.time()
                 try:
                     text, usage = call(model, pr, max_tokens=16000, timeout=600)
+                    parse_tries += 1
                     res = parse(text); rec.update(usage=usage, seconds=round(time.time() - t, 1))
                     if res: rec.update(status='ok', **res); break
                     rec.update(status='parse_fail', raw_tail=(text or '')[-300:])
                 except Exception as e:
+                    transport_tries += 1
                     rec.update(status='call_error', error=str(e)[:300], seconds=round(time.time() - t, 1))
+                    time.sleep(min(120, 10 * 2 ** transport_tries))  # bounded backoff for 429/5xx/timeouts
             with lock, open(f, 'a') as fh:
                 fh.write(json.dumps(rec) + '\n')
             return rec['status']

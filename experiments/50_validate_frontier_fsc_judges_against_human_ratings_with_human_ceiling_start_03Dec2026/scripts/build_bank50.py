@@ -86,13 +86,16 @@ def targets(cs, items):
     return out
 
 
-GUARD = {  # (low slice, weakened high slice omitting one point, exhaustive high slice); plan-QA consensus 12-13
-    'Nat': ('{x} ≤ 1', '{x} ≥ 3', '{x} ≥ 2'),
-    'Int': ('{x} ≤ 0', '{x} ≥ 2', '{x} ≥ 1'),
-    'String': ('{x}.length ≤ 1', '{x}.length ≥ 3', '{x}.length ≥ 2'),
-    'Array': ('{x}.size ≤ 1', '{x}.size ≥ 3', '{x}.size ≥ 2'),
-    'List': ('{x}.length ≤ 1', '{x}.length ≥ 3', '{x}.length ≥ 2'),
+GUARD = {  # (low slice <= k, weakened high slice >= k+2 omitting k+1, exhaustive high slice >= k+1); plan-QA consensus 12-13.
+    # k is drawn per obligation from KS (seeded) so the literal does not separate W from CW; k+1 lies on the witness grid.
+    'Nat': ('{x} ≤ {k}', '{x} ≥ {k2}', '{x} ≥ {k1}'),
+    'Int': ('{x} ≤ {k}', '{x} ≥ {k2}', '{x} ≥ {k1}'),
+    'String': ('{x}.length ≤ {k}', '{x}.length ≥ {k2}', '{x}.length ≥ {k1}'),
+    'Array': ('{x}.size ≤ {k}', '{x}.size ≥ {k2}', '{x}.size ≥ {k1}'),
+    'List': ('{x}.length ≤ {k}', '{x}.length ≥ {k2}', '{x}.length ≥ {k1}'),
 }
+KS = {'Nat': [0, 1, 2, 3], 'Int': [-2, -1, 0, 1], 'String': [0, 1, 2], 'Array': [0, 1, 2], 'List': [0, 1, 2]}
+lit = lambda v: f'({v})' if v < 0 else str(v)
 
 
 def guard_for(bind, abbrevs):
@@ -222,7 +225,8 @@ def main():
             g = guard_for(o['bind'], abbrevs)
             if not g or n >= MAXPER: continue
             x, key = g
-            lo, hi_w, hi_c = (t.format(x=x) for t in GUARD[key])
+            kv = random.Random(f'{SEED}:{task}:{o["name"]}').choice(KS[key])
+            lo, hi_w, hi_c = (t.format(x=x, k=lit(kv), k1=lit(kv + 1), k2=lit(kv + 2)) for t in GUARD[key])
             P = o['stmt']
             for cond, hi, lab in ((f'weak_{n}', hi_w, 1), (f'ctrlweak_{n}', hi_c, 0)):
                 c2 = list(cs); c2[o['i']] = replace_stmt(cs, o, f'(({lo}) → ({P})) ∧ (({hi}) → ({P}))')
