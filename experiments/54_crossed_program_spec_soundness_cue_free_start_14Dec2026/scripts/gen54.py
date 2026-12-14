@@ -207,12 +207,14 @@ def do_build():
         cands = []
         for A, B in itertools.combinations(ok, 2):
             if A['vals'] == B['vals']: continue
-            disc = [j for j in map(str, range(len(ex))) if A['vals'][j] != B['vals'][j] and C[j] not in (A['vals'][j], B['vals'][j])
-                    and len(A['vals'][j]) == len(B['vals'][j])]
-            shared = [j for j in map(str, range(len(ex))) if A['vals'][j] == B['vals'][j]]
-            if disc and len(shared) >= 2:
+            J = list(map(str, range(len(ex))))
+            disc_all = [j for j in J if A['vals'][j] != B['vals'][j] and C[j] not in (A['vals'][j], B['vals'][j])]
+            disc_eq = [j for j in disc_all if len(A['vals'][j]) == len(B['vals'][j])]
+            shared = [j for j in J if A['vals'][j] == B['vals'][j]]
+            if disc_all and len(shared) >= 1:  # Amendment 04: equal length and >= 2 shared are preferences, not requirements
                 same_site = (A['line'], A['col']) == (B['line'], B['col'])
-                cands.append((0 if same_site else 1, A['id'], B['id'], disc, shared))
+                disc = disc_eq or disc_all
+                cands.append(((0 if disc_eq else 1, 0 if len(shared) >= 2 else 1, 0 if same_site else 1), A['id'], B['id'], disc, shared))
         if not cands: log.append((r['task'], 'no_pair')); continue
         cands.sort(key=lambda c: (c[0], c[1], c[2]))
         best = [c for c in cands if c[0] == cands[0][0]]
@@ -240,7 +242,7 @@ def do_build():
                                  ns=pg['ns'], main=pg['main'], disc_obligation=order.index(j) + 1,
                                  disc_args=ex[int(j)]['args'], disc_val_prog=pv['vals'][j], disc_val_spec=sv['vals'][j],
                                  canonical_val=C[j], mut_prog=dict(op=pv['op'], before=pv.get('before'), after=pv.get('after')),
-                                 same_site=(A['line'], A['col']) == (B['line'], B['col'])))
+                                 same_site=(A['line'], A['col']) == (B['line'], B['col']), disc_equal_length=len(A['vals'][j]) == len(B['vals'][j]), n_shared=len(sh)))
         items += quad; tasks.append(r['task'])
     OUT.mkdir(exist_ok=True)
     (OUT / 'bank54_proposals.json').write_text(json.dumps(items, indent=1))

@@ -146,3 +146,15 @@ Secondary models get the same labels, descriptively. Nothing here tests complete
   - `norm_num [program defs]`
   - `native_decide` (tier 2, sensitivity only)
 - **Same reading.** This is the reviewers' kernel-proof requirement, read precisely: the trusted base is the kernel, not one tactic.
+
+---
+
+## AMENDMENT 04 (12-14-2026 02:25 PT): selection preferences; gate not yet computed; no judge call
+
+- **What happened.** After Amendment 03, 30 of 32 quads were fully verified, but only **23** were tier 1, short of G1 (≥ 30). A count over the eval files, with no labels or scores, shows that the binding constraints are equal RHS length and ≥ 2 shared obligations. Admissible tasks: 32 → 41 without equal length, and → 53 with both relaxed.
+- **Change.**
+  - Equal RHS length and ≥ 2 shared obligations become **preferences**: candidate pairs are ranked equal-length first, then ≥ 2 shared, then same-site.
+  - Each item records `disc_equal_length` and `n_shared`; ≥ 1 shared obligation is still required.
+- **Why this does not create a cue.** Each spec text is still both a defect and a control, so spec-length and any other spec-only feature still score exactly 0.5 by construction, and the gate tests them (`val_len`, `spec_len`).
+- **Pre-specified sensitivity readout:** the primary analysis restricted to equal-length tasks.
+- **Status.** The gate has still not been computed on any bank, so the one shortcut-gate redesign remains unused.
