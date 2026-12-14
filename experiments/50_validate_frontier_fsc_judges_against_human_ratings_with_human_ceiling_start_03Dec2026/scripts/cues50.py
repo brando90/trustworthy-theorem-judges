@@ -6,7 +6,7 @@ from pathlib import Path
 E = Path(__file__).resolve().parents[1]
 ROOT = E.parents[1]
 SEED = 20261213
-B = 10000
+B = int(__import__('os').environ.get('BOOT_B', '2000'))  # 2,000 task-cluster resamples (10,000 too slow for 14 arms; 12-13 deviation)
 MATCH = {'W': ['CW'], 'D': ['CD'], 'O': ['CO']}  # edit-matched controls; C0 enters pooled false alarms
 GOLD_FREE = ['token_bag_loto', 'orphan_def_loto']  # cues visible to an M1 judge (no gold); gold_edit_size gates M2 only
 CONTROLS = ['CW', 'CD', 'CO', 'C0']

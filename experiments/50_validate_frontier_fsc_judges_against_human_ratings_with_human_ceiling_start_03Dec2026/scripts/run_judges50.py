@@ -10,7 +10,33 @@ from pathlib import Path
 E = Path(__file__).resolve().parents[1]
 ROOT = E.parents[1]
 sys.path.insert(0, str(next((ROOT / 'experiments').glob('46_*')) / 'scripts'))
-from common46 import call, sha  # noqa: E402
+from common46 import GATEWAY, call as call46, key, sha  # noqa: E402
+import os, urllib.request  # noqa: E402
+
+
+def call(model, prompt, max_tokens=16000, timeout=600):
+    """Exp 46 harness, except the gateway lane can use stdlib streaming HTTP (JUDGE_HTTP=1). That avoids importing the openai SDK
+    from an AFS home that can hang, and streaming keeps the connection alive past the gateway idle cutoff. Same endpoint and model."""
+    if model.startswith('gemini') or os.environ.get('JUDGE_HTTP') != '1':
+        return call46(model, prompt, max_tokens=max_tokens, timeout=timeout)
+    body = json.dumps(dict(model=model, messages=[dict(role='user', content=prompt)], max_tokens=max_tokens, stream=True,
+                           stream_options=dict(include_usage=True))).encode()
+    req = urllib.request.Request(GATEWAY + '/chat/completions', data=body, headers={
+        'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key('stanford_stair_bm_gateway_key.txt')})
+    parts, usage = [], {}
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        for raw in r:
+            line = raw.decode('utf-8', 'replace').strip()
+            if not line.startswith('data:'): continue
+            data = line[5:].strip()
+            if data == '[DONE]': break
+            try: ch = json.loads(data)
+            except ValueError: continue
+            for c in ch.get('choices') or []:
+                t = (c.get('delta') or {}).get('content')
+                if t: parts.append(t)
+            if ch.get('usage'): usage = ch['usage']
+    return ''.join(parts), dict(prompt_tokens=usage.get('prompt_tokens'), completion_tokens=usage.get('completion_tokens'))
 INSTR = ("The executable definitions are the implementation under verification; the theorem statements (and the Prop "
          "definitions they use) are the specification. Proof bodies are placeholders and are not assessed. The domain is the "
          "Lean input types as written. Judge whether the specification, as requirements on any implementation, is correct "
@@ -65,7 +91,7 @@ def main():
         def work(job):
             it, mode = job
             pr = prompt(it, mode); rec = dict(id=it['id'], task=it['task'], family=it['family'], label=it['label'], mode=mode,
-                                               model=model, harness='Gemini API generateContent' if model.startswith('gemini') else 'Stanford AI API gateway (openai SDK)',
+                                               model=model, harness='Gemini API generateContent' if model.startswith('gemini') else ('Stanford AI API gateway (stdlib streaming HTTP)' if os.environ.get('JUDGE_HTTP') == '1' else 'Stanford AI API gateway (openai SDK)'),
                                                prompt_sha256=sha(pr), attempts=0, status='error')
             parse_tries = transport_tries = 0
             while parse_tries < a.max_attempts and transport_tries <= a.max_transport_retries:
