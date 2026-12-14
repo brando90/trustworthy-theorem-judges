@@ -12,8 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cues50 import CONTROLS, E, GOLD_FREE, MATCH, auroc, boot_idx, ci, cue_predictions  # noqa: E402
 CONF = ['claude-opus-5-5', 'gemini-4-argon']
 ALL = ['claude-opus-5-5', 'gemini-4-argon', 'gpt-6-astra', 'gpt-6.1-sol']
-HARNESS = {'claude-opus-5-5': 'Stanford AI API gateway (openai SDK), Claude lane', 'gemini-4-argon': 'Gemini API generateContent',
-           'gpt-6-astra': 'Stanford AI API gateway (openai SDK)', 'gpt-6.1-sol': 'Stanford AI API gateway (openai SDK)'}
+HARNESS = {'claude-opus-5-5': 'Stanford AI API gateway (stdlib streaming HTTP, skampere1), Claude lane', 'gemini-4-argon': 'Gemini API generateContent',
+           'gpt-6-astra': 'Stanford AI API gateway (stdlib streaming HTTP, skampere1)', 'gpt-6.1-sol': 'Stanford AI API gateway (stdlib streaming HTTP, skampere1)'}
 items = json.loads((E / 'results/bank50_frozen.json').read_text())
 gate = json.loads((E / 'results/bank50_cue_gate.json').read_text())['gate']
 ids = [r['id'] for r in items]; idx = {k: i for i, k in enumerate(ids)}
