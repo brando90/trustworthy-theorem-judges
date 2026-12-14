@@ -1,6 +1,6 @@
 # Exp 54 results: frontier judges pass a crossed, shortcut-gated test of concrete program–spec soundness at ceiling (12-14-2026, PT)
 
-**Bottom line (12-14-2026 ~03:30 PT; revised after results QA, agy gemini-4-carbon-high: ACCEPT-WITH-FIXES, fixes applied below).**
+**Bottom line (12-14-2026 ~03:30 PT; revised after results QA by agy gemini-4-carbon-high and Cursor grok-4.7-high, both ACCEPT-WITH-FIXES; consensus fixes applied, see §4).**
 - **Verdict: CONFIRMED for the narrow pre-registered claim**, for all three judges:
   - claude-opus-5-5, the primary judge;
   - gpt-6-astra and gpt-6.1-sol, secondary.
@@ -85,7 +85,19 @@ Primary-set sources: 16 easy, 15 HumanEval and 1 realcode task. The 9 cs_set top
 
 Results QA (12-14-2026 ~03:08–03:30 PT), prompt in Brando's voice with results.md, Amendments 01–05, gate/analysis JSON and all 4 prompts of one random task:
 - **agy (gemini-4-carbon, high): ACCEPT-WITH-FIXES** (`qa/results_qa_12-14-2026/review_agy_gemini-4-carbon-high.md`). CONFIRMED holds for the narrow ground-equation claim; no leakage found in the sample quad (Opus overrides a misleading function name). Must-fixes: misrounded ΔRPS-vs-G3d bounds, G3d 0.5703 vs "≤ 0.57", "maximum" → floor, CE clipping, TVD, Spearman tie ceiling, add the 26-task equal-length readout and ΔCE vs G3d, flag the round-2 gate as post-selection, note G2 and by-operator counting, log reasoning settings. **All applied above.**
-- **Cursor CLI (grok-4.7-high):** launched at 03:08 PT on the Mac but had not returned when the Mac went offline (~03:20 PT). No second review exists yet; this is a single-reviewer QA, and a rerun is listed as remaining work.
+- **Cursor CLI (grok-4.7-high): ACCEPT-WITH-FIXES** (`qa/results_qa_12-14-2026/review_cursor_grok-4.7-high.md`). It finished at 03:20 PT but was only retrieved at 06:00 PT. It reviewed the first draft (0183530) and confirmed the numbers against the JSON and logs. CONFIRMED holds for Opus on the echo-balanced bank.
+
+**Consensus (both reviewers) and what was done:**
+- Separate ΔRPS-vs-G3d intervals per model, and "≤ 0.57" replaced by G3d 0.5703: applied.
+- Add the 26-task equal-length readout: applied.
+- Report both gate rounds and call round 2 post-selection / one adaptive re-selection: applied.
+- Keep the claim narrow, next to Exp 50/53: applied here and in the paper.
+
+**Cursor-only points, recorded but not applied** (not raised by agy, and they do not change the verdict):
+- The [1.000, 1.000] crossed-win interval is a bootstrap of a constant; the two-sided 95% Clopper–Pearson lower bound for 32/32 tasks is 0.891.
+- The paired win gaps equal 1 minus the aligner's win.
+- Opus is the pre-registered confirmatory judge; Astra and Sol are secondary.
+- Drop "cue-free" from the folder/PREREG title (Amendment 01 dropped the word). The title is left unchanged to keep the committed history stable.
 
 ## 5. Spend
 
