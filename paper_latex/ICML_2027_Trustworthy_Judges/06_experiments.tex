@@ -305,7 +305,7 @@ The question closest to the goal of the paper is whether a judge catches a speci
 Labels come from Lean kernel proofs or Lean evaluation with Python replay, not from a judge; the planned 450 specifications were not reached, and the over-strong and missing-domain families and the natural-specification arm were not built.
 A judge sees the Python source and the candidate, with the gold specification (mode M2, the headline) or without it (M1), and returns the probability that the candidate is defective (median of three repeats; detection at $0.5$).
 The rule frozen before the calls is: \emph{fails} if any evaluable family has a detection or AUROC upper bound below $0.70$, a rewrite false-alarm lower bound above $0.15$, or a paired Brier or CE lower bound above zero; \emph{qualifies} only if all target families are built and complete, every detection and AUROC lower bound is at least $0.70$, the rewrite false-alarm upper bound is at most $0.15$, and both paired scores have upper bounds below zero; otherwise \emph{inconclusive}.
-\Cref{tab:exp51} gives GPT-6 Astra (high, Codex CLI, read-only, no tools), the only headline judge that completed the bank (314 of 314 items in M2, 313 in M1): Claude Opus 5.5 completed $13$ of $314$ M2 items and none in M1 because of quota, and Gemini 4 Carbon and the ensemble completed none, so their verdicts are inconclusive and we make no cross-judge claim.
+\Cref{tab:exp51} gives GPT-6 Astra (high, Codex CLI, read-only, no tools), the only headline judge that completed the bank (314 of 314 items in M2, 313 in M1): Claude Opus 5.5 completed $13$ of $314$ M2 items and none in M1 because of quota, and Gemini 4 Carbon and the ensemble completed none, so their verdicts are inconclusive and we make no cross-judge claim from the frozen calls.\footnote{Later retries (Experiment 51 addendum, 12-08-2026) completed the other judges. Claude Opus 5.5 (Claude Code) flags $186/188$ defects with $0/126$ controls in M2, and $166/176$ with $33/126$ in M1 (inconclusive). Gemini 4 Carbon (medium, Antigravity) flags $185/186$ with $3/126$ in M2, and $182/184$ with $56/126$ in M1 (fails). This is the same pattern: near-perfect with the gold, too many false alarms without it.}
 Given the gold, Astra flags $186$ of $188$ defects with $0$ of $100$ rewrites flagged and beats the base-rate constant on Brier and CE with intervals below zero, but the verdict is inconclusive, not qualifies: the rule also needs every family to have at least $10$ task clusters and every detection lower bound to reach $0.70$, and three conditions fail (the over-strong and missing-domain families were not built, the buggy-helper family has $2$ clusters with detection $2/2$ $[0.342,1.000]$, and dropped-property detection is $18/20$ $[0.686,1.000]$, below $0.70$ at the lower bound); the pooled control false alarms are $1$ of $126$ (one of the $25$ identity controls; the single equivalent control was not flagged) beside $0$ of $100$ rewrites, and its two misses are equivalence-only deletions whose replacement-interface convention the prompt did not state.
 Without the gold it fails: $60$ of $100$ rewrites are flagged, the paired CE is above the constant, and the dropped-property AUROC is $0.572$ $[0.464,0.680]$; many of these false alarms reflect real Python and Lean domain differences (for example a Python \texttt{ValueError} where Lean's natural numbers are total), and an exploratory domain-clarified prompt lowers the false alarms on a paired subset from $74$ of $124$ to $39$ of $124$ while lowering dropped-property detection from $14$ of $20$ to $7$ of $20$.
 Three cautions bound what this shows.
@@ -332,6 +332,50 @@ Paired Brier [95\%] & $-$0.231 [$-$0.244, $-$0.218] & +0.010 [$-$0.058, +0.071]\
 CE, judge / constant & 0.071 / 0.674 & 1.711 / 0.674\\
 Paired CE [95\%] & $-$0.603 [$-$0.675, $-$0.502] & +1.038 [+0.361, +1.843]\\
 AUROC, dropped property & 0.994 [0.982, 1.000] & 0.572 [0.464, 0.680]\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Subtle, Lean-verified single-obligation defects (Experiment 50, Amendment 02)}
+\label{sec:subtle}
+Experiment 51's families are conspicuous, so Amendment 02 of Experiment 50 asks the same question with defects that change one obligation and controls that differ from them by about one edit.
+A deterministic generator mutates the Exp 51 gold specifications (helper lemmas stripped).
+There are three defect families:
+\begin{itemize}
+\item W, a guard partition $(x\le k\to P)\wedge(x\ge k{+}2\to P)$ that omits one point;
+\item D, which drops one obligation (theorem and bundle conjunct);
+\item O, an over-strong, token-matched comparison such as $a\le b\mapsto a{+}1\le b$.
+\end{itemize}
+Each has an edit-matched control: CW, the exhaustive partition $x\ge k{+}1$; CD, which deletes a theorem that a bundle still asserts; and CO, an equivalent edit such as $a<b{+}1$. The unmodified gold (C0) is a fourth control.
+Labels come from Lean, not from a judge, and a candidate without a certificate is discarded:
+\begin{itemize}
+\item W and D need a finite countermodel: a point-mutated implementation under which every surviving obligation evaluates true on a fixed grid while the gold obligation evaluates false (compiled \texttt{\#eval} of \texttt{decide}, so finite-domain evidence rather than a proof);
+\item O needs a \texttt{decide} (or \texttt{native\_decide}) refutation at an input where the gold obligation holds;
+\item CO needs a Lean proof of equivalence.
+\end{itemize}
+Two non-Claude reviewers (Grok 4.7 via the Cursor CLI and Gemini 4 Carbon via the Antigravity CLI) reviewed the plan before any call.
+The frozen rule makes claude-opus-5-5 and gemini-4-argon the confirmatory arms (Bonferroni over two, 97.5\% intervals), with M1 (Python and candidate, no gold) the only confirmatory mode. The primary endpoints are paired RPS (binary, that is, Brier) and CE against the leave-one-task-out constant and the best gold-free cue baseline, and confirmation needs at least two families with at least $10$ verified task clusters that pass a gold-free cue gate.
+The frozen bank has $71$ items on $24$ tasks, with $3$ W, $7$ D and $8$ O defects in $2$, $5$ and $6$ clusters, so the verdict is \emph{inconclusive} by construction; the bank was not enlarged after the yields were seen.
+We ran four judges on it anyway, one call per item and mode, $568$ requests with no retries: claude-opus-5-5, gpt-6-astra and gpt-6.1-sol through the Stanford AI API gateway, and gemini-4-argon through the Gemini API (\cref{tab:subtle}).
+Without the gold, and descriptively only, every judge flags all $8$ O mutants ($6$ tasks; item-level Wilson $[0.68,1.00]$) and $2$ or $3$ of $3$ W, but only $3$ or $4$ of $7$ D (Wilson $[0.16,0.75]$ for $3/7$), so dropped obligations are not shown to be caught; with the gold every judge still catches only $3$ of $7$ D. In exploratory within-task pairs, the mutant scores above its edit-matched control in $87.5\%$ to $100\%$ of pairs (W $3$ pairs, O $8$, D $8$ many-to-many pairs in $3$ tasks).
+The same judges flag $32\%$ to $43\%$ of the $53$ controls, so no confirmatory arm beats the constant: the paired RPS is $+0.030$ $[-0.094,+0.210]$ for Opus and $+0.090$ $[-0.106,+0.367]$ for Argon, and the exploratory GPT judges are worse than the constant on CE.
+All four judges flag the unmodified gold on the same $7$ of $24$ tasks, with concrete reasons. For example, the primality specification never relates \texttt{isPrime} to \texttt{Nat.Prime}, and the TPM hash check never compares hashes. This set is defined by the judges and is not Lean evidence.
+The controls therefore inherit gold specifications that are not verified complete, so part of the M1 false-alarm rate may be correct findings about the gold. Excluding those tasks, a post hoc and judge-defined split that we do not use for any claim, gives M1 false alarms of $1/37$ to $7/37$.
+Given the gold (M2, not confirmatory), Opus has a paired RPS of $-0.139$ $[-0.183,-0.085]$ with $0$ of $53$ controls flagged.
+A confirmatory follow-up needs two families with at least $10$ verified clusters: $4$ more O and $5$ more D tasks from this bank. At the observed yields (O $6$ of $16$ candidate tasks, D $5$ of $18$), that means about $30$ to $40$ new tasks. It also needs the D and W construction cues removed and the gold specifications of the controls verified complete first.
+
+\begin{table}[t]
+\caption{Experiment 50 Amendment 02, M1 (no gold) on the frozen $71$-item bank ($24$ tasks). Catch counts are $p\ge0.5$ on defects; FA is $p\ge0.5$ on all $53$ controls (task-cluster bootstrap, $2{,}000$ draws). $\Delta$RPS is the paired difference against the leave-one-task-out constant (negative is better), with 97.5\% intervals for the confirmatory arms (Opus, Argon) and 95\% otherwise. The last column is M2 (with gold).}
+\label{tab:subtle}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lccccc}
+\toprule
+Judge (harness) & W & D & O & FA (M1) & $\Delta$RPS M1 / M2\\
+\midrule
+claude-opus-5-5 (gateway) & 2/3 & 3/7 & 8/8 & 0.34 & $+0.030$ / $-0.139$\\
+gemini-4-argon (Gemini API) & 3/3 & 3/7 & 8/8 & 0.32 & $+0.090$ / $-0.042$\\
+gpt-6-astra (gateway) & 3/3 & 4/7 & 8/8 & 0.43 & $+0.166$ / $+0.127$\\
+gpt-6.1-sol (gateway) & 3/3 & 4/7 & 8/8 & 0.42 & $+0.153$ / $+0.112$\\
 \bottomrule
 \end{tabular}}
 \end{table}
