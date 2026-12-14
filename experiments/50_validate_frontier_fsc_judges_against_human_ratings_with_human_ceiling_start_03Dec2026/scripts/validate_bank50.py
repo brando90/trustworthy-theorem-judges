@@ -9,7 +9,7 @@ Labels (no model call, no score input):
   finite grid, while the gold version of the edited/dropped obligation evaluates false. Evaluated by
   compiled `#eval` of `decide` over the grid (finite-domain evidence, not a proof over all inputs).
   W/D candidates without a witness are discarded (possibly not a real defect). CW is kept only with its W.
-- O (over-strong): mutated obligation refuted by kernel `decide` at a concrete input where the gold obligation
+- O (over-strong): mutated obligation refuted by `decide` (kernel; `native_decide` fallback when kernel reduction is stuck) at a concrete input where the gold obligation
   holds (`decide`), same input; CO (edit-matched equivalent control) kept only with its O pair and only if
   the whole-statement equivalence old <-> new is proved in Lean.
 - CD (redundant single deletion): the deleted theorem's property is still asserted by a bundle theorem with
@@ -24,7 +24,7 @@ ROOT = E.parents[1]
 E51 = next((ROOT / 'experiments').glob('51_frontier_seeded_spec_defects*'))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_bank50 import parse, chunks, binders, split_decl  # noqa: E402
-CACHE = Path('/lfs/skampere1/0/brando9/vb90_grading/lean_project/.lake')
+CACHE = Path(os.environ.get('LEAN_CACHE', '/lfs/skampere1/0/brando9/vb90_grading/lean_project/.lake'))
 ENV = os.environ.copy()
 ENV['LEAN_PATH'] = str(E51 / 'runtime') + ':' + ':'.join(str(p) for p in [CACHE / 'build/lib/lean', *sorted((CACHE / 'packages').glob('*/.lake/build/lib/lean'))])
 LEAN = os.environ.get('LEAN_BIN', '/lfs/skampere1/0/brando9/.elan/bin/lean')
@@ -252,15 +252,17 @@ def main():
                 blocks.append((r['id'], 'mutdef', f"abbrev mut_{kk} {btxt(bind)} : Prop := {ev['new_stmt']}\n\nabbrev gold_{kk} {btxt(bind)} : Prop := {ev['old_stmt']}"))
                 for j, tup in enumerate(itertools.islice(itertools.product(*[VALS[t] for _, t in bind]), 40)):
                     a = ' '.join(tup)
-                    blocks.append((r['id'], f'refute:{a}', f"theorem refute_{kk}_{j} : ¬ (mut_{kk} {a}) := by decide"))
-                    blocks.append((r['id'], f'goldtrue:{a}', f"theorem goldtrue_{kk}_{j} : gold_{kk} {a} := by decide"))
+                    blocks.append((r['id'], f'refute:{a}', f"theorem refute_{kk}_{j} : ¬ (mut_{kk} {a}) := by first | decide | native_decide"))
+                    blocks.append((r['id'], f'goldtrue:{a}', f"theorem goldtrue_{kk}_{j} : gold_{kk} {a} := by first | decide | native_decide"))
                 kk += 1
             elif ev['kind'] == 'equiv_candidate':
                 blocks.append((r['id'], 'equiv', f"theorem equiv_{kk} {btxt(ev['bind'])} : ({ev['old_stmt']}) ↔ ({ev['new_stmt']}) := by\n  {EQV_TAC}"))
                 kk += 1
-        full = base.rstrip() + '\n\n' + '\n\n'.join(c for _, _, c in blocks) + '\n'
+        ns_open = f'namespace {ns}\n\n' if ns else ''
+        ns_close = f'\nend {ns}\n' if ns else ''
+        full = base.rstrip() + '\n\n' + ns_open + '\n\n'.join(c for _, _, c in blocks) + '\n' + ns_close
         cf = rd / f'{task}.checks.lean'; cf.write_text(full)
-        starts, pos = {}, len(base.rstrip()) + 2
+        starts, pos = {}, len(base.rstrip()) + 2 + len(ns_open)
         for rid, what, code in blocks:
             idx = full.find(code, pos); ln = full[:idx].count('\n') + 1
             starts[(rid, what)] = (ln, ln + code.count('\n')); pos = idx + len(code)
@@ -299,12 +301,13 @@ def main():
                 if kept['O'] >= KEEP or ev['pair'] not in over_ok: continue
                 ctrl = next((x for x in rows if x['evidence']['kind'] == 'equiv_candidate' and x['evidence']['pair'] == ev['pair']), None)
                 if ctrl is None or not elab[ctrl['id']] or not ok((ctrl['id'], 'equiv')): continue
-                keep.append(dict(r, family='O', label=1, lean=dict(refuted_at=over_ok[ev['pair']][:3], gold_true_at_same_input=True, method='kernel decide')))
+                keep.append(dict(r, family='O', label=1, lean=dict(refuted_at=over_ok[ev['pair']][:3], gold_true_at_same_input=True, method='decide (kernel) or native_decide (compiled) at the same input; see receipts')))
                 keep.append(dict(ctrl, family='CO', label=0, lean=dict(equivalence='proved in Lean (simp/omega)')))
                 kept['O'] += 1
         print(task, dict(kept), 'witness', Counter(v['status'] for v in wit.values()), 'checks rc', res['rc'], 'bad', len(bad), flush=True)
         (rd / f'{task}.summary.json').write_text(json.dumps(dict(kept=kept, witness=wit), indent=1))
-    out = E / ('results/bank50_validated.json' if not only else 'results/bank50_validated_partial.json')
+    out = E / ('results/bank50_validated.json' if not only else f"results/validated_parts/{'__'.join(sorted(only))}.json")
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(keep, indent=1, ensure_ascii=False) + '\n')
     print('VALIDATED', len(keep), Counter(x['family'] for x in keep))
 
