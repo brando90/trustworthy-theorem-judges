@@ -158,3 +158,20 @@ Secondary models get the same labels, descriptively. Nothing here tests complete
 - **Why this does not create a cue.** Each spec text is still both a defect and a control, so spec-length and any other spec-only feature still score exactly 0.5 by construction, and the gate tests them (`val_len`, `spec_len`).
 - **Pre-specified sensitivity readout:** the primary analysis restricted to equal-length tasks.
 - **Status.** The gate has still not been computed on any bank, so the one shortcut-gate redesign remains unused.
+
+---
+
+## AMENDMENT 05 (12-14-2026 02:45 PT): the one allowed shortcut-gate redesign
+
+- **Gate round 1** (frozen bank sha `1bbb179b…`, 32 tier-1 tasks; `results/round1/`):
+  - G1 passed.
+  - **G3h, the leave-one-task-out (LOTO) relational forest, failed:** crossed win 0.582 [0.496, 0.664], upper bound > 0.65.
+  - Every other row had an upper bound ≤ 0.59. The next highest were the literal-echo rows g3c− and g3a−, both at 0.543.
+  - No judge call was made.
+- **Redesign (selection only).** For each candidate pair and discriminating input, compute the three judge-visible echo features on the four cells:
+  - ±1 literal overlap;
+  - exact RHS-token echo;
+  - nearest-literal distance.
+  The redesign picks the pair and input that **minimise the echo imbalance**, Σ|crossed win − 0.5| over those features. This is ranked before the earlier preferences.
+- **Process.** The bank is rebuilt and fully relabelled, then the unchanged gate is re-run.
+- **If the gate fails again:** STOP. No judge call; the failure is reported as the finding.

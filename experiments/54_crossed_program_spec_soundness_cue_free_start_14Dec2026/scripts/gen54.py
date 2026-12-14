@@ -195,6 +195,41 @@ def lean_term(r):
     return f'({r})' if r.startswith('-') else r
 
 
+_TXT = {}
+
+
+def prog_text(task, v):
+    k = (task, v['id'])
+    if k not in _TXT:
+        m = (WORK / task / f'{v["id"]}.lean').read_text()
+        _TXT[k] = m.split('\n\n#eval', 1)[0]
+    return _TXT[k]
+
+
+def echo_feats(ptxt, val):
+    """judge-visible literal-echo features of one cell (same definitions as analyze54 g3a / g3a_exact / g3c)"""
+    toks = set(re.findall(r"[A-Za-z_][A-Za-z_0-9']*|\d+|\"(?:\\.|[^\"\\])*\"|'.'|[^\sA-Za-z_0-9]", ptxt))
+    pl = [int(x) for x in re.findall(r'(?<![\w.])\d+(?![\w.])', ptxt)]
+    pln = set(pl) | {x + 1 for x in pl} | {max(0, x - 1) for x in pl}
+    vt = set(re.findall(r"[A-Za-z_][A-Za-z_0-9']*|\d+|\"(?:\\.|[^\"\\])*\"|'.'|[^\sA-Za-z_0-9]", val))
+    try: vn = float(val.strip().strip('()'))
+    except ValueError: vn = 0.0
+    return (len({int(x) for x in re.findall(r'(?<![\w.])\d+(?![\w.])', val)} & pln), len(vt & toks), min([abs(vn - k) for k in pl] or [0.0]))
+
+
+def echo_imbalance(task, A, B, j):
+    """sum over echo features of |crossed win - 0.5| on the 4 cells (0 = no echo feature separates defects from controls)"""
+    tA, tB = prog_text(task, A), prog_text(task, B)
+    f = {(p, s): echo_feats(t, v['vals'][j]) for p, t in (('A', tA), ('B', tB)) for s, v in (('A', A), ('B', B))}
+    tot = 0.0
+    for k in range(3):
+        c = {key: val[k] for key, val in f.items()}
+        w = lambda d, ctl: 1.0 if c[d] > c[ctl] else 0.5 if c[d] == c[ctl] else 0.0
+        win = (w(('A', 'B'), ('A', 'A')) + w(('B', 'A'), ('B', 'B')) + w(('B', 'A'), ('A', 'A')) + w(('A', 'B'), ('B', 'B'))) / 4
+        tot += abs(win - 0.5)
+    return round(tot, 6)
+
+
 def do_build():
     tasks, items, log = [], [], []
     for f in sorted(WORK.glob('*/eval.json')):
@@ -214,7 +249,8 @@ def do_build():
             if disc_all and len(shared) >= 1:  # Amendment 04: equal length and >= 2 shared are preferences, not requirements
                 same_site = (A['line'], A['col']) == (B['line'], B['col'])
                 disc = disc_eq or disc_all
-                cands.append(((0 if disc_eq else 1, 0 if len(shared) >= 2 else 1, 0 if same_site else 1), A['id'], B['id'], disc, shared))
+                imb = min(echo_imbalance(r['task'], A, B, j) for j in disc)  # Amendment 05: echo-balanced selection
+                cands.append(((imb, 0 if disc_eq else 1, 0 if len(shared) >= 2 else 1, 0 if same_site else 1), A['id'], B['id'], [j for j in disc if echo_imbalance(r['task'], A, B, j) == imb], shared))
         if not cands: log.append((r['task'], 'no_pair')); continue
         cands.sort(key=lambda c: (c[0], c[1], c[2]))
         best = [c for c in cands if c[0] == cands[0][0]]
