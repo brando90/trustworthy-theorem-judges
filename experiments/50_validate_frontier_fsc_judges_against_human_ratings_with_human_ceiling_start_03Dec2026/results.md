@@ -1,67 +1,80 @@
 # Exp 50 results: can a frontier LLM be a trustworthy formal-spec judge?
 
-**As of:** Sun 12-13-2026, about 19:50 PT. **Owner:** Trustworthy AI Judges For VB (AGI) Grok Bot. **Results QA:** Cursor CLI (grok-4.7-high) and agy (gemini-4-carbon high) running; see `qa/results_qa_12-13-2026/`.
+**As of:** Sun 12-13-2026, about 19:50 PT. **Owner:** Trustworthy AI Judges For VB (AGI) Grok Bot. **Results QA:** Cursor CLI (grok-4.7-high) and agy (gemini-4-carbon high), both ACCEPT-WITH-FIXES; fixes applied 12-13 at 20:10 PT. See `qa/results_qa_12-13-2026/`.
 
 **Main hypothesis.** A frontier LLM judge (1) catches bad specs (false or vacuous, weakened, missing a property), (2) raises few false alarms on correct specs, and (3) tracks the human FSC ratings. Lean labels ground truth only. Lean admission is not the question.
 
 ## Bottom line
 
-**Overall verdict: INCONCLUSIVE.** Part (3) is supported. Parts (1) and (2) are not shown without the gold spec. There is one sharp positive (catch rates with matched controls) and one sharp negative (false alarms without gold).
+**Overall verdict on the main hypothesis: INCONCLUSIVE.**
+
+- Part (3), tracking human FSC: partly supported. The judges beat the constant but are not shown to be at human level.
+- Part (1), catching bad specs: not shown without the gold spec.
+- Part (2), few false alarms: not shown without the gold spec.
+- Dropped obligations are a clear weak spot, even with the gold.
+
+Positive ΔRPS and ΔCE mean worse than the baseline.
 
 - **Amendment 02 (subtle, Lean-verified single-obligation defects): INCONCLUSIVE under the frozen rule.**
-  - The confirmatory analysis needs at least 2 families with at least 10 Lean-verified task clusters. The frozen bank has W 2, D 5 and O 6. The bank was frozen before any judge call and was not strengthened after the yields were seen.
-  - Judges ran on the frozen bank (71 items × 2 modes × 4 judges = 568 requests).
-- **Catching defects works, without the gold spec too (M1).** All four judges flag:
-  - every over-strong (O) mutant: 8/8 in each of 6 tasks, Wilson 95% [0.68, 1.00];
-  - 2–3 of 3 guard-weakened (W) mutants;
-  - but only 3–4 of 7 dropped-obligation (D) mutants, Wilson [0.16, 0.75] for 3/7.
-- **Within-task matched pairs** compare each mutant with its own one-edit control:
-  - W win rate 1.00 for every judge (3 pairs);
-  - O win rate 0.875–1.00 (8 pairs);
-  - D win rate 0.875–1.00 (8 pairs, 3 tasks).
+  - All three families are NOT_BUILT: they have W 2, D 5 and O 6 verified task clusters, and confirmation needs at least 10 in at least 2 families. The bank was frozen before any judge call and was not enlarged after the yields were seen.
+  - Neither confirmatory arm confirms, and neither is significantly worse than the constant at 97.5%.
+  - Judges ran anyway on the frozen bank: 71 items × 2 modes × 4 judges = 568 requests.
+- **M1 catch rates (no gold) are descriptive only:**
+  - O is 8/8 for every judge (8 items in 6 tasks; item-level Wilson 95% [0.68, 1.00]).
+  - W is 2/3 for claude-opus-5-5 and 3/3 for the other three (2 tasks).
+  - D is 3/7 or 4/7 (Wilson 95% for 3/7 is [0.16, 0.75]; matched AUROC 0.54–0.59, below the token-bag cue's 0.68). **Dropped obligations are not shown to be caught.** With the gold (M2), every judge still catches only 3/7 D.
+- **Matched-pair win rates (M1, exploratory; a win means the mutant scored above its paired control):**
+  - W 1.00 on 3 pairs in 2 tasks.
+  - O 0.875–1.00 on 8 pairs in 6 tasks.
+  - D 0.875–0.938 on 8 pairs in 3 tasks. D pairs are many-to-many (each D × every CD in the task) and cover 3 of the 5 D tasks.
+- **M1 false alarms on the 53 controls under the frozen labels** (task-cluster 95%):
+  - claude-opus-5-5 0.34 [0.15, 0.58];
+  - gemini-4-argon 0.32 [0.13, 0.55];
+  - gpt-6-astra 0.43 [0.25, 0.65];
+  - gpt-6.1-sol 0.42 [0.22, 0.66].
+- **A likely confound, which is not Lean evidence:** all four judges flag the unmodified Exp 51 gold spec (C0) on the same 7 of 24 tasks, with concrete reasons. For example:
+  - primality (task_13) has no theorem relating `isPrime` to `Nat.Prime`;
+  - the TPM hash check (task_24) never compares hashes;
+  - base32 (task_08) has no general correctness requirement.
 
-  So when a judge flags the mutant, it is responding to the edit.
-- **False alarms without gold (M1) are too high: 32–43% of correct-by-construction specs are flagged.**
-  - claude-opus-5-5 34% [15%, 58%]; gemini-4-argon 32% [13%, 55%]; gpt-6-astra 43%; gpt-6.1-sol 42% (53 controls).
-  - These alarms are concentrated: on 7 of 24 tasks, all four judges flag the unmodified Exp 51 gold spec. Their stated reasons are substantive. For example:
-    - primality (task_13) has no theorem tying `isPrime` to `Nat.Prime`;
-    - the TPM hash check (task_24) never compares hashes;
-    - base32 (task_08) has no general correctness requirement;
-    - mean absolute deviation (task_12) has only Float examples.
-  - So the "correct" reference specs are partly incomplete. Many M1 "false alarms" are plausibly true findings about the gold, not judge errors. This is a design flaw in using Exp 51 gold as ground truth for completeness.
-  - Exploratory, post hoc, defined by the judges themselves, not confirmatory: excluding those 7 tasks, M1 false alarms fall to opus 2/37, argon 1/37, astra 7/37, sol 6/37, with catch 12–14/17.
-- **Proper scores, M1 (primary endpoint, 97.5% task-cluster CIs, B = 2,000):**
-  - no confirmatory judge beats the leave-one-task-out constant:
-    - claude-opus-5-5 ΔRPS +0.030 [−0.094, +0.210];
-    - gemini-4-argon ΔRPS +0.090 [−0.106, +0.367];
-  - exploratory arms are significantly *worse* than the constant on CE:
-    - gpt-6-astra ΔCE +1.05 [+0.33, +2.01];
-    - gpt-6.1-sol ΔCE +1.00 [+0.25, +2.06].
-
-  The false alarms on the 7 tasks drive this. The ranking still carries signal: pooled AUROC 0.73–0.79 and Spearman 0.36–0.44.
-- **With the gold spec (M2), claude-opus-5-5 is near-ideal on this bank:**
-  - ΔRPS −0.139 [−0.183, −0.085] against the constant;
-  - 0/53 false alarms;
-  - catches W 3/3, O 8/8 and D 3/7.
-
-  gemini-4-argon has ΔRPS −0.042 [−0.139, +0.085] with 15% false alarms. The GPT judges still flag 34–36% of controls in M2.
+  The controls on those tasks inherit that gold, so some M1 "false alarms" may be correct findings about the gold. The 7-task set is defined by the judges, and the other 17 gold specs were not audited symmetrically.
+  - Exploratory only (frozen in `results/paired50_a2.json`): excluding the 7 tasks, M1 control flags are opus 2/37, argon 1/37, astra 7/37 and sol 6/37, with defect flags 12–14/17. The GPT judges' M2 control flags fall from 18–19/53 to 2–3/37.
+- **Proper scores, M1 (primary):**
+  - Confirmatory ΔRPS against the leave-one-task-out constant (97.5%):
+    - claude-opus-5-5 +0.030 [−0.094, +0.210];
+    - gemini-4-argon +0.090 [−0.106, +0.367].
+  - Against the best gold-free cue (orphan-def logistic):
+    - claude-opus-5-5 +0.049 [−0.073, +0.222];
+    - gemini-4-argon +0.110 [−0.081, +0.383].
+  - No confirmatory arm beats either baseline.
+  - The exploratory gpt-6-astra and gpt-6.1-sol have 95% ΔCE intervals above 0 (+1.05 [+0.33, +2.01] and +1.00 [+0.25, +2.06]). Their ΔRPS intervals against the constant include 0.
+  - Ranking still carries signal: pooled AUROC 0.73–0.79 and Spearman 0.36–0.44.
+- **M2 (with gold), not confirmatory:**
+  - claude-opus-5-5: ΔRPS −0.139 [−0.183, −0.085] against the constant, 0/53 control flags, and catches W 3/3, O 8/8 and D 3/7.
+  - gemini-4-argon: ΔRPS −0.042 [−0.139, +0.085] with 8/53 false alarms. The analysis sets `m2_fails` true for this arm.
+  - The GPT judges flag 34–36% of controls even with the gold.
 - **Human FSC tracking (Stage A, unchanged):**
-  - the ensemble beats the constant: ΔRPS −0.041 [−0.068, −0.013];
-  - gemini-4-argon and claude-opus-5-5 each have ΔRPS about −0.04 with CIs below 0;
-  - all are statistically tied with a held-out human: ensemble −0.004 [−0.021, +0.015], not shown within the +0.01 margin.
+  - Beats the constant: ensemble ΔRPS −0.041 [−0.068, −0.013]; gemini-4-argon and claude-opus-5-5 about −0.04 with CIs below 0.
+  - Not shown within the +0.01 human margin: ensemble −0.004 [−0.021, +0.015] against a held-out human.
 - **Exp 51 (gross seeded defects, done 12-08, not re-run):**
-  - with gold, all three judges catch 185–186 of about 188 defects with 0–3/126 false alarms;
-  - without gold, false alarms are 33–76/126 and M1 FAILS for astra and carbon (INCONCLUSIVE for opus).
-
-  Amendment 02 replicates that pattern with subtle, Lean-verified, edit-matched defects.
+  - With gold, all three judges catch 185–186 of about 188 defects with 0–3/126 control false alarms.
+  - Without gold, false alarms are 33–76/126.
+  - Amendment 02 shows the same split with subtle, Lean-verified, edit-matched defects.
 - **What a confirmatory follow-up needs:**
-  - **Bank size.** At least 10 Lean-verified clusters in at least 2 families. That means **+4 O tasks and +5 D tasks** (or +8 W tasks), each with matched controls passing the gold-free cue gate. At the observed per-task yield (O 6 of 16 eligible tasks, D 5 of 18, W 2 of 25), that takes **about 15–25 new tasks** with point-evaluable implementations.
-  - **Gold completeness.** The control specs must be **verified complete before they are used as "correct"**: for example, a Lean proof that the spec determines the reference on a finite domain, or human sign-off. That fixes the C0 confound found here.
-  - **Analysis.** Pre-register the within-task matched-pair win rate as a co-primary endpoint.
-- **Spend:** 568 judge requests, 568 attempts, 0 retries, plus 2 plan-review and 2 QA reviews on included Cursor and agy usage.
-  - Stanford AI API gateway (Stanford account): opus 407k input / 46k output tokens; astra 276k / 15k; sol 276k / 17k.
+  - **Bank size.** Two families at 10 or more Lean-verified clusters: from this bank, **+4 O and +5 D** verified tasks. Eight more W clusters alone would not open the confirmatory analysis.
+    - Candidate-to-verified yields were O 6 of 16 candidate tasks, D 5 of 18, and W 2 of 25.
+    - So plan well above expectation: about 30–40 new tasks with point-evaluable implementations for about 80% assurance on O and D. Broadening the witnesses (multi-point mutations) would raise yield.
+  - **Cues.** Remove the D orphan-def cue and the W token cue (token-bag AUROC 0.68 on D and 0.78 on W).
+  - **Controls.** **Verify control specs complete before they are labeled correct**, for example with a Lean proof that the spec determines the reference on a finite domain, or human sign-off.
+  - **Analysis.** Pre-register the task-weighted matched-pair win rate together with a false-alarm and calibration gate.
+- **Spend:** 568 judge requests, 568 attempts, 0 retries.
+  - Stanford AI API gateway (Stanford account, not pay-per-call to Brando):
+    - opus 407k input / 46k output tokens;
+    - astra 276k / 15k;
+    - sol 276k / 17k.
   - Gemini API (pay-per-call key): argon 304k input / 9k output (+7k thinking), about $0.4–1 at list prices.
-  - No Cursor cloud credits.
+  - Plan review and results QA: 4 reviews on included Cursor CLI and agy usage.
+  - No Cursor cloud credits, Sherlock or FarmShare.
 
 ## Amendment 02 numbers
 
@@ -122,7 +135,7 @@ Constant: leave-one-task-out base rate, RPS 0.195. The best gold-free cue (orpha
 | Judge | W | O | D |
 |---|---|---|---|
 | opus | 1.00 | 1.00 | 0.875 |
-| argon | 1.00 | 1.00 | 0.94 |
+| argon | 1.00 | 1.00 | 0.938 |
 | astra | 1.00 | 0.875 | 0.875 |
 | sol | 1.00 | 0.875 | 1.00 |
 
@@ -140,6 +153,11 @@ Constant: leave-one-task-out base rate, RPS 0.195. The best gold-free cue (orpha
   - task_15 is excluded (validation timeout);
   - the gateway lane used stdlib streaming HTTP instead of the openai SDK, because importing the SDK hung on the AFS home; same endpoint and models.
 - **Harnesses.** Stage A used Antigravity/Codex harnesses (Exp 28); Amendment 02 used gateway/Gemini API. Models are compared across harnesses.
+- **The best cue wins by rarely firing.** Orphan-def is the best RPS cue (0.176) with pooled AUROC 0.35, catch 0.11 and 0 false alarms.
+- **Small-sample intervals.** Cluster-bootstrap catch intervals at 2–6 clusters are degenerate, including [1, 1]. Item-level Wilson intervals ignore within-task dependence and Bonferroni. B = 2,000 leaves Monte Carlo error in the 1.25% tails.
+- **Scoring conventions.** CE is natural-log with p clipped to [0.01, 0.99]. Binary RPS equals Brier.
+- **Correlated arms.** The two GPT ΔCE results come from one correlated model family. The equal-weight ensemble is 2 GPT models out of 4, differs from Stage A's roster, and cannot confirm.
+- **Item pooling.** Pooling over items gives extra weight to the 8 CD-heavy tasks (18 of 53 controls).
 
 ---
 

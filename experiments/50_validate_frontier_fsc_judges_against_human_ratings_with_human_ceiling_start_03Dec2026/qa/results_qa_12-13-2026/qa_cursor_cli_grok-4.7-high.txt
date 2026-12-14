@@ -1,0 +1,38 @@
+**VERDICT: ACCEPT-WITH-FIXES.** Amendment 02 is INCONCLUSIVE under the frozen rule, and the primary grid matches the JSON within ordinary rounding. The draft is not paper-safe until the sentences below are replaced. This is one reviewer, one pass.
+
+## NUMBER MISMATCHES
+
+The M1/M2 catch counts, control false-alarm counts, ΔRPS, ΔCE, AUROC, Spearman, token totals, 71×2×4 = 568, cluster counts (W 2, D 5, O 6), cue AUROCs, constant RPS 0.195, and orphan-def RPS 0.176 match `analysis50_a2.json`, `bank50_cue_gate.json`, and `paired50_a2.json`. Wilson intervals for 8/8 and 3/7 check out. Argon’s D win rate 0.938 is written 0.94.
+
+Mismatches and figures not in the frozen files:
+
+- The judge table says stdlib streaming HTTP. The analysis JSON harness string still says `openai SDK` for claude-opus-5-5, gpt-6-astra, and gpt-6.1-sol.
+- D is 7 items and 5 clusters, but `paired50_a2.json` has 8 D pairs in 3 tasks. The line “each mutant with its own one-edit control” does not fit D. W is 3 pairs in 2 tasks; O is 8 pairs in 6 tasks.
+- Unaudited, so they cannot go in the paper as results: false alarms “fall to” opus 2/37, argon 1/37, astra 7/37, sol 6/37, and catch 12–14/17; eligible yields O 6/16, D 5/18, W 2/25; sha256 `849e63e4…`. Opus has 18 control flags (CW 1, CD 8, CO 1, C0 8). The unanimous C0 list is 7 tasks. Those two facts do not show that the 7 tasks account for the false-alarm rate.
+- “+8 W tasks” qualifies one family. The frozen rule needs two families with at least 10 clusters. “About 15–25 new tasks” is an expected-yield sketch. At D’s stated 5/18, 18 further tasks have expectation 5.
+
+## CLAIM FIXES
+
+Replace the catching headline with: “M1 catch rates are descriptive only: O is 8/8 for every judge (6 tasks; Wilson 95% [0.68, 1.00]); W is 2/3 for claude-opus-5-5 and 3/3 for the other three (2 tasks); D is 3/7 or 4/7 (Wilson 95% for 3/7 is [0.16, 0.75]). Dropped obligations are not shown to be caught.”
+
+Replace the matched-pair conclusion with: “M1 win rates are exploratory: W 1.00 on 3 pairs in 2 tasks; O 0.875–1.00 on 8 pairs in 6 tasks; D 0.875–0.938 on 8 pairs in 3 tasks. A win means the mutant scored above its paired control. D’s 8 pairs are not one pair per mutant and cover 3 tasks, while the family has 5 clusters.”
+
+Replace the gold-incompleteness conclusion with: “All four judges flag C0 on the same 7 of 24 tasks. That set is defined by the judges. It is not Lean evidence that those specs are incomplete, and excluding the 7 tasks is not a confirmatory analysis. Under the frozen labels, M1 false-alarm rates on 53 controls stay claude-opus-5-5 0.34 [0.145, 0.575], gemini-4-argon 0.32 [0.131, 0.551], gpt-6-astra 0.43 [0.245, 0.649], and gpt-6.1-sol 0.42 [0.216, 0.658].”
+
+Replace the M2 sentence with: “M2 is not confirmatory. claude-opus-5-5 has ΔRPS −0.139 [−0.183, −0.085] versus the constant, 0/53 control flags, and catches W 3/3, O 8/8, and D 3/7. gemini-4-argon has ΔRPS −0.042 [−0.139, +0.085] and 8/53 false alarms; the analysis file sets `m2_fails` true for that arm.”
+
+Replace the proper-score sentence with: “Positive ΔRPS and ΔCE are worse. Confirmatory M1 ΔRPS versus the constant is +0.030 [−0.094, +0.210] and +0.090 [−0.106, +0.367] (97.5%). Versus orphan-def the same contrasts are +0.049 [−0.0725, +0.222] and +0.110 [−0.081, +0.383]. No confirmatory arm beats either baseline. gpt-6-astra and gpt-6.1-sol have 95% ΔCE intervals above 0; their ΔRPS intervals versus the constant include 0.”
+
+Replace the Stage A lead with: “Stage A beats the constant (ensemble ΔRPS −0.041 [−0.068, −0.013]) and is outside the +0.01 human margin (ensemble −0.004 [−0.021, +0.015]). Part (3) is not established.”
+
+Replace the sizing sentence with: “Confirmation needs two families at 10 or more Lean-verified clusters: +4 O and +5 D from this bank. Eight more W clusters would leave the confirmatory analysis closed. Plan above the expected yield, and verify control specs complete before they are labeled correct.”
+
+## MISSING CAVEATS
+
+Orphan-def is the best RPS cue (0.176) with pooled AUROC 0.35, catch 0.111, and 0 false alarms: it wins by rarely firing. Cluster-bootstrap catch intervals at 2–6 clusters are degenerate, including [1, 1, 1]; item-level Wilson intervals ignore within-task dependence. B = 2,000, against a preregistered 10,000, leaves Monte Carlo error in the 1.25% tails. The probability clip used for cross-entropy is not in the JSON; the two GPT ΔCE results are one correlated family. The equal-weight ensemble is two GPT-family models out of four and cannot confirm. M2 intervals are 95%.
+
+The overall INCONCLUSIVE call is the right one. `verdict_amendment02` is INCONCLUSIVE because all three families are `NOT_BUILT` (2, 5, and 6 clusters) and `confirmatory_analysis_allowed` is false; both confirmatory `confirms` flags are false. The score estimates agree: M1 ΔRPS points are worse than the constant and worse than orphan-def, and the 97.5% intervals include 0. The three-part claim stays INCONCLUSIVE because M1 does not establish catching or low false alarms, Stage A misses the human margin, and M2 claude-opus-5-5 still misses 4 of 7 dropped obligations.
+
+[p 9/10] Replace the sentences above before any paper use. [p 8/10] Drop the 37/17 exclusion and the 16/18/25 yields, or add a frozen item-level artifact. [p 7/10] Put the Δ sign, the orphan-def AUROC, and the D pair structure beside the win rates.
+
+**TLDR-end:** [trustworthy-theorem-judges: Exp 50 Amendment 02 results QA]

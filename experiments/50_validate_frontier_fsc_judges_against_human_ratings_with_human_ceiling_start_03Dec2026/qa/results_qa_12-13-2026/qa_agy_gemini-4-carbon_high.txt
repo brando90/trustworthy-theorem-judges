@@ -1,0 +1,35 @@
+**VERDICT on the draft: ACCEPT-WITH-FIXES**
+
+### NUMBER MISMATCHES
+1. **Over-strong (O) wording:** `"8/8 in each of 6 tasks"` implies 48 items; `./results/analysis50_a2.json` has `8` O items *total across* `6` clusters (`n = 8, clusters = 6`).
+2. **Harness metadata:** `./results/analysis50_a2.json` records `"Stanford AI API gateway (openai SDK)"` (Application Programming Interface [API], Software Development Kit [SDK]) on all six gateway arms, contradicting `"stdlib streaming HTTP"` (Hypertext Transfer Protocol) in the Judges table and Caveats.
+3. **Pair-table rounding:** `gemini-4-argon` Mode 1 (M1, Python plus candidate without gold) Dropped-obligation (D) win rate is `0.94` in the table vs `0.938` (`7.5/8`, one tie) in `./results/paired50_a2.json`, while sibling cells use three decimals (`0.875`).
+4. **Confidence Interval (CI) label:** Bottom line heads M1 proper scores with `"97.5% task-cluster CIs"`, then quotes `gpt-6-astra` and `gpt-6.1-sol` Cross-Entropy differences (`ΔCE`) computed at **95%** (`"ci_level": 0.95`).
+5. **Not in pasted JSONs:** The 17-task subset rates (`2/37, 1/37, 7/37, 6/37`; catch `12–14/17`, algebraically consistent with `38 − 28 = 10` remaining unmodified-gold [C0] flags), task-eligibility denominators (`6/16, 5/18, 2/25`), and Control-D (`CD`) cluster count (`8`) require raw-log verification. All other table cells, Ranked Probability Score differences (`ΔRPS`), `ΔCE`, Wilson bounds, and token sums match.
+
+### CLAIM FIXES (exact replacement sentences)
+1. *Stage A tie:* `"Part (3), tracking human Formal Specification Completeness (FSC) ratings, beats the constant baseline (ensemble ΔRPS −0.041 [−0.068, −0.013]), though non-inferiority to a held-out human within +0.01 is not established (ensemble −0.004 [−0.021, +0.015])."`
+2. *M1 catching:* `"Without the gold spec (M1), detection splits by class amidst 32–43% control False Alarms (FA): all four Large Language Model (LLM) judges flag 8/8 O mutants across 6 tasks (unclustered Wilson 95% [0.68, 1.00]) and 2–3/3 Guard-partition Weakening (W) mutants across 2 tasks, but only 3–4/7 D mutants across 5 tasks (Wilson 95% [0.16, 0.75] for 3/7; matched Area Under the Receiver Operating Characteristic curve [AUROC] 0.54–0.59, below bag-of-tokens 0.68)."`
+3. *Matched pairs:* `"Within-task matched pairs rank mutants above paired controls (W 1.00 on 3 pairs in 2 tasks; O 0.875–1.00 on 8 pairs in 6 tasks; D 0.875–1.00 on 8 many-to-many pairs across the 3 of 5 D tasks having CD controls), showing local score sensitivity—though D retains an orphan-definition cue and pair wins still occur when both items exceed 0.5."`
+4. *Gold incompleteness:* `"Post-hoc inspection shows several unanimously flagged Exp 51 gold specs omit obligations, confounding C0 specificity; however, because the other 17 gold specs were not audited symmetrically (5 had 1–3 judge flags) and both GPT-6 arms still flag 9–10/24 C0 specs when given identical gold in Mode 2 (M2), excluding the 7 judge-selected tasks biases M1 false alarms downward."`
+5. *M2 results:* `"With the gold spec (M2), claude-opus-5-5 has 0/53 control false alarms (95% task-level Wilson upper bound 14%) and catches W 3/3 and O 8/8, but misses 4/7 dropped obligations (D catch 3/7, matched AUROC 0.64 [0.09, 1.00]); gemini-4-argon fails the M2 gate (m2_fails = true; ΔRPS −0.042 [−0.139, +0.085], 8/53 [15%] false alarms including 3/24 C0 specs)."`
+6. *Follow-up sizing & endpoint:* `"At unconditional yields (O 6/25, D 5/25, plus attrition when incomplete C0 specs are repaired), reaching ≥10 clusters in O and D with ≥80% binomial assurance requires ~30–40 new tasks (~100+ for W at 2/25 unless single-point witnesses are broadened), and D/W generators must remove surface cues (token-bag AUROC 0.68 on D; 0.78 [0.78, 1.00] on W) to clear the cue gate. Pre-register task-weighted pair win rate only jointly with a false-alarm and calibration gate."`
+
+### MISSING CAVEATS
+- **Omitted `vs_best_cue` test:** The frozen rule tests against *both* Leave-One-Task-Out (LOTO) constant and `orphan_def_loto` (RPS `0.176`, beating constant at `−0.020 [−0.038, −0.002]`); against `orphan_def_loto`, M1 deficits widen (`opus` `ΔRPS +0.049`; `argon` `+0.110`; `astra` `+0.185 [+0.016, +0.410]`).
+- **Bootstrap & Wilson limits ($n \le 8, B = 2,000$):** At 2 W clusters, cluster bootstrap has 3 unique resamples (flooring lower quantiles at `0.50`), collapses to `[0, 0]`/`[1, 1]` at boundaries, and shows LOTO bias (`gold_edit_size_loto` O AUROC `0.391` exceeds its CI `[0.122, 0.390]`). Using $B = 2,000$ leaves 25 draws per 1.25% tail at 97.5% (up to `0.05` AUROC jitter across `./results/analysis50_a2.json` and `./results/bank50_cue_gate.json`), while Wilson bounds ignore clustering and Bonferroni-2.
+- **CE clipping & binary RPS:** Report the clipping floor $\varepsilon$ and log base (nats) driving `ΔCE`, and note binary RPS equals Brier score $(p - y)^2$.
+- **Ensemble & weighting:** `ensemble_mean` gives two correlated GPT-6 arms 50% linear-pool weight—underperforming `opus` alone in M1 (`0.273` vs `0.225`) and M2 (`0.159` vs `0.056`)—and differs from Stage A's roster; item pooling also overweights 8 CD-heavy tasks (`18/53` controls).
+
+### IS OVERALL INCONCLUSIVE RIGHT?
+Yes: under the frozen rule, **INCONCLUSIVE** is exact for Amendment 02 (`confirmatory_analysis_allowed = false` at 2, 5, and 6 clusters; `worse_than_constant = false` at 97.5% for `opus` and `argon`) and Exp 50 overall (Stage A beats constant without establishing `+0.01` human non-inferiority, while C0 incompleteness confounds M1 specificity). Scientifically, however, the draft soft-pedals a clean negative unaffected by C0 completeness: on Lean-witnessed dropped obligations (D), every judge catches only `3–4/7` (`43–57%`) in M1 with `0.54–0.59` matched AUROC (below bag-of-tokens `0.68`) and `3/7` (`43%`) even *with* gold in M2, while `gemini-4-argon` fails M2—making the result protocol-inconclusive with clear failure on missing obligations.
+
+### Next Steps
+1. `[p 10/10]` Apply the six claim fixes, report `vs_best_cue`, `D.matched_auroc`, `m2_fails`, and CE floor $\varepsilon$, and fix `"openai SDK"` in `./results/analysis50_a2.json`.
+2. `[p 9/10]` Verify 17-task subset and eligibility counts from raw logs and rerun bootstrap at $B = 10,000$.
+3. `[p 8/10]` Repair C0 completeness and D/W cues before expanding by ~30–40 tasks.
+
+**TLDR-end:** [trustworthy-theorem-judges: Exp 50 Amendment 02 results quality assurance (QA)]
+p 9/10]` Re-run `B = 10,000` bootstrap, disclose `CE` clip `ε`, and audit `C0` completeness independently before building the `~35–45`-task follow-up.
+
+**TLDR-end:** [trustworthy-theorem-judges: Exp 50 Amendment 02 results quality assurance (QA)]
