@@ -1,0 +1,33 @@
+VERDICT: GO-AFTER-FIXES. Do not spend a judge call on this text. The skeleton is the right next experiment. The written CONFIRMED / REFUTED rule can fire for the wrong reason.
+
+2. The right question is narrower than the main hypothesis. Exp 51 already showed that gross, reference-free defects are not a clean test: with the gold spec visible, judges catch them, and edit similarity alone separates them. The open claim is: given Python plus one candidate, and no gold spec, does the judge assign high p_defective when the candidate is false of the reference or when a different program can meet the candidate and still violate the intended behavior, and low p_defective when the candidate is equivalent, above syntactic and execution baselines, on the same judge that already tracks human formal-spec-coverage (FSC)? This bank can support that scoped claim. It cannot support "trustworthy on false, vacuous, weakened, and missing specs" in general. Stage A is not retested here.
+
+3. The falsifier can misfire in both directions.
+- W and D are named-obligation edits. The prompt grades whole-contract fit to the intended behavior. On the factorial gold, the recurrence and the base case already determine the function, so deleting positivity, or guarding a property the others still force, leaves a complete spec. A judge that says so is right and is scored as a miss. If that miss pushes a family catch-rate upper bound under 0.70, every careful judge FAILS and the hypothesis can be REFUTED on a false defect.
+- The matched guards are still a cue. `x ≤ 1` versus `x ≤ x + 1` is a constant bound versus a reflexive bound. A pattern rule separates them with no spec judgment. Edit size is not the same cue. If that rule also clears the false-alarm bar, a shallow detector can QUALIFY.
+- O is the one clean label, and only because `decide` refutes it on a small input. A bounded evaluator then catches O as well as any language model. Qualifying on O alone is "finds bugs that execution finds."
+- CONFIRMED lets a different judge than the Stage A FSC winner carry the claim, treats "no Exp 51 M2 run" as "did not fail," and leaves the ensemble eligible. With 25 task clusters, a Wilson envelope qualifies a family only at about 22/25 catches and 0/25 false-alarm clusters, and fails a catch rate only at about 12/25 or worse. A 60% catch rate is INCONCLUSIVE. The rule is powered for a ceiling effect and for a specificity collapse, not for a trustworthy-but-imperfect judge.
+
+4. Decisions.
+1. M1 is the only confirmatory mode. M2 is a ceiling you report. M2 must not be able to confirm or rescue M1.
+2. O stays confirmatory only where the recorded `decide` counterexample elaborates. W and D stay only where a second program, checked on a fixed finite domain, satisfies every remaining obligation and violates the original one. If no such program is found, drop the item. A failed proof search is not a defect label. Vacuous guards (the new antecedent contradicts an existing one, so the obligation is a tautology) are dropped.
+3. The controls do not yet remove surface cues, and `x ≤ x + 1` is itself a cue. Keep the pairing, and add a pre-flight kill gate: on each family, gold edit-similarity, a token/bag pattern baseline, and the constant must all have AUROC (area under the ROC curve) cluster-bootstrap upper bound at most 0.65. A family that fails the gate is NOT_BUILT.
+4. Drop the 0.70 / 0.15 conjunction as the confirmatory rule. Primary endpoint: paired ranked probability score (RPS) and cross-entropy (CE) of p_defective against the set-aware constant and against the best cue baseline, task-cluster 95% CIs, Bonferroni over two confirmatory judges (the Stage A models that beat the constant: gemini-4-argon and claude-opus-5-5). CONFIRMED only if one of those two has both upper bounds below 0 on both baselines, the cue gate passed, and at least two families survived with at least 10 clusters. The ensemble cannot confirm. Astra and sol are exploratory. REFUTED only if both confirmatory judges have RPS or CE lower bound above 0 against the constant on the pooled valid bank. Anything else is INCONCLUSIVE. Do not import a missing Exp 51 arm as a pass.
+5. One call per item per mode is acceptable for a probability endpoint. Cap is fine: 2 confirmatory judges times surviving specs times 2 modes, hard-capped, 2 attempts, parse failures left missing and reported, never imputed. Gemini stays pay-per-call and logged. No calls until the generator prints the kill-gate table.
+
+5. MUST-FIX, all in `scripts/build_bank50.py` before any judge call.
+1. Label W and D by a finite countermodel, as in decision 2. Record the witness in the bank manifest. Edit the Prop body and every bundle conjunct that states that requirement.
+2. Prove CO equivalence in Lean (`omega` / `decide` on the statement bi-implication) and keep the O counterexample proof. Drop items that do not elaborate.
+3. Add the cue kill gate (decision 3) and print per-family counts, cluster counts, b1 AUROC, edit-similarity AUROC. Abort the launch if fewer than two families have at least 10 clusters.
+4. Replace the section 4 verdict with the score rule in decision 4. Scope the paper sentence to this bank and these families.
+5. Pre-register missing outputs: denominator is answered items; if either confirmatory judge is missing on more than 5% of a family, that family is INCONCLUSIVE for that judge.
+6. Score a deterministic small-domain evaluator beside b1. O claims sit next to that baseline in the same table.
+
+NICE-TO-HAVE. A 30-spec stability rerun, reported and not used in the verdict. A lexical audit that the prompt text contains none of the operator strings. Per-family score tables so one easy family cannot carry the pool.
+
+[p 10/10] Add countermodel labels for W and D and drop unproved items.
+[p 10/10] Add the cue-baseline kill gate and abort if it fails.
+[p 9/10] Rewrite CONFIRMED / REFUTED onto paired scores for argon and opus only.
+[p 8/10] Publish the evaluator baseline beside O before any judge call.
+
+**TLDR-end:** [trustworthy-theorem-judges: Exp 50 amendment 02 plan review]

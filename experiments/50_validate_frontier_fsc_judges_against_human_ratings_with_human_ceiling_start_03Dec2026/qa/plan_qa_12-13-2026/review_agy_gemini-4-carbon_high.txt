@@ -1,0 +1,37 @@
+1. VERDICT: GO-AFTER-FIXES (hard NO-GO on the 12-13-2026 draft of Experiment 50 (Exp 50) Amendment 02 as written; spend zero application programming interface (API) calls yet). Under your current statistics, `CONFIRMED` is algebraically impossible at $n \le 25$ task clusters, and your `task_05_factorial` example proves that Mode 1 (M1, reference-free: Python program plus candidate specification) assigns defective labels to mathematically complete contracts. Every flaw below is deterministically fixable on a central processing unit (CPU) before launch.
+
+2. IS THIS THE RIGHT QUESTION FOR YOUR MAIN HYPOTHESIS?
+Yes: pairing Stage A human formal specification coverage (FSC) ratings with subtle single-obligation defects tests whether a large language model (LLM) judge catches semantic specification gaps rather than Experiment 51 (Exp 51, `ub9sc`) edit-size artifacts. However, `MyFactorial` exposes a target-representation flaw: the file defines two executable functions (`myFactorial`, a pure recursive specification model, and `myFactorialImp`, the imperative implementation) plus an unnormalized proof lemma (`foldl_range_mul_aux`). Telling the judge "the executable definitions are the implementation under verification" fails whenever executable specification helpers exist. Name the exact target implementation symbol (`*Imp`) in the prompt and strip proof-helper lemmas.
+
+3. IS THE FALSIFIER RIGHT? HOW THIS DESIGN PRODUCES WRONG VERDICTS
+- Algebraic impossibility of `CONFIRMED` (guarantees false `INCONCLUSIVE`): With $n = 25$ Experiment 09 (Exp 09) task clusters and a 4-arm Bonferroni two-sided Wilson envelope ($98.75\%$ confidence interval (CI), $z = 2.498$), even an oracle with $0/25$ ($0.0\%$) false alarms has Wilson upper bound $z^2/(n+z^2) = 6.239/31.239 = 0.200 > 0.15$ (one-sided $z = 2.241$ still gives $0.167 > 0.15$). At $n = 12$ clusters, even $12/12$ ($100.0\%$) detection yields lower bound $1/(1 + 6.239/12) = 0.658 < 0.70$. No judge can mathematically qualify.
+- Corrupted labels in Weakened (`W`) and Dropped (`D`) (false `REFUTED`): In `task_05_factorial`, `foldl_range_mul_aux` at `a = 1` and `q008 ∧ q012` each independently force `myFactorialImp n = n!` for all `n : Nat`. Deleting `q014` (`n! > 0`), `q016`, `foldl_range_mul_aux`, or `q012` alone leaves a complete contract, penalizing an ideal M1 judge. Also, `W` prepending `n ≤ 1 →` to `q016` (`n > 2 → ...`) makes it vacuous, mutating only `theorem q013` leaves `q012` unweakened inside bundle `q018`, and Over-strong (`O`) testing `¬ stmt[x:=v]` without `Pre v` refutes valid conditional theorems.
+- Cross-entropy (CE) `clip 1e-6` trap (false `REFUTED`): $-\ln(10^{-6}) = 13.816$ nats versus $\ln 2 = 0.693$ nats for a $0.50$ constant ($19.9\times$ penalty). A $92\%$-accurate judge outputting hard `0`/`1` on $8\%$ errors gets $\text{CE} = 1.105 > 0.693$ and `FAILS`.
+- Cues and Franken-judge selection (false `CONFIRMED`): `x ≤ x + 1` in Weakened controls (`CW`) lets a judge classify by local guard tautology without reading Python. Combining Judge A on M1 with the Stage A ensemble on FSC while skipping Mode 2 (M2, Python plus gold plus candidate) for `gpt-6.1-sol` and `gemini-4-argon` (untested in Exp 51) validates no single judge.
+
+4. CONCRETE DECISIONS ON SECTION 5 OPEN QUESTIONS
+1. Modes: Require BOTH on Amendment 02. Confirm only if the SAME arm qualifies in Amendment 02 M1, qualifies in Amendment 02 M2, and beats the Stage A FSC constant. Pre-register M2-only qualification as a narrower benchmark-grader claim.
+2. Operators: Invalid as written; enforce CPU semantic witnesses (Must-Fixes 1–2).
+3. Matched controls: Invalid; `x ≤ x + 1` is a tautology cue, Dropped controls (`CD`) leave `Pre` dead and mismatch 1-obligation size, and Over-strong controls (`CO`) mismatch token delta and miss strict `>` relations (`MyFactorial` has only `>`). Replace per Must-Fix 3.
+4. Thresholds and rule: Pre-specify ONE primary arm ($K = 1$: `claude-opus-5-5`, or the 2-judge uniform ensemble `claude-opus-5-5 + gemini-4-argon`, excluding `gpt-6-astra` per Stage A and Mixture of Judges Experiment 06 (MoG Exp 06)); apply Holm-Bonferroni to secondary arms. Use one-sided $95\%$ bounds ($z = 1.645$) or $\ge 60$ tasks; apply no multiplicity penalty to `FAILS` (Intersection-Union Testing). Gate proper scores on ranked probability score (RPS, Brier error) against a leave-one-out (LOO) task base rate plus per-family matched-control area under the receiver operating characteristic curve (AUROC) lower bound $\ge 0.75$; report CE and total variation distance (TVD) as diagnostics.
+5. Budget: Keep 1 repeat (~2,000 calls), add a 50-item stratified repeat (+400 calls) for flip rate, separate hypertext transfer protocol (HTTP) 429/5xx retries (up to 5) from malformed JavaScript Object Notation (JSON) retries (cap 2), and freeze denominators via $p_{\text{defective}} = 0.5$ imputation (preventing Exp 51's $166/176$ dropouts).
+
+5. MUST-FIX AND NICE-TO-HAVE CHANGES
+MUST-FIX (deterministic CPU scripts in `./scripts/build_bank50.py` and `./qa/plan_qa_12-13-2026/`):
+1. Strictness witness (`W`, `D`): Strip unnormalized proof lemmas (`foldl_range_mul_aux`), propagate `W` into bundle `Prop`s (`q018`), check guard satisfiability (`Pre v ∧ G v ∧ Antecedent v` via `decide`), and keep a `W`/`D` item ONLY if CPU grid search finds a point-mutated function `f_bad` (differing from gold at valid `v₀`) passing all surviving obligations via `#eval`/`decide` while failing gold.
+2. Precondition-guarded `O`: Require `by decide` to verify BOTH `Pre v ∧ GoldStmt[x:=v]` and `Pre v ∧ ¬ MutantStmt[x:=v]` at the same `v`.
+3. Cue-free matched controls (`C0` stays normalized gold):
+   - `W` vs `CW`: Domain partition `(x ≤ 1 → P) ∧ (x ≥ 2 → P)` (`CW`, exhaustive) versus `(x ≤ 1 → P) ∧ (x ≥ 3 → P)` (`W`, omits `x = 2`; `x < 0` and `x > 0` for `Int`).
+   - `D` vs `CD`: `CD` deletes one single obligation proved redundant from surviving obligations in Lean (`by simp/omega/aesop`, 5s timeout).
+   - `O` vs `CO`: Match exact token delta (`a ≤ b` → `O: a + 1 ≤ b` vs `CO: a < b + 1`; literal `x > k` → `O: x ≥ k + 2` vs `CO: x ≥ k + 1`), verified equivalent by `omega`.
+4. Gate repair: Pre-specify $K=1$ primary arm, same-arm M1+M2+FSC rule, one-sided $95\%$ Kish effective-$n$ / cluster-bootstrap bounds (or $\ge 60$ tasks), LOO-RPS + AUROC $\ge 0.75$ gate, and $p=0.5$ failure imputation.
+
+NICE-TO-HAVE:
+1. Add an abstract syntax tree (AST) guard-tautology baseline alongside `b1` to confirm matched-control AUROC $\approx 0.50$.
+2. Report LOO temperature-scaled CE separately from raw discrimination.
+
+Next actions:
+- [p 10/10] Implement Must-Fixes 1–3 in `./scripts/build_bank50.py` and verify surviving cluster counts per family on CPU.
+- [p 9/10] Commit Must-Fix 4 statistical and denominator rules in `./qa/plan_qa_12-13-2026/` before invoking any judge.
+
+**TLDR-end:** [trustworthy-theorem-judges: adversarial plan review of Exp 50 Amendment 02]

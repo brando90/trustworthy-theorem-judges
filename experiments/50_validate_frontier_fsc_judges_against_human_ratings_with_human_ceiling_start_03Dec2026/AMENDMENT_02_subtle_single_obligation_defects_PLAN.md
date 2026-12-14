@@ -84,4 +84,18 @@ Expected about 200-300 specs. Actual counts are reported. Families with fewer th
 
 ## 6. Plan review record
 
-To be filled in: `qa/plan_qa_12-13-2026/`. No judge call happens before this record is committed.
+Recorded 12-13-2026 at about 17:35 PT. See `qa/plan_qa_12-13-2026/PLAN_QA_12-13-2026.md`, which is binding.
+
+- Both reviewers returned GO-AFTER-FIXES:
+  - grok-4.7-high via Cursor CLI;
+  - gemini-4-carbon (effort high) via agy.
+- The open questions were settled by consensus, and those decisions **supersede sections 2 to 5 above**:
+  - W and D are labelled by a finite countermodel witness;
+  - partition W/CW, token-matched O/CO, and redundant single-deletion CD;
+  - helper lemmas are stripped;
+  - a cue kill gate;
+  - paired proper scores (RPS, CE) against the constant and the best cue baseline;
+  - confirmatory arms are claude-opus-5-5 and gemini-4-argon (Bonferroni-2);
+  - M1 only;
+  - the 0.70/0.15 thresholds are descriptive only.
+- No judge call happens before `results/bank50_frozen.json` is committed.
