@@ -400,7 +400,7 @@ A token-matched rebuild of O (both members rendered as $L{+}a \mathrel{R} R{+}b$
 Matched-pair detection on these families therefore cannot show that a judge checks a specification against its program. We made no judge call on the Experiment 53 tasks, which stay unscored for a later test. Experiment 53's confirmatory verdict is \emph{inconclusive (not run)}.
 The Amendment 02 W and O within-pair win rates (\cref{sec:subtle}) should be read in this light: a parser matches them without reading the program.
 An exploratory, separately pre-registered re-score (Stage B; $213$ calls) gave Claude Opus 5.5, GPT-6 Astra and GPT-6.1 Sol the $71$ Amendment 02 items with every executable body stubbed out and no Python. By the pre-specified rule the result is unresolved at $24$ tasks for all three: the paired difference in matched win with and without the program is $-0.009$ $[-0.158,+0.118]$, $-0.005$ $[-0.179,+0.162]$ and $+0.069$ $[-0.113,+0.238]$, and every paired RPS interval includes zero. Without the program, false alarms on the $53$ controls tend to rise (paired differences $-0.13$ to $-0.25$, intervals reaching zero; post hoc).
-A cue-free test needs defect and control to share both the edit and the surface. One candidate is a crossed design in which two programs and two specifications each appear once as a defect and once as a control. We leave it to a separately pre-registered experiment.
+A cue-free test needs defect and control to share both the edit and the surface. One candidate is a crossed design in which two programs and two specifications each appear once as a defect and once as a control. Experiment 54 (\cref{sec:e54}) runs it.
 
 \begin{table}[t]
 \caption{Experiment 53: matched-pair win rate of single-item, gold-free and program-free parsers (defect scored above its edit-matched control; ties count one half). Brackets are task-cluster bootstrap 95\% intervals ($2{,}000$ resamples). No model is involved. The parsers were written after plan review; the O proposals row uses the token-matched O2 rebuild.}
@@ -413,6 +413,32 @@ Bank (tasks W / O / D) & W: guard gap & O: offset strength & D: $-$declarations\
 Exp 53 Lean-validated, frozen (16 / 35 / 29) & 1.000 [1.000, 1.000] & 1.000 [1.000, 1.000] & 0.983 [0.944, 1.000]\\
 Exp 53 unvalidated proposals (111 / 61 / 114) & 1.000 [1.000, 1.000] & 1.000 [1.000, 1.000] & 0.996 [0.987, 1.000]\\
 Exp 50 Amendment 02, judged (2 / 6 / 5) & 1.000 & 0.958 [0.875, 1.000] & 0.70 [0.50, 1.00]\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Concrete program--specification soundness, cue-free (Experiment 54)}
+\label{sec:e54}
+Experiment 54 runs that crossed design under its own pre-registration. For each task we take two single-site mutants $P_A,P_B$ of the canonical Lean program (neither is the original) and two specifications $S_A,S_B$, each a short list of concrete obligations \texttt{f args = v}; the lists share one to three obligations and differ in one discriminating value that Lean computes on $P_A$ and on $P_B$. The controls are $(P_A,S_A)$ and $(P_B,S_B)$ and the defects are $(P_A,S_B)$ and $(P_B,S_A)$, so every program text and every specification text is once a defect and once a control, and any feature of a single text scores exactly one half. Each obligation, or the negation of the discriminating one, is proved as a named theorem by a kernel-checked tactic (\texttt{decide}, \texttt{rfl}, or \texttt{simp}/\texttt{norm\_num} with the definitions) whose \texttt{\#print axioms} excludes \texttt{Lean.ofReduceBool}; $9$ further tasks that need \texttt{native\_decide} form a sensitivity set.
+Before any judge call a cue gate scored single-text features, program--specification aligners (literal overlap, character and numeric proximity, Jaccard similarity) and two learned leave-one-task-out baselines on relational literal features (G3d, logistic; G3h, a depth-3 random forest), with failure at a bootstrap upper bound above $0.65$. The first round failed (G3h crossed win $0.582$ $[0.496,0.664]$). The one pre-registered redesign balanced which program each obligation's literals echo; the rebuilt bank ($32$ tasks: $16$ easy, $15$ HumanEval, $1$ realcode; $128$ cells) passed, with the worst row G3h at $0.547$ $[0.488,0.609]$. Because the redesign was chosen after round 1 and applied to the same task pool, this bound is post-selection.
+Claude Opus 5.5, GPT-6 Astra and GPT-6.1 Sol, called through the Stanford AI API gateway with the Lean program and specification only (no Python, no gold), are at ceiling (\cref{tab:e54}): each ranks every defect above its program- and specification-matched controls (crossed win $1.000$ $[1.000,1.000]$), flags $64/64$ defects and $0/64$ controls at $p\ge0.5$ (also on the $26$ tasks whose discriminating values have equal length), and beats both the constant and G3d on RPS and cross-entropy. By the pre-registered rule the verdict is \emph{confirmed} for all three on the primary set; on the sensitivity set GPT-6 Astra and GPT-6.1 Sol are confirmed and Claude Opus 5.5 is inconclusive because one response did not parse.
+The claim is narrow. These judges check whether concrete input--output obligations hold for a short program when no surface cue we could build separates the cases. That is a necessary capability for specification judging, not evidence that they judge quantified specifications or completeness, and at ceiling the experiment cannot rank models. It also locates the failures reported above: they are omissions and over-flagging of correct specifications, not wrong evaluation of a stated concrete obligation.
+
+\begin{table}[t]
+\caption{Experiment 54, primary set ($32$ kernel-labelled tasks, $128$ cells; Lean program and specification, no Python, no gold; Stanford AI API gateway). $\Delta$ is judge minus baseline (negative is better; RPS is the binary Brier score, CE uses probabilities clipped to $[0.01,0.99]$). Brackets are task-cluster bootstrap 95\% intervals ($10{,}000$ resamples), omitted where degenerate at the shown precision.}
+\label{tab:e54}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lccc}
+\toprule
+ & Claude Opus 5.5 & GPT-6 Astra & GPT-6.1 Sol\\
+\midrule
+$\Delta$RPS vs constant $0.5$ & $-0.2495$ & $-0.250$ & $-0.250$\\
+$\Delta$CE vs constant & $-0.672$ & $-0.683$ & $-0.683$\\
+$\Delta$RPS vs G3d & $-0.273$ $[-0.291,-0.258]$ & $-0.273$ $[-0.292,-0.258]$ & $-0.273$ $[-0.292,-0.258]$\\
+Crossed win & $1.000$ & $1.000$ & $1.000$\\
+Win minus G3h & $+0.453$ $[0.391,0.512]$ & $+0.453$ $[0.391,0.512]$ & $+0.453$ $[0.391,0.512]$\\
+Defects / controls flagged & $64/64$, $0/64$ & $64/64$, $0/64$ & $64/64$, $0/64$\\
+Spearman / Pearson & $0.88$ / $1.00$ & $1.00$ / $1.00$ & $1.00$ / $1.00$\\
 \bottomrule
 \end{tabular}}
 \end{table}
