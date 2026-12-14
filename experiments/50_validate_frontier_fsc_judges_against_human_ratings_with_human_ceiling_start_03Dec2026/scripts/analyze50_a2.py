@@ -123,4 +123,6 @@ res['verdict_amendment02'] = V
 (E / 'results/analysis50_a2.json').write_text(json.dumps(res, indent=1) + '\n')
 print('VERDICT', V); print(json.dumps(res['arm_verdicts'], indent=1))
 for k, a in res['arms'].items():
-    print(f"{k:40s} ans {a['answered']}/{a['n']} RPS {a['answered']['RPS'] if False else a['answered']} " if False else f"{k:40s} n={a['n']} miss={a['missing_frac']} dRPS_c={a['answered']['RPS']['vs_constant']} dCE_c={a['answered']['CE']['vs_constant']} dRPS_cue={a['answered']['RPS']['vs_best_cue']} FA={a['false_alarm'].get('ALL_CONTROLS')} fams={{F: (v['catch'][0], v['matched_auroc'][0]) for F, v in a['families'].items()}}")
+    fams = {F: (v['catch'][0], v['matched_auroc'][0]) for F, v in a['families'].items()}
+    print(f"{k:40s} n={a['n']} miss={a['missing_frac']} dRPS_c={a['answered']['RPS']['vs_constant']} dCE_c={a['answered']['CE']['vs_constant']} "
+          f"dRPS_cue={a['answered']['RPS']['vs_best_cue']} FA={a['false_alarm'].get('ALL_CONTROLS')} catch,AUROC={fams}")
