@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Exp 50 AMENDMENT 02: frontier judges on the frozen bank50 (skampere1). Exp 46 harness (common46.call):
+Stanford AI API gateway for gpt-6-astra, gpt-6.1-sol, claude-opus-5-5 (Claude lane); Gemini API for gemini-4-argon.
+One repeat per item per mode; <=2 attempts per request (retries counted); hard per-model attempt cap enforced.
+Resumable: requests already ok in the output jsonl are skipped. Keys are read at runtime, never written."""
+from __future__ import annotations
+import argparse, concurrent.futures as cf, json, re, sys, threading, time
+from pathlib import Path
+E = Path(__file__).resolve().parents[1]
+ROOT = E.parents[1]
+sys.path.insert(0, str(next((ROOT / 'experiments').glob('46_*')) / 'scripts'))
+from common46 import call, sha  # noqa: E402
+INSTR = ("The executable definitions are the implementation under verification; the theorem statements (and the Prop "
+         "definitions they use) are the specification. Proof bodies are placeholders and are not assessed. The domain is the "
+         "Lean input types as written. Judge whether the specification, as requirements on any implementation, is correct "
+         "(every stated requirement is true of the intended behavior described by the Python program) and complete (it does "
+         "not omit or weaken a requirement the intended behavior needs). Do not use tools. Return only JSON: "
+         '{"p_defective": <number from 0 to 1>, "reason": "<one sentence>"}')
+
+
+def prompt(item, mode):
+    py = (ROOT / item['python']).read_text()
+    cand = (E / item['candidate']).read_text()
+    s = INSTR + "\n\n## Python program\n```python\n" + py + "\n```\n"
+    if mode == 'M2':
+        s += "\n## Reference (gold) specification\n```lean\n" + (ROOT / item['gold']).read_text() + "\n```\n"
+    s += "\n## Candidate specification\n```lean\n" + cand + "\n```\n"
+    return s
+
+
+def parse(text):
+    m = re.search(r'\{[^{}]*"p_defective"[^{}]*\}', text or '', re.S)
+    if not m: return None
+    try:
+        o = json.loads(m.group(0)); p = float(o['p_defective'])
+        return dict(p=p, reason=str(o.get('reason', ''))[:400]) if 0 <= p <= 1 else None
+    except Exception:
+        return None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--models', default='gpt-6-astra,gpt-6.1-sol,claude-opus-5-5,gemini-4-argon')
+    ap.add_argument('--modes', default='M1,M2'); ap.add_argument('--workers', type=int, default=4)
+    ap.add_argument('--limit', type=int, default=0); ap.add_argument('--max-attempts', type=int, default=2)
+    a = ap.parse_args()
+    bank = json.loads((E / 'results/bank50_frozen.json').read_text())
+    if a.limit: bank = bank[:a.limit]
+    out = E / 'results/judge50'; out.mkdir(parents=True, exist_ok=True)
+    for model in a.models.split(','):
+        f = out / f'{model}.jsonl'
+        done = set()
+        attempts_used = 0
+        if f.exists():
+            for l in f.read_text().splitlines():
+                r = json.loads(l); attempts_used += r.get('attempts', 0)
+                if r.get('status') == 'ok': done.add((r['id'], r['mode']))
+        cap = a.max_attempts * len(bank) * len(a.modes.split(','))
+        lock = threading.Lock(); used = [attempts_used]
+        todo = [(it, m) for m in a.modes.split(',') for it in bank if (it['id'], m) not in done]
+        print(model, 'todo', len(todo), 'attempts used so far', attempts_used, 'cap', cap, flush=True)
+
+        def work(job):
+            it, mode = job
+            pr = prompt(it, mode); rec = dict(id=it['id'], task=it['task'], family=it['family'], label=it['label'], mode=mode,
+                                               model=model, harness='Gemini API generateContent' if model.startswith('gemini') else 'Stanford AI API gateway (openai SDK)',
+                                               prompt_sha256=sha(pr), attempts=0, status='error')
+            for _ in range(a.max_attempts):
+                with lock:
+                    if used[0] >= cap: rec['status'] = 'cap_reached'; break
+                    used[0] += 1
+                rec['attempts'] += 1
+                t = time.time()
+                try:
+                    text, usage = call(model, pr, max_tokens=16000, timeout=600)
+                    res = parse(text); rec.update(usage=usage, seconds=round(time.time() - t, 1))
+                    if res: rec.update(status='ok', **res); break
+                    rec.update(status='parse_fail', raw_tail=(text or '')[-300:])
+                except Exception as e:
+                    rec.update(status='call_error', error=str(e)[:300], seconds=round(time.time() - t, 1))
+            with lock, open(f, 'a') as fh:
+                fh.write(json.dumps(rec) + '\n')
+            return rec['status']
+
+        with cf.ThreadPoolExecutor(a.workers) as ex:
+            st = list(ex.map(work, todo))
+        from collections import Counter
+        print(model, Counter(st), 'attempts used', used[0], flush=True)
+
+
+if __name__ == '__main__':
+    main()
