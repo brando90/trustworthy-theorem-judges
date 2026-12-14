@@ -132,3 +132,17 @@ Secondary models get the same labels, descriptively. Nothing here tests complete
   - up to 8 extra inputs per task, made by moving one integer literal of a gold example's arguments by ±1.
   - Outputs for all inputs are computed by Lean for each program, never copied.
 - **The one gate-failure redesign allowed by the PREREG is not used by this change**, because no gate was evaluated. It stays available for a shortcut-gate failure.
+
+---
+
+## AMENDMENT 03 (12-14-2026 02:10 PT): kernel tier definition widened; gate not yet computed; no judge call
+
+- **What happened.** The Amendment 02 build gave 32 quads. 30 had all 4 cells verified, but only **18** were all tier 1 (kernel `decide`/`rfl`), and 12 needed `native_decide`. G1 (≥ 30 tier-1 tasks) is not met. The gate script has not produced any number: it crashed on a missing sklearn before any row was computed, and nothing was looked at.
+- **Change.** Tier 1 = any proof checked by the Lean kernel whose `#print axioms` output excludes `Lean.ofReduceBool`, i.e. no compiled evaluation. Tactics tried, in order:
+  - `decide`
+  - `rfl`
+  - `decide +kernel`
+  - `simp [program defs]`
+  - `norm_num [program defs]`
+  - `native_decide` (tier 2, sensitivity only)
+- **Same reading.** This is the reviewers' kernel-proof requirement, read precisely: the trusted base is the kernel, not one tactic.

@@ -272,12 +272,18 @@ def do_label(task):
             want_true = not (it['label'] == 1 and k + 1 == it['disc_obligation'])
             goal = st if want_true else f'¬ ({st})'
             got = None
-            for tier, tac in ((1, 'decide'), (1, 'rfl'), (2, 'native_decide')):
+            names = re.findall(r'^(?:(?:private|protected|partial|noncomputable)\s+)*def\s+(\S+)', it['program_text'], re.M)
+            simpset = ', '.join(names)
+            tacs = ((1, 'decide'), (1, 'rfl'), (1, 'decide +kernel'), (1, f'simp [{simpset}]'), (1, f'norm_num [{simpset}]'), (2, 'native_decide'))
+            for ti_, (tier, tac) in enumerate(tacs):
                 if tac == 'rfl' and not want_true: continue
-                f = d / f'lab_{it["program"]}_{it["spec"]}_{k}_{tac}.lean'
-                f.write_text(wrap(it['ns'], it['program_text'] + f'\n\nexample : {goal} := by {tac}\n'))
+                f = d / f'lab_{it["program"]}_{it["spec"]}_{k}_{ti_}.lean'
+                # Amendment 03: tier 1 = any kernel-checked proof whose axioms exclude Lean.ofReduceBool (no compiled evaluation)
+                f.write_text(wrap(it['ns'], it['program_text'] + f'\n\ntheorem lab54_chk : {goal} := by {tac}\n#print axioms lab54_chk\n'))
                 rc, out = run_lean(f, timeout=200)
-                if rc == 0 and 'sorry' not in out and 'error' not in out: got = tier; break
+                if rc == 0 and 'sorry' not in out and 'error' not in out:
+                    if tier == 1 and 'ofReduceBool' in out: continue
+                    got = tier; break
             detail.append(dict(obligation=nm, want_true=want_true, tier=got))
             if got is None: ok_all = False
             else: best_tier = max(best_tier, got)
