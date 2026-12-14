@@ -1,0 +1,197 @@
+{
+ "n_tasks_primary": 9,
+ "B": 10000,
+ "comparators": [
+  "constant 0.5",
+  "g3d_logit (pre-specified)",
+  "g3h_forest"
+ ],
+ "models": {
+  "claude-opus-5-5": {
+   "harness": "Stanford AI API gateway (stdlib streaming HTTP)",
+   "mode": "M1L",
+   "tasks_complete": 8,
+   "tasks_incomplete": 1,
+   "dRPS_vs_constant": [
+    -0.2486,
+    -0.2493,
+    -0.2476
+   ],
+   "dCE_vs_constant": [
+    -0.6605,
+    -0.6687,
+    -0.6516
+   ],
+   "dRPS_vs_g3d": [
+    -0.3175,
+    -0.3762,
+    -0.2658
+   ],
+   "dCE_vs_g3d": [
+    -1.0037,
+    -1.3816,
+    -0.7178
+   ],
+   "crossed_win": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "win_same_program": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "win_same_spec": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "paired_win_minus_g3d": [
+    0.4375,
+    0.3438,
+    0.5
+   ],
+   "paired_win_minus_g3h": [
+    0.4844,
+    0.4531,
+    0.5
+   ],
+   "auroc": 1.0,
+   "spearman": 0.8752,
+   "pearson": 0.9991,
+   "catch": "16/16",
+   "false_alarm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tasks_all4_tied": 0,
+   "label": "INCONCLUSIVE (incomplete responses)"
+  },
+  "gpt-6-astra": {
+   "harness": "Stanford AI API gateway (stdlib streaming HTTP)",
+   "mode": "M1L",
+   "tasks_complete": 9,
+   "tasks_incomplete": 0,
+   "dRPS_vs_constant": [
+    -0.25,
+    -0.25,
+    -0.25
+   ],
+   "dCE_vs_constant": [
+    -0.6831,
+    -0.6831,
+    -0.6831
+   ],
+   "dRPS_vs_g3d": [
+    -0.3136,
+    -0.366,
+    -0.2693
+   ],
+   "dCE_vs_g3d": [
+    -0.9932,
+    -1.3321,
+    -0.74
+   ],
+   "crossed_win": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "win_same_program": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "win_same_spec": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "paired_win_minus_g3d": [
+    0.4444,
+    0.3611,
+    0.5
+   ],
+   "paired_win_minus_g3h": [
+    0.4861,
+    0.4583,
+    0.5
+   ],
+   "auroc": 1.0,
+   "spearman": 1.0,
+   "pearson": 1.0,
+   "catch": "18/18",
+   "false_alarm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tasks_all4_tied": 0,
+   "label": "CONFIRMED"
+  },
+  "gpt-6.1-sol": {
+   "harness": "Stanford AI API gateway (stdlib streaming HTTP)",
+   "mode": "M1L",
+   "tasks_complete": 9,
+   "tasks_incomplete": 0,
+   "dRPS_vs_constant": [
+    -0.25,
+    -0.25,
+    -0.25
+   ],
+   "dCE_vs_constant": [
+    -0.6831,
+    -0.6831,
+    -0.6831
+   ],
+   "dRPS_vs_g3d": [
+    -0.3136,
+    -0.366,
+    -0.2693
+   ],
+   "dCE_vs_g3d": [
+    -0.9932,
+    -1.3321,
+    -0.74
+   ],
+   "crossed_win": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "win_same_program": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "win_same_spec": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "paired_win_minus_g3d": [
+    0.4444,
+    0.3611,
+    0.5
+   ],
+   "paired_win_minus_g3h": [
+    0.4861,
+    0.4583,
+    0.5
+   ],
+   "auroc": 1.0,
+   "spearman": 0.9762,
+   "pearson": 1.0,
+   "catch": "18/18",
+   "false_alarm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tasks_all4_tied": 0,
+   "label": "CONFIRMED"
+  }
+ }
+}
