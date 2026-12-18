@@ -4,6 +4,8 @@
 
 **TLDR:** Give a large language model (LLM) judge the same candidate theorem statements several times. Measure whether a randomly chosen gold reference improves its ability to distinguish covered from missed obligations, and whether it gives extra credit when the displayed reference happens to resemble the candidate. This is a proposed experiment. Its two predictions can succeed or fail independently.
 
+**As of 12-18-2026.** [Experiment 55](../../55_test_reference_anchoring_on_three_lean_checked_specifications_start_18Dec2026/results.md) implements a three-task diagnostic. The larger, independently authored and human-rated comparison below remains a proposal.
+
 ## What must stay true when the reference changes?
 
 VeriBench formal specification coverage (FSC) asks which required properties follow from a candidate's theorem statements. A candidate can cover a property with a stronger theorem or by combining lemmas. A reference can state a perfectly true theorem about a program and still ask for a different property. In that case a change in the judge's score can be correct.
