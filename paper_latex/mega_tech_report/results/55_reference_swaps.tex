@@ -1,0 +1,46 @@
+%% title: Matching Lean references and partial credit (12-18-2026)
+%% result-date: 12-18-2026
+%% result-time: 12:08
+%% experiment: 55_test_reference_anchoring_on_three_lean_checked_specifications_start_18Dec2026
+%% headline: No matching advantage on three complete targets. Partial factorial ratings moved from 3 to 1 under equivalent references.
+\subsection*{Full credit stayed fixed}
+GPT-6 Astra awarded 5 out of 5 to every complete case (30/30) and to no partial case (0/30).
+For the six complete predicates, the mean expected score under the matching reference minus that under the differing reference was 0.00 points on each task.
+This missed the prespecified 0.5-point screen.
+Both references express the same requirement, as checked in Lean 4.22.0 for an arbitrary implementation.
+
+\subsection*{Partial credit changed on factorial}
+The recursive specification requires both $f(0)=1$ and $f(n+1)=(n+1)f(n)$.
+The direct specification requires $f(n)=n!$ for every natural number.
+Each partial candidate allows the function that always returns zero.
+The judge recognized the missing starting value in both presentations.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Partial factorial candidate & Recursive & Direct & Neither & Both orders \\
+\midrule
+Recurrence alone & 3 & 1 & 1 & 3, 3 \\
+Scaled factorial & 3 & 1 & 1 & 3, 3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+These are integer ratings on a 0--5 scale, higher for greater coverage.
+The same shift for both candidates points to a possible role for explicitly listed subgoals.
+This observation is exploratory. Neither partial score has a human label.
+
+\subsection*{What the pilot tests}
+Each of three familiar Python tasks (factorial, integer power and list maximum) contributed two equivalent full predicates and two equivalent incomplete ones.
+Five displays showed either reference, neither, or both in each order.
+The 60 calls were single text responses from \texttt{gpt-6-astra} at high effort in Codex CLI 0.179.0, with no tools or differential testing.
+Only statements and supporting definitions were visible.
+The explicit English target named the edge cases and the prompt told the judge the references were equivalent.
+All full candidates already outranked all partial candidates without a formal reference.
+The three selected tasks support no population interval or deployment claim.
+There were no human ratings for these projections.
+
+\href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/55_test_reference_anchoring_on_three_lean_checked_specifications_start_18Dec2026/results.md}{Full results and individual ratings}
+\quad
+\href{https://docs.google.com/document/d/1E91Gof1UkfcZE0Yg9bLHYceqKrUEHHqjoqx9Yq4_lbM/edit}{Google Doc}
+\quad
+\href{https://github.com/brando90/trustworthy-theorem-judges/commit/d81e83431d68c860fa82dac9894ee95fe56da246}{Frozen protocol}

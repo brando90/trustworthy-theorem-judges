@@ -103,6 +103,18 @@ def report(values):
         )
         for label, arms in [("matched", "AB"), ("different", "BA")]
     }
+    # Exploratory display only. No selection or change to the frozen decision.
+    results["panel"] = {
+        t + "/" + c: {
+            arm: {
+                "integer": values[t, c, arm][0],
+                "expected": round(values[t, c, arm][1], 6),
+            }
+            for arm in ARMS
+        }
+        for t in TASKS
+        for c in CANDIDATES
+    }
     return results
 
 
