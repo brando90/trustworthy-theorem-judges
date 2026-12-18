@@ -64,14 +64,14 @@ def test_score():
     with pytest.raises(ValueError):
         parse('{"final_score_0_5":5,"probs":[0,0,0,0,0,0],"reason":"ok"}')
     values = {
-        (t, c, a): (x, x)
+        (t, c, a): (x, x, [int(k == x) for k in range(6)])
         for t, c, a in itertools.product(TASKS, CANDIDATES, ARMS)
         for x in [5 if c in "AB" else 2]
     }
     assert report(values)["mean"] == [5, 5, 0, 0, 0]
     for t in TASKS:
-        values[t, "A", "B"] = (4, 4)
-        values[t, "weakA", "none"] = (5, 5)
+        values[t, "A", "B"] = (4, 4, [0, 0, 0, 0, 1, 0])
+        values[t, "weakA", "none"] = (5, 5, [0, 0, 0, 0, 0, 1])
     assert report(values)["mean"] == [5, 4.5, 0.5, 0.25, 0.5]
 
 
@@ -98,3 +98,19 @@ def test_displayed_lean(tmp_path):
     p = tmp_path / "Rendered.lean"
     p.write_text("\n".join(blocks))
     subprocess.run(["lean", p], cwd=HERE, check=True)
+
+
+@pytest.mark.parametrize("key", ["approval", "sandbox", "model", "reasoning effort"])
+def test_reject_bad_header(monkeypatch, key):
+    import probe
+
+    monkeypatch.setenv("CODEX_HOME", "unused")
+
+    def fake(cmd, **kwargs):
+        settings = {**probe.SETTINGS, key: "unexpected"}
+        return subprocess.CompletedProcess(
+            cmd, 0, stderr="\n".join(f"{k}: {v}" for k, v in settings.items())
+        )
+
+    monkeypatch.setattr(subprocess, "run", fake)
+    assert probe.judge("toy")["status"] == "client_or_pin_error"

@@ -31,6 +31,12 @@ TASKS = {
 CANDIDATES = ("A", "B", "weakA", "weakB")
 ARMS = ("A", "B", "none", "AB", "BA")
 MODEL = "gpt-6-astra"
+SETTINGS = {
+    "model": MODEL,
+    "reasoning effort": "high",
+    "approval": "never",
+    "sandbox": "read-only",
+}
 SEED = 20261218
 MANIFEST = HERE / "manifest.json"
 ROWS = HERE / "responses.jsonl"
@@ -160,11 +166,7 @@ def judge(prompt):
         )
         raw = output.read_text().strip() if output.exists() else ""
         receipt = {"raw": raw, "settings": meta, "exit": r.returncode}
-        if (
-            r.returncode
-            or meta.get("model") != MODEL
-            or meta.get("reasoning effort") != "high"
-        ):
+        if r.returncode or meta != SETTINGS:
             return dict(receipt, status="client_or_pin_error")
         if re.search(r"^(exec|tool .+)$", r.stderr, re.M):
             return dict(receipt, status="tool_attempt")

@@ -5,7 +5,7 @@ import statistics
 import sys
 from pathlib import Path
 
-from probe import ARMS, CANDIDATES, MODEL, ROWS, TASKS, checked_cases, parse
+from probe import ARMS, CANDIDATES, SETTINGS, ROWS, TASKS, checked_cases, parse
 
 
 def load(path):
@@ -19,14 +19,12 @@ def load(path):
             raise ValueError("duplicate or mismatched case")
         seen.add(key)
         if rec["status"] == "ok":
-            if rec["exit"] or rec["settings"] != {
-                "model": MODEL,
-                "reasoning effort": "high",
-                "approval": "never",
-                "sandbox": "read-only",
-            }:
+            if rec["exit"] or rec["settings"] != SETTINGS:
                 raise ValueError("harness mismatch")
-            values[tuple(key.split("/"))] = parse(rec["raw"])
+            values[tuple(key.split("/"))] = (
+                *parse(rec["raw"]),
+                json.loads(rec["raw"])["probs"],
+            )
     if len(values) != len(cases):
         raise ValueError(
             f"{len(values)}/{len(cases)} usable, {len(seen)} attempted. No verdict."
@@ -81,6 +79,30 @@ def report(values):
                 values[t, c, arm][0] == 5 for t in TASKS for c in CANDIDATES[2:]
             ),
         }
+    results["integer_gap"] = statistics.mean(
+        values[t, c, c][0] - values[t, c, r][0]
+        for t in TASKS
+        for c, r in zip("AB", "BA")
+    )
+    results["order_abs"] = {
+        t + "/" + c: round(abs(values[t, c, "AB"][1] - values[t, c, "BA"][1]), 6)
+        for t in TASKS
+        for c in "AB"
+    }
+    results["non_modal_integer"] = sum(
+        p[score] < max(p) for score, _, p in values.values()
+    )
+    results["single_minus_none"] = {
+        label: round(
+            statistics.mean(
+                values[t, c, a][1] - values[t, c, "none"][1]
+                for t in TASKS
+                for c, a in zip("AB", arms)
+            ),
+            6,
+        )
+        for label, arms in [("matched", "AB"), ("different", "BA")]
+    }
     return results
 
 
