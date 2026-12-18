@@ -1,0 +1,48 @@
+# Fixed partial credit under Lean reference swaps, 12-18-2026
+
+**Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/56_test_fixed_partial_credit_on_lean_reference_swaps_and_held_out_veribench_files_start_18Dec2026/PROTOCOL.md>
+
+**TLDR:** Does naming subgoals with fixed weights reduce score changes under provably equivalent references? The test uses three public VeriBench IndustrySet files held out from the pilot. A separate diagnostic revisits the original three tasks.
+
+## As of 12-18-2026, before measurement
+
+[Run record](results.md) · [Companion study, fork access required](https://github.com/brando90/judge-reference-anchoring/blob/d83957707876d514bdb34acb2073609a10efc595/experiments/10_compare_fixed_partial_credit_across_three_judges_on_veribench_reference_swaps_start_18Dec2026/PROTOCOL.md) · [Prior pilot](../55_test_reference_anchoring_on_three_lean_checked_specifications_start_18Dec2026/results.md)
+
+**Primary comparison per judge.** For each incomplete candidate take the absolute difference between integer ratings under references A and B. Average candidates within task, then tasks equally. Reduction is the original mean absolute gap minus the fixed mean absolute gap, in −5 to 5 points. Positive favors fixed scoring. A reduction of at least 0.5 on the three held-out tasks with no increase in full-credit mistakes on those tasks warrants a larger study. This is our practical screen, adapted from the pilot's 0.5-point screen for a different contrast. Report floor effects and mistakes even when the gap is zero. A paired held-out contrast requires every contributing cell. A decision requires all 24 test cells. Full-credit mistakes count both incomplete cases awarded 5 and complete cases below 5. Also report the frequency of nonzero integer gaps among partial pairs.
+
+**Diagnostics.** Repeat the gap calculation with expected ratings (sum of rating times probability, divided by total mass). Count complete ratings below 5, incomplete ratings of 5 and fixed scores matching the stipulated totals. Full controls use candidate B, once matching and once differing per rubric. Report both factorial partials separately. A directional replication means A scores higher than B under the original rubric for both. For each split give a descriptive 95% task bootstrap interval for the integer reduction (10,000 draws, seed 561018, order statistics 250 and 9,750) and a two-sided paired sign-flip check over the eight task sign assignments. Adjust the three held-out checks by Holm. With three purposively chosen tasks, sign symmetry is unverified and the smallest attainable two-sided p is 0.25. These are sensitivity checks, with no population inference.
+
+## What is compared
+
+Every case shows original Python, one abstract candidate and one formal reference. Only correctness statements are assessed. Python is context. No proof bodies, solver outputs, previous replies, tools or human labels are supplied. There is no differential testing or internal-plus-reference solver evaluation. These are synthetic statement diagnostics on public files, separate from any sealed split, deployed judge, official benchmark score or human agreement study.
+
+The [generator](panel.py) preserves the pilot's original scoring prompt and replaces its checklist, score scale and adjustment instructions in the fixed arm with explicit blocks. This tests the combined intervention including extra semantic cues. It cannot isolate weights alone. Award a block only if fully entailed. Each deficient candidate entails the three-point portion and misses two points. Full controls entail all five. These weights are design choices. Always answering 3 would pass all incomplete fixed checks and fail every full check. No training, tuning or selection on these replies.
+
+| Split and target | Requirements worth three points | Other two points |
+|---|---|---|
+| Pilot factorial | Every recursion step | Value one at zero |
+| Pilot powers | All positive bases | Zero base including zero exponent |
+| Pilot maximum | Upper bound | Membership |
+| Test Raft vote | Unvoted rule including equality and stale rejection | Block prior voters with non-stale candidates |
+| Test reliability | Valid pairs with rejection witness (2), publisher 2 for all subscribers (1) | Every equal pair including out-of-domain codes |
+| Test mint | Supply increment, positive growth and witness | Balance grows iff the amount is positive |
+
+The test uses public [VeriBench source at 27f4a74e](https://github.com/brando90/veribench/tree/27f4a74ea1d130853ec6374d691dccef1c2851ff/veribench_dataset), not the historical registry pack veribench@1.3. For each entry in TEST, take lean_src/veribench/domain/stem.lean and py_src/domain/stem.py from that commit. The [manifest](manifest.json) pins their bytes. These tasks were selected for four coupled postconditions, redundant consequences and independently falsifiable requirements. Difficulty for a judge is unmeasured. They are absent by task name from the pilot, both checked Tiny256 lists and the prior fork inputs in experiments 01–04. Held out here means excluded from rubric development on the pilot. It does not imply new to the models or other research. The reliability scope issue has [prior public analysis](https://github.com/brando90/veribench/tree/27f4a74ea1d130853ec6374d691dccef1c2851ff/experiments/214_release_proof_readiness_start_11Dec2026).
+
+[Swaps.lean](Swaps.lean) manually expands each top-level correctness postcondition into A, abstracts the implementation (a pair for mint), removes redundant conjuncts in B, and constructs a partial candidate. We omit helper theorems, implementation equivalence and examples as separate obligations. The proof covers the displayed predicates. The mapping from the original source to A is a manual transcription. The [Lean checks](axioms.txt) prove equivalence, retention, satisfiability and a counterexample for each target. The vote rule leaves stale prior voters unspecified. The balance rule does not require the exact balance increment. The reliability rule includes two global requirements under an inhabited outer precondition.
+
+## Allocation and controls
+
+One response per cell, in the same seeded order for each judge. Each judge has 48 cells. The pilot has three tasks × two incomplete forms × two references × two rubrics. The test has three tasks × one incomplete and one full form × two references × two rubrics. Reuse the 12 identical GPT-6 Astra original pilot replies by hash. Temporal drift is a limitation there. All other cells are new, with a cap of 132 new measured replies and no paid calls. No optional stopping. Retain malformed responses, failures and timeouts. Resume only missing cases after a service interruption. No model substitutions. A single optional JSON code fence is allowed. Missing ratings do not count as successful. No averages across models.
+
+- GPT-6 Astra high, Codex CLI 0.179.0, isolated text-only client from experiment 55.
+- Claude Opus 5.5 high, Claude Code 2.1.352, fresh directory and conversation. Supply the hashed system instruction, disable tools, settings sources, external tools, slash commands and persistence. Check the reported model. This supersedes the Antigravity toy route before measurement.
+- Gemini Neon high, Gemini web app on the included plan, fresh standard chats. Temporary mode reported automatic routing on toy checks, so verify the visible model and thinking level both before and after each response. Standard chats may carry account personalization. An internal model identifier is unavailable. Check displayed prompts and preserve replies. The three different clients confound family comparisons.
+
+Before admission run both positive and negative controls, verify the hashes, reproduce the earlier 3 vs 1 factorial scores and test the parser on correct, malformed, duplicate and missing rows. For example, retaining only the recurrence gives three points because the zero function also satisfies it. A rating of 3 under both references has gap zero. Scores 3 and 1 give gap two and reduction two if fixed scoring closes it. Rerun offline with Python 3.11 using `python3 panel.py`, `python3 -m pytest -q test_panel.py` and `python3 analysis.py`. Recheck the certificates with `lean +leanprover/lean4:v4.22.0 Swaps.lean | diff - axioms.txt`. The original mint file also needs Mathlib v4.22.0.
+
+## Collection receipts
+
+After checking included allowance, run `python3 collect.py astra` with the approved subscription profile in CODEX_HOME and `python3 collect.py opus` with the native subscription. Each file has one writer. No paid route. The controllers stop on client errors. A service failure with no model response leaves the case pending. A timeout, invalid returned output or tool attempt occupies the cell. Failed receipt checks cannot authorize regeneration. Native system messages and client metadata that are unavailable remain unknown.
+
+For Gemini, `python3 collect.py neon` exports the next prompt and prints its case key on standard error. Use one fresh standard chat with Neon High, compare the input by paragraph including whitespace, then check the displayed mode and tool use on completion. Use Copy on the first answer. Submit the text on standard input to `python3 collect.py neon CASE 'Neon High' 'Neon High' '[]'` with actual observations in place of the last three arguments. A local form can call the same save_web function. Record a mismatch as a failed cell. Keep private chat URLs out of public Git. Independent conversations do not establish isolation from account memory. Leave personal settings unchanged. These observations describe the web product, not a provider API.
