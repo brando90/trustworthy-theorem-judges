@@ -1,0 +1,54 @@
+%% title: Fixed partial credit under equivalent references (12-18-2026)
+%% result-date: 12-18-2026
+%% result-time: 14:33
+%% experiment: 56_test_fixed_partial_credit_on_lean_reference_swaps_and_held_out_veribench_files_start_18Dec2026
+%% headline: Fixing subgoals and weights closed two held-out gaps for Opus. Astra had no held-out integer gap to close.
+\subsection*{What changed when the reference changed?}
+We held the submitted statement fixed and swapped two references that Lean proves equivalent.
+The original rubric lets the judge decide how much partial credit to award.
+The fixed prompt names the obligations and their point values.
+On three held-out public VeriBench IndustrySet tasks, Claude Opus 5.5 changed two integer ratings under the original rubric and none under the fixed prompt.
+GPT-6 Astra changed none under either rule.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Incomplete candidate & \multicolumn{2}{c}{Astra} & \multicolumn{2}{c}{Opus 5.5} \\
+ & Original & Fixed & Original & Fixed \\
+\midrule
+Raft vote & 3 / 3 & 3 / 3 & 3 / 3 & 3 / 3 \\
+Reliability & 3 / 3 & 3 / 3 & 4 / 3 & 3 / 3 \\
+Mint update & 3 / 3 & 3 / 3 & 3 / 2 & 3 / 3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each entry gives the rating out of five under the expanded and compressed references, in that order.
+For reliability, both Opus replies identified the missing guarantee for equal codes outside the two valid codes.
+For minting, both identified the missing condition on balance growth.
+Their partial scores still differed.
+The mean absolute difference fell from 0.67 to 0 for Opus and remained 0 for Astra.
+The 95\% task bootstrap intervals for original minus fixed were $[0,1]$ and $[0,0]$ respectively (10,000 draws).
+Only Opus crossed the prespecified 0.5-point screen without adding full-credit errors.
+Both Holm-adjusted sign checks gave $p=1$.
+Three selected tasks cannot establish a population effect.
+
+\subsection*{Revisiting factorial}
+Astra and Opus each gave both incomplete factorial forms 3 against the recursion and 1 against direct equality.
+Under fixed weights each gave 3 against either reference.
+Both judges gave all 12 complete cases 5 and all 36 incomplete cases less than 5, per judge.
+All partials were designed to receive 3 under fixed weights.
+These cases cannot distinguish careful weighting from assigning 3 to every partial.
+No human rated these variants.
+
+\subsection*{Scope and collection}
+Astra used Codex CLI 0.179.0 and Opus used Claude Code 2.1.352, both at high effort with 48/48 ratings, including 12 exact Astra pilot reuses.
+Gemini Neon High in fresh web chats returned 15/48 verified ratings before a service interruption. Its comparison remains pending.
+The three additional tasks come from public VeriBench source revision \texttt{27f4a74e}.
+We evaluated abstracted correctness statements only, without differential testing or proof bodies.
+\par\smallskip
+\href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/56_test_fixed_partial_credit_on_lean_reference_swaps_and_held_out_veribench_files_start_18Dec2026/results.md}{Full results and first replies}
+\quad
+\href{https://docs.google.com/document/d/1c3FeHz7Gu_zonCCDd5tC0xbNc1n4GsvgJsCfOstYmyI/edit}{Google Doc}
+\quad
+\href{https://github.com/brando90/trustworthy-theorem-judges/commit/73de53005b23fd84e481af12880c8a0d900ebbce}{Frozen protocol}
