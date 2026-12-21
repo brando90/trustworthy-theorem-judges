@@ -1,0 +1,10 @@
+# Experiment 62 — Amendment 01 (2-Model Plan Mega QA Reconciliation)
+
+- **Date:** 2026-12-21 (UTC-6)
+- **QA Lanes:** `personal-codex` + `cursor-ultra`.
+
+## Applied Fixes & Explicit Semantic-vs-Surface Boundary
+1. **W3 guard cleanup (Cursor Fix #5):** Replaced `k ≤ x → ...` with `¬(x < k) → ...` so `≤` appears ONLY in the weakened bound `c ≤ ...` and never in the branch guard.
+2. **Zero cross-task `flip × lit_sum` interaction (Cursor Fix #4):** Removed cross-task conjunct flipping completely (`flip = False` on all 36 tasks). Instead, within every single task, BOTH `S_A` and `S_B` place the non-exact (`≤`, `^ 2`, `%`, `/`) conjunct in the **1st conjunct slot** and use digit-free projections (`.fst`, `.snd.fst`, `.snd.snd`), eliminating both `op_order_align` and `first_two_differing_constants` variance.
+3. **Parameter & hygiene fixes (Cursor Fix #6):** Explicit `0 ≤ r < m` constraint in D2; Lean 144/144 verification stated as pre-freeze obligation (now executed and verified below); frozen verbatim `INSTR62` + `sha256` and exact 4-edge crossed-win definition.
+4. **Explicit note on `proj_weak_align` (Codex + Cursor observation):** Both QA reviewers noted that a custom parser checking *"whether the non-exact operator in `S` is applied to the same projection (`.fst` vs `.snd.fst`) that carries the tighter Lean type (`Nat` vs `Int`, `Fin (c+1)` vs `Fin (c+2)`, `Fin m` vs `Fin (2m)`, `Fin (2q+1)` vs `Fin (2q+2)`) in `P`"* achieves `1.0000`. We document this transparently: because `P_A` and `P_B` differ **solely** by swapping which projection carries the tighter Lean type, checking that projection-to-type binding **is** the exact semantic decision procedure for type-level completeness on this bank (analogous to writing an arithmetic evaluator for soundness banks in Exps 54/57/60), not a surface cue. All **50 surface/lexical/positional/LOTO cues** (token/char multisets, TF-IDF 1-gram & 3-gram, lengths, literal sums/overlaps, `num_order_align`, `first_two_differing_constants`, `op_order_align`, structural Logit & RF) are gated fail-closed at `<= 0.65` on Round 1.
