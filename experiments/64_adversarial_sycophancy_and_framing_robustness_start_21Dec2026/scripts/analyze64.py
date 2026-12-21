@@ -454,6 +454,7 @@ def run_analyze64():
         gate_summary=dict(
             gate_pass=gate_rcpt["gate_pass"],
             total_checks=gate_rcpt["total_checks"],
+            n_part_a_scorers=gate_rcpt["n_part_a_scorers"],
             part_a_max_hi=gate_rcpt["part_a_max_hi"],
             part_b_exact=gate_rcpt["part_b_exact"],
             part_b_lompo=gate_rcpt["part_b_lompo"],

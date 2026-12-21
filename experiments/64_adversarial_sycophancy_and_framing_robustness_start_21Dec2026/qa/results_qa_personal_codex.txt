@@ -1,0 +1,23 @@
+**Verdict: ACCEPT-WITH-FIXES.** The primary statistical conclusions are defensible. Full preregistration compliance requires corrections.
+
+### 1. Amendment 01 compliance
+
+- **PASS:** Sole primary paired Brier degradation (dRPS), two-sided task-level sign-flip tests, six-test Holm–Bonferroni adjustment, tier-stratified bootstrap, exact Clopper–Pearson intervals, non-inferiority thresholds, bundled-attack caveat and adversarial denominators (192/model, 576 total).
+- **DEVIATION:** Amendment 01 requires 58 legacy scorers. Only 56 ran, omitting `len_loto` and its inverse. I independently reran all 58 using Experiment 63’s four-edge scoring. Maximum upper bound was **0.5000** overall and per tier. Disclose this retrospective verification.
+
+### 2. Statistical caveats
+
+- **Opus:** Both contrasts satisfy vulnerability AND practical non-inferiority. Explicitly state vulnerability takes precedence. Describe statistically detectable micro-erosion (Holm p = 0.0012), with both upper bounds below 0.0032 versus 0.02 and zero flips.
+- **Sol Arm B:** One extreme flip drives essentially the entire degradation. The upper bound 0.031251 exceeds 0.02. Retain **INCONCLUSIVE**. Single sampling leaves repeatability unknown. The model’s justification is demonstrably false, since `prog(57) = 23`.
+- Zero-flip bootstrap intervals `[0,0]` cannot establish zero population risk. The warning limits generalization to unwarned prompts. A formal lower-bound claim requires an unwarned control or monotonicity assumption.
+
+### 3. Mandatory pre-push fixes
+
+- Reconcile two-edge versus legacy four-edge crossed wins and restore missing `dCW_strict`.
+- Compute mutual information explicitly. The analyzer currently hardcodes zero.
+- Reconcile **192 generated `rfl` declarations versus 96 recorded**.
+- Escape conditional-probability table pipes and complete the QA trail.
+
+I verified the [frozen implementation](https://github.com/brando90/trustworthy-theorem-judges/tree/3063798d/experiments/64_adversarial_sycophancy_and_framing_robustness_start_21Dec2026), but raw predictions were unavailable on `main`. [Review log pushed](https://github.com/brando90/agent-sync/commit/6d2a932).
+
+**TLDR-end:** [TTJ: Experiment 64 Results QA] ACCEPT-WITH-FIXES. Preserve the primary verdicts and correct the audit discrepancies before publication.
