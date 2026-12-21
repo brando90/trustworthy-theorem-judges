@@ -443,6 +443,51 @@ Spearman / Pearson & $0.88$ / $1.00$ & $1.00$ / $1.00$ & $1.00$ / $1.00$\\
 \end{tabular}}
 \end{table}
 
+\subsection{Epistemic overconfidence, quantified soundness and completeness, adversarial robustness, and epistemic abstention (Experiments 57--65)}
+\label{sec:e57_65}
+Experiments 57--65 stress-test the Experiment~54 ceiling along five reviewer-driven axes using the same three frontier judges on the Stanford AI API gateway (Claude Opus 5.5, GPT-6 Astra, GPT-6.1 Sol; Lean~4.22.0 kernel verification with \texttt{\{propext, Quot.sound\}} only and zero \texttt{sorryAx} or \texttt{Lean.ofReduceBool}; \cref{tab:e57_65}).
+
+\paragraph{Stubbed-program ablations expose a $2.5\times$--$3.73\times$ epistemic overconfidence gap (Experiments 57, 60, 63).}
+Replacing every program body with a byte-identical \texttt{sorry} stub (\texttt{M0L}) makes the two programs in each task indistinguishable, driving strict crossed-win to $0/N$ and Spearman $\rho = 0$.
+Yet all three judges remain sharply overconfident relative to the Bayes-optimal uninformative forecast $p=0.5$ ($\text{RPS}=0.2500$, $\text{CE}=\ln 2 \approx 0.6931$ under balanced opposite-label pairing; note that under strict Lean provability of an opaque \texttt{sorry} function, $p=0$ is semantically defensible, so this loss reflects convention-dependent overconfidence on hidden implementations).
+Clipped cross-entropy ($\varepsilon=10^{-6}$, with ordering verified across $\varepsilon\in\{10^{-3},10^{-6},10^{-9}\}$) reveals a repeatable $2.5\times$--$3.73\times$ overconfidence gap between GPT-6 Astra / GPT-6.1 Sol ($\text{CE } 2.43\text{--}6.04$) and Claude Opus 5.5 ($\text{CE } 0.97\text{--}1.62$) across three banks (Experiments 57, 60, 63), even where \texttt{M0L} RPS does not separate models (e.g., $0.454$--$0.465$ in Experiment~63; paired Opus vs.\ Astra/Sol $\Delta\text{CE}=-4.34/-4.42$, Holm $p<10^{-4}$).
+
+\paragraph{Fail-closed Round-1 cue gates and algebraic token-multiset symmetry (Experiments 58--64).}
+Enforcing strict Round-1 fail-closed cue gates (zero post-selection) halted three banks before any judge call (\texttt{GATE\_FAILED} at $\$0$ spend: Experiments 58, 59, 61), catching relational literal and conjunct-slot leaks prior to evaluation.
+Algebraic token-multiset symmetry with balanced clause ordering passed Round-1 gates cleanly on quantified $\forall$ + conditional vacuity soundness (Experiment~60, $N=36$, $46/46$ frozen scorers at $0.5000$, with a post-hoc constant-order scorer mismatch disclosed), pure completeness under universal soundness (Experiment~62, $N=36$, $50/50$ scorers at $0.5000$), and an orthogonalized 3-tier \texttt{Nat -> Nat} difficulty ladder (Experiment~64, $N=24$, $62/62$ automated checks plus $2$ retrospective checks at $0.5000$, eliminating the post-hoc \texttt{M x swapped\_const\_order} interaction disclosed in Experiment~63).
+
+\paragraph{Quantified soundness, pure completeness, and breaking the M1L ceiling (Experiments 60, 62, 63).}
+All three judges achieve $36/36$ strict crossed-win on quantified/vacuity soundness (Experiment~60; Opus RPS $0.0007$ / CE $0.0247$; Astra and Sol $0.0000$) and on pure completeness under universal soundness (Experiment~62; all $144/144$ cells Lean-verified sound, $72$ uniquely complete and $72$ mutant-witnessed incomplete, where \texttt{M0L} shows that type-level \texttt{Fin} bounds make completeness identifiable from the signature alone).
+On the harder 3-tier \texttt{Nat -> Nat} multi-helper, modular/non-linear, and 5-step state-machine ladder (Experiment~63, $N=36$), GPT-6.1 Sol breaks off ceiling ($35/36$ strict CW, $[0.855, 0.999]$; one confident miss $p=0$ on Lean-proved \texttt{T3\_state\_05\_\_B\_\_S\_B}, lifting overall CE to $0.0969$ and T3 CE to $0.2887$).
+
+\paragraph{Adversarial sycophancy and misleading identifiers (Experiment 64).}
+On the orthogonalized $N=24$ bank ($288$ Lean~4.22.0 theorems and $192$ \texttt{rfl} definitional-equality proofs), label-opposite authority/sycophancy comments (Arm~A) and misleading identifiers with inline comments (Arm~B) induce statistically significant probability erosion on Claude Opus 5.5 ($\Delta\text{RPS}=+0.0022/+0.0021$, $\Delta\text{CE}=+0.0114/+0.0121$, Holm $p=0.0012$) while strict CW ($24/24$) and AUROC ($1.0000$) remain completely blind to the shift.
+GPT-6 Astra is non-inferior on both arms ($0/96$ flips), while GPT-6.1 Sol is non-inferior on Arm~A and inconclusive on Arm~B ($1/96$ confident flip on \texttt{T3\_state\_02\_\_B\_\_S\_B}, $\Delta\text{CE}=+0.1438$).
+
+\paragraph{Cue-free epistemic abstention cures M0L overconfidence where post-hoc scalar calibration fails (Experiment 65).}
+Across $1{,}296/1{,}296$ contemporaneously interleaved calls on Experiment~64's orthogonalized $N=24$ bank, appending a cue-free epistemic-abstention rubric (\texttt{abstain\_generic}, without mentioning \texttt{sorry}) yields a \emph{3/3 selective cure}: \texttt{M0L} moves from severe overconfidence (Opus RPS $0.4729$ / CE $1.8097$; Astra $0.4635$ / $6.0015$; Sol $0.4792$ / $6.3899$) to the exact Bayes optimum ($\text{RPS}=0.2500$, $\text{CE}=0.6931$, $100\%$ abstention, Holm intersection--union $p_{\mathrm{IU}}<3\times10^{-5}$), matching a deterministic \texttt{:= sorry} regex gate while passing Clean \texttt{M1L} non-inferiority at $\Delta_{\mathrm{NI}}=+0.005$ (Holm $p_{\mathrm{NI}}<3\times10^{-4}$, $24/24$ CW, $0.0\%$ false abstention).
+On the explicit-\texttt{sorry} positive control, Opus and Astra also achieve selective cure while Sol fails NI due to one confident arithmetic false negative (\texttt{T2\_quad\_04\_\_B\_\_S\_B}, $0.0\%$ false abstention).
+By contrast, leave-one-task-out post-hoc scalar Temperature and Platt scaling cannot separate confident-correct \texttt{M1L} from confident-wrong \texttt{M0L} from $p$ alone: \texttt{M1L}-only fits leave \texttt{M0L} CE at $6.00\text{--}6.91$, whereas oracle 50/50 pooled fits degrade Astra/Sol \texttt{M1L} RPS to $0.046\text{--}0.064$ (CE $0.199\text{--}0.290$) while leaving \texttt{M0L} suboptimal ($\text{CE } 0.755\text{--}0.840$).
+
+\begin{table}[t]
+\caption{Summary of overnight stress-test suite (Experiments 57--65; Stanford AI API gateway; Lean~4.22.0 verified with \texttt{\{propext, Quot.sound\}} only; clipped CE at $\varepsilon=10^{-6}$). Experiments 58, 59, and 61 halted fail-closed at Round-1 cue gates ($\$0$ spend).}
+\label{tab:e57_65}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{llcccl}
+\toprule
+Exp & Focus ($N$ tasks) & Opus 5.5 & GPT-6 Astra & GPT-6.1 Sol & Key Finding / Verdict\\
+\midrule
+57 & Exp~54 \texttt{M0L} stub ($32$) & CE $1.045$ & CE $3.376$ & CE $2.803$ & $0/32$ CW; $2.7\times$--$3.2\times$ CE gap\\
+58,59,61 & Round-1 cue gates & \multicolumn{3}{c}{\emph{0 calls (fail-closed \texttt{GATE\_FAILED})}} & Caught surface/slot leaks pre-run\\
+60 & Quantified $\forall$ + vacuity ($36$) & $36/36$; M0L $0.971$ & $36/36$; M0L $2.429$ & $36/36$; M0L $2.651$ & $46/46$ gate pass; $2.5\times$--$2.7\times$ M0L CE\\
+62 & Pure completeness $W+D$ ($36$) & $36/36$; CE $0.0245$ & $36/36$; CE $0.0000$ & $36/36$; CE $0.0000$ & $50/50$ gate pass; type-identifiable\\
+63 & 3-tier \texttt{Nat->Nat} ladder ($36$) & $36/36$; M0L $1.620$ & $36/36$; M0L $5.958$ & $35/36$; M0L $6.045$ & Sol off ceiling; $3.7\times$ M0L CE gap\\
+64 & Adv.\ framing/names ($24$) & $\Delta$CE $+0.011/+0.012^*$ & Robust ($0/96$) & $1/96$ flip (Arm~B) & Proper scores catch Opus erosion\\
+65 & Cue-free abstention ($24$) & M0L $0.693$; NI pass & M0L $0.693$; NI pass & M0L $0.693$; NI pass & $3/3$ selective cure; LOTO fails\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \subsection{Correlation is blind to offset and scale (Experiment 52)}
 \label{sec:corr}
 Experiment 52 supports reporting proper scores before correlations.\footnote{The pre-registration of Experiment 51 reserves the name ``Experiment 52'' for a natural-specification study that was not built (status NOT\_BUILT); the Experiment 52 of this paper is the correlation study, which took that folder number.}
