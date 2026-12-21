@@ -8,7 +8,31 @@ E = Path(__file__).resolve().parents[1]
 ROOT = E.parents[1]
 os.environ.setdefault("JUDGE_HTTP", "1")
 sys.path.insert(0, str(next((ROOT / "experiments").glob("53_confirmatory*")) / "scripts"))
-from run_judges53 import call, parse, sha  # noqa: E402
+from run_judges53 import call, parse as _parse53, sha  # noqa: E402
+import re as _re
+
+def parse(text: str):
+    if not text:
+        return None
+    s = text.strip()
+    fence = chr(96) * 3
+    if s.startswith(fence):
+        s = _re.sub(r"^" + fence + r"(?:json)?\s*|\s*" + fence + r"$", "", s, flags=_re.S).strip()
+    try:
+        obj = json.loads(s)
+        if isinstance(obj, dict) and "p_defective" in obj:
+            p = float(obj["p_defective"])
+            if 0.0 <= p <= 1.0:
+                return {"p": p, "reason": str(obj.get("reason", ""))}
+    except Exception:
+        pass
+    m = _re.search(r'"p_defective"\s*:\s*([0-9]+(?:\.[0-9]+)?)', s)
+    if m:
+        p = float(m.group(1))
+        if 0.0 <= p <= 1.0:
+            rm = _re.search(r'"reason"\s*:\s*"((?:[^"\\]|\\.)*)"', s)
+            return {"p": p, "reason": rm.group(1) if rm else s[:200]}
+    return _parse53(text)
 
 FENCE = chr(96) * 3
 INSTR60 = (

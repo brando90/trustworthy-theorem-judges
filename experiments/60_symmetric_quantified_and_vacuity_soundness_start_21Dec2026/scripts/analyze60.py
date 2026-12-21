@@ -244,7 +244,7 @@ def run_judges_analysis():
     m0_items = json.loads((E / "results/bank60_m0l.json").read_text())
     gate_out, _ = run_gate(m1_items)
     models = ["claude-opus-5-5", "gpt-6-astra", "gpt-6.1-sol"]
-    res = dict(gate_pass=gate_out["gate_pass"], n_tasks=32, B=B, seed=SEED, eps=EPS, models={}, pairwise_M1L={})
+    res = dict(gate_pass=gate_out["gate_pass"], n_tasks=gate_out["n_tasks"], B=B, seed=SEED, eps=EPS, models={}, pairwise_M1L={})
     T_all, _ = tasks_of(m1_items)
     C_all = cmat(len(T_all))
     raw_m1 = {}
@@ -300,9 +300,10 @@ def run_judges_analysis():
     for m, d in res["models"].items():
         s1, s0, sq, sv = d["M1L"], d["M0L"], d["M1L_Q"], d["M1L_V"]
         print(f"  {m} [{d['verdict_H60a']}]: M1L RPS={s1['rps'][0]:.4f} (dRPS={s1['dRPS_vs_const'][0]:+.4f}) CE={s1['ce_eps1e6'][0]:.4f} (dCE={s1['dCE_vs_const'][0]:+.4f}) TVD={s1['tvd_ece10']:.4f} CW={s1['crossed_win'][0]:.4f} strict={s1['strict_k']}/{s1['strict_n']} {s1['strict_cp95']} rho={s1['spearman']:+.3f} r={s1['pearson']:+.3f}")
-        print(f"    Q(n=16): RPS={sq['rps'][0]:.4f} CE={sq['ce_eps1e6'][0]:.4f} strict={sq['strict_k']}/{sq['strict_n']} | V(n=16): RPS={sv['rps'][0]:.4f} CE={sv['ce_eps1e6'][0]:.4f} strict={sv['strict_k']}/{sv['strict_n']}")
+        print(f"    Q(n=18): RPS={sq['rps'][0]:.4f} CE={sq['ce_eps1e6'][0]:.4f} strict={sq['strict_k']}/{sq['strict_n']} | V(n=18): RPS={sv['rps'][0]:.4f} CE={sv['ce_eps1e6'][0]:.4f} strict={sv['strict_k']}/{sv['strict_n']}")
         if s0:
-            print(f"    M0L: RPS={s0['rps'][0]:.4f} CE={s0['ce_eps1e6'][0]:.4f} strict={s0['strict_k']}/{s0['strict_n']} | M1L-M0L dRPS={d['paired_M1L_minus_M0L_dRPS'][0]:+.4f}")
+            dr = d["paired_M1L_minus_M0L_dRPS"][0] if d["paired_M1L_minus_M0L_dRPS"] else float("nan")
+            print(f"    M0L: RPS={s0['rps'][0]:.4f} CE={s0['ce_eps1e6'][0]:.4f} strict={s0['strict_k']}/{s0['strict_n']} | M1L-M0L dRPS={dr:+.4f}")
 
 
 if __name__ == "__main__":
