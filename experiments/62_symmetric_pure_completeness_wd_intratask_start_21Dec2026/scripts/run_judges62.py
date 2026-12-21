@@ -98,7 +98,7 @@ def main():
         for attempt in range(5):
             try:
                 t0 = time.time()
-                raw = call(a.model, pr)
+                raw, usage = call(a.model, pr)
                 dt = round(time.time() - t0, 2)
                 parsed = parse(raw)
                 if parsed is not None:
