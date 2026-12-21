@@ -1,0 +1,72 @@
+Warning: this sign-in ends between 2026-12-27 and 2026-12-30 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+Plugin "clangd-lsp" is enabled in project settings but isn't installed — run `claude plugin install clangd-lsp@claude-plugins-official --scope project`
+**Plan Mega QA, Reviewer 2, Exp 65 PREREG.** This is one reviewer pass by one model family (1 model, 1 stage). It is not the four-reviewer set that Rule 97 requires for a full mega QA. I checked the PREREG text only. I did not open the bank files or the Exp 64 predictions.
+
+## 1. Causal isolation and prompt confounds
+
+- **Circularity (major).** The rubric names the exact string (`'sorry'`) that defines the M0L arm (the stubbed-program condition). `abstain_m0l → p=0.50` therefore tests instruction-following on a lexical trigger, not epistemic awareness. A regex gate does the same job (`if "sorry" in def → 0.5, else default`). That gate is a free baseline: it hits M0L RPS 0.25 and keeps M1L (the clean condition) at default exactly. The prompt can at best tie it.
+- **No cue-free rubric.** With only one rubric variant, you can't tell "the model infers insufficient information" from "the model matched the string". Add a generic arm that does not mention `sorry` (see fix 1).
+- **Ambiguous `'sorry'`.** The base prompt already says the *theorem proof body* is the placeholder `sorry`. The rubric's "program body is stubbed/missing ('sorry')" can be read as true of every M1L cell. That makes false abstention on M1L a real risk, and wording is the cause. Say "the *definition* of `prog`".
+- **Anchoring and extra-clause confound.** The rubric hands the model the number 0.50 and says "rather than guessing 0 or 1". That plausibly shrinks M1L outputs everywhere, whatever the stub status. One added sentence also changes prompt length. There is no length-matched placebo arm.
+- **Time confound.** `default_m1l` comes from Exp 64 and is not concurrent with the new arms. Gateway or model-snapshot drift and sampling noise are mixed into `ΔM1L`.
+- **Decoding unspecified.** The PREREG gives no temperature, reasoning effort, max tokens, retry or seed. Aliases such as `gpt-6.1-sol` may also move between snapshots.
+- **Semantics of the M0L label.** The prompt defines SOUND as "true and provable". With `prog := sorry`, a low `p` is defensible under that reading. The 0.5 optimum comes from the pairing design, where each prompt maps to labels (1, 0). It is not a semantic fact. So the "overconfidence catastrophe" framing needs a caveat.
+- **Scope.** Three banks derived from one generator, 24 tasks, and two same-family GPT models are not independent replications.
+
+## 2. Statistical plan
+
+- **H65a is near-tautological.** On M0L, each prompt contributes RPS = p² − p + 0.5 ≥ 0.25 and CE = −½ln p − ½ln(1−p) ≥ ln 2. So `Δ<0` is guaranteed whenever abstention is exact and default is not already 0.5. Pre-register effect-size thresholds instead: abstention rate ≥90%, and residual RPS excess ≤10% of the default excess.
+- **Conjunction and CE.** CE at ε=1e-6 is dominated by a few clipped 0/1 outputs (6.9 nats per M0L cell). Declare RPS as the robust primary and CE as a co-primary. State that H65a requires both endpoints to pass, each Holm-adjusted across 3 models (an intersection-union rule).
+- **Interval and p-value ambiguity.** "Upper 95% bootstrap CI" could mean a one-sided 95th percentile or a two-sided 97.5th. "Sign-flip / bootstrap p-values" needs one primary. Use the exact sign-flip test for p (2²⁴ patterns are enumerable) and a percentile or BCa bootstrap for the CI. Say how zero-difference tasks are handled.
+- **H65b non-inferiority (NI).**
+  - The margin 0.02 has no stated source. Anchor it to Exp 64 default RPS, for example as a fraction of the gap to 0.25.
+  - The strict CW (crossed-win) drop ≤1/24 is one task out of 24. Run-to-run noise exceeds that, so it is not a test. Make it descriptive, or use an exact paired test.
+  - Run a power check or simulation first, since n=24 clusters likely gives a CI half-width near 0.02. Add an "inconclusive" outcome.
+- **No selectivity hypothesis.** Add H65d (secondary): M0L abstention ≥ threshold and M1L false-abstention ≤ threshold. Also add a difference-in-differences contrast, since the design is described as a 2×2.
+- **H65c (exploratory).**
+  - Fitting on a 50/50 M1L+M0L mix makes the result depend on an arbitrary mix. A monotone map of `p` alone cannot separate the two conditions by construction.
+  - Add the deployment-realistic fit on M1L only, applied to M0L.
+  - Specify optimizer, bounds for T and a (a ≥ 0), regularization, and handling of perfect separation (T→0 on M1L alone).
+  - Specify the clip used inside the logit.
+  - Leave-one-task-out (LOTO) may leak template structure within a tier, so add leave-one-tier-out as a sensitivity check.
+  - Use no inference and no Holm; report the M1L-versus-M0L trade-off frontier.
+
+## 3. Metrics and definitions
+
+- **Crossed-win notation.** `p_AA, p_AB, …` is undefined. Define `p_XY` explicitly (program X, spec for Y).
+- **Tie-credited CW.** The credit for a conjunction is ambiguous when one comparison is a strict win and the other a tie. Specify the scoring. Clopper–Pearson (CP) intervals are valid only for the strict integer count, so use a bootstrap for the tie-credited score.
+- **Constructed metrics.** On M0L, AUROC (area under the ROC curve) = 0.5, Spearman = 0 and Pearson = 0 exactly, by construction. Label these "constructed, not measured" and give no inference. Define AUROC tie handling for M1L abstentions.
+- **ECE (expected calibration error).** Define the bin-edge rule, whether it is positive-class reliability or top-label confidence, and the sample-size bias. Treat it as descriptive only.
+- **CE definition.** State natural log, the clip as `clip(p, ε, 1−ε)`, and that out-of-range `p` counts as a parse failure.
+- **Abstention thresholds.** Thresholds are inconsistent: 0.01 for abstention, 0.05 for false abstention in H65b. Pick one primary and report the other as a sensitivity.
+
+## 4. Edge cases and stop criteria
+
+- **Missing hashes.** Hash and verify `bank65_m0l.json` after construction, and check that it differs from bank64 only in `program_text`. Also hash both instruction strings (assert `INSTR65_DEFAULT == INSTR64`), the prompt template, the parser and `run_judges53.call`. Hash and commit the analysis script before the first call.
+- **Parse failures.** The 95% threshold allows 2 of 48 failures with no stated handling. Define the retry limit and the intention-to-treat rule (no silent drop or imputation). Define the parser: numeric strings, a missing `p_sound`, "abstain" text.
+- **Additional stop conditions.** Add halts for refusals, truncation, and a model ID that differs from the pinned one. Randomize or interleave arm order.
+- **Pre-stated verdicts.** Define the overall outcomes: "selective cure" = H65a ∧ H65b; "blanket hedging" = H65a with H65b failing.
+- **Weak prior for Claude.** Its default M0L excess is small (CE 0.97), so power is low. Predict that in the PREREG.
+- **Not blind to M0L.** The default M0L results are already known from Exps 57, 60 and 63. Say that only the abstain arms are new.
+- **Quoted figures.** Call counts check out: 48×3 + 96×3 + 48×3 = 576.
+
+## Verdict: ACCEPT-WITH-FIXES
+
+The design is sound and cheap, and the fail-closed hash checks are good. As written, the central claim is partly circular and H65b/H65c lack decision criteria.
+
+## Consensus fixes (priority grades per Rule 41)
+
+1. **[p 10/10]** Add a cue-free `abstain_generic` rubric arm that does not mention `sorry`, and a length-matched placebo arm. Report both as a rubric-variant contrast against `abstain_sorry`. Tone down "epistemic" to "instruction-conditional" if only the `sorry` rubric works.
+2. **[p 10/10]** Add the regex-gate oracle baseline (`sorry` detected → 0.5, else default). Measure all prompt arms and the calibrators against it.
+3. **[p 9/10]** Re-run `default_m1l` concurrently, with at least one replicate, to measure drift and noise. Use that to calibrate the NI margin and the CW criterion. Interleave arm order.
+4. **[p 9/10]** Pin decoding settings (temperature, effort, max tokens, retries, seed), model snapshot IDs and the parser. Hash the instructions, template, `bank65_m0l.json` and analysis code before launch.
+5. **[p 9/10]** Replace "Δ<0" in H65a with effect-size thresholds (abstention ≥90%, residual RPS excess ≤10%). Declare RPS primary and CE co-primary under an intersection-union rule.
+6. **[p 8/10]** Fix the inference spec: exact sign-flip for p, percentile or BCa for the CI, one-sided versus two-sided stated, zero-difference handling, and Holm scope.
+7. **[p 8/10]** Justify Δ_NI from the Exp 64 default RPS. Run a power check beforehand and define the "inconclusive" outcome. Make the CW drop criterion descriptive or exact-test.
+8. **[p 8/10]** Reword the rubric to refer to the *definition* of `prog`, not the theorem's proof body. Add the H65d selectivity hypothesis and a difference-in-differences contrast.
+9. **[p 7/10]** Rework H65c: add the M1L-only fit, specify optimizer, bounds, clip and separation handling, add leave-one-tier-out, and report as descriptive only.
+10. **[p 7/10]** Define CW notation, tie-credit scoring, ECE binning, CE clipping, the AUROC tie rule and a single abstention threshold. Label AUROC, Spearman, Pearson as constructed on M0L.
+11. **[p 7/10]** Specify parse-failure policy (retry, intention-to-treat sensitivity) and add halts for refusals, truncation, and model-ID mismatch.
+12. **[p 6/10]** Add the "provable under `sorry`" semantics caveat and the limited-independence note (one generator, same-family GPT models, 24 tasks).
+
+**TLDR-end:** [Exp 65: Plan Mega QA, Reviewer 2] Verdict ACCEPT-WITH-FIXES (single-reviewer pass). Twelve ranked fixes above. The top ones are a cue-free rubric arm, a regex-gate baseline, a concurrent `default_m1l` replicate, and effect-size thresholds for H65a.

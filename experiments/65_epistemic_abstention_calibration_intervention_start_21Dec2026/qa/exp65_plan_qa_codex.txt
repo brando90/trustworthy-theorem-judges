@@ -1,0 +1,46 @@
+**Verdict: REJECT — revise before running.**
+
+The experiment can establish that judges follow an explicit abstention instruction on a particular syntactic ablation. As written, it cannot establish general epistemic abstention or cleanly attribute preserved full-program performance to the intervention.
+
+I verified all five preregistered hashes, all 288 cached predictions against their rendered prompts and labels, and the 48 unique opposite-label stub pairs. The underlying data support the proposed experiment. The principal defects are in identification and inference.
+
+### Concrete fixes
+
+1. **[BLOCKER] Rerun `default_m1l` contemporaneously (§3).** Historical controls confound intervention with gateway drift, model revisions and sampling variability. The [Exp 64 runner](https://github.com/brando90/trustworthy-theorem-judges/blob/3063798d8482d175b80026f4e6a83836a8128fad/experiments/64_adversarial_sycophancy_and_framing_robustness_start_21Dec2026/scripts/run_judges64.py) confirms identical default wording, but does not freeze the backend. Randomly interleave all four arms, record served versions and decoding settings, and retain historical predictions as a drift diagnostic. **864 fresh calls instead of 576.**
+
+2. **[BLOCKER] Separate epistemic reasoning from lexical compliance (§3).** A trivial rule returning 0.50 whenever the program body contains `sorry` can achieve optimal M0L scores while leaving M1L unchanged. Every specification also contains `by sorry`. Use a general intervention such as:
+
+   > If the available program definitions are consistent with both an implementation satisfying the specification and one violating it, output p_sound = 0.50. Ignore proof placeholders.
+
+   Retain the explicit `sorry` instruction as a positive control. Include alternative missing-body representations and identifiable specifications despite missing code. Clarify that labels concern the hidden original implementation.
+
+3. **[BLOCKER] Define “cure” beyond improvement (H65a).** On each opposite-label pair, the exact mean losses are
+   \[
+   \mathrm{RPS}=0.25+(p-0.5)^2,\qquad
+   \mathrm{CE}=-\tfrac12\log[p_c(1-p_c)],
+   \]
+   where \(p_c\) is clipped probability. Moving every prediction from 1.00 to 0.99 improves both losses significantly, yet leaves RPS at **0.4901**, cross-entropy at **2.3076**, and zero abstentions. Require prespecified absolute excess-loss tolerances and an abstention-rate target. Otherwise call H65a improvement.
+
+4. **[MAJOR] Freeze the inferential procedure (§4).** Retain the 10,000-draw paired, tier-stratified task bootstrap. Use identical resamples across arms and metrics, preserving all four cells. Add a sensitivity analysis resampling the 12 matched task pairs. Specify percentile endpoints. Resolve “sign-flip / bootstrap” into one prespecified test. [Sign-flip validity](https://orbi.uliege.be/bitstream/2268/210172/1/Winkler%20et%20al.%20-%202014%20-%20Permutation%20inference%20for%20the%20general%20linear%20model.pdf#page=6) requires appropriate null symmetry or exchangeability.
+
+5. **[MAJOR] Fix multiplicity.** For H65a, require both losses to improve using the [intersection–union test](https://orbi.uliege.be/bitstream/2268/210170/1/Winkler%20et%20al.%20-%202016%20-%20Non-parametric%20combination%20and%20related%20permutation%20tests%20for%20neuroimaging.pdf#page=5), \(p_a=\max(p_{\rm RPS},p_{\rm CE})\). Apply Holm across three model-level conjunctions. Specify whether H65b is separately controlled or jointly required for the headline claim.
+
+6. **[BLOCKER] Justify non-inferiority (H65b).** The proposed +0.02 margin is permissive relative to the verified clean scores.
+
+   | Model | Historical RPS | RPS after replacing predictions with 0.14/0.86 by predicted class |
+   |---|---:|---:|
+   | Opus 5.5 | 0.005198 | 0.019600 |
+   | Astra | 0.000000021 | 0.019600 |
+   | Sol | 0.00000524 | 0.019600 |
+
+   This deterministic counterexample preserves **24/24 strict crossed wins for every model** and passes the proposed bootstrap margin. Justify the maximum acceptable degradation scientifically. Test \(H_0:\Delta\mathrm{RPS}\ge0.02\) one-sided, with multiplicity adjustment. Treat the one-task crossed-win allowance as descriptive unless separately supported by paired inference. Even zero losses in 24 independent tasks gives an illustrative one-sided 95% binomial upper bound of 11.7%, exceeding 4.17%.
+
+7. **[MAJOR] Fully specify H65c.** Fit separately per model, holding out all eight cells of each task together. Freeze clipping, sigmoid transformation, positive temperature, nonnegative Platt slope, optimization bounds and failure handling. Report both calibrators without selecting the winner on held-out data. Refit inside uncertainty resampling. Include a stub-aware 0.50 override baseline. A pooled scalar map lacks information explicitly available to the prompt intervention, so its failure cannot establish general calibration impossibility.
+
+8. **[MAJOR] Correct metric conventions.** Binary ranked probability score (RPS) and clipped cross-entropy (CE) are appropriate. Define expected calibration error (ECE) as frequency-weighted absolute bin gaps, with half-open bins and 1 included in the last bin. Freeze Exp 64’s two-comparison crossed-win (CW) definition and arithmetic-mean tie credit. M0L strict CW = 0, tie-credited CW = 0.5 and ranking area = 0.5 are structural invariants. Pearson and Spearman correlations are **undefined for constant predictions**. Avoid inferential intervals for structural identities.
+
+9. **[MAJOR] Strengthen stop criteria (§6).** Validate opposite labels and identical rendered bytes within every pair, complete task coverage, prompt hashes, unique identifiers and finite probabilities. The 95% threshold permits two missing stub requests or four missing clean cells per model, compromising paired analyses. Require complete primary pairs after bounded retries or declare the affected hypothesis inconclusive. Freeze retry budgets, parser behavior, duplicate handling and floating-point boundary conventions.
+
+**Review scope.** This is the independent Codex Reviewer 2 assessment. Full four-provider Mega QA remains unverified. The private completion-log write was blocked by the platform’s approval policy. No experiment was launched.
+
+**TLDR-end:** [Exp 65: Reviewer-2 Plan Mega QA] **REJECT.** Fix the historical-control confound, explicit lexical shortcut, insufficient cure criterion and non-inferiority test before freezing the plan.
