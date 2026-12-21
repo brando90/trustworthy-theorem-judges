@@ -1,0 +1,11 @@
+**Verdict: REJECT as written.** H63a’s negative verdict and H63b’s vacuity correctly follow Amendment 01. Four fixes are required before pushing.
+
+1. **Critical — deterministic cue leakage.** I independently recovered **144/144 M1L labels and 36/36 strict crossed wins** without evaluating any program. Compare the ascending order of the swapped program constants against the specification’s two literals. Predict sound iff their orders agree for `M ∈ {67,73,83}`, and disagree otherwise. The registered 58-scorer gate genuinely passed but missed this interaction. Disclose this counterexample and independently randomize alignment in a fresh bank. Existing results cannot establish semantic reasoning.
+
+2. **H63c interpretation.** The 3.68–3.73× clipped cross-entropy separation satisfies the numerical criterion. Qualify “epistemic overconfidence” because the stubbed prompt admits an alternative interpretation about provability from incomplete information. Report the optimal constant `p=0.5` baseline (Brier `0.25`, CE `0.6931`) and Amendment 01’s required false-positive tail CE share, **0% for every model**.
+
+3. **Statistical reporting.** The analysis script computes raw bootstrap p-values without the promised Holm correction. Apply it across the three M1L contrasts or explicitly label them exploratory. Replace `p=0.0000` with bootstrap tail counts. Both Opus–Sol loss-difference intervals include zero.
+
+4. **Completeness and factual accuracy.** The main table follows mandatory metric order. Add missing per-tier Pearson correlations. Attribute Sol’s false existential assertion explicitly to the model and give the verified counterexample `prog_B(29)=53`. Remove unsupported “for the first time.”
+
+**TLDR-end:** [trustworthy-theorem-judges: Exp 63 Results Mega QA] REJECT pending disclosure of perfect cue leakage and the reporting fixes above. [Review logged](https://github.com/brando90/agent-sync/commit/9d5372620c8d93ff249cc865530c69ce4d7aa440).

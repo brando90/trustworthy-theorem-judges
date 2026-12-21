@@ -1,0 +1,15 @@
+## Verdict: REJECT as written
+
+The scientific objective is sound, but the preregistration contains two structural contradictions and an insufficiently specified confirmatory analysis. Fix these before bank freeze.
+
+1. **Cue gate — blocking.** [Exp 62’s actual analyzer](https://github.com/brando90/trustworthy-theorem-judges/blob/970bb4a2/experiments/62_symmetric_pure_completeness_wd_intratask_start_21Dec2026/scripts/analyze62.py#L173-L206) gates on the **upper 95% bootstrap confidence bound**, including families. I reproduced a perfectly balanced binary cue scoring 0.5000 with upper bounds **0.6667 overall and 0.7500 per tier**. Both fail 0.65. Require within-task cue neutrality. Replace hardcoded W/D families with the three tiers. `op_order_align` is inert on this syntax, and the claimed character-ngram model is absent. Add applicable probes.
+
+2. **Specification symmetry — blocking.** Replacing `≠ 11` with `≠ 12` preserves character length but violates token-multiset equality. Use both literals in each specification with swapped semantic roles, or explicitly relax the invariant. Check rendered token counters, digit widths, literal positions, `first_two_differing_constants`, and `num_order_align` mechanically.
+
+3. **Lean hygiene.** Prove reduction to finite residues before exhaustive case splitting. Use `omega` and explicit witnesses. My [Lean 4.22](https://raw.githubusercontent.com/leanprover/lean4/v4.22.0/src/Init/Tactics.lean) smoke test confirmed ordinary `decide` was axiom-free, whereas `native_decide` introduced `Lean.ofReduceBool`. Reject missing axiom reports and require exactly 144 verified declarations.
+
+4. **M0L unidentifiability.** Hash complete prompts, remove identifying metadata, and reuse one prediction per identical prompt per model. Independent stochastic calls invalidate deterministic `0/36`. Under reuse, strict crossed-win is zero by construction, tie-credited performance is 0.5, and Spearman is zero unless predictions are constant, when it is undefined.
+
+5. **Hypothesis precision.** Make H63a’s tier criterion binding (≤10/12). Evaluate H63b across all 144 M1L cells, avoiding outcome-selected subsets. Prespecify model contrasts, rank-reversal criteria, paired task-bootstrap intervals and multiplicity handling. Define H63c’s 2× ratio, denominator and tail threshold explicitly. Distinguish probability quality from calibration.
+
+**TLDR-end:** [Exp 63: Plan Mega QA] REJECT pending revisions. [Independent review logged](https://github.com/brando90/agent-sync/commit/cb70f87).

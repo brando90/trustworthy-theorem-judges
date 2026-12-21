@@ -1,0 +1,31 @@
+**TLDR-start:** [trustworthy-theorem-judges Exp 63: results Mega QA] Reviewer-2 audit of results.md.
+
+**1. Verdict: ACCEPT-WITH-FIXES.**
+
+I recomputed the arithmetic and it holds: the CE ratios (3.68x and 3.73x), the dCE values, and Sol's single-miss RPS (0.0070) and CE (0.0969). I did not have PREREG or AMENDMENT_01, so I could only check that the H63a, H63b and H63c verdicts are consistent with the stated thresholds. I could not check the thresholds themselves.
+
+**2. Fixes before pushing to main:**
+
+1. **H63c is CE-only and clipping-driven.**
+   - The M0L dRPS contrasts all have CIs spanning 0 (Opus vs Astra −0.0077 [−0.027, +0.015]). Only clipped CE separates the models.
+   - Each `p=0` miss costs 13.8 nats at eps=1e-6. Add an eps sensitivity check (1e-3 and 1e-9) and state that RPS does not separate.
+   - Identical prompts get one reused `p`, so the "0/36 strict CW, AUROC 0.5" check holds by construction. Call it a pipeline sanity check, not evidence.
+   - All three models are worse than a constant p=0.5 (RPS 0.25, CE 0.693), Opus included. Say that, instead of implying Opus is the calibrated one.
+
+2. **H63b wording overclaims.**
+   - "Worse RPS/CE" for Sol vs Opus is not significant (dRPS CI spans 0, p=0.73). It is one cell.
+   - Drop the 432x and 301x ratios. Their denominators are about 0.0002.
+   - The Astra vs Sol CE contrast (p=0.0018, CI upper bound −0.0003) hinges on that one cell.
+   - Sol's "higher Spearman" than Opus mostly reflects tie granularity, since Opus has AUROC 1.0. Say so.
+
+3. **"Broke perfection" is overstated for H63a.**
+   - It rests on one miss. The CP95 upper bound is 0.9993, and there are no replicate samples.
+   - Say "ceiling not statistically excluded; one stochastic miss", not a capability break.
+
+4. **Reporting hygiene.**
+   - Write the `p=0.0000` values as `<1e-4` (B=10,000).
+   - Flag the degenerate bootstrap CIs ([1,1] for tie-credited CW and the cue gate) as uninformative, and lead with the exact CP95 intervals.
+   - Use the date format `12-21-2026`.
+   - Add Pearson r to the per-tier table, or note that it is omitted.
+
+**TLDR-end:** [trustworthy-theorem-judges Exp 63: results Mega QA] ACCEPT-WITH-FIXES. Four caveats cover the CE/clipping framing, one-cell overclaims, the ceiling wording, and reporting hygiene.
