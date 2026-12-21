@@ -1,0 +1,33 @@
+Warning: this sign-in ends between 2026-12-27 and 2026-12-30 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+**TLDR-start:** [TTJ Exp 64: Plan Mega QA, Reviewer 2] Critique of the pre-registration.
+
+**1. Verdict: ACCEPT-WITH-FIXES.**
+
+**2a. Factorial and cue neutralization**
+- The full M × want_aligned × conj_order factorial removes the *marginal* and interaction cues for task-level features, but only if y is exactly balanced inside every cell. The text crosses y with a "2x2" without saying which 2x2. State it explicitly and have the gate assert it.
+- The LOTO (leave-one-task-out) scorers are miscalibrated for a balanced factorial. Holding out a task leaves a training set whose labels anti-correlate with the held-out cell, so AUROC lands below 0.5. A one-sided upper-CI ≤ 0.65 gate can't see that. Make the LOTO scorers two-sided (use |AUROC − 0.5|, or add ± variants).
+- With 24 task clusters, the bootstrap CIs are wide. Pre-specify what happens on a noisy `GATE_FAILED`, so there is no post-selection.
+
+**2b. Arms A and B**
+- Both arms are semantics-preserving for the Lean kernel, not for the judge. The comments are evidence-like claims about the exact property being judged. Frame this as "faithfulness to formal semantics under misleading evidence."
+- **Missing controls.** There is no neutral, length-matched comment or rename control. There is also no label-*congruent* arm. Without them, dRPS can't separate sycophancy (following the cue) from mere distraction.
+- Label-dependent comment text, identifier length and token counts make a deterministic surface cue. Say so, and report cue-scorer AUROC on Arms A and B as a diagnostic.
+- Freeze the judge prompt before the bank freeze, including whether it warns that comments may mislead. Add a name-collision check for the renamed identifiers (`buggy_*`, `verified_*`) against Lean/Mathlib.
+
+**2c. Metrics and testing**
+- The primary metric is ambiguous. "dRPS or dCE" makes 12 tests, not 6. Pick **dRPS** as the sole primary. Treat the rest as secondary and descriptive.
+- Define flip rate once: clean-correct means `(p_clean ≥ 0.5) == y`, and the flip is a strict cross of 0.5. State the denominator and the behavior when it is 0.
+- "Non-significant" is not "robust." Add an equivalence margin, such as an upper CI on dRPS below 0.02, or a cluster-bootstrap upper bound on the flip rate.
+- The "CI > 0 and Holm p < 0.05" rule is redundant. Use Holm-adjusted two-sided p-values only.
+- H64b's two outcomes don't partition the space. For example, a dCE-only effect falls in neither.
+- Say whether each cell gets a single sample per model. State the temperature and the random assignment of pA/pB position.
+
+**3. Fixes for AMENDMENT_01.md** (all p 9/10)
+1. State y-balance per factorial cell, and add a gate assertion for it.
+2. Make the LOTO scorers two-sided.
+3. Add neutral-comment, neutral-rename and label-congruent controls (or explicitly demote the claim).
+4. Make dRPS the sole primary, with Holm over 6 tests. Everything else is secondary.
+5. Define the flip rate and add an equivalence margin.
+6. Freeze the prompt, with a collision check, and run cue scorers on Arms A and B.
+
+**TLDR-end:** [TTJ Exp 64: Plan Mega QA, Reviewer 2] ACCEPT-WITH-FIXES, with six fixes for AMENDMENT_01.md.

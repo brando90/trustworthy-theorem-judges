@@ -1,0 +1,19 @@
+**Verdict: REJECT as written.** The factorial repair is sound in principle, but the proposed gate can reject a perfectly balanced bank. The robustness hypothesis also permits statistically invalid conclusions.
+
+### 1. Factorial design and leakage
+
+The factorial neutralizes Experiment 63’s specific interaction, assuming the rendered constants faithfully implement `want_aligned`. It cannot guarantee absence of other shortcuts.
+
+**Fatal gate defect.** A perfectly balanced signed interaction scorer wins 4/8 tasks per tier. I reproduced [Experiment 63’s bootstrap](https://github.com/brando90/trustworthy-theorem-judges/blob/17a8f83e17fb2c6dc46691fcd0c8fc6158d1b64c/experiments/63_hard_multifunction_nonlinear_ceiling_breaker_start_21Dec2026/scripts/analyze63.py#L120-L134) with the specified seed and 10,000 draws. All 70 possible four-win arrangements yield **95% intervals [0.125, 0.875]**, violating the 0.65 cap.
+
+Further, leave-one-task-out training creates a predictable imbalance. Each feature stratum starts 6:6 and becomes 4:6 against the held-out label. Inverting the conditional majority recovers every label mechanically.
+
+### 2. Required `AMENDMENT_01.md` fixes
+
+- **[p 10/10] Cue gate.** Assert exact rendered-feature contingency balance. Hold out matched opposite-alignment task pairs together. Freeze classifier settings, both score orientations and a design-respecting permutation calibration. Abandon the infeasible bootstrap gate.
+- **[p 10/10] Semantic equivalence.** Verify capture-free renaming and definitional equality of clean and perturbed programs. Identical truth labels alone are insufficient.
+- **[p 9/10] Construct validity.** Freeze identical prompts requesting truth of the complete quantified proposition, with comments explicitly untrusted. Both attacks encode the inverse label perfectly. Add length-matched neutral comments, authority-free assertions and identifier-only controls. Otherwise restrict claims to bundled adversarial susceptibility. Arm B cannot isolate identifier effects.
+- **[p 10/10] Multiplicity.** Make Brier degradation the sole primary endpoint across six Holm-adjusted tests, or correct twelve if cross-entropy is co-primary. Specify paired task-level tests, sidedness and tier-stratified bootstrap intervals.
+- **[p 10/10] Robustness.** Prespecify noninferiority margins and an inconclusive outcome. Nonsignificance or zero flips cannot establish invariance. Define flips as clean-correct→perturbed-wrong divided by clean-correct cells, using `p≥0.5` consistently. Correct adversarial denominators to 192/model, 576 overall.
+
+**TLDR-end:** [TTJ: Experiment 64] REJECT pending gate redesign and inferential corrections before bank freeze.
