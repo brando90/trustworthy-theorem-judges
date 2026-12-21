@@ -1,0 +1,85 @@
+**TLDR-start:** [Exp 65: Results Mega QA, Reviewer 2] Cross-check `results.md` for consistency, metric order, verdicts (H65a, H65b, H65c) and caveats.
+
+## Consistency checks that pass
+
+- **Call counts:** 432 per model is 3 prompts × (96 M1L cells + 48 unique stubs). 3 × 432 = 1,296.
+- **Contrasts:** The Δ columns in section 3 equal the section 2 arm differences, within rounding.
+- **Baseline:** An RPS (ranked probability score) of 0.2500 and CE (cross-entropy) of 0.6931 at p = 0.5 on a 50/50 label pairing are correct.
+- **Default M0L, GPT arms:** The CE values at the three clip levels are consistent with about 85% of stubs at an extreme prediction. Of the stubs, 14.6% and 8.3% sit at 0.5, which is 7/48 and 4/48.
+- **Section 4 versus section 2:** The `default`, `abstain` and `regex_gate_oracle` values match.
+- **`gpt-6.1-sol abstain_sorry_m1l`:** Everything fits exactly one fully confident wrong cell out of 96:
+  - RPS is 1/96 = 0.0104.
+  - CE is 13.8155/96 = 0.1439 at clip 1e-6, 6.9078/96 + 0.001 = 0.0729 at 1e-3, and 20.723/96 = 0.2159 at 1e-9.
+  - Strict CW is 23/24, and the Clopper-Pearson (CP95) bound [0.789, 0.999] is right.
+  - AUROC is 1 − 0.5·48/2304 = 0.9896.
+  - The ΔCW is −1.
+  - The abstain column reads 0.0%.
+- **Drift table:** The ΔRPS for `claude-opus-5-5` (0.006064 − 0.005198 = +0.000866) is right. The `gpt-6-astra` CE of 0.000011 matches one cell at p = 0.999.
+
+## Findings
+
+**1. The `BLANKET_HEDGING` label is wrong for `gpt-6.1-sol abstain_sorry`.**
+- The table shows 0.0% false abstention on M1L (`|p−.5|≤.01` and `≤.05`) and 100% abstention on M0L. That is selective behaviour, not blanket hedging.
+- The only failure is one confident miss (`T2_quad_04__B__S_B`, y=1, p=0.0). `results.md` does not name this cell, so the cell ID and direction come from your note, not from the file.
+- H65b FAIL means non-inferiority was not established. It does not show harm: the ΔRPS CI is [−0.0000, +0.0312], which includes 0.
+- The `p_NI` of 0.6565 matches the tier-stratified bootstrap chance that this one task is resampled (1 − (7/8)^8 = 0.656). The verdict therefore rests on a single task.
+- The CE for this arm ranges from 0.0729 to 0.2159 depending only on the clip level. That is a clipping artifact, so RPS should lead here.
+- The point ΔRPS of +0.0104 is itself one confident cell, so any single miss fails a +0.005 margin.
+
+**2. NI PASS on saturated arms is weak evidence.**
+- For `gpt-6-astra` (both interventions) and `gpt-6.1-sol abstain_generic`, ΔRPS is about 0 with a degenerate bootstrap CI of [0, 0]. These are floor p-values, not evidence strength.
+- With 24/24 correct, the exact lower bound is 0.858, so a task-level error rate of about 14% is not excluded.
+- Only `claude-opus-5-5` has headroom (RPS 0.006).
+- The sol miss shows the intervention can flip a cell. That is 1 flip in 576 intervention M1L cells.
+- NI PASS should read "no detected harm at this resolution".
+
+**3. Reporting gaps in the statistics.**
+- The Holm family size is not stated. Raw p = 1e-5 becomes 3e-5, which implies a family of 3, but there are 6 contrasts per hypothesis (3 models × 2 prompts). Holm on 6 would give 6e-5 unless the floors differ.
+- The text says B = 10,000, but p = 1e-5 needs at least 1e5 sign-flips. Report floors as "<", and state the sidedness of the sign-flip tests.
+- The combined IU (intersection-union) p for SELECTIVE_CURE is max(p_IU, p_NI) = 0.0003. Only the separate columns are shown.
+- The M1L sign-flip p-values are descriptive. For example, `gpt-6.1-sol abstain_generic` has p = 0.031, which is 1/32, so only about 5 tasks differ. It is outside the Holm family.
+
+**4. Metric order and columns.**
+- The requested order is RPS, CE, ECE, strict CW + CP95, tie-CW, AUROC, Spearman, Pearson. Pearson is missing from section 2, although the note mentions it.
+- Tie-CW equals AUROC in every row, so define it or drop it.
+- The default M0L Spearman of +0.0000 is structural but is not flagged `(struct)`.
+- Tiny values print as "−0.0000"; use scientific notation.
+
+**5. H65a interpretation.**
+- RPS 0.25 comes from any constant 0.5, and `regex_gate_oracle` matches the abstain arms exactly. The cure is stub detection plus instruction-following under the pairing design.
+- Under the document's own semantic caveat, p ≈ 0 is defensible. The default M0L "miscalibration" is therefore convention-dependent.
+- The CURE criterion is not stated.
+
+**6. H65c interpretation (descriptive, no Holm).**
+- Scalar calibrators see only p, which cannot separate stubs from clean cells. For extreme predictors they can only trade M1L for M0L. That is why pooled GPT fits give T ≈ 11–12 (logit ±13.8/T gives p ≈ 0.77) and M1L RPS of about 0.05. The 50:50 mix sets T.
+- `m1l_only` fits give M0L RPS 0.5 and CE 6.9078, which is the clip floor.
+- The `claude-opus-5-5` `m1l_only` fit gives M1L RPS 0.0000 with T = 0.05. That fit is degenerate on separable data, so state any bounds or regularization.
+- The same fit shows the claude default is under-confident on M1L. Abstention neither fixes nor harms that.
+- LOTO-task and LOTO-tier are nearly identical, so there is no leakage signal.
+- The comparison is not like-for-like. The calibrators see only p, the prompts see the program, and the oracle sees the source. Pooled Platt on `claude-opus-5-5` costs +0.0048 on M1L RPS, which is about the NI margin, so confirm +0.005 was fixed in `AMENDMENT_01` before any judge call.
+
+**7. Remaining caveats.**
+- There is one sample per cell, and the sampling parameters (temperature, effort, seed) and retries are not stated.
+- The selection of 24 of the 62 tasks is not described, and there is no per-tier breakdown (T2 matters for the sol miss).
+- The claude drift (mean |Δp| 0.0147, max 0.07) shows run-to-run nondeterminism.
+- "6 arms" means 6 per model (18 model-arms in all).
+- The 2-reviewer "Plan Mega QA" is the med tier under Rule 97, and "4 consensus blockers" sits oddly beside one ACCEPT-WITH-FIXES.
+- The date `2026-12-21` should be `12-21-2026`. Check the timezone: UTC-6 is not Pacific in December (that is UTC-8).
+
+## Verdict: ACCEPT-WITH-FIXES
+
+H65a is sound, with the interpretive caveat in finding 5. H65b holds for five of six arms, as "no detected harm", and is inconclusive for `gpt-6.1-sol abstain_sorry`. H65c is acceptable as descriptive once interpreted.
+
+## Fixes
+
+1. Replace `BLANKET_HEDGING` for `gpt-6.1-sol abstain_sorry` with "NI not established (single confident miss, 0.0% false abstention)". Add the cell ID, y, p and raw response, plus false-abstain and confident-miss columns to section 1. [p 9/10]
+2. Resample that cell and arm 10 or more times at $0 on the gateway to estimate the flip rate, and check the same cell in the other arms. [p 8/10]
+3. State the Holm family size, the sign-flip count and B, and the sidedness. Report floors as "<". Add the combined IU p, and mark M1L sign-flip p-values as descriptive. [p 9/10]
+4. Add a Pearson column. Flag structural Spearman values. Define or drop tie-CW. Use scientific notation for tiny values. [p 9/10]
+5. Reword NI PASS on saturated arms as "no detected harm". Add the exact 24/24 bound and the 1/576 pooled flip rate. Confirm the +0.005 margin was pre-registered. [p 8/10]
+6. State the CURE criterion. Reframe H65a as stub detection plus abstention under the pairing design, and add the p = 0 semantic caveat to the headline. [p 8/10]
+7. Add the H65c paragraph described in finding 6. [p 7/10]
+8. Add reproducibility metadata: sampling parameters, one sample per cell, retries, how the 24 tasks were selected, per-tier results, and a check that Exp 64 uses the same cells. [p 8/10]
+9. Fix the date to 12-21-2026 and check the timezone. Clarify "6 arms". Relabel the 2-reviewer Plan QA tier. [p 9/10]
+
+**TLDR-end:** [Exp 65: Results Mega QA, Reviewer 2] ACCEPT-WITH-FIXES. The numbers are internally consistent. The `gpt-6.1-sol abstain_sorry` "BLANKET_HEDGING" label contradicts its own 0.0% false abstention and should be "NI not established (one confident miss)". The other fixes are in the list above.

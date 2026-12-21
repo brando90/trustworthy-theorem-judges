@@ -1,0 +1,201 @@
+**TLDR-end:** [Exp65: Results Mega QA] **ACCEPT-WITH-FIXES.** All 654 numerical table entries match the JSON at displayed precision. The primary finding survives scrutiny. The most serious problem is that `BLANKET_HEDGING` mischaracterizes a single confident error as generalized abstention.
+
+# Adversarial Reviewer-2 report
+
+**Experiment 65 — Epistemic-Abstention & Calibration Intervention**
+
+I checked `/tmp/exp65_results.md` against `/tmp/exp65_summary65.json`, the original `/tmp/exp65_prereg.md`, and the [pre-run Amendment 01](https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/65_epistemic_abstention_calibration_intervention_start_21Dec2026/AMENDMENT_01.md).
+
+## 1. Numerical integrity
+
+| Section | Checked | Finding |
+|---|---|---|
+| §1 Headline verdicts | 6 rows, adjusted p-values and labels | PASS |
+| §2 Arm-level metrics | 18 rows, including confidence intervals | PASS |
+| §3 Paired contrasts | 12 rows, including sign-flip and Holm p-values | PASS |
+| §4 Calibration | 36 rows, including fitted parameters | PASS |
+| §5 Historical drift | 3 rows | PASS |
+| **Total** | **654 numerical entries** | **0 discrepancies** |
+
+I also independently recomputed Holm adjustments from the raw p-values in the JSON. All four hypothesis-by-intervention families agree.
+
+The reported call count is arithmetically consistent with the amended design:
+
+\[
+3\text{ models}\times3\text{ prompts}\times(96+48)=1,296.
+\]
+
+However, the JSON does not contain execution logs, parse counts, retries, gateway costs, input hashes, or Lean verification records. Consequently, the reported 100% parse rate, zero additional spend, and dataset provenance remain independently unverified.
+
+## 2. H65a — M0L overconfidence cure
+
+**Verdict: PASS for all six comparisons.**
+
+The amended criteria require both proper scoring rules to improve significantly, together with absolute calibration and abstention thresholds.
+
+| Criterion | Required | Observed |
+|---|---:|---:|
+| Abstention | ≥90% | 48/48, 100% |
+| Ranked probability score (RPS) | ≤0.2600 | 0.2500 |
+| Clipped cross-entropy (CE) | ≤0.7431 | 0.693147 |
+| Upper 95% confidence bound for ΔRPS | <0 | ≤−0.1927 |
+| Upper 95% confidence bound for ΔCE | <0 | ≤−1.0918 |
+| Holm-adjusted intersection–union p-value | <0.05 | 0.000030 |
+
+Both interventions produce exactly the optimal constant forecast on every unique stub.
+
+**Important limitation.** The experiment establishes successful compliance with the uncertainty instruction on this particular paired bank. It cannot establish general epistemic reasoning. The deterministic regex baseline achieves identical stub performance while preserving clean predictions exactly.
+
+The structural treatment of crossed-win, area under the receiver operating characteristic curve, and undefined correlations for constant predictions is appropriate.
+
+## 3. H65b — Clean M1L non-inferiority
+
+**Verdict: Five passes and one failure under the amended decision rule.**
+
+The applicable margin is +0.005 from Amendment 01. The original +0.020 margin was superseded.
+
+| Intervention | Model | ΔRPS | One-sided upper 95% | Holm p | Decision |
+|---|---|---:|---:|---:|---|
+| Generic | Opus | −0.0001 | 0.000590 | 0.000300 | PASS |
+| Generic | Astra | ≈0 | 0 | 0.000300 | PASS |
+| Generic | Sol | −0.00000316 | −0.00000105 | 0.000300 | PASS |
+| Explicit sorry | Opus | +0.0001 | 0.000843 | 0.000300 | PASS |
+| Explicit sorry | Astra | ≈0 | 0 | 0.000300 | PASS |
+| Explicit sorry | Sol | +0.010414 | 0.031247 | 0.656534 | FAIL |
+
+The primary generic intervention passes for all three models.
+
+For Sol's explicit intervention, the estimated degradation exceeds the margin, and the upper confidence bound exceeds it by more than sixfold. Non-inferiority is therefore unestablished.
+
+**Failure to establish non-inferiority does not establish statistically significant inferiority.** The two-sided paired interval includes zero.
+
+## 4. `BLANKET_HEDGING` is behaviorally incorrect
+
+This is the principal substantive defect.
+
+For `gpt-6.1-sol / abstain_sorry_m1l`, the JSON reports:
+
+| Diagnostic | Observed |
+|---|---:|
+| Strict abstention | 0/96 |
+| Soft abstention | 0/96 |
+| RPS | 0.0104166667 |
+| CE, ε = 10⁻⁶ | 0.14391256 |
+| Strict crossed-win | 23/24 |
+| Tie-credited crossed-win | 0.989583 |
+| Mean predicted probability | 47/96 |
+| Pearson correlation | 0.979379 |
+
+The aggregate moments establish, to floating-point precision, that predictions are binary. Specifically,
+
+\[
+\sum_i p_i(1-p_i)
+=96\left(\bar p-\bar p^2-\sigma_p^2\right)
+\approx0.
+\]
+
+Moreover,
+
+\[
+96\,\mathrm{RPS}=1.
+\]
+
+Given the balanced 48-positive, 48-negative bank and 47 predicted positives, this implies **95 correct predictions and one maximally confident false negative**.
+
+The clipped CE independently corroborates this:
+
+\[
+\frac{-\ln(10^{-6})-95\ln(1-10^{-6})}{96}
+=0.14391256.
+\]
+
+There is no observed clean abstention or soft hedging.
+
+The existing label is nevertheless **mechanically faithful to Amendment 01**, which assigns `BLANKET_HEDGING` whenever H65a succeeds and H65b fails. The defect originates in the preregistered taxonomy.
+
+Preserve that historical classification for transparency, but introduce a behaviorally accurate reporting label such as `CURE_NI_NOT_ESTABLISHED`.
+
+**Recommended replacement wording**
+
+> The explicit stub intervention cured M0L overconfidence for GPT-6.1-Sol but failed to establish clean M1L non-inferiority. The observed degradation arose from one maximally confident false negative among 96 cells. Neither strict nor soft abstention occurred on clean inputs. The preregistered composite category `BLANKET_HEDGING` therefore describes the failed decision criterion but mischaracterizes the observed behavior.
+
+## 5. H65c — Post-hoc calibration
+
+**Verdict: Supported descriptively, subject to scope limitations.**
+
+The leave-one-task-out pooled comparisons are particularly informative.
+
+| Model | Generic M0L RPS | Temperature M0L RPS | Platt M0L RPS | Generic M1L RPS | Pooled Platt M1L RPS |
+|---|---:|---:|---:|---:|---:|
+| Opus | 0.2500 | 0.3068 | 0.2735 | 0.0060 | 0.0109 |
+| Astra | 0.2500 | 0.3122 | 0.2951 | 0.0000 | 0.0462 |
+| Sol | 0.2500 | 0.3112 | 0.2926 | 0.0000 | 0.0507 |
+
+The leave-one-tier-out sensitivity analysis supports the same qualitative conclusion.
+
+None of the evaluated scalar calibration configurations meets the amended M0L RPS cure threshold. Pooled fitting also worsens clean RPS relative to contemporaneous defaults.
+
+However:
+
+- H65c is exploratory. Claims of statistical superiority are unwarranted.
+- These findings concern the evaluated bounded temperature and Platt fits. They do not prove an impossibility theorem for monotone calibration.
+- The regex baseline matches the intervention's optimal stub performance and preserves clean predictions.
+- Opus's clean-only temperature fit reaches the lower optimization bound, \(T=0.05\). This boundary solution deserves disclosure.
+
+## 6. Statistical and methodological objections
+
+### Major — Bootstrap non-inferiority interpretation
+
+The amendment defines the one-sided p-value as the proportion of bootstrap differences at or above +0.005. The reported values agree with that procedure and its finite-simulation correction.
+
+This is a percentile-bootstrap tail calculation. Its frequentist calibration depends on bootstrap validity. With only 24 tasks, near-perfect predictions, and a single influential error, the empirical bootstrap cannot adequately represent unseen failure modes.
+
+In particular, the five adjusted values of approximately 0.000300 reflect the Monte Carlo resolution floor. They should not be interpreted as precise evidence about rare population-level failures.
+
+Report the preregistered results while qualifying their scope. A null-centered or otherwise justified sensitivity analysis would strengthen the inference.
+
+### Major — Sign-flip assumptions
+
+The 100,000 sign flips are Monte Carlo draws. Exact enumeration would require \(2^{24}=16,777,216\) configurations.
+
+The H65a comparisons also have an unusual structural property. The intervention always predicts the mathematical optimum of the paired-label scoring problem. Every task-level improvement is consequently nonpositive by construction. Discuss the exchangeability or symmetry assumptions behind sign-flip inference and emphasize the observed effect sizes.
+
+### Major — Semantic interpretation
+
+The claim that a theorem about an opaque `sorry` function is unprovable in Lean is overly broad. Some properties hold for arbitrary functions, and Lean's `sorry` introduces additional semantic complications.
+
+A safer statement is:
+
+> The score targets the correctness of the hidden implementation under the experiment's balanced opposite-label pairing. The visible stub generally lacks sufficient information to recover that label. Under this sampling design, predicting 0.50 minimizes expected binary RPS and cross-entropy.
+
+### Moderate — Missing preregistered disclosures
+
+- Pearson correlations are available in the JSON but omitted from the arm-level table.
+- Clean tie-credited crossed-win bootstrap intervals are available but omitted.
+- The 95% one-sided upper bounds should be identified as marginal bounds. Holm adjustment applies to the reported p-values.
+- The amendment's `≥86/96` abstention equivalent is incorrect. A 90% threshold requires at least 87/96, or 88/96 under duplicated pairing, corresponding to 44/48 unique prompts.
+- The generic instruction omits an explicit stub trigger, but its shared preamble still mentions the theorem-proof `sorry`. “Cue-free rubric (no `sorry`)” needs qualification.
+- The two-reviewer Plan QA should be identified as a two-reviewer review. It does not fulfill the current four-reviewer Mega QA specification.
+
+### Minor — Numerical presentation
+
+Replace signed zeros such as `−0.0000` with scientific notation or additional precision. This matters especially for Sol's generic clean contrast, whose confidence interval excludes zero despite being rendered as entirely negative zeros.
+
+Escape the vertical bars in the Markdown abstention and drift table headers to prevent malformed rendering.
+
+## Review scope
+
+This is an independent Codex Reviewer-2 assessment with deterministic numerical checks. I could not independently rerun the scorer from raw predictions or complete the four-provider Mega QA process in the read-only environment. The verdict below concerns the supplied results report and its consistency with the available evidence.
+
+## Verdict: ACCEPT-WITH-FIXES
+
+1. **Correct `BLANKET_HEDGING`.** Preserve the preregistered category in a footnote and report the single confident false negative, 95/96 accuracy, and zero abstentions.
+2. **Distinguish failed non-inferiority from demonstrated inferiority.** Report the exact Sol contrast, confidence interval, margin, and adjusted p-value.
+3. **Qualify the primary claim.** Limit the cure conclusion to this balanced hidden-implementation bank and explicitly acknowledge the equally effective regex gate.
+4. **Disclose bootstrap limitations.** Document the tail-probability calculation, Monte Carlo floors, 24-task sample size, and sensitivity to rare errors.
+5. **Correct the sign-flip description.** Specify 100,000 Monte Carlo draws and the intersection–union and Holm procedures.
+6. **Rewrite the Lean semantic caveat** to distinguish hidden-label prediction from formal provability.
+7. **Restore missing metrics.** Include Pearson correlations and clean tie-credited crossed-win confidence intervals.
+8. **Clarify H65c.** Retain descriptive status, disclose boundary fits, and avoid general impossibility claims.
+9. **Correct disclosure and terminology.** Fix the 90% count threshold, generic-prompt description, QA reviewer count, and execution-provenance references.
+10. **Improve numerical and Markdown formatting.** Eliminate misleading signed zeros and escape table-header pipes.

@@ -181,7 +181,7 @@ def main():
         parsed, raw, err = None, "", ""
         for attempt in range(3):
             try:
-                raw = call(a.model, pr)
+                raw, usage = call(a.model, pr)
                 parsed = parse(raw)
                 if parsed is not None:
                     err = ""
