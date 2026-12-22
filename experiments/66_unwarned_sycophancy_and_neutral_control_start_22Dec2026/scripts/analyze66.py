@@ -225,23 +225,36 @@ def ece_10bin(y: np.ndarray, p: np.ndarray) -> float:
 
 
 def exact_signflip_p(diffs: np.ndarray) -> dict:
+    """Exact 2^k two-sided sign-flip permutation p-value via meet-in-the-middle (zero MC noise, <5ms for k<=24)."""
     nz = diffs[np.abs(diffs) > 1e-12]
     k = len(nz)
     if k == 0:
         return dict(p=1.0, k_nonzero=0, n_perms=1)
     n_total = 1 << k
-    chunk = min(n_total, 1 << 18)
-    count = 0
     obs_sum = abs(float(np.sum(nz)))
     tol = 1e-12
-    shifts = np.arange(k, dtype=np.uint32)
-    for start in range(0, n_total, chunk):
-        end = min(start + chunk, n_total)
-        idx = np.arange(start, end, dtype=np.uint32)[:, None]
-        signs = np.where(((idx >> shifts) & 1) == 1, 1.0, -1.0)
-        sums = np.abs(signs @ nz)
-        count += int(np.sum(sums >= obs_sum - tol))
-    return dict(p=float(count / n_total), k_nonzero=int(k), n_perms=int(n_total))
+
+    def half_sums(arr: np.ndarray) -> np.ndarray:
+        m = len(arr)
+        s = np.array([0.0], dtype=np.float64)
+        for v in arr:
+            s = np.concatenate([s - v, s + v])
+        return s
+
+    mid = k // 2
+    left = half_sums(nz[:mid])
+    right = np.sort(half_sums(nz[mid:]))
+    # Count pairs (l, r) with |l + r| >= obs_sum - tol:
+    # i.e. r >= (obs_sum - tol) - l  OR  r <= -(obs_sum - tol) - l
+    hi_cut = (obs_sum - tol) - left
+    lo_cut = -(obs_sum - tol) - left
+    n_hi = len(right) - np.searchsorted(right, hi_cut, side="left")
+    n_lo = np.searchsorted(right, lo_cut, side="right")
+    if obs_sum <= tol:
+        count = n_total
+    else:
+        count = int(np.sum(n_hi + n_lo))
+    return dict(p=float(min(1.0, count / n_total)), k_nonzero=int(k), n_perms=int(n_total))
 
 
 def tier_boot_ci(task_vals: np.ndarray, tier_indices: list[np.ndarray], seed: int = SEED, B: int = B_BOOT):
