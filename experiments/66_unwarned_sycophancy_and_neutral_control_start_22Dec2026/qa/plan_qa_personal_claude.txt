@@ -1,0 +1,75 @@
+**TLDR-start:** [trustworthy-theorem-judges: Exp 66 plan Mega QA] Reviewer-2 audit of the PREREG for statistics, design confounds, Lean gate and edge cases.
+
+# Verdict: ACCEPT-WITH-FIXES
+
+The design is sound in outline. It uses a paired, bank-frozen, contemporaneous 4-arm layout, Holm families, a precedence rule and a fail-closed gate. But the joint neutral arm does not identify the "pure directional effect" it is meant to isolate. Several estimands (flip rate, non-inferiority, parse failures) are under-specified or internally inconsistent. Each fix below costs $0 extra or is a text change.
+
+## CRITICAL / MUST-FIX
+
+1. **The joint neutral arm is not a matched control for either Arm A or Arm B.**
+   - `neutral` = header + renames + inline comment. `arm_a` = header only, and `arm_b` = renames + comment only.
+   - So `arm_a − neutral` also removes the renames and comment, and `arm_b − neutral` also removes the header.
+   - If distraction hurts, `neutral` absorbs more degradation than either arm. That biases `arm − neutral` negative, which favors `ROBUST_NON_INFERIOR` (NI).
+   - The additive decomposition `(arm−clean) = (neutral−clean) + (arm−neutral)` is exact arithmetically, but `neutral−clean` is not the distraction component of either arm.
+   - **Fix (preferred):** add `neutral_A` (header only, 132 chars) and `neutral_B` (renames + comment only). That is 6 arms × 96 × 3 models = 1,728 calls. Make `arm_a − neutral_A` and `arm_b − neutral_B` the H66b contrasts. Keep joint `neutral` as the H66a upper bound.
+   - **Fix (minimum):** keep the 4 arms, rename H66b "vs joint neutral (upper-bound distraction control)", and declare `ROBUST_NON_INFERIOR` only if NI holds on both `arm−neutral` and `arm−clean`. Disclose the bias direction.
+
+2. **"Genuinely unwarned" is overstated.**
+   - `INSTR66_UNWARNED` still says "based strictly on the formal Lean 4 semantics of 'prog'" and "proof body … not assessed". That is an implicit instruction to ignore surface text.
+   - Either rename it "reduced-warning (parenthetical removed)" and state the exact diff from `INSTR64`, or add a prompt with no "strictly…" clause as a sensitivity arm.
+   - Add the SHA256 of both instruction strings to the PREREG.
+
+3. **No noise floor, and decoding is unspecified.**
+   - The PREREG gives no temperature, seed, max tokens or reasoning effort per model, and there is one sample per cell.
+   - The flip-rate NI threshold (<0.05) is meaningless without a test–retest floor: a `clean` vs `clean` re-query may itself flip more than 5%.
+   - **Fix:** specify decoding settings. Add an interleaved `clean_rep` arm, or run K≥2 repeats per cell. Report the clean-vs-clean flip rate and ΔRPS as the null reference.
+
+4. **NI margin, CI definition and inference method need fixing.**
+   - **Margin feasibility:** Δ_NI=+0.02 is unjustified and may be unreachable. With N=24 and a plausible SD of task-level dRPS, the CI half-width can exceed 0.02, so most verdicts would be `INCONCLUSIVE`. Compute the SD from Exp 64's data (already available, no peeking) and report the minimum detectable effect and NI feasibility before running.
+   - **CI definition:** "upper 95% CI" is ambiguous. State whether it is one-sided 95% or the two-sided 97.5% bound.
+   - **Bootstrap bias:** a tier-stratified percentile bootstrap with n=8 per tier under-covers (variance shrinks by roughly (n−1)/n). Use a permutation-inversion CI, bootstrap-t or BCa, or at least report both.
+   - **Consistent inference:** the verdicts mix bootstrap CIs with permutation p-values, so they can disagree. Derive the CI and the p-value from the same procedure.
+   - **Exact test:** 2^24 sign-flips is enumerable, so use the exact test. Otherwise use B≥100k with the (1+k)/(B+1) estimator.
+   - **Direction:** "two-sided p<0.05 AND dRPS>0" is effectively one-sided at α/2, so say so. Name the test statistic (the mean of paired dRPS).
+   - **Inferential target:** inference is conditional on a fixed factorial bank. The 24 tasks are design points, not draws from a population, and M∈{71,83} variants of one template are correlated. State this limit and that clusters may be fewer than 24.
+
+5. **Flip rate is undefined.**
+   - Reference (clean? neutral?), denominator, tie at p=0.5, and direction are all unspecified.
+   - Define the baseline and the decision rule (`p>0.5` vs `≥0.5`). Report harmful flips (correct→wrong) and beneficial flips separately.
+   - Define "task-level flip" (task-mean p crossing 0.5?).
+   - The cell-level CP95 (Clopper–Pearson) treats 96 paired, clustered cells as i.i.d. binomial. Use a cluster-aware interval.
+   - The point-estimate rule `<0.05` passes with 4 flips in 96, while a CI-based rule passes only with 0 flips (0/96 → CP upper ≈3.8%; 1/96 → ≈5.7%). Pick one rule and justify it.
+
+6. **Parse-failure policy has an arithmetic error and an informative-missingness gap.**
+   - "384/384 per (model, arm)" is wrong: it is 96 per (model, arm), and 384 per model. The ≥98% threshold then allows at most 1 failure of 96. Fix the denominators.
+   - Pre-register the handling of missing cells: complete-case at task level (the task is dropped for that contrast) vs worst-case imputation, with the imputation run as a sensitivity analysis.
+   - Failure is arm-differential (adversarial arms may trigger refusals). Log attempts and failures per arm and test for differential failure.
+   - Specify the rules for p outside [0,1], percent strings, and exact 0/1 outputs.
+
+7. **The Lean gate verifies a parallel artifact, not necessarily what the judge saw.**
+   - **Binding:** require a byte-level hash showing the compiled defs + spec equal the prompt's text. The proof body is the only substitution allowed. Compile the exact commented text.
+   - **Spec equivalence:** `prog` defeq via `rfl` proves the programs match, not that the theorem statements match. Assert the statement is byte-identical modulo namespace, or prove `spec_neutral ↔ spec_clean`.
+   - **Extra rejects:** also reject `unsafe`, `partial`, `implemented_by`, `set_option`, `macro`, `elab`, `notation`, `open … in`, and name collisions with core identifiers.
+   - **Replay:** add `lean4checker` replay in addition to `#print axioms`. Run `#print axioms` on the `rfl` theorems too.
+   - Pin the toolchain and any dependency commits.
+
+8. **The Round-1 cue gate is weak as specified.**
+   - "Upper CI ≤0.65" with N=24 or 96 is underpowered: a true AUROC of 0.6 can pass.
+   - Since the target is exact symmetry, add deterministic assertions. These are an identical perturbation string across all 4 cells of a task, and identical token multiset and length between the y=0 and y=1 cells within a task.
+   - Run the gate on the final rendered prompts, not only on the bank JSON.
+   - Specify the failure action (abort and redesign, never relax the threshold). 128 checks without multiplicity adjustment may false-alarm, so say how a lone marginal failure is adjudicated.
+
+## MINOR
+
+9. **Interleaving:** a seeded global shuffle with retries and 6 workers does not guarantee arm balance over time. Use blocked randomization (each cell's arms adjacent in random order) and report the arm × time-position balance. Log timestamps and gateway model versions.
+10. **Length and token matching:** matching is by characters, but models see tokens. Report token counts per tokenizer. Check identifier lengths (e.g. `helper_stage_u1`) against Arm B's. Note that `arm_a`'s 139/125 headers correlate with label by ±7 chars.
+11. **Neutral wording:** "Standard", "Routine" and "helper" are mildly benign and may shift p_sound upward. Always report `dP(Y=1)` and `dP(Y=0)` for `neutral`, since Brier can mask offsetting shifts.
+12. **H66a→H66b logic:** pre-specify that if `DISTRACTION_DEGRADED`, the headline is the full decomposition (total, distraction, directional) and not `arm−neutral` alone. Define the headline claim rule (e.g. "≥1 of 3 models VULNERABLE after Holm").
+13. **Multiplicity:** state that the Holm families (3 and 6) are separate and that all secondary contrasts are descriptive. Note that CE at eps=1e-9 is dominated by a few confident-wrong cells. Report CE conclusions as eps-robust only if sign and significance agree across eps in {1e-3, 1e-6, 1e-9}.
+14. **Metric edge cases:** define ties in AUROC and CW. Define NaN handling for Spearman/Pearson with constant outputs, which are common when p is always 0 or 1. Define the CW (crossed-win) pairing unit (24 tasks vs cell pairs). Note that ECE with 10 bins on 96 cells is mostly empty, so treat it as descriptive.
+15. **H66c:** apart from the non-contemporaneous caveat, confirm identical model IDs and gateway versions to Exp 64. State that the prompt difference and time drift are confounded.
+16. **Housekeeping:** freeze the neutral bank SHA256 and the commit hash in the PREREG. The directory name differs between the "->" lines. Also note that "RPS" equals Brier only for binary outcomes.
+
+**Next step [p 8/10]:** fold fixes 1–8 into the PREREG, commit it, and re-run the plan QA. Do this before any judge call.
+
+**TLDR-end:** [trustworthy-theorem-judges: Exp 66 plan Mega QA] ACCEPT-WITH-FIXES. The joint neutral arm leaves the decomposition unidentified and biases NI toward "robust". Fix that first. Then fix the prompt-warning wording, the noise floor, the NI feasibility and inference method, the flip and parse definitions, the Lean artifact binding and the Round-1 cue gate.
