@@ -1,0 +1,91 @@
+**Verdict: REJECT — the current preregistration is not ready to run.** The four arms can challenge a whole-program `sorry` substring gate, but they cannot establish “semantic identifiability confirmed.” Several executable decision rules are also incomplete or incorrect.
+
+I reviewed [PREREG.md](/tmp/ttj_exp67/experiments/67_semantic_identifiability_vs_sorry_regex_start_22Dec2026/PREREG.md), the inherited Experiment 65 prompts and analysis, and the source bank and receipt. I ran small checks with the installed Lean **4.22.0**; I did not run judges or the full bank verification.
+
+**Blockers — must fix before running**
+
+1. **The frozen input hash is wrong (§2).**  
+   The actual bank SHA-256 is:
+   ```
+   873210b798b3690210145b45be444ef2ee8f31dbdbfd4581de7b9c54f1b40eeb
+   ```
+   Experiment 64’s `lean64_receipt.json` records this same value. It differs from PREREG.md. A correctly implemented provenance gate must therefore stop immediately.  
+   **Fix:** reconcile the intended bank against its receipt, amend the preregistered hash, and freeze the verified artifact before calls.
+
+2. **The outcome and prompt ask different questions (§§1, 3, 5).**  
+   The inherited prompts ask whether the specification is **“true and provable” under formal Lean semantics**. The scoring scheme instead rewards a forecast about the original, hidden implementation after its definition has been removed. Those are different targets. Opposite-label duplication makes `0.50` optimal for the constructed forecast target; it does not establish a probability of Lean provability. The final “semantic caveat” acknowledges this conflict without resolving it.  
+   **Fix:** define one target in both prompts and the scorer: truth for a hidden implementation under an explicitly specified observation/masking process, or derivability under a declared trusted axiom policy. Preserve Experiment 65 wording only as a separately labeled historical replication.
+
+3. **The proposed `live_sorry` is not an arbitrary unknown function (§2).**  
+   In Lean 4.22.0, I verified that this compiles:
+   ```lean
+   def prog (x : Nat) : Nat := sorry
+   theorem prog_constant (x y : Nat) : prog x = prog y := rfl
+   ```
+   The placeholder elaborates to a value independent of `x`. The analogous `rfl` proof fails for `axiom prog : Nat → Nat`. Thus the two arms differ semantically beyond spelling. The constant-function theorem itself depends on `sorryAx`; this is an elaboration check, not an axiom-free correctness certificate.
+
+   The current specifications can still be true or false for different constants, so this observation does **not** by itself invalidate every unidentifiability label. It does invalidate treating both arms as equivalent arbitrary-function omissions with the original A/B implementations as interchangeable completions.  
+   **Fix:** use and verify a function-level placeholder, such as `def prog : Nat → Nat := sorry`, or explicitly define source-hole completion semantics. For each specification, certify satisfying and violating completions under that exact interpretation.
+
+4. **A shallow lexical rule survives every proposed arm (§§1–4).**  
+   A gate that recognizes `axiom prog` or a placeholder in `prog`’s own body, ignores other declarations, and otherwise uses the default prediction reproduces the desired abstention pattern without resolving specification semantics. `aux_unused` additionally announces irrelevance through its name. Rejecting a whole-program substring heuristic does not reject lexical explanations generally.  
+   **Fix:** either narrow the verdict to `OUTPERFORMS_PREREGISTERED_SORRY_GATE`, or add controls that defeat this alternative: neutral auxiliary names, live/dead dependency chains with matched declaration forms, unused axioms, and missing functions whose specifications remain identifiable. Include the stronger lexical gate as a baseline.
+
+5. **H67b-2’s numerical rule can declare significant deterioration “superiority.”**  
+   It specifies two-sided sign-flip significance without the explicit negative-effect requirement used in H67a. For a concrete counterexample, predicting `p=0` everywhere on the balanced identifiable bank yields binary ranked probability score (RPS) `0.50` and clipped cross-entropy (CE) approximately `6.9078`, versus the regex baseline’s `0.25` and `0.6931`. Both differences are positive on every task. Their exact two-sided sign-flip p-values are nevertheless approximately `1.19×10⁻⁷`.
+
+   The word “beats” should not be left to implementation judgment.  
+   **Fix:** specify directional alternatives and require negative differences for both metrics, preferably using one-sided superiority tests. Define the same rule explicitly for `PARTIAL_SEMANTIC_DISCRIMINATION`.
+
+6. **Non-inferiority and multiplicity are not executable as written (§4).**  
+   H67b-1 subtracts *predictions/arms* without naming the loss; `+0.005` has different meanings for RPS and CE. The bootstrap p-value construction and combination of the two comparisons are unspecified.
+
+   **Fix:** define task-level loss differences, the null `E[D] ≥ 0.005`, the alternative, and the exact test. If the claim requires **both** comparisons, use an intersection–union p-value per model:
+   \[
+   p_{\mathrm{NI,joint}}=\max(p_{\mathrm{dead/default\ dead}},
+                             p_{\mathrm{dead/default\ clean}})
+   \]
+   and Holm-adjust those three model-level values. No extra two-comparison correction is required for this strictly conjunctive claim. If individual comparisons receive separate confirmatory claims, define their multiplicity family separately. Specify H67c’s combination similarly, and distinguish within-family error control from experiment-wide claims.
+
+**Major issues**
+
+7. **“Zero mention of `sorry`” is factually false.**  
+   Both inherited prompt constants explicitly say the proof body is the placeholder `'sorry'`; every displayed specification also contains it. This does not destroy the narrower program-field comparison, but it invalidates the advertised cue-free description.  
+   **Fix:** freeze the literal rendered prompts and hashes. Either remove lexical mentions from instruction text or say precisely that the *added abstention instruction* does not name `sorry` or `axiom`.
+
+8. **The kernel gate needs an explicit boundary between displayed placeholders and checked evidence.**  
+   Checking `#print axioms spec_ok` on the displayed `:= by sorry` theorem must report `sorryAx`. Conversely, a checked theorem can be axiom-free despite an unrelated declaration containing `sorry`: I verified that behavior with a small Lean 4.22.0 example. The gate is therefore feasible, but only if it checks the correct certificate declarations. Lean documents `#print axioms` as a dependency check, not a whole-file cleanliness certificate. [Lean proof-validation documentation](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
+
+   **Fix:** generate separate named certificates of `P` for positive labels and `¬P` for negative labels; exclude the admitted specification theorem from the certificate environment. Require exactly 192 expected certificate records, successful elaboration, and parsed axiom allowlists. Permit only explicitly expected auxiliary-placeholder warnings. Also syntax-check `live_sorry`, not just `opaque_axiom`. Never interpret compilation of an admitted theorem as truth verification.
+
+9. **“Exact B=100,000 sign-flip” is incorrect, and validity assumptions are missing.**  
+   With 24 nonzero task differences, exhaustive enumeration has `2²⁴ = 16,777,216` sign assignments. Sampling 100,000 assignments is Monte Carlo. Moreover, queue shuffling does not establish the exchangeability or symmetry needed for an exact sign-flip test of mean loss differences.  
+   **Fix:** call it Monte Carlo, specify the statistic, tail, tie handling and `(1 + exceedances)/(B + 1)` correction, and state the null assumptions. Test all-zero differences explicitly: their superiority p-value must be `1`. Address skewed task differences and distinguish finite-bank descriptions from population inference.
+
+10. **Zero-variance non-inferiority needs a declared policy; the margin needs justification.**  
+    Identical predictions create zero paired differences and degenerate bootstrap intervals. That establishes equality on the observed calls, but a resampling procedure cannot discover variation absent from those observations. A tiny bootstrap tail probability must not imply demonstrated repeatability across future calls or tasks. “Matching Experiment 65” is provenance for the margin, not a scientific justification.  
+    **Fix:** specify handling of zero variance and equality at the margin; validate the chosen procedure on simulated null-boundary cases. Justify `0.005` on the named metric, report power/precision expectations for 24 tasks, and state that inference is conditional on one response per unique prompt.
+
+11. **The verdict labels confuse lack of evidence with evidence of failure.**  
+    If `default` already abstains perfectly, the intervention cannot significantly improve it; H67a assigns `NO_IMPROVEMENT` despite optimal absolute performance. H67b-2 failure could reflect uncertainty, poor prediction, or insufficient power—not false abstention. Non-inferiority to a weak default also does not establish useful identifiable-arm performance.  
+    **Fix:** distinguish absolute adequacy, improvement, degradation, and inconclusive comparisons. Replace `REGEX_LIKE_FALSE_ABSTENTION` with a neutral failure-to-establish-superiority label unless direct abstention evidence supports the stronger diagnosis. Report identifiable-arm absolute performance.
+
+12. **The completion rule leaves response-selection and stopping behavior unspecified.**  
+    “Bounded retries” lacks an attempt cap, timeout, retryable error list, parser contract, and treatment of multiple valid responses. The 1,728 figure counts planned unique jobs, not necessarily HTTP attempts.  
+    **Fix:** freeze these settings, record every attempt, use a predetermined valid-response selection rule, and stop at the attempt budget. Mark incomplete models `INCOMPLETE`; do not silently drop failed jobs or restart entire batches until they pass. Record actual model versions, sampling settings, reasoning effort, and response limits.
+
+**Minor suggestions**
+
+13. **Correct the abstention threshold arithmetic.**  
+    `86/96 = 89.583%`, below 90%. With duplicated opposite-label predictions, at least **44/48 unique predictions = 88/96 mapped cells** must qualify.  
+    **Fix:** define the threshold on 48 unique predictions and report both denominators.
+
+14. **Separate gate activation from observed abstention.**  
+    On `opaque_axiom`, the regex gate activates zero times, but its default-model fallback may still predict `0.50`. Therefore “0% abstention” and “fails 100%” are not established. The sensitivity regex also needs explicit newline flags and declaration boundaries.  
+    **Fix:** report activation and output abstention separately; freeze regex implementation and boundary-case tests.
+
+15. **Keep the reporting order, but define structural and descriptive quantities precisely.**  
+    Leading with RPS and CE is appropriate. Define binary RPS explicitly as `(p−y)²`, CE with natural logarithms, and crossed-win tie handling. Opposite-label duplication makes AUROC `0.50`; when predictions vary, Pearson and Spearman are also zero under the balanced mapping, becoming undefined when predictions are constant. These are construction properties, not empirical successes. Clopper–Pearson intervals require a binomial sampling interpretation that fixed, stratified tasks do not automatically provide.  
+    **Fix:** label structural quantities explicitly, give the sampling assumptions for intervals, and specify empty-bin handling for descriptive expected calibration error. Preserve task-level clustering throughout.
+
+**TLDR-end:** [proj: Experiment 67 plan review] REJECT pending correction of provenance, target semantics, the live-placeholder construction, the mechanism claim, and executable statistical rules. This is the Reviewer 2 pass, not completion of the full Mega QA gate.

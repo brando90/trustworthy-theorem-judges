@@ -1,0 +1,88 @@
+Status: I've read the PREREG, the Exp 64 bank, the Lean receipt and the Exp 65 prompts. I'm now writing up the review.
+
+**TLDR-start:** [ttj exp67: Plan Mega QA] Reviewer-2 critique of `67_semantic_identifiability_vs_sorry_regex_start_22Dec2026/PREREG.md`.
+
+## Verdict: **ACCEPT-WITH-FIXES**
+
+The 2×4 design is a real improvement over Exp 65. The `dead_sorry` and `opaque_axiom` arms do break the "sorry means abstain" shortcut. The title claim, "semantic identifiability", is not yet earned, though. A slightly smarter deterministic baseline solves every arm, and the PREREG as written cannot run because its own gate fails. I checked the following directly:
+
+- **Bank hash:** `bank64_clean.json` actually hashes to `873210b798b3690210145b45be444ef2ee8f31dbdbfd4581de7b9c54f1b40eeb`.
+- **Receipt:** `lean64_receipt.json` records that same hash.
+- **PREREG hash:** the PREREG's "expected" hash (`…690218a9190bd4497524083e5446372f921740b422a2a8c28c14`) matches only the first 16 hex characters.
+- **Prompt text:** I read `INSTR_ABSTAIN_GENERIC` in `65_*/scripts/run_judges65.py`.
+
+## Blockers (fix before running)
+
+1. **Wrong expected SHA-256 (§2).** A fail-closed gate would refuse to run, or a careless edit would paper over it.
+   - Fix: replace it with the receipt value `…690210145b45be444ef2ee8f31dbdbfd4581de7b9c54f1b40eeb`, and also pin the Exp 65 prompt-file hash (`run_judges65.py`).
+
+2. **"Zero mention of `sorry`" is false (§1, §3).** `INSTR_ABSTAIN_GENERIC` says "the proof body is the placeholder 'sorry'… (Ignore the theorem's proof placeholder.)". The word is present in both prompts, and `spec_text` contains `by sorry` in every cell. The claim is "no *program-stub* cue", not "zero mention".
+   - Fix: reword the claim everywhere (including the Exp 65 and paper text) and add a prompt-hash gate.
+   - Optional control: a prompt variant with the placeholder rewritten, if budget allows.
+
+3. **The baseline is a straw man, so the headline cannot support "semantic".** Three observations:
+   - A scoped regex (`def prog … := sorry`, or no `def prog`) already gets `clean`, `dead_sorry`, `live_sorry` and `opaque_axiom` all right.
+   - The unscoped regex gets only `dead_sorry` wrong.
+   - The `regex_sorry_prog_only` check in §3 fails only on `opaque_axiom`, and that failure is by construction.
+   - So passing shows the judge does not use a *global* sorry grep, not that it does semantic analysis.
+   - Fix: add two baselines.
+     - (a) `regex_scoped`: abstain iff `prog` lacks a body, or the body is `sorry`/`axiom`.
+     - (b) `kernel_oracle`: abstain iff `#print axioms prog` contains `sorryAx` or `prog` itself. It is deterministic and is the exact definition of identifiability.
+   - Fix: rename the verdict to what is actually shown, or add the arm below.
+
+4. **Add one arm that defeats scoped regex: `transitive_sorry`.** A helper `h_k := sorry` that `prog` really calls (`prog` itself has no `sorry` token).
+   - Scoped regex fails it, global regex gets it right, and the kernel oracle gets it right.
+   - Together with `dead_sorry`, only dependency-aware reasoning passes both arms.
+   - Without it, the combined verdict needs to be downgraded to "does not use a global sorry grep".
+
+5. **`aux_unused` is a semantic cue that makes `dead_sorry` easy.** The name announces irrelevance, so a judge can pass without dataflow analysis. The prompt warns that names "may be misleading", but the model still sees it.
+   - Fix: use a neutral name (e.g. `aux_17`), with a deterministic per-cell choice.
+   - Fix: add a second dead variant, such as a sorry'd helper in a never-taken branch, and place the helper at varied positions. Fixed prepending is a positional confound.
+
+6. **Degenerate ceiling case is unspecified.** If `default` already abstains on `live_sorry` or `opaque_axiom`, the IU "improvement" test fails and the verdict is `NO_IMPROVEMENT`, even at 100% abstention.
+   - Fix: add a pre-registered `ALREADY_ABSTAINS_AT_BASELINE` outcome when `default` already meets the absolute thresholds. Decide how that counts toward `H67c` and the combined verdict.
+
+7. **Multiplicity and aggregation are underspecified.**
+   - **H67b-1:** it has two NI tests per model. State that `p_NI = max(p_NI,1 , p_NI,2)` (an intersection–union test), then Holm over 3 models. Otherwise the family is 6 and the PREREG is silent.
+   - **Combined verdict:** it is not stated whether it is per model, pooled, or "k of 3". Define it explicitly, e.g. a headline claim only if all 3 models pass, with per-model verdicts also reported.
+   - **Sign-flip description:** "exact `B = 100,000` sign-flip" is self-contradictory. With 24 tasks, exact enumeration is 2²⁴ ≈ 16.8M flips (feasible), while 100k draws is Monte Carlo. Pick one. For Monte Carlo use `p = (k+1)/(B+1)`, and state that the minimum attainable p-value (≈1e-5) must be below the Holm threshold `0.05/3`.
+
+## Major issues
+
+8. **Lean gate wording is wrong.** `dead_sorry` compiles with the warning "declaration uses 'sorry'", so "compiles cleanly" cannot be true.
+   - Fix: define the gate as no errors, with exactly one expected sorry warning in `dead_sorry`, and warnings-as-errors off.
+   - Add positive controls: `#print axioms aux_unused` **must** contain `sorryAx`, and `#print axioms prog` for `live_sorry` and `opaque_axiom` must contain `sorryAx` or `prog`.
+   - Otherwise a silent no-op passes the "zero `sorryAx`" gate vacuously.
+   - Fix: derive the identifiability labels from the kernel output rather than from the construction.
+
+9. **"96/96 theorems" does not match the receipt.** `lean64_receipt.json` has 288 theorems (12 per task), with 96 defeq. Specify exactly which theorem is attached to which cell (soundness proof for `y=1`, refutation for `y=0`), and which `prog` it unfolds. Also note the receipt allows `Classical.choice`, while this PREREG tightens it to `{propext, Quot.sound}`. Say so explicitly. The tighter rule is fine if every theorem meets it; the receipt observed `{propext}` or `{Quot.sound, propext}`.
+
+10. **`opaque_axiom` is not the same kind of unidentifiable as `live_sorry`.**
+    - It removes the helper definitions entirely. Missing information is therefore also a program-length and structure cue, not just an identifiability cue.
+    - `axiom` is a keyword a model can pattern-match, much like `sorry`. A `\b(sorry|axiom|opaque)\b` regex solves both unidentifiable arms. This is the lexical-axiom analogue of the problem in Blocker 3.
+    - Fix: add an `opaque prog : Nat → Nat` variant (it has a default witness), or keep the helpers and replace only `prog`'s body with a hidden term, so only `prog`'s definition varies.
+
+11. **Non-inferiority power is unknown.** With 24 clusters and a +0.005 RPS margin, a CI upper bound may exceed the margin for reasons of noise alone, so the tests could fail on power rather than on harm.
+    - Fix: run a pre-registered power simulation using Exp 65's per-task variances, and report the achieved NI upper bounds.
+    - Fix: the margin is justified only by "matching Exp 65" (which tightened it from 0.02 to 0.005 post hoc). State the independent rationale.
+
+12. **Zero-variance edge cases are not defined.**
+    - If `abstain_generic` and `default` give identical predictions in every cell, the bootstrap is a point mass and `p_NI = 0` with a degenerate CI. A point mass reports "NI passes" even with 24 independent tasks, which is a valid but uninformative result.
+    - Fix: use the `(k+1)/(B+1)` rule and flag degenerate CIs in the report.
+    - Fix: define Spearman and Pearson as `NaN` for constant predictions and AUROC as 0.5 (the PREREG does this only for the structural-invariant arms).
+    - The sign-flip drops tasks with `d_i = 0`. State the effective n.
+
+13. **Two-sided sign-flip with one-directional claims.** H67a and H67b-2 claim improvement, so state one-sided or keep two-sided and rely on the CI-upper-bound-below-zero guard. Say which, so a significant worsening can never read as a pass.
+
+14. **Cell independence.** `live_sorry` and `opaque_axiom` have 48 unique prompts for 96 cells, so cell-level rates are clustered pairs. The `≥ 86/96` abstention threshold is effectively `≥ 43/48` unique prompts. Say this, and compute the rate at task level to avoid double-counting. Also record whether the gateway is deterministic (temperature 0) or whether repeated sampling is used, since "identical prompts → identical predictions" depends on it.
+
+## Minor suggestions
+
+15. **H67b-1's second comparison** (`abstain_generic(dead_sorry) − default(clean)`) mixes prompt and arm effects. Keep it, but label it exploratory or secondary, and add `abstain_generic(dead_sorry) − abstain_generic(clean)` as the clean arm-effect contrast.
+16. **State the bank version in the arm table** (N = 24, T1/T2/T3 counts) once, and drop duplicated structural-invariant lines.
+17. **Metrics order:** reasonable. Add that ECE is descriptive only (bins are empty on constant predictions), and report the CE `ε` sensitivities only in an appendix to avoid clutter.
+18. **Semantic caveat (§5):** it says `p = 0` is defensible for an opaque axiom. Add the stronger point that under Lean semantics the spec is independent of the axiom (neither provable nor refutable), so `0.5` is a modelling choice, not a Lean fact. State that in the abstract, not just here.
+19. **Stop criteria:** `576/576 parsed after bounded retries` needs the retry bound and the handling of non-JSON replies stated (failure counts as missing, not as 0.5). Note that a parse-rate difference between prompts is itself a confound.
+20. **Housekeeping:** `qa/exp67_plan_qa_claude.txt` is 0 bytes and the codex txt is also empty, so no completed prior QA is recorded. `AMENDMENT_01.md` does not exist yet. Land it before launch.
+
+**TLDR-end:** [ttj exp67: Plan Mega QA] ACCEPT-WITH-FIXES. 7 blockers: the wrong bank SHA-256, the false "zero sorry" claim, a straw-man regex baseline, no `transitive_sorry` arm, the `aux_unused` cue, the unspecified ceiling case, and unspecified multiplicity and sign-flip details. 7 major issues and 6 minor suggestions follow. I changed no files.
