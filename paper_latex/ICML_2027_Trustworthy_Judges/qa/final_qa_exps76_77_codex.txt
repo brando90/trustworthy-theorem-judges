@@ -1,0 +1,14 @@
+**ACCEPT-WITH-FIXES — 1 model, 1 stage.**
+
+Two fixes remain:
+
+- **Anonymity:** “Miranda” appears on PDF pages 5 and 24 through [03_related_work.tex:29](/Users/brandomiranda/trustworthy-theorem-judges/paper_latex/ICML_2027_Trustworthy_Judges/03_related_work.tex:29) and [references.bib:102](/Users/brandomiranda/trustworthy-theorem-judges/paper_latex/ICML_2027_Trustworthy_Judges/references.bib:102). This fails your literal zero-token requirement. All other prohibited strings have zero rendered matches.
+- **Unsupported significance marker:** [06_experiments.tex:599](/Users/brandomiranda/trustworthy-theorem-judges/paper_latex/ICML_2027_Trustworthy_Judges/06_experiments.tex:599) stars Astra’s miscalibration reduction, but `summary77.json` contains no significance test for that reduction. Remove that star or explicitly define it; the interval excluding zero supports the separate RPS-versus-constant comparison.
+
+**Verified:** All 121 numeric table entries in Mega Report fragments 76/77 match the JSON summaries at displayed precision. The manuscript’s Experiment 76/77 estimates, confidence intervals, Holm p-values, and figure agree with their sources.
+
+Scoping passes: Experiment 77 is diagnostic on opened `DEV_HISTORY_449`; fixed-forecast uncertainty is disclosed; failed redundancy checks are not presented as non-redundancy proofs. The single shared **120.091-second** timeout correctly yields three model receipts. See [07_limits_conclusion.tex:36](/Users/brandomiranda/trustworthy-theorem-judges/paper_latex/ICML_2027_Trustworthy_Judges/07_limits_conclusion.tex:36).
+
+Read-only audit; no files changed.
+
+**TLDR-end:** [trustworthy-theorem-judges: final Light Manuscript QA] ACCEPT-WITH-FIXES: anonymize the remaining citation tokens and correct the miscalibration significance marker.

@@ -1,0 +1,37 @@
+%% title: Leak-free LOTO Murphy miscalibration recalibration on Experiment 50 real human ratings (12-23-2026)
+%% result-date: 12-23-2026
+%% result-time: 14:25
+%% experiment: 77_loto_mcb_recalibration_on_exp50_human_ratings_start_23Dec2026
+%% headline: Diagnostic on opened DEV\_HISTORY\_449 (449 expert ratings, 50 tasks): 1-parameter LOTO temperature scaling cuts GPT-6 Astra MCB by 43\% (0.0319 to 0.0182) and flips Astra to beat the set-aware constant (-0.0300 [-0.0571, -0.0047]), while 0/13 arms clear the +0.01 held-out human non-inferiority margin (shrunk lambda=0.1, 0.0816).
+
+\subsection*{Bottom line}
+Experiment~77 tests whether strictly leak-free leave-one-task-out (LOTO) post-hoc recalibration closes the miscalibration (\texttt{MCB}) gap identified in Experiment~72 on Experiment~50's 449 real expert human ratings (175 artifacts, 50 tasks; $\$0.00$, zero new LLM calls).
+Every LOTO fold trains strictly on 49 tasks and predicts the held-out task using (i) 1-parameter temperature scaling (\texttt{loto\_temp}), (ii) 2-parameter monotonic ordinal cumulative-logit recalibration (\texttt{loto\_ord\_shift}), or (iii) a 4-parameter 3-company simplex-weighted pool plus ordinal map (\texttt{loto\_simplex\_ord}); all 450/450 Nelder--Mead optimizations converged, all three Experiment~50 baseline anchors match \texttt{analysis50\_stageA.json} to $<10^{-12}$, and max Murphy pool-adjacent-violators (PAV) residual is $2.08\times 10^{-17}$ ($<10^{-12}$).
+On \texttt{A\_astra}, 1-parameter \texttt{loto\_temp} cuts Murphy \texttt{MCB} by $43\%$ ($0.0319 \to 0.0182$), lowers rating-level RPS from $0.1019$ to $0.0886$ (old cohort $0.1847 \to 0.1469$), and flips \texttt{A\_astra} from failing to beating the set-aware constant ($\Delta\text{RPS}=-0.0168$ $[-0.0468,+0.0138]$ $\to$ $-0.0300$ $[-0.0571,-0.0047]$).
+Across \texttt{A\_argon}, \texttt{A\_opus}, \texttt{A\_ensemble}, and \texttt{A\_loto\_simplex\_ord\_ens}, out-of-fold \texttt{MCB} remains $0.0116$--$0.0148$, and \textbf{0/13} arms clear Experiment~50's pre-registered $+0.01$ held-out human non-inferiority margin against the primary shrunk ($\lambda=0.1$, RPS $0.0816$) leave-one-rater-out (LORO) human baseline ($4/13$ clear against the unshrunk $0.0876$ baseline).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l l r r r r r r@{}}
+\toprule
+Arm & Method & Rating RPS (Old/New) & DSC ($\uparrow$) & MCB ($\downarrow$) & $\Delta$RPS vs Const [95\% Pct] & $\Delta$RPS vs Human ($\lambda{=}0.1$) & NI $\le +0.01$ \\ \midrule
+\texttt{A\_argon} & \texttt{raw} & 0.0765 (0.1328/0.0342) & 0.0970 & 0.0135 & $-0.0421$ [$-0.0708,-0.0140$] & $-0.0051$ [$-0.0226,+0.0143$] & FAIL \\
+\texttt{A\_argon} & \texttt{loto\_temp} & 0.0763 (0.1295/0.0364) & 0.0965 & 0.0129 & $-0.0423$ [$-0.0701,-0.0150$] & $-0.0053$ [$-0.0223,+0.0134$] & FAIL \\
+\texttt{A\_opus} & \texttt{raw} & 0.0786 (0.1307/0.0394) & 0.0937 & 0.0123 & $-0.0400$ [$-0.0681,-0.0124$] & $-0.0030$ [$-0.0195,+0.0143$] & FAIL \\
+\texttt{A\_opus} & \texttt{loto\_temp} & 0.0791 (0.1354/0.0368) & 0.0925 & 0.0116 & $-0.0395$ [$-0.0687,-0.0106$] & $-0.0025$ [$-0.0197,+0.0159$] & FAIL \\
+\texttt{A\_astra} & \texttt{raw} & 0.1019 (0.1847/0.0397) & 0.0900 & 0.0319 & $-0.0168$ [$-0.0468,+0.0138$] & $+0.0203$ [$-0.0036,+0.0493$] & FAIL \\
+\texttt{A\_astra} & \texttt{loto\_temp} & 0.0886 (0.1469/0.0449) & 0.0895 & 0.0182 & $-0.0300$ [$-0.0571,-0.0047$] & $+0.0070$ [$-0.0118,+0.0290$] & FAIL \\
+\texttt{A\_ensemble} & \texttt{raw} & 0.0780 (0.1389/0.0323) & 0.0968 & 0.0148 & $-0.0406$ [$-0.0688,-0.0129$] & $-0.0036$ [$-0.0215,+0.0163$] & FAIL \\
+\texttt{A\_loto\_simplex} & \texttt{loto\_simplex\_ord} & 0.0781 (0.1331/0.0369) & 0.0939 & 0.0121 & $-0.0405$ [$-0.0684,-0.0134$] & $-0.0035$ [$-0.0211,+0.0157$] & FAIL \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Diagnostic study on the already-opened 50-task \texttt{DEV\_HISTORY\_449} panel; not a sealed Wave-2 confirmation.
+  \item Task-cluster bootstrap 95\% intervals ($B=10{,}000$; Percentile, BCa, and Bayesian Dirichlet) condition on the fixed out-of-fold LOTO forecasts and exclude nested refitting uncertainty.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Deterministic CPU Python (\texttt{no model, CPU Python}, $\$0.00$) over frozen Experiment~28/50 H4 forecasts (\texttt{A\_argon}, \texttt{A\_opus}, \texttt{A\_astra}, \texttt{A\_ensemble}). Audited by dual-company (\texttt{agy} \texttt{gemini-4-carbon-high} + Codex \texttt{gpt-6-astra} high) Results QA. Commit \texttt{70b404c5}; \href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/77_loto_mcb_recalibration_on_exp50_human_ratings_start_23Dec2026/results.md}{Full results}.
+\end{itemize}

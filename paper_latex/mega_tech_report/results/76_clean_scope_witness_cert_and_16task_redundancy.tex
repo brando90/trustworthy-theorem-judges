@@ -1,0 +1,32 @@
+%% title: Clean-scope sequential Lean witness certification and 16-task VB256 redundancy sensitivity audit (12-23-2026)
+%% result-date: 12-23-2026
+%% result-time: 14:30
+%% experiment: 76_sequential_clean_scope_witness_cert_and_16task_redundancy_audit_start_23Dec2026
+%% headline: Clean-scope Lean 4.22 + Mathlib certification achieves 0/32 FA on 3/3 models and 15/16 Exp 71 recall on ALL 3/3 models (1 shared 120s timeout); 16-task redundancy audit (3 identified redundant, 13 unresolved retained) strengthens every H71c and H75b verdict (3/3 Holm p <= 0.0167).
+
+\subsection*{Bottom line}
+Experiment~76 runs two deterministic zero-dollar ($\$0.00$, zero LLM calls) follow-ups to Experiments~71, 74, and 75.
+Part~A removes \texttt{theorem exp71\_unsound\_false} and \texttt{\#print axioms} directives from scope across all $16/16$ Mathlib proof files (\texttt{clean\_scope\_stripped\_exp71\_unsound\_false = True}), verifies $5/5$ adversarial witness-sanitizer rejections and $0/16$ sound-control false positives, and replays all $192/192$ Experiment~73 witness receipts sequentially with deduplication ($65$ unique cache keys: $33$ receipt Lean compilations plus $32$ $p\ge 0.5$ non-Lean early returns, plus $16$ sound-control Lean runs $=49$ actual Lean compilations).
+Pooled certified false alarms ($y=1$) are \textbf{0/32} ($0.0\%$, CP95 $[0.000,0.109]$) on all $3/3$ models; Experiment~70 recall is \textbf{15/16} (Opus), \textbf{15/16} (Astra), and \textbf{16/16} (Gemini); and Experiment~71 Mathlib VB256 recall is \textbf{15/16} ($93.8\%$) on \textbf{all 3/3} models (resolving $20/21$ of Experiment~74's $60\text{s}$ timeout cells and reducing total timeout receipts from $21$ to $3$ cached copies of one shared $120.091\text{s}$ timeout on \texttt{humaneval\_13\_\_gcd\_\_subtle\_unsound}, witness \texttt{"0 0"}, so the preregistered $16/16$ zero-timeout target was not met).
+Part~B runs an automated Lean~4.22 opaque-implementation redundancy check across all $16$ Experiment~71 tasks, identifying a third redundant task (\texttt{security\_103}) alongside the two previously known tasks (\texttt{easy\_11}, \texttt{security\_102}) for $3/16$ identified redundant and $13/16$ unresolved retained tasks; sensitivity re-scoring at $N=13$ strengthens every headline contrast (\texttt{H71a} vs.\ constant $2/3$, \texttt{H71c} $3/3$ Holm $p\le 0.0088$, \texttt{H75b} $3/3$ Holm $p\le 0.0167$).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Model & Cert.\ FA ($y{=}1$) & E70 / E71 Recall & $N{=}13$ \texttt{M2} RPS [95\% CI] & H71c $\Delta$RPS [95\% CI] (Holm $p$) & H75b $\Delta$RPS [95\% CI] (Holm $p$) \\ \midrule
+\texttt{claude-opus-5-5} & 0/32 [0.000,0.109] & 15/16 / 15/16 & 0.1067 [0.0454, 0.1719] & $-0.1474$ [$-0.2065,-0.0901$] (0.0010) & $-0.1604$ [$-0.2176,-0.1036$] (0.0010) \\
+\texttt{gpt-6-astra} & 0/32 [0.000,0.109] & 15/16 / 15/16 & 0.1769 [0.1005, 0.2543] & $-0.1504$ [$-0.2272,-0.0720$] (0.0088) & $-0.1494$ [$-0.2272,-0.0680$] (0.0166) \\
+\texttt{gemini-4-neon-high} & 0/32 [0.000,0.109] & 16/16 / 15/16 & 0.0673 [0.0003, 0.1366] & $-0.1928$ [$-0.2668,-0.1120$] (0.0007) & $-0.1026$ [$-0.1782,-0.0292$] (0.0007) \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item \texttt{lean\_opaque\_check\_proved\_redundant = False} reflects non-provability under the bounded \texttt{[irreducible]} \texttt{simp\_all}/\texttt{omega}/\texttt{decide} tactic and is \textbf{not} a Lean proof of semantic non-redundancy; dual-company \texttt{agy} QA independently identified 4 additional uninterpreted-function redundant tasks in Lean~4.22.0 ($N=11$ pointwise / $N=9$ theorem-level), whose exclusion further strengthens every \texttt{H71a}/\texttt{H71c}/\texttt{H75b} effect.
+  \item Part~B \texttt{H71a} is re-scored against the constant baseline ($0.2222$) only; original Experiment~71 \texttt{H71a} also requires beating the edit-similarity baseline.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Deterministic Lean~4.22.0 + Mathlib and CPU Python (\texttt{no model}, $\$0.00$) over frozen Experiment~71/73/75 receipts. Audited by dual-company (\texttt{agy} \texttt{gemini-4-carbon-high} + Codex \texttt{gpt-6-astra} high) Results QA. \href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/76_sequential_clean_scope_witness_cert_and_16task_redundancy_audit_start_23Dec2026/results.md}{Full results}.
+\end{itemize}
