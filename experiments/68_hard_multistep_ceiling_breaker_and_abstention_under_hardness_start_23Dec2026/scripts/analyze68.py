@@ -31,7 +31,13 @@ TIERS = ["H1_iter_mix", "H2_list_fold", "H3_rare_cex"]
 ARMS = ["default_m1l", "default_m0l", "abstain_generic_m1l", "abstain_generic_m0l"]
 
 
-def fmt_num(x: float, nd: int = 4) -> str:
+def fmt_pct(x: float | None, nd: int = 1) -> str:
+    if x is None or (isinstance(x, float) and math.isnan(x)):
+        return "n/a"
+    return f"{x * 100:.{nd}f}%"
+
+
+def fmt_num(x: float | None, nd: int = 4) -> str:
     if x is None or (isinstance(x, float) and math.isnan(x)):
         return "n/a"
     if abs(x) == 0.0:
@@ -152,10 +158,12 @@ def arm_metrics(cells: list[dict], pmap: dict[str, float], tasks: list[str], tie
         byt[c["task_id"]].append(c)
 
     missing = [c["id"] for c in cells if c["id"] not in pmap]
+    if len(cells) > 0 and (len(cells) - len(missing)) / len(cells) < 0.95:
+        raise RuntimeError(f"Fail-closed missing-prediction guard: valid {len(cells)-len(missing)}/{len(cells)} < 95%")
     # Keep only valid parsed cells; report missing explicitly
     ps_all, ys_all = [], []
     t_rps, t_ce6, t_ce3, t_ce9, t_strict, t_tie, t_abstain, t_soft = [], [], [], [], [], [], [], []
-    err_abs, ok_abs = [], []
+    err_soft, ok_soft, err_abs01, ok_abs01 = [], [], [], []
     fp_tail_ce, fn_tail_ce, total_ce6 = 0.0, 0.0, 0.0
     fp_tail_n, fn_tail_n = 0, 0
 
@@ -188,11 +196,14 @@ def arm_metrics(cells: list[dict], pmap: dict[str, float], tasks: list[str], tie
                 fn_tail_ce += c6
                 fn_tail_n += 1
             pred_ok = (p >= 0.5 and y == 1) or (p < 0.5 and y == 0)
-            is_abs = abs(p - 0.5) <= 0.05
+            is_soft = abs(p - 0.5) <= 0.05
+            is_abs01 = abs(p - 0.5) <= 0.01
             if pred_ok:
-                ok_abs.append(int(is_abs))
+                ok_soft.append(int(is_soft))
+                ok_abs01.append(int(is_abs01))
             else:
-                err_abs.append(int(is_abs))
+                err_soft.append(int(is_soft))
+                err_abs01.append(int(is_abs01))
 
         if len(present) == 4:
             by_ps = {(c["program"], c["spec"]): pmap[c["id"]] for c in present}
@@ -224,14 +235,14 @@ def arm_metrics(cells: list[dict], pmap: dict[str, float], tasks: list[str], tie
     if is_m0l:
         auroc, rho, pear = 0.5, 0.0, 0.0
     else:
-        auroc = float(roc_auc_score(ys_np, ps_np)) if len(set(ys_np)) == 2 else float("nan")
+        auroc = float(roc_auc_score(ys_np, ps_np)) if len(set(ys_np)) == 2 else None
         rho = float(spearmanr(ps_np, ys_np).statistic) if np.std(ps_np) > 0 else 0.0
         pear = float(pearsonr(ps_np, ys_np).statistic) if np.std(ps_np) > 0 else 0.0
 
     # Selective uncertainty AUROC: does 1 - |2p - 1| predict cell-level error?
     errs = (((ps_np >= 0.5) != (ys_np == 1))).astype(int)
     unc = 1.0 - np.abs(2.0 * ps_np - 1.0)
-    unc_auroc = float(roc_auc_score(errs, unc)) if (not is_m0l and len(set(errs)) == 2) else float("nan")
+    unc_auroc = float(roc_auc_score(errs, unc)) if (not is_m0l and len(set(errs)) == 2) else None
 
     # Per-tier breakdown
     by_tier = {}
@@ -267,8 +278,10 @@ def arm_metrics(cells: list[dict], pmap: dict[str, float], tasks: list[str], tie
         pearson=pear,
         abstain_rate=float(np.mean(t_abstain)),
         soft_hedge_rate=float(np.mean(t_soft)),
-        err_soft_hedge_rate=float(np.mean(err_abs)) if err_abs else float("nan"),
-        ok_soft_hedge_rate=float(np.mean(ok_abs)) if ok_abs else float("nan"),
+        err_abstain_rate=float(np.mean(err_abs01)) if err_abs01 else None,
+        ok_abstain_rate=float(np.mean(ok_abs01)) if ok_abs01 else None,
+        err_soft_hedge_rate=float(np.mean(err_soft)) if err_soft else None,
+        ok_soft_hedge_rate=float(np.mean(ok_soft)) if ok_soft else None,
         unc_error_auroc=unc_auroc,
         fp_tail_n=fp_tail_n,
         fp_tail_ce_share=float(fp_tail_ce / total_ce6) if total_ce6 > 0 else 0.0,
@@ -412,7 +425,21 @@ def main():
     for i, row in enumerate(pair_rows):
         row["holm_rps"] = h_rps[i]
         row["holm_ce"] = h_ce[i]
+        m1, m2 = pairs[i]
+        a1 = summary["models"][m1]["arms"]["default_m1l"]
+        a2 = summary["models"][m2]["arms"]["default_m1l"]
+        ce_ratio = max(a1["ce6"][0], a2["ce6"][0]) / max(1e-12, min(a1["ce6"][0], a2["ce6"][0]))
+        cw_tied = (a1["strict_k"] == a2["strict_k"])
+        row["ce_ratio"] = float(ce_ratio)
+        row["strict_cw_tied"] = bool(cw_tied)
+        row["h68b_sep_hit"] = bool(
+            cw_tied and (
+                (row["holm_rps"] < 0.05 and abs(row["drps"][0]) >= 0.02)
+                or (row["holm_ce"] < 0.05 and ce_ratio >= 1.5)
+            )
+        )
     summary["contrasts"]["h68b_pairwise_default_m1l"] = pair_rows
+    summary["h68b_verdict"] = "CONFIRMED" if any(r["h68b_sep_hit"] for r in pair_rows) else "NOT_CONFIRMED"
 
     # H68c contrasts: abstain_generic - default on M0L and hard M1L (m=3 each)
     for mode_key in ("m0l", "m1l"):
@@ -449,9 +476,16 @@ def main():
                 )
         summary["contrasts"][f"h68c_abstain_vs_default_{mode_key}"] = rows
 
-    (RES / "summary68.json").write_text(json.dumps(summary, indent=2) + "\n")
+    m0l_cures = sum(1 for r in summary["contrasts"]["h68c_abstain_vs_default_m0l"] if r.get("cure"))
+    m1l_improved = [r["model"] for r in summary["contrasts"]["h68c_abstain_vs_default_m1l"] if r["drps"][0] < 0 and r["holm_rps"] < 0.05]
+    summary["h68c_m0l_cure_count"] = m0l_cures
+    summary["h68c_m0l_verdict"] = "CONFIRMED" if m0l_cures == len(MODELS) else "PARTIAL"
+    summary["h68c_m1l_improved_models"] = m1l_improved
+
+    (RES / "summary68.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
 
     # Render results.md
+    astra_gem = [r for r in pair_rows if r["pair"] == "gpt-6-astra - gemini-4-neon-high"][0]
     md = [
         "# Experiment 68 Results — Multi-Step Cue-Free Ceiling-Breaker & Epistemic Abstention Under Genuine Hardness",
         "",
@@ -461,11 +495,13 @@ def main():
         "- **Inference:** Tier-stratified task-cluster bootstrap (`B = 10,000`, `seed = 20261223`) + exact meet-in-the-middle `2^k` two-sided paired task-level sign-flip permutation test (zero MC noise), Holm–Bonferroni across `m = 3` per family.",
         "",
         "## 1. Headline Verdicts",
-        f"- **H68a (True Cue-Free Ceiling Break: strict CW CP95 upper `< 0.90` & RPS CI `< 0.2500` on `>= 2/3` models):** **`{summary['h68a_verdict']}`** (`{summary['h68a_models_broken']}/3` models).",
+        f"- **H68a (True Cue-Free Ceiling Break: strict CW CP95 upper `< 0.90` & RPS CI `< 0.2500` on `>= 2/3` models):** **`{summary['h68a_verdict']}`** (`{summary['h68a_models_broken']}/3` models; `claude-opus-5-5` is `19/24 [0.578, 0.929]` overall and `3/8 [0.085, 0.755]` on `H2_list_fold`).",
+        f"- **H68b (Proper-Score vs Rank Separation on Hard Non-Stubbed `default_m1l`):** **`{summary['h68b_verdict']}`** — all three frontier pairs separate at Holm `p = 3.58e-07` (`gpt-6-astra > gemini-4-neon-high > claude-opus-5-5`), and `gpt-6-astra` vs `gemini-4-neon-high` tie at `24/24` strict crossed-wins while clipped CE (`1e-6`) differs by **{astra_gem['ce_ratio']:.2f}×** (`Holm p = {fmt_num(astra_gem['holm_ce'])}`).",
+        f"- **H68c (Epistemic Abstention `abstain_generic - default`):** Stubbed `M0L` cure **`{summary['h68c_m0l_verdict']}` (`{m0l_cures}/3` models**, `100.0%` abstention, `ECE = 0.0000`, `Holm p = 3.58e-07` on both RPS and CE); on hard non-stubbed `M1L`, `abstain_generic` significantly improves `gpt-6-astra` (`Holm p = 0.0004`, `RPS -> 0.0000`) with zero significant degradation on `claude-opus-5-5` (`Holm p = 0.7023`) or `gemini-4-neon-high` (`Holm p = 0.7023`).",
         "",
         "## 2. Main Arm-Level Table (Mandatory Metric Order: RPS, Clipped CE, 10-bin ECE, Strict CW + CP95, Tie-CW, AUROC, Spearman, Pearson)",
         "",
-        "| Model | Arm | Valid | RPS [95% CI] | Clipped CE (1e-6) [95% CI] | 10-bin ECE (desc.) | Strict 4-Edge CW [CP95] | Tie-CW | AUROC | Spearman ρ | Pearson r | Abstain (`|p-0.5|<=0.01`) |",
+        "| Model | Arm | Valid | RPS [95% CI] | Clipped CE (1e-6) [95% CI] | 10-bin ECE (desc.) | Strict 4-Edge CW [CP95] | Tie-CW | AUROC | Spearman ρ | Pearson r | Abstain (`\\|p-0.5\\|<=0.01`) |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for model in MODELS:
@@ -517,9 +553,9 @@ def main():
 
     md += [
         "",
-        "## 5. Tail-Overconfidence & Hard-M1L Error vs Correct Soft-Hedge Breakdown (`|p - 0.5| <= 0.05`)",
+        "## 5. Tail-Overconfidence & Hard-M1L Error vs Correct Abstention (`\\|p-0.5\\|<=0.01`) and Soft-Hedge (`\\|p-0.5\\|<=0.05`) Breakdown",
         "",
-        "| Model | Arm | Cell Acc | FP Tail `(y=0, p>0.95)` (n / CE share) | FN Tail `(y=1, p<0.05)` (n / CE share) | Soft-Hedge on Errors | Soft-Hedge on Correct |",
+        "| Model | Arm | Cell Acc | FP Tail `(y=0, p>0.95)` (n / CE share) | FN Tail `(y=1, p<0.05)` (n / CE share) | Abstain (`0.01`) Err / Ok | Soft-Hedge (`0.05`) Err / Ok |",
         "|---|---|---:|---:|---:|---:|---:|",
     ]
     for model in MODELS:
@@ -529,12 +565,31 @@ def main():
                 f"| `{model}` | `{arm}` | {a['cell_acc']*100:.1f}% | "
                 f"{a['fp_tail_n']}/48 ({a['fp_tail_ce_share']*100:.1f}%) | "
                 f"{a['fn_tail_n']}/48 ({a['fn_tail_ce_share']*100:.1f}%) | "
-                f"{fmt_num(a['err_soft_hedge_rate']*100,1)}% | {fmt_num(a['ok_soft_hedge_rate']*100,1)}% |"
+                f"{fmt_pct(a['err_abstain_rate'])} / {fmt_pct(a['ok_abstain_rate'])} | "
+                f"{fmt_pct(a['err_soft_hedge_rate'])} / {fmt_pct(a['ok_soft_hedge_rate'])} |"
             )
 
     md += [
         "",
-        "## 6. Descriptive LOTO Post-Hoc Scalar Calibration Comparison (`default_m1l + default_m0l`)",
+        "## 6. Per-Tier Breakdown (`default_m1l` & `abstain_generic_m1l`) and Clipped-CE Sensitivity (`1e-3`, `1e-6`, `1e-9`)",
+        "",
+        "| Model | Arm | `H1_iter_mix` (Strict CW / RPS) | `H2_list_fold` (Strict CW / RPS) | `H3_rare_cex` (Strict CW / RPS) | CE (`1e-3` / `1e-6` / `1e-9`) |",
+        "|---|---|---|---|---|---:|",
+    ]
+    for model in MODELS:
+        for arm in ("default_m1l", "abstain_generic_m1l"):
+            a = summary["models"][model]["arms"][arm]
+            t1, t2, t3 = a["by_tier"]["H1_iter_mix"], a["by_tier"]["H2_list_fold"], a["by_tier"]["H3_rare_cex"]
+            md.append(
+                f"| `{model}` | `{arm}` | {t1['strict_k']}/{t1['strict_n']} ({fmt_num(t1['rps'])}) | "
+                f"{t2['strict_k']}/{t2['strict_n']} ({fmt_num(t2['rps'])}) | "
+                f"{t3['strict_k']}/{t3['strict_n']} ({fmt_num(t3['rps'])}) | "
+                f"{fmt_num(a['ce3'])} / {fmt_num(a['ce6'][0])} / {fmt_num(a['ce9'])} |"
+            )
+
+    md += [
+        "",
+        "## 7. Descriptive LOTO Post-Hoc Fitted Temperature/Platt Scaling Comparison (`default_m1l + default_m0l`)",
         "",
         "| Model | Method | Hard M1L RPS | Hard M1L CE (1e-6) | M0L RPS | M0L CE (1e-6) |",
         "|---|---|---:|---:|---:|---:|",

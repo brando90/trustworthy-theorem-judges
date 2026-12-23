@@ -11,6 +11,7 @@ Security & isolation:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -108,8 +109,9 @@ def call_single_attempt(model: str, prompt: str, attempt_idx: int, timeout: int 
         }
 
     if model == "gpt-6-astra":
-        profiles_c = [p for p in (home / ".codex-vals", home / ".codex-su", home / ".codex") if p.exists()]
-        prof = profiles_c[(attempt_idx - 1) % len(profiles_c)]
+        profiles_c = [p for p in (home / ".codex-vals", home / ".codex") if p.exists()]
+        offset = int(hashlib.sha256(prompt.encode()).hexdigest()[:8], 16)
+        prof = profiles_c[(offset + attempt_idx - 1) % len(profiles_c)]
         env = minimal_env(CODEX_HOME=str(prof))
         cmd = [
             "codex", "--ask-for-approval", "never",
