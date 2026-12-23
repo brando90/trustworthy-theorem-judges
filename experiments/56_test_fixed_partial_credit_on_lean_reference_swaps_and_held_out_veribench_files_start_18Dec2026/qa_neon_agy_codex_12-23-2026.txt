@@ -1,0 +1,21 @@
+**Verdict: ACCEPT-WITH-FIXES — 1 model, 1 stage, read-only.**
+
+Verified:
+
+- **48/48 valid, unique cases**, with no missing cases; every prompt SHA-256 matches `manifest.json`. System hashes and stored parsed values also match.
+- Both summaries reproduce exactly. The addendum’s Neon reductions—held-out **0.33 [0, 1]**, pilot **0.50 [0, 1.50]**—and counts match.
+- All six specified historical files, plus `manifest.json`, are byte-identical to `HEAD`.
+- Scope limitations appropriately exclude population effects, human agreement, and general partial-credit competence.
+
+**Critical:** None.
+
+**Major — discarded retry evidence.** [collect_neon_agy.py:87](/Users/brandomiranda/trustworthy-theorem-judges/experiments/56_test_fixed_partial_credit_on_lean_reference_swaps_and_held_out_veribench_files_start_18Dec2026/collect_neon_agy.py:87) retries malformed outputs and timeouts, saving only the final attempt. An in-memory check confirmed two calls produce one receipt without an attempt count. This conflicts with the protocol’s first-response/failure-preservation rule. Preserve every attempt; qualify attempt-history claims unless original logs establish them. The current receipts establish 48 successful final responses, not 48 first-attempt successes.
+
+**Minor findings:**
+
+- [analyze_neon_agy.py:19](/Users/brandomiranda/trustworthy-theorem-judges/experiments/56_test_fixed_partial_credit_on_lean_reference_swaps_and_held_out_veribench_files_start_18Dec2026/analyze_neon_agy.py:19) silently accepts duplicate cases, including conflicting responses, and does not validate exit status, system hash, or client/version. Reproduced in memory; the actual dataset passes these checks.
+- [results.md:77](/Users/brandomiranda/trustworthy-theorem-judges/experiments/56_test_fixed_partial_credit_on_lean_reference_swaps_and_held_out_veribench_files_start_18Dec2026/results.md:77) shows `48/48` beside each split; each split contains **24/24** cells. Also clarify that `36/36` full and `0/108` partial counts combine both rubrics; fixed-only counts are **18/18** and **0/54**.
+
+`git diff --check` passed. The reported pytest **7/7** was not independently rerun: the available Python lacks pytest. No files changed.
+
+**TLDR-end:** [trustworthy-theorem-judges: experiment 56 Light QA] Data and arithmetic verified; fix retry provenance, loader validation, and denominator wording.
