@@ -55,7 +55,7 @@ Raters fill a personal sheet with the final score, an attestation of whether AI 
 \begin{table}[H]
 \caption{Harness and model behind each number. ``Cached'' means saved earlier runs re-scored with no new call.}
 \label{tab:harness}
-\centering\footnotesize
+\centering\scriptsize
 \begin{tabular}{p{2.2cm}p{12.8cm}}
 \toprule
 Result & Judge scores and metrics\\
@@ -71,6 +71,9 @@ Result & Judge scores and metrics\\
 \Cref{sec:seeded} (Exp 51) & GPT-6 Astra (high), Codex CLI, read-only sandbox, no tools, three repeats per specification (median), 314 of 314 items in M2 and 313 of 314 in M1. Claude Opus 5.5 (high, Antigravity CLI) completed 13 of 314 M2 items before a quota stop; Gemini 4 Carbon (high, Antigravity CLI) and the ensemble completed none. Labels from Lean 4.22.0 kernel proofs and Python replay, not from a judge.\\
 \Cref{sec:lean} (Exps 44, 46, 47, 49) & Exps 46 and 47: GPT-6 Astra, GPT-6.1 Sol and Claude Opus 5.5 on a university AI API gateway (openai SDK 2.24.0), with DeepSeek V4.1 Flash, Kimi K3 and GLM 5.3 (the last two incomplete) on the same gateway, and only Gemini 4 Argon on the Gemini API (REST); prompt v2, one sample per item. Lean 4.22.0 with Mathlib labels. Exps 44 and 49: no new model calls (deterministic Python; Lean 4.22.0 with Mathlib); Exp 49 reuses cached forecasts of GPT-6 Astra (high, Codex CLI), Claude Opus 5.5 (high, Claude Code and Antigravity) and Gemini 4 Argon (high, Antigravity).\\
 \Cref{sec:corr} (Exp 52) & No judge call: released scores of public judges (G-Eval GPT-4, BiGGen-Bench judges, HANNA ChatGPT), a Lean 4.22.0 and Mathlib proof, CPU Python.\\
+\Cref{sec:e54,sec:e57_65} (Exps 54, 57--65) & Claude Opus 5.5, GPT-6 Astra, and GPT-6.1 Sol via university AI API gateway, no tools; Lean 4.22.0 kernel verification with \texttt{\{propext, Quot.sound\}} only (Exps 58, 59, 61 halted fail-closed at Round-1 cue gates with 0 calls).\\
+\Cref{sec:e68_69_56_23} (Exps 23, 56, 68, 69) & Local included subscriptions (\$0 extra spend): Claude Opus 5.5 (Claude Code CLI high, tools disabled), GPT-6 Astra (Codex CLI high, read-only sandbox), Gemini 4 Neon High (Antigravity CLI \texttt{agy}, \texttt{--sandbox --disable-slash-commands}; text mode lacks structured tool telemetry). Lean 4.22.0 (+ Mathlib for Exp 23).\\
+\Cref{sec:e70_73} (Exps 70--75) & Local included subscriptions (\$0 extra spend): same three CLI harnesses as Exps 68--69; Exp 72 and Exp 74 Part~A / Exp 75 Part~A use deterministic CPU Python / Lean 4.22.0 (+ Mathlib, \texttt{\{propext, Classical.choice, Quot.sound\}} only) with 0 new LLM calls. Dual-company \texttt{agy} (\texttt{gemini-4-carbon-high}) + Codex (\texttt{gpt-6-astra} high) Light QA on Exps 74--75 and final manuscript.\\
 New artifacts (generation) & GPT-6 Astra (Codex, xhigh), Claude Fable 5.1 (Claude Code, max), Grok 4.7 (Grok CLI, xhigh), Gemini 4 Argon (Antigravity CLI, high), 25 each. Old artifacts: claude-3-7-sonnet-20250219, temperature 0.7, single call.\\
 \bottomrule
 \end{tabular}
@@ -159,6 +162,10 @@ Failed proxy, \cref{tab:app43} (Exp 43) & \texttt{experiments/43\_\ldots/results
 \Cref{tab:exp51} (Exp 51) & \texttt{experiments/51\_\ldots/results.md}\\
 \Cref{tab:app52} (Exp 52) & \texttt{experiments/52\_\ldots/results.md}, \texttt{results/metrics.csv}, \texttt{lean/CorrInvariance.lean}\\
 \Cref{sec:lean} (Exps 44, 46, 47, 49) & \texttt{experiments/44\_\ldots/results.md}, \texttt{46\_\ldots/results.md}, \texttt{47\_\ldots/results.md}, \texttt{49\_\ldots/results.md}\\
+\Cref{sec:subtle,sec:e53,sec:e54} (Exps 50 A2, 53, 54) & \texttt{experiments/50\_\ldots/AMENDMENT\_02\_*.md}, \texttt{53\_\ldots/results.md}, \texttt{54\_\ldots/results.md}\\
+\Cref{sec:e57_65} (Exps 57--65) & \texttt{experiments/57\_\ldots/results.md} through \texttt{65\_\ldots/results.md}\\
+\Cref{sec:e68_69_56_23} (Exps 23, 56, 68, 69) & \texttt{experiments/23\_\ldots/results.md}, \texttt{56\_\ldots/summary\_neon\_agy.json}, \texttt{68\_\ldots/results.md}, \texttt{69\_\ldots/results.md}\\
+\Cref{sec:e70_73} (Exps 70--75) & \texttt{experiments/70\_\ldots/results.md} through \texttt{75\_\ldots/results.md} (\texttt{summary70.json}--\texttt{summary75.json})\\
 \bottomrule
 \end{tabular}
 \end{table}

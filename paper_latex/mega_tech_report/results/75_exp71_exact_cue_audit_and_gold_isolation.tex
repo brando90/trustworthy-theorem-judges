@@ -1,0 +1,34 @@
+%% title: Full lexical cue audit and equivalence-matched gold-specification isolation on VB256 (12-23-2026)
+%% result-date: 12-23-2026
+%% result-time: 13:49
+%% experiment: 75_exp71_exact_cue_audit_and_m1_rewrite_instruction_isolation_start_23Dec2026
+%% headline: H75b confirmed on 3/3 models (M2 minus M1\_equiv Holm p <= 0.0157, joint m=6 p <= 0.0472); H75a confirmed vs nested-LOTO string similarity (2/3, RPS 0.2152) but not vs operator-delta cues (0/3, RPS 0.0088).
+
+\subsection*{Bottom line}
+Part~A runs a complete, leak-free nested leave-one-task-out (LOTO) lexical cue audit over Experiment~71's 48 VeriBench VB256 specifications (exact normalized Levenshtein similarity, \texttt{SequenceMatcher}, token-Jaccard, negation-token counts/deltas, conjunct counts/deltas, character/token length deltas, in-fold \texttt{StandardScaler} logistic regression, and depth-3 random forest; zero LLM calls).
+\textbf{H75a} is confirmed ($2/3$: Claude Opus~5.5, Gemini~4 Neon High) against the nested-LOTO string-similarity baseline ($\text{RPS}=0.2152$, $\text{AUROC}=0.6699$), but \textbf{not confirmed} ($0/3$) against the nested-LOTO full lexical/operator-delta baseline ($\text{RPS}=0.0088$, $\text{AUROC}=1.0000$; even gold-free \texttt{loto\_gold\_free\_2feat} reaches $\text{RPS}=0.1528$, $\text{AUROC}=0.8457$ via \texttt{neg\_count\_cand} $=1$ on $16/16$ unsound items), confirming why cue-free crossed banks (Experiments 54, 60, 62, 64, 68, 70) remain necessary.
+All $16/16$ \texttt{subtle\_incomplete} variants drop one strictly distinct syntactic predicate (syntactic non-duplication only; Experiment~71's \texttt{qa/label\_redundancy\_examples\_12-23-2026.json} proved in Lean~4.22 that at least $2/16$ omissions are semantically redundant).
+Part~B ($144/144$ valid across three frontier companies) runs \texttt{M1\_equiv\_instructed}: byte-identical to Experiment~71 \texttt{M1} (no gold) plus only the 66-byte \texttt{M2} equivalence clause.
+\textbf{H75b} (\texttt{M2} minus \texttt{M1\_equiv\_instructed}) is confirmed on all \textbf{3/3} models under both per-contrast Holm $m=3$ ($p=0.0013$ Opus, $0.0157$ Astra, $0.0070$ Gemini) and joint Holm $m=6$ ($p=0.0026, 0.0472, 0.0140$), with $\Delta\text{RPS}=-0.1314, -0.1214, -0.0851$ (and $\Delta\text{CE}=-0.4365, -1.2334, -0.3927$, Holm $p\le 0.0011$).
+The equivalence instruction alone (\texttt{M1\_equiv} minus \texttt{M1}) shows no statistically significant effect on Opus ($+0.0072$, $13/16$ FA, $p=0.6250$) or Astra ($-0.0008$, $15/16$ FA, $p=0.6250$), while accounting for roughly half of Gemini's gain ($-0.0931$, Holm $m=3$ $p=0.0042$, FA $11/16\to 8/16$), with the gold specification supplying the other half ($-0.0851$, FA $8/16\to 0/16$).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+Model & \texttt{M1\_equiv} RPS [95\% CI] & AUROC & RW FA / Uns / Inc & Inst.\ Effect $\Delta$RPS ($m{=}3$) & Gold Value $\Delta$RPS ($m{=}3$ / $m{=}6$) & Gold $\Delta$CE \\ \midrule
+\texttt{claude-opus-5-5} & 0.2626 [0.2379, 0.2839] & 0.7969 & 13/16 / 16/16 / 13/16 & $+0.0072$ (0.6250) & $-0.1314$ (0.0013 / 0.0026) & $-0.4365$ \\
+\texttt{gpt-6-astra} & 0.3264 [0.3220, 0.3296] & 0.6904 & 15/16 / 16/16 / 15/16 & $-0.0008$ (0.6250) & $-0.1214$ (0.0157 / 0.0472) & $-1.2334$ \\
+\texttt{gemini-4-neon-high} & 0.1759 [0.0984, 0.2534] & 0.8604 & 8/16 / 16/16 / 15/16 & $-0.0931$ (0.0042) & $-0.0851$ (0.0070 / 0.0140) & $-0.3927$ \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Frozen Experiment~71 \texttt{M2} retains minor \texttt{/Post} and \texttt{CANDIDATE} wording differences relative to \texttt{M1\_equiv\_instructed}; H75b measures the gold-reference contrast with the equivalence instruction matched.
+  \item Gemini \texttt{agy --print} text mode lacks structured tool-event telemetry; \texttt{16/16} incomplete-obligation distinctness is syntactic only (at least $2/16$ are Lean-proved semantically redundant).
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Local included subscriptions ($\$0$ extra spend): \texttt{claude-opus-5-5}, \texttt{gpt-6-astra}, \texttt{gemini-4-neon-high}. Audited by 1-pass \texttt{agy} Plan QA and dual-company (\texttt{agy} + Codex) Results QA. Commit \texttt{bf33301b}; \href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/75_exp71_exact_cue_audit_and_m1_rewrite_instruction_isolation_start_23Dec2026/results.md}{Full results}.
+\end{itemize}
