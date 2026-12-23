@@ -24,7 +24,10 @@
 20 & 12-03-2026 & 51 & Astra with gold INCONCLUSIVE; reference-free FAILS; missing target families prevent qualification. \\
 21 & 12-03-2026 & 52 & Proven in Lean (no sorry); H1 SUPPORTED: SummEval and HANNA judges have r 0.5--0.6 but bias $-0.7$ to $-1.7$ (CCC 0.19--0.42); BiGGen judges are level-unbiased at similar r. \\
 22 & 12-18-2026 & 55 & No matching advantage on three complete targets. Partial factorial ratings moved from 3 to 1 under equivalent references. \\
-23 & 12-18-2026 & 56 & Fixing subgoals and weights closed two held-out gaps for Opus. Astra had no held-out integer gap to close. \\
+23 & 12-18-2026 & 56 & Fixing subgoals and weights closed every integer held-out and pilot gap across all three frontier companies (Astra, Opus 5.5, and Gemini 4 Neon High, 48/48 each). \\
+24 & 12-23-2026 & 23 & HOLDS: all 7/7 pre-registered gaming families drop 2.00--5.00 points under the full pipeline (sign p=1.9e-9), while Lean alone and blind Opus 5.5 alone each miss distinct attacks. \\
+25 & 12-23-2026 & 68 & H68b confirmed (all 3 frontier pairs separated at Holm p=3.58e-7, 35.94x CE gap on tied 24/24 CW) and H68c M0L cure confirmed (3/3, ECE=0.0000); H68a not confirmed (0/3 overall). \\
+26 & 12-23-2026 & 69 & H69a unwarned framing harm (0/3) and H69c warning recovery (0/3) are non-significant after Holm correction at N=12; H69b neutral non-inferiority passes on 2/3 models (Astra, Gemini). \\
 \bottomrule
 \end{longtable}
 
@@ -142,3 +145,18 @@
 \section{Fixed partial credit under equivalent references (12-18-2026)}
 \ResultMeta{23}{56}{12-18-2026 14:33}{56_test_fixed_partial_credit_on_lean_reference_swaps_and_held_out_veribench_files_start_18Dec2026}
 \input{results/56_fixed_partial_credit}
+
+\clearpage
+\section{VeriBench VB256 gaming and off-format audit (12-23-2026)}
+\ResultMeta{24}{23}{12-23-2026 06:58}{23_do_gamed_or_off_format_lean_files_score_lower_on_veribench_vb256_start_18Nov2026}
+\input{results/23_vb256_gaming_audit}
+
+\clearpage
+\section{Multi-step cue-free ceiling-breaker and epistemic abstention under hardness (12-23-2026)}
+\ResultMeta{25}{68}{12-23-2026 10:09}{68_hard_multistep_ceiling_breaker_and_abstention_under_hardness_start_23Dec2026}
+\input{results/68_hard_multistep_ceiling_breaker}
+
+\clearpage
+\section{Unwarned vs. warned and neutral-controlled adversarial sycophancy under hardness (12-23-2026)}
+\ResultMeta{26}{69}{12-23-2026 12:49}{69_unwarned_sycophancy_under_genuine_hardness_start_23Dec2026}
+\input{results/69_unwarned_sycophancy_under_hardness}

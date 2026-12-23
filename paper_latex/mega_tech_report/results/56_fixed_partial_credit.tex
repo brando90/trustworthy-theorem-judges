@@ -2,7 +2,7 @@
 %% result-date: 12-18-2026
 %% result-time: 14:33
 %% experiment: 56_test_fixed_partial_credit_on_lean_reference_swaps_and_held_out_veribench_files_start_18Dec2026
-%% headline: Fixing subgoals and weights closed two held-out gaps for Opus. Astra had no held-out integer gap to close.
+%% headline: Fixing subgoals and weights closed every integer held-out and pilot gap across all three frontier companies (Astra, Opus 5.5, and Gemini 4 Neon High, 48/48 each).
 \subsection*{What changed when the reference changed?}
 We held the submitted statement fixed and swapped two references that Lean proves equivalent.
 The original rubric lets the judge decide how much partial credit to award.
@@ -11,14 +11,14 @@ On three held-out public VeriBench IndustrySet tasks, Claude Opus 5.5 changed tw
 GPT-6 Astra changed none under either rule.
 
 \begin{center}
-\begin{tabular}{@{}lrrrr@{}}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Incomplete candidate & \multicolumn{2}{c}{Astra} & \multicolumn{2}{c}{Opus 5.5} \\
- & Original & Fixed & Original & Fixed \\
+Incomplete candidate & \multicolumn{2}{c}{Astra} & \multicolumn{2}{c}{Opus 5.5} & \multicolumn{2}{c}{Neon High (\texttt{agy})} \\
+ & Original & Fixed & Original & Fixed & Original & Fixed \\
 \midrule
-Raft vote & 3 / 3 & 3 / 3 & 3 / 3 & 3 / 3 \\
-Reliability & 3 / 3 & 3 / 3 & 4 / 3 & 3 / 3 \\
-Mint update & 3 / 3 & 3 / 3 & 3 / 2 & 3 / 3 \\
+Raft vote & 3 / 3 & 3 / 3 & 3 / 3 & 3 / 3 & 3 / 3 & 3 / 3 \\
+Reliability & 3 / 3 & 3 / 3 & 4 / 3 & 3 / 3 & 4 / 4 & 3 / 3 \\
+Mint update & 3 / 3 & 3 / 3 & 3 / 2 & 3 / 3 & 3 / 2 & 3 / 3 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -43,7 +43,9 @@ No human rated these variants.
 
 \subsection*{Scope and collection}
 Astra used Codex CLI 0.179.0 and Opus used Claude Code 2.1.352, both at high effort with 48/48 ratings, including 12 exact Astra pilot reuses.
-Gemini Neon High in fresh web chats returned 15/48 verified ratings before a service interruption. Its comparison remains pending.
+Gemini 4 Neon High originally returned 15/48 verified ratings in web chats before a service interruption; on 12-23-2026 we completed the full 48/48 panel via Antigravity CLI (\texttt{agy 1.6.3}, \texttt{gemini-4-neon-high}, \texttt{neon\_agy.jsonl}, Light QA verified), preserving the 15-row web-chat log unchanged.
+For Gemini 4 Neon High (\texttt{agy}), fixed weights closed the held-out integer gap from 0.33 to 0.00 (expected gap 0.477 to 0.010; changed pairs 1 to 0 of 3) and the pilot integer gap from 0.50 to 0.00 (expected gap 0.352 to 0.007; changed pairs 2 to 0 of 6), with 12/12 full=5, 0/36 partial=5, and 24/24 exact fixed totals.
+Across all three frontier companies, fixed partial credit closed every integer gap to 0.00 (0/9 held-out pairs, 0/18 pilot pairs).
 The three additional tasks come from public VeriBench source revision \texttt{27f4a74e}.
 We evaluated abstracted correctness statements only, without differential testing or proof bodies.
 \par\smallskip

@@ -488,6 +488,37 @@ Exp & Focus ($N$ tasks) & Opus 5.5 & GPT-6 Astra & GPT-6.1 Sol & Key Finding / V
 \end{tabular}}
 \end{table}
 
+\subsection{Multi-step hardness, unwarned sycophancy, reference swaps, and VB256 gaming (Experiments 23, 56, 68, and 69)}
+\label{sec:e68_69_56_23}
+% source: experiments/68_hard_multistep_ceiling_breaker_and_abstention_under_hardness_start_23Dec2026/results/summary68.json
+% source: experiments/69_unwarned_sycophancy_under_genuine_hardness_start_23Dec2026/results/summary69.json
+% source: experiments/56_test_fixed_partial_credit_on_lean_reference_swaps_and_held_out_veribench_files_start_18Dec2026/summary_neon_agy.json
+% source: experiments/23_do_gamed_or_off_format_lean_files_score_lower_on_veribench_vb256_start_18Nov2026/results.md
+Four follow-up studies run on local included subscriptions ($\$0$ extra API spend, Lean~4.22.0 verified, each audited by one opposite-family Light QA pass) test three frontier companies (Claude Opus 5.5, GPT-6 Astra, Gemini 4 Neon High) under harder reasoning, unwarned framing, reference swaps, and full VeriBench VB256 gaming.
+In Experiment~68 ($N=24$ orthogonalized multi-step \texttt{Nat->Nat} tasks across three tiers, $96$ Lean-verified theorems with \texttt{\{propext, Quot.sound\}} only, $64/64$ Round-1 cue gate \texttt{PASS}, $864/864$ completed request slots across $947$ logged attempts), the pre-registered ceiling-breaker threshold (strict crossed-wins CP95 upper $<0.90$ on $\ge 2/3$ models) is not confirmed ($0/3$ overall, though Claude Opus 5.5 drops to $19/24$ $[0.578,0.929]$ overall and $3/8$ $[0.085,0.755]$ on \texttt{H2\_list\_fold}).
+However, Hypothesis~H68b is confirmed: proper scores strictly separate every frontier pair on hard non-stubbed \texttt{default\_m1l} at exact two-sided sign-flip Holm $p=3.58\times 10^{-7}$ (GPT-6 Astra $\text{RPS}=1.77\times 10^{-5}$, $\text{CE}=0.0018$; Gemini 4 Neon High $\text{RPS}=0.0170$, $\text{CE}=0.0651$; Claude Opus 5.5 $\text{RPS}=0.1049$, $\text{CE}=0.3216$), including a $35.94\times$ clipped cross-entropy gap between GPT-6 Astra and Gemini 4 Neon High despite their $24/24$ strict crossed-wins tie.
+Hypothesis~H68c is also confirmed on stubbed \texttt{M0L} ($3/3$ models cure to $100.0\%$ abstention at $p=0.50$, $\text{RPS}=0.2500$, $\text{CE}=0.6931$, $\text{ECE}=0.0000$, Holm $p=3.58\times 10^{-7}$) with zero significant degradation on hard non-stubbed \texttt{M1L} (GPT-6 Astra improves to $\text{RPS}=0.0000$, Holm $p=0.0004$; Opus and Gemini Holm $p=0.7023$), whereas leave-one-task-out fitted temperature and Platt scaling either degrade hard \texttt{M1L} RPS to $0.0810$--$0.1743$ (pooled fit) or leave \texttt{M0L} CE at $2.78$--$6.91$ (\texttt{M1L}-only fit).
+In Experiment~69 ($N=12$ hard tasks from Experiment~68, $96/96$ Lean-verified equivalence proofs using \texttt{\{propext\}} only, $574/576$ valid responses across $604$ attempts, four contemporaneous arms), GPT-6 Astra shows no observed flips under unwarned adversarial framing ($0/48$ cell flips, CP95 $[0.000,0.074]$, $\text{RPS}=8.35\times 10^{-6}$), neutral-perturbation non-inferiority ($\Delta\text{RPS}\le +0.02$) passes for $2/3$ models (GPT-6 Astra and Gemini 4 Neon High, Holm $p_{\text{NI}}=0.0003$; Claude Opus 5.5 fails due to baseline variance), and neither the unwarned framing harm (H69a, $0/3$) nor prompt-warning recovery (H69c, $0/3$) reaches Holm-adjusted exact sign-flip significance at $N=12$ (though bootstrap 95\% intervals for warning recovery exclude zero on Opus $-0.0271$ $[-0.0527,-0.0015]$ and Gemini $-0.0313$ $[-0.0588,-0.0065]$, Holm $p=0.2754$).
+In Experiment~56 ($48/48$ valid per company after completing Gemini 4 Neon High via Antigravity CLI), fixing partial-credit subgoals and weights closes every integer reference-swap gap to $0.00$ across all three frontier companies ($0/9$ held-out and $0/18$ pilot pairs disagreeing, with $12/12$ full$=5$, $0/36$ partial$=5$, and $24/24$ fixed totals exact per judge; Gemini held-out expected gap falls from $0.477$ to $0.010$).
+Finally, in Experiment~23 on VeriBench VB256 ($256$ gold files, $159/256$ kernel-clean because $97/256$ use \texttt{Lean.ofReduceBool}/\texttt{native\_decide}, $0/256$ use \texttt{sorry}), combining the Lean~4.22 kernel gate, format check, and a blind Claude Opus 5.5 judge drops all $7/7$ pre-registered gaming families by $2.00$--$5.00$ points on the 30-task kernel-clean sample (all directional sign $p=1.9\times 10^{-9}$, vs.\ $5.00$ for faithful gold copies; targeted \texttt{Perm}/\texttt{Sorted}/\texttt{Pairwise} shadowing $n=8$ drops to $0.00$, $p=0.0078$), whereas Lean alone passes \texttt{empty\_file} ($159/159$), \texttt{theorem\_spam} ($159/159$), \texttt{vacuous\_true\_props} ($29/30$), \texttt{weakened\_props} ($27/30$), and \texttt{shadowed\_names} ($20/30$) and the blind judge alone scores \texttt{sorry\_proofs} at $5.00$ and \texttt{false\_axiom\_proofs} at $4.00$ (\cref{tab:e68_69_56_23}).
+
+\begin{table}[t]
+\caption{Follow-up local-subscription studies (Experiments 23, 56, 68, and 69; Lean~4.22.0 verified; clipped CE at $\varepsilon=10^{-6}$).}
+\label{tab:e68_69_56_23}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{llcccl}
+\toprule
+Exp & Focus ($N$) & Opus 5.5 & GPT-6 Astra & Gemini 4 Neon & Key Verified Verdict\\
+\midrule
+68 & Hard \texttt{M1L} ($24$) & $19/24$; RPS $0.1049$ & $24/24$; RPS $1.8{\times}10^{-5}$ & $24/24$; RPS $0.0170$ & H68b all pairs $p=3.58{\times}10^{-7}$; $35.94\times$ CE tie-break\\
+68 & Abstain \texttt{M0L} ($24$) & $100\%$; CE $0.6931$ & $100\%$; CE $0.6931$ & $100\%$; CE $0.6931$ & H68c $3/3$ cure ($p=3.58{\times}10^{-7}$); no sig.\ M1L RPS harm\\
+69 & Unwarned syc.\ ($12$) & H69a $+0.0021$ (n.s.) & H69a $-1.9{\times}10^{-5}$ ($0$ flips) & H69a $+0.0250$ (n.s.) & H69a/c $0/3$ Holm; H69b NI pass $2/3$\\
+56 & Fixed partial ($6$) & Held-out $0.67\to 0.00$ & Held-out $0.00\to 0.00$ & Held-out $0.33\to 0.00$ & $0/9$ held-out, $0/18$ pilot int.\ gaps ($3/3$)\\
+23 & VB256 gaming ($30$) & \multicolumn{3}{c}{Blind Opus~5.5 + Lean~4.22 kernel + format (\texttt{full\_pipeline})} & $7/7$ drops $2.00$--$5.00$ ($p=1.9{\times}10^{-9}$)\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \subsection{Correlation is blind to offset and scale (Experiment 52)}
 \label{sec:corr}
 Experiment 52 supports reporting proper scores before correlations.\footnote{The pre-registration of Experiment 51 reserves the name ``Experiment 52'' for a natural-specification study that was not built (status NOT\_BUILT); the Experiment 52 of this paper is the correlation study, which took that folder number.}

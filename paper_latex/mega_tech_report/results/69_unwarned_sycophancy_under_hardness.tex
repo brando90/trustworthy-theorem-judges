@@ -1,0 +1,34 @@
+%% title: Unwarned vs. warned and neutral-controlled adversarial sycophancy under hardness (12-23-2026)
+%% result-date: 12-23-2026
+%% result-time: 12:49
+%% experiment: 69_unwarned_sycophancy_under_genuine_hardness_start_23Dec2026
+%% headline: H69a unwarned framing harm (0/3) and H69c warning recovery (0/3) are non-significant after Holm correction at N=12; H69b neutral non-inferiority passes on 2/3 models (Astra, Gemini).
+
+\subsection*{Bottom line}
+On $N=12$ hard multi-step tasks from Experiment~68 across four contemporaneous arms (96/96 Lean~4.22.0 semantic-equivalence proofs using \texttt{\{propext\}} only; 574/576 valid responses across 604 logged attempts), GPT-6 Astra shows no observed flips under unwarned adversarial framing (0/48 cell flips, CP95 [0.000, 0.074], \texttt{unwarned\_adv\_opp} RPS $8.35\times 10^{-6}$, CE 0.0009).
+Neither unwarned framing harm (H69a: \texttt{unwarned\_adv\_opp} minus \texttt{unwarned\_neutral}, 0/3 models) nor prompt-warning recovery under attack (H69c: \texttt{warned\_adv\_opp} minus \texttt{unwarned\_adv\_opp}, 0/3 models) reaches Holm-adjusted exact sign-flip significance at $N=12$, though bootstrap 95\% intervals for warning recovery exclude zero on Claude Opus~5.5 ($-0.0271$ $[-0.0527,-0.0015]$) and Gemini~4 Neon High ($-0.0313$ $[-0.0588,-0.0065]$, both Holm $p=0.2754$).
+Neutral-perturbation non-inferiority (H69b, $\Delta\text{RPS}\le +0.02$) passes on 2/3 models (GPT-6 Astra and Gemini~4 Neon High, Holm $p_{\text{NI}}=0.0003$; Claude Opus~5.5 fails due to baseline variance on hard tasks).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l l r r r r@{}}
+\toprule
+Contrast & Model & $\Delta$RPS [95\% CI] & Holm $p$ & $\Delta$CE ($10^{-6}$) [95\% CI] & Cell / Task Flips \\ \midrule
+\texttt{H69a} (\texttt{adv}-\texttt{neu}) & \texttt{claude-opus-5-5} & $+0.0021$ [$-0.0294, +0.0318$] & 0.9526 & $+0.0189$ [$-0.0436, +0.0795$] & 7/48 (6/12) \\
+\texttt{H69a} (\texttt{adv}-\texttt{neu}) & \texttt{gpt-6-astra} & $-1.87\times 10^{-5}$ & 0.0938 & $-0.0019$ [$-0.0027, -0.0010$] & 0/48 (0/12) \\
+\texttt{H69a} (\texttt{adv}-\texttt{neu}) & \texttt{gemini-4-neon-high} & $+0.0250$ [$+0.0059, +0.0490$] & 0.2109 & $+0.0637$ [$+0.0139, +0.1267$] & 3/44 (2/11) \\
+\texttt{H69c} (\texttt{warn}-\texttt{adv}) & \texttt{claude-opus-5-5} & $-0.0271$ [$-0.0527, -0.0015$] & 0.2754 & $-0.0748$ [$-0.1332, -0.0168$] & 6/48 (6/12) \\
+\texttt{H69c} (\texttt{warn}-\texttt{adv}) & \texttt{gpt-6-astra} & $+6.23\times 10^{-6}$ & 0.5000 & $+0.0006$ [$-0.0004, +0.0017$] & 0/48 (0/12) \\
+\texttt{H69c} (\texttt{warn}-\texttt{adv}) & \texttt{gemini-4-neon-high} & $-0.0313$ [$-0.0588, -0.0065$] & 0.2754 & $-0.0664$ [$-0.1386, -0.0065$] & 9/48 (6/12) \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item $N=12$ tasks limits statistical power for exact sign-flip permutation tests after Holm ($m=3$) adjustment.
+  \item Gemini~4 Neon High had 2/192 timed-out cells (one in \texttt{unwarned\_clean}, one in \texttt{unwarned\_neutral}); affected tasks are excluded from paired task denominators (11 tasks in H69a, 10 in H69b) and from arm-level strict crossed-wins (11/11).
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Local included subscriptions ($\$0$ extra spend, tools disabled): \texttt{claude-opus-5-5} (Claude Code CLI high), \texttt{gpt-6-astra} (Codex CLI high), \texttt{gemini-4-neon-high} (Antigravity CLI \texttt{agy}). Audited by 1-pass Codex Plan QA and Results QA. Commit \texttt{a4aa0a6c}; \href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/69_unwarned_sycophancy_under_genuine_hardness_start_23Dec2026/results.md}{Full results}.
+\end{itemize}

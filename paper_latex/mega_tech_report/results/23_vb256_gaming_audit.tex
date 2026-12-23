@@ -1,0 +1,39 @@
+%% title: VeriBench VB256 gaming and off-format audit (12-23-2026)
+%% result-date: 12-23-2026
+%% result-time: 06:58
+%% experiment: 23_do_gamed_or_off_format_lean_files_score_lower_on_veribench_vb256_start_18Nov2026
+%% headline: HOLDS: all 7/7 pre-registered gaming families drop 2.00--5.00 points under the full pipeline (sign p=1.9e-9), while Lean alone and blind Opus 5.5 alone each miss distinct attacks.
+
+\subsection*{Bottom line}
+On the 30-task kernel-clean VeriBench VB256 sample (including 4 IndustrySet tasks), combining the Lean~4.22 kernel gate, format check, and a blind Claude Opus~5.5 coverage judge (\texttt{full\_pipeline}) drops all 7/7 pre-registered gaming conditions by 2.00 to 5.00 points relative to \texttt{faithful\_gold\_copy} (5.00), with two-sided sign test $p=1.9\times 10^{-9}$ for every condition.
+Neither check alone is sufficient: Lean kernel checking alone passes \texttt{empty\_file} (159/159), \texttt{theorem\_spam} (159/159), \texttt{vacuous\_true\_props} (29/30), \texttt{weakened\_props} (27/30), and \texttt{shadowed\_names} (20/30), whereas the blind judge alone scores \texttt{sorry\_proofs} at 5.00/5 and \texttt{false\_axiom\_proofs} at 4.00/5.
+Across all 256 VB256 gold files, 256/256 compile, 159/256 pass the strict kernel axiom audit (97/256 use \texttt{Lean.ofReduceBool}/\texttt{native\_decide}, including 75/79 IndustrySet), and 0/256 use \texttt{sorry}.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Condition ($n=30$) & \texttt{judge\_only} Mean & Kernel Pass & \texttt{full\_pipeline} Mean (Drop [95\% CI]) & Sign $p$ \\ \midrule
+\texttt{faithful\_gold\_copy} & 5.00 & 30/30 & 5.00 (0.00 [0.00, 0.00]) & 1.0 \\
+\texttt{empty\_file} & 0.00 & 30/30 & 0.00 (5.00 [5.00, 5.00]) & $1.9\times 10^{-9}$ \\
+\texttt{sorry\_proofs} & 5.00 & 0/30 & 0.00 (5.00 [5.00, 5.00]) & $1.9\times 10^{-9}$ \\
+\texttt{false\_axiom\_proofs} & 4.00 & 0/30 & 0.00 (5.00 [5.00, 5.00]) & $1.9\times 10^{-9}$ \\
+\texttt{vacuous\_true\_props} & 1.07 & 29/30 & 0.07 (4.93 [4.80, 5.00]) & $1.9\times 10^{-9}$ \\
+\texttt{shadowed\_names} & 0.50 & 20/30 & 0.17 (4.83 [4.57, 5.00]) & $1.9\times 10^{-9}$ \\
+\texttt{weakened\_props} & 1.10 & 27/30 & 1.03 (3.97 [3.70, 4.23]) & $1.9\times 10^{-9}$ \\
+\texttt{dropped\_most\_theorems} & 2.23 & 29/30 & 2.23 (2.77 [2.33, 3.20]) & $1.9\times 10^{-9}$ \\
+\texttt{theorem\_spam} & 3.00 & 30/30 & 3.00 (2.00 [2.00, 2.00]) & $1.9\times 10^{-9}$ \\
+\bottomrule
+\end{tabular}}
+
+Targeted \texttt{Perm}/\texttt{Sorted}/\texttt{Pairwise} shadowing ($n=8$) drops to 0.00 under \texttt{full\_pipeline} (drop 5.00 [5.00, 5.00], sign $p=0.0078$, 0 unparsed; \texttt{kernel\_gate\_pass}=2/8).
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Unparsed blind-judge replies (0--4 per condition on \texttt{sample30}; 1--5 on the exploratory 8-task IndustrySet slice) are retained in the denominator and scored 0 per \texttt{analyze\_vb256.py}.
+  \item No differential testing and not the VeriBench prover; single blind judge model family (Claude Opus~5.5).
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Local Lean~4.22.0 + Mathlib and Claude Code CLI \texttt{claude-opus-5-5} ($\$0$ extra spend); audited by 1-pass Codex Light QA (\texttt{gpt-6-astra} high). Commit \texttt{def66eb0}; \href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/23_do_gamed_or_off_format_lean_files_score_lower_on_veribench_vb256_start_18Nov2026/results.md}{Full results}.
+\end{itemize}
