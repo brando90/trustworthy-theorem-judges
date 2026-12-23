@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Exp 73 Part A: Exact 3-company Linear-Pool and Log-Odds-Pool Ensemble Evaluation (0 LLM calls).
-
-Evaluates across Exps 68 (default_m1l, abstain_generic_m1l), 69 (unwarned_adv_opp),
-70 (default_m1l), and 71 (M1, M2 — if complete) with exact 2^k paired task sign-flip tests.
-"""
+"""Exp 73 Part A: Exact 3-company Log-Odds (primary) & Linear-Pool (secondary) Ensemble Evaluation (0 LLM calls)."""
 from __future__ import annotations
 
 import json
@@ -22,6 +18,7 @@ from analyze68 import clip_ce, exact_signflip_p, holm_adjust  # noqa: E402
 from cli_lanes import parse_p_sound  # noqa: E402
 
 MODELS = ["claude-opus-5-5", "gpt-6-astra", "gemini-4-neon-high"]
+CATASTROPHIC_CE_THRESHOLD = 1.0
 
 
 def logit(p: float, eps: float = 1e-6) -> float:
@@ -38,6 +35,8 @@ def sig(z: float) -> float:
 
 def load_jsonl_map(path: Path, arm_filter: str | None = None, mode_filter: str | None = None, id_field: str = "cell_id", allow_recover: bool = False) -> dict[str, float]:
     out = {}
+    if not path.exists():
+        return out
     for line in path.read_text().splitlines():
         if not line.strip():
             continue
@@ -64,8 +63,19 @@ def load_jsonl_map(path: Path, arm_filter: str | None = None, mode_filter: str |
 def eval_suite(name: str, cells: list[dict], model_maps: dict[str, dict[str, float]]) -> dict:
     tasks = sorted({c["task_id"] for c in cells})
     byt = {t: [c for c in cells if c["task_id"] == t] for t in tasks}
-    # Strictly matched complete tasks across all 3 models
+    missing_by_model = {m: sum(1 for t in tasks if not all(c["id"] in model_maps[m] for c in byt[t])) for m in MODELS}
     comp = [t for t in tasks if all(all(c["id"] in model_maps[m] for c in byt[t]) for m in MODELS)]
+    if not comp:
+        return dict(
+            suite=name,
+            status="incomplete",
+            n_total_tasks=len(tasks),
+            n_complete_tasks=0,
+            missing_tasks_by_model=missing_by_model,
+            scores=None,
+            contrasts=None,
+        )
+
     ens_lin, ens_log = {}, {}
     for t in comp:
         for c in byt[t]:
@@ -80,47 +90,62 @@ def eval_suite(name: str, cells: list[dict], model_maps: dict[str, dict[str, flo
         tr = np.array([float(np.mean([(pm[c["id"]] - c["y"]) ** 2 for c in byt[t]])) for t in comp])
         tc = np.array([float(np.mean([clip_ce(pm[c["id"]], c["y"], 1e-6) for c in byt[t]])) for t in comp])
         task_rps_map[k] = tr
-        scores[k] = dict(rps=float(np.mean(tr)), ce6=float(np.mean(tc)))
+        ce_val = float(np.mean(tc))
+        scores[k] = dict(rps=float(np.mean(tr)), ce6=ce_val, catastrophic_ce=bool(ce_val > CATASTROPHIC_CE_THRESHOLD))
 
-    # Paired contrasts: ens_linear - model and ens_logodds - model (Holm m=3)
+    # Paired contrasts: per-ensemble Holm (m=3) AND family-wide Holm (m=6)
     contrasts = {}
-    for ename in ("ens_linear", "ens_logodds"):
+    all_ps, all_refs = [], []
+    for ename in ("ens_logodds", "ens_linear"):
         ps_raw, rows = [], []
         for m in MODELS:
             d = task_rps_map[ename] - task_rps_map[m]
             sf = exact_signflip_p(d)
             ps_raw.append(sf["p"])
-            rows.append(dict(model=m, drps=float(np.mean(d)), p_rps=sf["p"]))
-        h = holm_adjust(ps_raw)
+            row = dict(model=m, drps=float(np.mean(d)), p_rps=sf["p"])
+            rows.append(row)
+            all_ps.append(sf["p"])
+            all_refs.append(row)
+        h3 = holm_adjust(ps_raw)
         for i, r in enumerate(rows):
-            r["holm_rps"] = h[i]
+            r["holm_m3_rps"] = h3[i]
         contrasts[ename] = rows
-    return dict(suite=name, n_complete_tasks=len(comp), scores=scores, contrasts=contrasts)
+    h6 = holm_adjust(all_ps)
+    for row, p6 in zip(all_refs, h6):
+        row["holm_m6_rps"] = p6
+
+    return dict(
+        suite=name,
+        status="ok",
+        n_total_tasks=len(tasks),
+        n_complete_tasks=len(comp),
+        missing_tasks_by_model=missing_by_model,
+        primary_ensemble="ens_logodds",
+        catastrophic_ce_threshold=CATASTROPHIC_CE_THRESHOLD,
+        scores=scores,
+        contrasts=contrasts,
+    )
 
 
 def run_part_a() -> dict:
     suites = []
-    # Exp 68 default_m1l
     e68 = ROOT / "experiments/68_hard_multistep_ceiling_breaker_and_abstention_under_hardness_start_23Dec2026/results"
     b68 = json.loads((e68 / "bank68_m1l.json").read_text())
     m68 = {m: load_jsonl_map(e68 / f"preds68_{m}.jsonl", arm_filter="default_m1l") for m in MODELS}
     suites.append(eval_suite("exp68_default_m1l", b68, m68))
 
-    # Exp 69 unwarned_adv_opp
     e69 = ROOT / "experiments/69_unwarned_sycophancy_under_genuine_hardness_start_23Dec2026/results"
     b69 = json.loads((e69 / "bank69.json").read_text())
     m69 = {m: load_jsonl_map(e69 / f"preds69_{m}.jsonl", arm_filter="unwarned_adv_opp") for m in MODELS}
     suites.append(eval_suite("exp69_unwarned_adv_opp", b69, m69))
 
-    # Exp 70 default_m1l
     e70 = ROOT / "experiments/70_real_veribench_crossed_semantic_and_abstention_audit_start_23Dec2026/results"
     b70 = json.loads((e70 / "bank70_m1l.json").read_text())
     m70 = {m: load_jsonl_map(e70 / f"preds70_{m}.jsonl", arm_filter="default_m1l", allow_recover=True) for m in MODELS}
     suites.append(eval_suite("exp70_default_m1l", b70, m70))
 
-    # Exp 71 M1 & M2 (if complete)
     e71 = ROOT / "experiments/71_veribench_real_docstring_vs_formal_spec_illusion_start_23Dec2026/results"
-    if all((e71 / f"preds71_{m}.jsonl").exists() for m in MODELS):
+    if (e71 / "bank71.json").exists():
         b71 = json.loads((e71 / "bank71.json").read_text())
         for mode in ("M1", "M2"):
             m71 = {m: load_jsonl_map(e71 / f"preds71_{m}.jsonl", mode_filter=mode, id_field="item_id") for m in MODELS}
@@ -129,10 +154,16 @@ def run_part_a() -> dict:
     RES.mkdir(parents=True, exist_ok=True)
     out = dict(
         self_family_bias_note="Exp 09 item001..item100 generator-family blinding key is intentionally sealed outside public git; not unblinded.",
+        primary_ensemble="ens_logodds",
+        catastrophic_ce_threshold=CATASTROPHIC_CE_THRESHOLD,
         suites=suites,
     )
     (RES / "partA_ensemble73.json").write_text(json.dumps(out, indent=2, allow_nan=False) + "\n")
-    print("PART_A_OK:", [(s["suite"], s["n_complete_tasks"], round(s["scores"]["ens_linear"]["rps"], 5), round(s["scores"]["ens_logodds"]["rps"], 5)) for s in suites])
+    summary_str = [
+        (s["suite"], s["status"], f"{s['n_complete_tasks']}/{s['n_total_tasks']}", round(s["scores"]["ens_logodds"]["rps"], 5) if s["scores"] else None)
+        for s in suites
+    ]
+    print("PART_A_OK:", summary_str)
     return out
 
 

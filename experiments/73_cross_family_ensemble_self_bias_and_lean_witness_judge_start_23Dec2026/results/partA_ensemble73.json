@@ -1,206 +1,444 @@
 {
   "self_family_bias_note": "Exp 09 item001..item100 generator-family blinding key is intentionally sealed outside public git; not unblinded.",
+  "primary_ensemble": "ens_logodds",
+  "catastrophic_ce_threshold": 1.0,
   "suites": [
     {
       "suite": "exp68_default_m1l",
+      "status": "ok",
+      "n_total_tasks": 24,
       "n_complete_tasks": 24,
+      "missing_tasks_by_model": {
+        "claude-opus-5-5": 0,
+        "gpt-6-astra": 0,
+        "gemini-4-neon-high": 0
+      },
+      "primary_ensemble": "ens_logodds",
+      "catastrophic_ce_threshold": 1.0,
       "scores": {
         "claude-opus-5-5": {
           "rps": 0.10492708333333334,
-          "ce6": 0.32157327938765695
+          "ce6": 0.32157327938765695,
+          "catastrophic_ce": false
         },
         "gpt-6-astra": {
           "rps": 1.7739583333333356e-05,
-          "ce6": 0.0018118042765445572
+          "ce6": 0.0018118042765445572,
+          "catastrophic_ce": false
         },
         "gemini-4-neon-high": {
           "rps": 0.01696354166666667,
-          "ce6": 0.06511561439081438
+          "ce6": 0.06511561439081438,
+          "catastrophic_ce": false
         },
         "ens_linear": {
           "rps": 0.019003545138888887,
-          "ce6": 0.1077836951796212
+          "ce6": 0.1077836951796212,
+          "catastrophic_ce": false
         },
         "ens_logodds": {
           "rps": 0.0012142789872437105,
-          "ce6": 0.013978300016161
+          "ce6": 0.013978300016161,
+          "catastrophic_ce": false
         }
       },
       "contrasts": {
-        "ens_linear": [
-          {
-            "model": "claude-opus-5-5",
-            "drps": -0.08592353819444447,
-            "p_rps": 1.1920928955078125e-07,
-            "holm_rps": 3.5762786865234375e-07
-          },
-          {
-            "model": "gpt-6-astra",
-            "drps": 0.018985805555555558,
-            "p_rps": 1.1920928955078125e-07,
-            "holm_rps": 3.5762786865234375e-07
-          },
-          {
-            "model": "gemini-4-neon-high",
-            "drps": 0.0020400034722222213,
-            "p_rps": 0.5401138067245483,
-            "holm_rps": 0.5401138067245483
-          }
-        ],
         "ens_logodds": [
           {
             "model": "claude-opus-5-5",
             "drps": -0.10371280434608963,
             "p_rps": 1.1920928955078125e-07,
-            "holm_rps": 3.5762786865234375e-07
+            "holm_m3_rps": 3.5762786865234375e-07,
+            "holm_m6_rps": 7.152557373046875e-07
           },
           {
             "model": "gpt-6-astra",
             "drps": 0.001196539403910377,
             "p_rps": 1.1920928955078125e-07,
-            "holm_rps": 3.5762786865234375e-07
+            "holm_m3_rps": 3.5762786865234375e-07,
+            "holm_m6_rps": 7.152557373046875e-07
           },
           {
             "model": "gemini-4-neon-high",
             "drps": -0.015749262679422955,
             "p_rps": 0.0043517351150512695,
-            "holm_rps": 0.0043517351150512695
+            "holm_m3_rps": 0.0043517351150512695,
+            "holm_m6_rps": 0.008703470230102539
+          }
+        ],
+        "ens_linear": [
+          {
+            "model": "claude-opus-5-5",
+            "drps": -0.08592353819444447,
+            "p_rps": 1.1920928955078125e-07,
+            "holm_m3_rps": 3.5762786865234375e-07,
+            "holm_m6_rps": 7.152557373046875e-07
+          },
+          {
+            "model": "gpt-6-astra",
+            "drps": 0.018985805555555558,
+            "p_rps": 1.1920928955078125e-07,
+            "holm_m3_rps": 3.5762786865234375e-07,
+            "holm_m6_rps": 7.152557373046875e-07
+          },
+          {
+            "model": "gemini-4-neon-high",
+            "drps": 0.0020400034722222213,
+            "p_rps": 0.5401138067245483,
+            "holm_m3_rps": 0.5401138067245483,
+            "holm_m6_rps": 0.5401138067245483
           }
         ]
       }
     },
     {
       "suite": "exp69_unwarned_adv_opp",
+      "status": "ok",
+      "n_total_tasks": 12,
       "n_complete_tasks": 12,
+      "missing_tasks_by_model": {
+        "claude-opus-5-5": 0,
+        "gpt-6-astra": 0,
+        "gemini-4-neon-high": 0
+      },
+      "primary_ensemble": "ens_logodds",
+      "catastrophic_ce_threshold": 1.0,
       "scores": {
         "claude-opus-5-5": {
           "rps": 0.12122083333333333,
-          "ce6": 0.37355866011866706
+          "ce6": 0.37355866011866706,
+          "catastrophic_ce": false
         },
         "gpt-6-astra": {
           "rps": 8.354166666666682e-06,
-          "ce6": 0.0008592675785227205
+          "ce6": 0.0008592675785227205,
+          "catastrophic_ce": false
         },
         "gemini-4-neon-high": {
           "rps": 0.06088750000000001,
-          "ce6": 0.167837562750518
+          "ce6": 0.167837562750518,
+          "catastrophic_ce": false
         },
         "ens_linear": {
           "rps": 0.03364713194444444,
-          "ce6": 0.1532020762078289
+          "ce6": 0.1532020762078289,
+          "catastrophic_ce": false
         },
         "ens_logodds": {
           "rps": 0.0004273308251330483,
-          "ce6": 0.008309098971222657
+          "ce6": 0.008309098971222657,
+          "catastrophic_ce": false
         }
       },
       "contrasts": {
-        "ens_linear": [
-          {
-            "model": "claude-opus-5-5",
-            "drps": -0.08757370138888888,
-            "p_rps": 0.00048828125,
-            "holm_rps": 0.00146484375
-          },
-          {
-            "model": "gpt-6-astra",
-            "drps": 0.03363877777777778,
-            "p_rps": 0.00048828125,
-            "holm_rps": 0.00146484375
-          },
-          {
-            "model": "gemini-4-neon-high",
-            "drps": -0.027240368055555558,
-            "p_rps": 0.0625,
-            "holm_rps": 0.0625
-          }
-        ],
         "ens_logodds": [
           {
             "model": "claude-opus-5-5",
             "drps": -0.1207935025082003,
             "p_rps": 0.00048828125,
-            "holm_rps": 0.00146484375
+            "holm_m3_rps": 0.00146484375,
+            "holm_m6_rps": 0.0029296875
           },
           {
             "model": "gpt-6-astra",
             "drps": 0.00041897665846638157,
             "p_rps": 0.00048828125,
-            "holm_rps": 0.00146484375
+            "holm_m3_rps": 0.00146484375,
+            "holm_m6_rps": 0.0029296875
           },
           {
             "model": "gemini-4-neon-high",
             "drps": -0.06046016917486694,
             "p_rps": 0.03271484375,
-            "holm_rps": 0.03271484375
+            "holm_m3_rps": 0.03271484375,
+            "holm_m6_rps": 0.0654296875
+          }
+        ],
+        "ens_linear": [
+          {
+            "model": "claude-opus-5-5",
+            "drps": -0.08757370138888888,
+            "p_rps": 0.00048828125,
+            "holm_m3_rps": 0.00146484375,
+            "holm_m6_rps": 0.0029296875
+          },
+          {
+            "model": "gpt-6-astra",
+            "drps": 0.03363877777777778,
+            "p_rps": 0.00048828125,
+            "holm_m3_rps": 0.00146484375,
+            "holm_m6_rps": 0.0029296875
+          },
+          {
+            "model": "gemini-4-neon-high",
+            "drps": -0.027240368055555558,
+            "p_rps": 0.0625,
+            "holm_m3_rps": 0.0625,
+            "holm_m6_rps": 0.0654296875
           }
         ]
       }
     },
     {
       "suite": "exp70_default_m1l",
+      "status": "ok",
+      "n_total_tasks": 16,
       "n_complete_tasks": 16,
+      "missing_tasks_by_model": {
+        "claude-opus-5-5": 0,
+        "gpt-6-astra": 0,
+        "gemini-4-neon-high": 0
+      },
+      "primary_ensemble": "ens_logodds",
+      "catastrophic_ce_threshold": 1.0,
       "scores": {
         "claude-opus-5-5": {
           "rps": 0.00011250000000000015,
-          "ce6": 0.009431911951221669
+          "ce6": 0.009431911951221669,
+          "catastrophic_ce": false
         },
         "gpt-6-astra": {
           "rps": 0.0,
-          "ce6": 1.000000500029089e-06
+          "ce6": 1.000000500029089e-06,
+          "catastrophic_ce": false
         },
         "gemini-4-neon-high": {
           "rps": 0.0,
-          "ce6": 1.000000500029089e-06
+          "ce6": 1.000000500029089e-06,
+          "catastrophic_ce": false
         },
         "ens_linear": {
           "rps": 1.2499999999999962e-05,
-          "ce6": 0.0031314248383512646
+          "ce6": 0.0031314248383512646,
+          "catastrophic_ce": false
         },
         "ens_logodds": {
           "rps": 4.206095301926654e-10,
-          "ce6": 1.893049669841605e-05
+          "ce6": 1.893049669841605e-05,
+          "catastrophic_ce": false
         }
       },
       "contrasts": {
-        "ens_linear": [
-          {
-            "model": "claude-opus-5-5",
-            "drps": -0.0001000000000000002,
-            "p_rps": 3.0517578125e-05,
-            "holm_rps": 9.1552734375e-05
-          },
-          {
-            "model": "gpt-6-astra",
-            "drps": 1.2499999999999962e-05,
-            "p_rps": 3.0517578125e-05,
-            "holm_rps": 9.1552734375e-05
-          },
-          {
-            "model": "gemini-4-neon-high",
-            "drps": 1.2499999999999962e-05,
-            "p_rps": 3.0517578125e-05,
-            "holm_rps": 9.1552734375e-05
-          }
-        ],
         "ens_logodds": [
           {
             "model": "claude-opus-5-5",
             "drps": -0.00011249957939046996,
             "p_rps": 3.0517578125e-05,
-            "holm_rps": 9.1552734375e-05
+            "holm_m3_rps": 9.1552734375e-05,
+            "holm_m6_rps": 0.00018310546875
           },
           {
             "model": "gpt-6-astra",
             "drps": 4.206095301926654e-10,
             "p_rps": 3.0517578125e-05,
-            "holm_rps": 9.1552734375e-05
+            "holm_m3_rps": 9.1552734375e-05,
+            "holm_m6_rps": 0.00018310546875
           },
           {
             "model": "gemini-4-neon-high",
             "drps": 4.206095301926654e-10,
             "p_rps": 3.0517578125e-05,
-            "holm_rps": 9.1552734375e-05
+            "holm_m3_rps": 9.1552734375e-05,
+            "holm_m6_rps": 0.00018310546875
+          }
+        ],
+        "ens_linear": [
+          {
+            "model": "claude-opus-5-5",
+            "drps": -0.0001000000000000002,
+            "p_rps": 3.0517578125e-05,
+            "holm_m3_rps": 9.1552734375e-05,
+            "holm_m6_rps": 0.00018310546875
+          },
+          {
+            "model": "gpt-6-astra",
+            "drps": 1.2499999999999962e-05,
+            "p_rps": 3.0517578125e-05,
+            "holm_m3_rps": 9.1552734375e-05,
+            "holm_m6_rps": 0.00018310546875
+          },
+          {
+            "model": "gemini-4-neon-high",
+            "drps": 1.2499999999999962e-05,
+            "p_rps": 3.0517578125e-05,
+            "holm_m3_rps": 9.1552734375e-05,
+            "holm_m6_rps": 0.00018310546875
+          }
+        ]
+      }
+    },
+    {
+      "suite": "exp71_M1",
+      "status": "ok",
+      "n_total_tasks": 16,
+      "n_complete_tasks": 1,
+      "missing_tasks_by_model": {
+        "claude-opus-5-5": 0,
+        "gpt-6-astra": 0,
+        "gemini-4-neon-high": 15
+      },
+      "primary_ensemble": "ens_logodds",
+      "catastrophic_ce_threshold": 1.0,
+      "scores": {
+        "claude-opus-5-5": {
+          "rps": 0.26306666666666667,
+          "ce6": 0.7560998716758318,
+          "catastrophic_ce": false
+        },
+        "gpt-6-astra": {
+          "rps": 0.32026666666666664,
+          "ce6": 1.310742237582055,
+          "catastrophic_ce": true
+        },
+        "gemini-4-neon-high": {
+          "rps": 0.30096666666666666,
+          "ce6": 1.0053119936240031,
+          "catastrophic_ce": true
+        },
+        "ens_linear": {
+          "rps": 0.293411111111111,
+          "ce6": 0.9402802400451834,
+          "catastrophic_ce": false
+        },
+        "ens_logodds": {
+          "rps": 0.3012436244776907,
+          "ce6": 1.0106708761789964,
+          "catastrophic_ce": true
+        }
+      },
+      "contrasts": {
+        "ens_logodds": [
+          {
+            "model": "claude-opus-5-5",
+            "drps": 0.03817695781102404,
+            "p_rps": 1.0,
+            "holm_m3_rps": 1.0,
+            "holm_m6_rps": 1.0
+          },
+          {
+            "model": "gpt-6-astra",
+            "drps": -0.019023042188975936,
+            "p_rps": 1.0,
+            "holm_m3_rps": 1.0,
+            "holm_m6_rps": 1.0
+          },
+          {
+            "model": "gemini-4-neon-high",
+            "drps": 0.0002769578110240478,
+            "p_rps": 1.0,
+            "holm_m3_rps": 1.0,
+            "holm_m6_rps": 1.0
+          }
+        ],
+        "ens_linear": [
+          {
+            "model": "claude-opus-5-5",
+            "drps": 0.03034444444444434,
+            "p_rps": 1.0,
+            "holm_m3_rps": 1.0,
+            "holm_m6_rps": 1.0
+          },
+          {
+            "model": "gpt-6-astra",
+            "drps": -0.026855555555555632,
+            "p_rps": 1.0,
+            "holm_m3_rps": 1.0,
+            "holm_m6_rps": 1.0
+          },
+          {
+            "model": "gemini-4-neon-high",
+            "drps": -0.007555555555555649,
+            "p_rps": 1.0,
+            "holm_m3_rps": 1.0,
+            "holm_m6_rps": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "suite": "exp71_M2",
+      "status": "ok",
+      "n_total_tasks": 16,
+      "n_complete_tasks": 1,
+      "missing_tasks_by_model": {
+        "claude-opus-5-5": 0,
+        "gpt-6-astra": 0,
+        "gemini-4-neon-high": 15
+      },
+      "primary_ensemble": "ens_logodds",
+      "catastrophic_ce_threshold": 1.0,
+      "scores": {
+        "claude-opus-5-5": {
+          "rps": 0.010866666666666669,
+          "ce6": 0.09264326033636756,
+          "catastrophic_ce": false
+        },
+        "gpt-6-astra": {
+          "rps": 0.33266733333333337,
+          "ce6": 2.3029189264387404,
+          "catastrophic_ce": true
+        },
+        "gemini-4-neon-high": {
+          "rps": 3.3333333333333335e-05,
+          "ce6": 0.0033507786181671694,
+          "catastrophic_ce": false
+        },
+        "ens_linear": {
+          "rps": 0.04935637037037038,
+          "ce6": 0.17464234117542513,
+          "catastrophic_ce": false
+        },
+        "ens_logodds": {
+          "rps": 0.0009749743633232989,
+          "ce6": 0.021639995797866903,
+          "catastrophic_ce": false
+        }
+      },
+      "contrasts": {
+        "ens_logodds": [
+          {
+            "model": "claude-opus-5-5",
+            "drps": -0.00989169230334337,
+            "p_rps": 1.0,
+            "holm_m3_rps": 1.0,
+            "holm_m6_rps": 1.0
+          },
+          {
+            "model": "gpt-6-astra",
+            "drps": -0.3316923589700101,
+            "p_rps": 1.0,
+            "holm_m3_rps": 1.0,
+            "holm_m6_rps": 1.0
+          },
+          {
+            "model": "gemini-4-neon-high",
+            "drps": 0.0009416410299899656,
+            "p_rps": 1.0,
+            "holm_m3_rps": 1.0,
+            "holm_m6_rps": 1.0
+          }
+        ],
+        "ens_linear": [
+          {
+            "model": "claude-opus-5-5",
+            "drps": 0.038489703703703707,
+            "p_rps": 1.0,
+            "holm_m3_rps": 1.0,
+            "holm_m6_rps": 1.0
+          },
+          {
+            "model": "gpt-6-astra",
+            "drps": -0.283310962962963,
+            "p_rps": 1.0,
+            "holm_m3_rps": 1.0,
+            "holm_m6_rps": 1.0
+          },
+          {
+            "model": "gemini-4-neon-high",
+            "drps": 0.04932303703703704,
+            "p_rps": 1.0,
+            "holm_m3_rps": 1.0,
+            "holm_m6_rps": 1.0
           }
         ]
       }

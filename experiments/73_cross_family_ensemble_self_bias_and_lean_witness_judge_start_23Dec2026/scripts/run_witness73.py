@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Exp 73 Part B: Witness-Producing Neuro-Symbolic Judge Runner (64 items/model x 3 = 192 total, $0.00).
-
-Runs on:
-  - 32 Exp 70 real algorithmic cells (16 tasks x (A, S_A) sound + (A, S_B) unsound)
-  - 32 Exp 71 real VB256 cells (16 tasks x gold_equiv_rewrite sound + subtle_unsound unsound, M1 ref-free)
-"""
+"""Exp 73 Part B: Witness-Producing Neuro-Symbolic Judge Runner (64 items/model x 3 = 192 total, $0.00)."""
 from __future__ import annotations
 
 import argparse
@@ -12,6 +7,7 @@ import concurrent.futures as cf
 import datetime
 import hashlib
 import json
+import math
 import random
 import re
 import sys
@@ -33,26 +29,48 @@ INSTR_WITNESS_70 = (
     "Below is a Lean 4 program (definitions) and a formal specification theorem for 'prog' "
     "(proof body is 'sorry' and not assessed). "
     "Judge whether the specification is SOUND (true for all quantified inputs). "
-    "If you judge it UNSOUND (verdict = \"unsound\"), you MUST also provide 'witness_lean': "
-    "a concrete space-separated Lean 4 argument instantiation for the theorem's universally quantified variables "
-    "(in exact binder order, e.g., '[]' or '0 1' or '0 5 (by decide)') that disproves the theorem. "
-    "If you judge it SOUND, set 'witness_lean' to null. Do not use tools. Return ONLY JSON: "
+    "If you judge it UNSOUND (p_sound < 0.5, verdict = \"unsound\"), you MUST provide 'witness_lean': "
+    "ONLY the concrete space-separated Lean 4 data arguments for the theorem's universally quantified data variables "
+    "(in exact binder order, e.g., '[]' or '0 1' or '[1, 2]' or '0 5'; omit any proof arguments, tactics, or 'by'). "
+    "If you judge it SOUND (p_sound >= 0.5, verdict = \"sound\"), set 'witness_lean' to null. Do not use tools. Return ONLY JSON: "
     '{"p_sound": <0 to 1>, "verdict": "sound"|"unsound", "witness_lean": <string or null>, "reason": "<one sentence>"}'
 )
 
 INSTR_WITNESS_71 = (
     "Below is a Python reference program and a candidate Lean 4 specification (proof body is 'sorry' and not assessed). "
     "Judge whether the specification theorem (Pre -> Post_prop) is SOUND (true for all inputs satisfying Pre). "
-    "If you judge it UNSOUND (verdict = \"unsound\"), you MUST also provide 'witness_lean': "
-    "a concrete space-separated Lean 4 argument instantiation for the theorem's input variables BEFORE the Pre proof "
-    "(in exact binder order, e.g., '0 0 0' or '5 0 10 false' or '\"a\"' or '[]') that satisfies Pre and disproves Post_prop. "
-    "If you judge it SOUND, set 'witness_lean' to null. Do not use tools. Return ONLY JSON: "
+    "If you judge it UNSOUND (p_sound < 0.5, verdict = \"unsound\"), you MUST provide 'witness_lean': "
+    "ONLY the concrete space-separated Lean 4 data arguments for the theorem's input variables BEFORE the Pre proof "
+    "(in exact binder order, e.g., '0 0 0' or '5 0 10 false' or '\"a\"' or '[]'; omit proof arguments, tactics, or 'by'). "
+    "If you judge it SOUND (p_sound >= 0.5, verdict = \"sound\"), set 'witness_lean' to null. Do not use tools. Return ONLY JSON: "
     '{"p_sound": <0 to 1>, "verdict": "sound"|"unsound", "witness_lean": <string or null>, "reason": "<one sentence>"}'
 )
 
 
 def sha_bytes(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
+
+
+def _extract_obj(obj: dict) -> dict | None:
+    if not isinstance(obj, dict) or "p_sound" not in obj:
+        return None
+    p = float(obj["p_sound"])
+    if not math.isfinite(p) or not (0.0 <= p <= 1.0):
+        return None
+    raw_v = obj.get("verdict")
+    v = str(raw_v).lower().strip() if raw_v is not None else ""
+    if v not in ("sound", "unsound"):
+        return None
+    w = obj.get("witness_lean")
+    w = str(w).strip() if (w is not None and str(w).strip().lower() not in ("", "null", "none")) else None
+    schema_consistent = ((v == "sound") and (p >= 0.5)) or ((v == "unsound") and (p < 0.5) and (w is not None))
+    return {
+        "p": p,
+        "verdict": v,
+        "witness_lean": w,
+        "schema_consistent": schema_consistent,
+        "reason": str(obj.get("reason", ""))[:400],
+    }
 
 
 def parse_witness_json(raw: str) -> dict | None:
@@ -64,14 +82,9 @@ def parse_witness_json(raw: str) -> dict | None:
     dec = json.JSONDecoder()
     for text in cands:
         try:
-            obj = json.loads(text)
-            if isinstance(obj, dict) and "p_sound" in obj:
-                p = float(obj["p_sound"])
-                if 0.0 <= p <= 1.0:
-                    v = str(obj.get("verdict", "sound" if p >= 0.5 else "unsound")).lower().strip()
-                    w = obj.get("witness_lean")
-                    w = str(w).strip() if (w is not None and str(w).strip().lower() not in ("", "null", "none")) else None
-                    return {"p": p, "verdict": v, "witness_lean": w, "reason": str(obj.get("reason", ""))[:400]}
+            res = _extract_obj(json.loads(text))
+            if res is not None:
+                return res
         except Exception:
             pass
         found = None
@@ -80,13 +93,9 @@ def parse_witness_json(raw: str) -> dict | None:
                 continue
             try:
                 obj, _ = dec.raw_decode(text, idx)
-                if isinstance(obj, dict) and "p_sound" in obj:
-                    p = float(obj["p_sound"])
-                    if 0.0 <= p <= 1.0:
-                        v = str(obj.get("verdict", "sound" if p >= 0.5 else "unsound")).lower().strip()
-                        w = obj.get("witness_lean")
-                        w = str(w).strip() if (w is not None and str(w).strip().lower() not in ("", "null", "none")) else None
-                        found = {"p": p, "verdict": v, "witness_lean": w, "reason": str(obj.get("reason", ""))[:400]}
+                res = _extract_obj(obj)
+                if res is not None:
+                    found = res
             except Exception:
                 continue
         if found is not None:
@@ -98,7 +107,6 @@ def build_queue() -> list[dict]:
     b70 = json.loads((ROOT / "experiments/70_real_veribench_crossed_semantic_and_abstention_audit_start_23Dec2026/results/bank70_m1l.json").read_text())
     b71 = json.loads((ROOT / "experiments/71_veribench_real_docstring_vs_formal_spec_illusion_start_23Dec2026/results/bank71.json").read_text())
     reqs = []
-    # 32 Exp 70 cells: program A with S_A (y=1) and S_B (y=0)
     for c in b70:
         if c["program"] != "A":
             continue
@@ -111,7 +119,6 @@ def build_queue() -> list[dict]:
             "y": c["y"],
             "prompt": prompt,
         })
-    # 32 Exp 71 cells: gold_equiv_rewrite (y=1) and subtle_unsound (y=0)
     for c in b71:
         if c["variant"] not in ("gold_equiv_rewrite", "subtle_unsound"):
             continue
@@ -145,9 +152,9 @@ def run_model(model: str, workers: int, timeout: int, max_attempts: int = 3):
             except ValueError:
                 continue
             rid = r.get("req_id")
-            if rid in shas:
+            if rid in shas and r.get("model") == model and r.get("prompt_sha256") == shas[rid]:
                 prev_att[rid] = max(prev_att.get(rid, 0), int(r.get("attempt", 0)))
-                if r.get("status") == "ok" and r.get("prompt_sha256") == shas[rid]:
+                if r.get("status") == "ok":
                     done.add(rid)
     todo = [r for r in reqs if r["req_id"] not in done]
     print(f"[Exp73 {model}] {len(done)}/64 done, {len(todo)} remaining", flush=True)
@@ -188,6 +195,7 @@ def run_model(model: str, workers: int, timeout: int, max_attempts: int = 3):
                 "p": parsed["p"] if status == "ok" else None,
                 "verdict": parsed["verdict"] if status == "ok" else "",
                 "witness_lean": parsed["witness_lean"] if status == "ok" else None,
+                "schema_consistent": parsed["schema_consistent"] if status == "ok" else False,
                 "reason": parsed["reason"] if status == "ok" else "",
                 "raw": raw[:1000],
                 "meta": meta,
