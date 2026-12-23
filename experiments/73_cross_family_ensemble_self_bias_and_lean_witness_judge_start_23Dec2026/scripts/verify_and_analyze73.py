@@ -241,6 +241,7 @@ def main():
         with cf.ThreadPoolExecutor(max_workers=2) as ex:
             for rid, ok in ex.map(check_one, by_req.items()):
                 ver_map[rid] = ok
+        (RES / f"witness_verifications73_{m}.json").write_text(json.dumps(ver_map, indent=2, sort_keys=True) + "\n")
 
         m_stats = {"attempts_logged": att, "n_expected": 64, "n_valid": len(by_req), "n_missing": 64 - len(by_req), "by_source": {}}
         for src in ("exp70", "exp71"):

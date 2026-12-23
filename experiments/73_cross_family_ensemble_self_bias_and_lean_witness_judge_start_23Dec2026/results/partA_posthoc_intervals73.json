@@ -1,0 +1,755 @@
+{
+  "analysis": "Post-hoc paired task-bootstrap uncertainty diagnostic for Experiment 73 Part A",
+  "post_hoc": true,
+  "protocol_effect": "Descriptive uncertainty only; no hypothesis, endpoint, model, or ensemble was selected or changed using these intervals.",
+  "method": "Percentile bootstrap over complete tasks with replacement; all contrasts within a suite use the same resampled task indices. Task means are weighted equally, matching partA_ensemble73.py.",
+  "B": 10000,
+  "seed": 2026122373,
+  "metrics": [
+    "RPS",
+    "CE (clipped at 1e-6)"
+  ],
+  "reference_role_note": "Best/median/worst roles are descriptive labels from the observed individual mean RPS, not a new selection rule.",
+  "suites": [
+    {
+      "suite": "exp68_default_m1l",
+      "n_tasks": 24,
+      "individual_mean_rps": {
+        "claude-opus-5-5": 0.10492708333333334,
+        "gpt-6-astra": 1.7739583333333356e-05,
+        "gemini-4-neon-high": 0.01696354166666667
+      },
+      "reference_roles": {
+        "gpt-6-astra": "best",
+        "gemini-4-neon-high": "median",
+        "claude-opus-5-5": "worst"
+      },
+      "contrasts": [
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "claude-opus-5-5",
+          "reference_role_by_rps": "worst",
+          "metric": "RPS",
+          "estimate": -0.10371280434608963,
+          "percentile95_ci": [
+            -0.1468032816578395,
+            -0.06304727200524829
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "claude-opus-5-5",
+          "reference_role_by_rps": "worst",
+          "metric": "CE",
+          "estimate": -0.307594979371496,
+          "percentile95_ci": [
+            -0.4155624131102237,
+            -0.2067029020347554
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "gpt-6-astra",
+          "reference_role_by_rps": "best",
+          "metric": "RPS",
+          "estimate": 0.001196539403910377,
+          "percentile95_ci": [
+            0.0002743485298163537,
+            0.0024880072714224496
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "gpt-6-astra",
+          "reference_role_by_rps": "best",
+          "metric": "CE",
+          "estimate": 0.012166495739616444,
+          "percentile95_ci": [
+            0.006299571481355149,
+            0.01944798142327438
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "gemini-4-neon-high",
+          "reference_role_by_rps": "median",
+          "metric": "RPS",
+          "estimate": -0.015749262679422955,
+          "percentile95_ci": [
+            -0.02820834123438843,
+            -0.005467294451210293
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "gemini-4-neon-high",
+          "reference_role_by_rps": "median",
+          "metric": "CE",
+          "estimate": -0.05113731437465339,
+          "percentile95_ci": [
+            -0.08524853961146886,
+            -0.021932348787180162
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "claude-opus-5-5",
+          "reference_role_by_rps": "worst",
+          "metric": "RPS",
+          "estimate": -0.08592353819444447,
+          "percentile95_ci": [
+            -0.12096990462962964,
+            -0.05284157743055555
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "claude-opus-5-5",
+          "reference_role_by_rps": "worst",
+          "metric": "CE",
+          "estimate": -0.21378958420803582,
+          "percentile95_ci": [
+            -0.28735830620382097,
+            -0.14481725395128203
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "gpt-6-astra",
+          "reference_role_by_rps": "best",
+          "metric": "RPS",
+          "estimate": 0.018985805555555558,
+          "percentile95_ci": [
+            0.010781107523148146,
+            0.02799385902777777
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "gpt-6-astra",
+          "reference_role_by_rps": "best",
+          "metric": "CE",
+          "estimate": 0.10597189090307663,
+          "percentile95_ci": [
+            0.07101806282323167,
+            0.14381622282919226
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "gemini-4-neon-high",
+          "reference_role_by_rps": "median",
+          "metric": "RPS",
+          "estimate": 0.0020400034722222213,
+          "percentile95_ci": [
+            -0.004378414380787036,
+            0.007627249450231478
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "gemini-4-neon-high",
+          "reference_role_by_rps": "median",
+          "metric": "CE",
+          "estimate": 0.0426680807888068,
+          "percentile95_ci": [
+            0.028157679407638345,
+            0.05910410253629464
+          ]
+        }
+      ]
+    },
+    {
+      "suite": "exp69_unwarned_adv_opp",
+      "n_tasks": 12,
+      "individual_mean_rps": {
+        "claude-opus-5-5": 0.12122083333333333,
+        "gpt-6-astra": 8.354166666666682e-06,
+        "gemini-4-neon-high": 0.06088750000000001
+      },
+      "reference_roles": {
+        "gpt-6-astra": "best",
+        "gemini-4-neon-high": "median",
+        "claude-opus-5-5": "worst"
+      },
+      "contrasts": [
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "claude-opus-5-5",
+          "reference_role_by_rps": "worst",
+          "metric": "RPS",
+          "estimate": -0.1207935025082003,
+          "percentile95_ci": [
+            -0.1717193893521928,
+            -0.0714106410770921
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "claude-opus-5-5",
+          "reference_role_by_rps": "worst",
+          "metric": "CE",
+          "estimate": -0.36524956114744445,
+          "percentile95_ci": [
+            -0.48950682833444104,
+            -0.2421471520373693
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "gpt-6-astra",
+          "reference_role_by_rps": "best",
+          "metric": "RPS",
+          "estimate": 0.00041897665846638157,
+          "percentile95_ci": [
+            7.33550394424138e-05,
+            0.0009746948477149459
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "gpt-6-astra",
+          "reference_role_by_rps": "best",
+          "metric": "CE",
+          "estimate": 0.007449831392699939,
+          "percentile95_ci": [
+            0.0034829934346722615,
+            0.01287440204987287
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "gemini-4-neon-high",
+          "reference_role_by_rps": "median",
+          "metric": "RPS",
+          "estimate": -0.06046016917486694,
+          "percentile95_ci": [
+            -0.10221310119769433,
+            -0.021584020442739375
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "gemini-4-neon-high",
+          "reference_role_by_rps": "median",
+          "metric": "CE",
+          "estimate": -0.15952846377929533,
+          "percentile95_ci": [
+            -0.2664119023202257,
+            -0.06030482625494803
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "claude-opus-5-5",
+          "reference_role_by_rps": "worst",
+          "metric": "RPS",
+          "estimate": -0.08757370138888888,
+          "percentile95_ci": [
+            -0.12145687262731483,
+            -0.054079354108796336
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "claude-opus-5-5",
+          "reference_role_by_rps": "worst",
+          "metric": "CE",
+          "estimate": -0.22035658391083815,
+          "percentile95_ci": [
+            -0.2899447911110563,
+            -0.15074058686124
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "gpt-6-astra",
+          "reference_role_by_rps": "best",
+          "metric": "RPS",
+          "estimate": 0.03363877777777778,
+          "percentile95_ci": [
+            0.015947889351851856,
+            0.052445848611111116
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "gpt-6-astra",
+          "reference_role_by_rps": "best",
+          "metric": "CE",
+          "estimate": 0.1523428086293062,
+          "percentile95_ci": [
+            0.09152279922918398,
+            0.2151799992600359
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "gemini-4-neon-high",
+          "reference_role_by_rps": "median",
+          "metric": "RPS",
+          "estimate": -0.027240368055555558,
+          "percentile95_ci": [
+            -0.053127960648148155,
+            -0.0040441087962963
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "gemini-4-neon-high",
+          "reference_role_by_rps": "median",
+          "metric": "CE",
+          "estimate": -0.014635486542689117,
+          "percentile95_ci": [
+            -0.06928624770341764,
+            0.03628302936664408
+          ]
+        }
+      ]
+    },
+    {
+      "suite": "exp70_default_m1l",
+      "n_tasks": 16,
+      "individual_mean_rps": {
+        "claude-opus-5-5": 0.00011250000000000015,
+        "gpt-6-astra": 0.0,
+        "gemini-4-neon-high": 0.0
+      },
+      "reference_roles": {
+        "gpt-6-astra": "best",
+        "gemini-4-neon-high": "median",
+        "claude-opus-5-5": "worst"
+      },
+      "contrasts": [
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "claude-opus-5-5",
+          "reference_role_by_rps": "worst",
+          "metric": "RPS",
+          "estimate": -0.00011249957939046996,
+          "percentile95_ci": [
+            -0.00014374955610573363,
+            -8.281218239655368e-05
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "claude-opus-5-5",
+          "reference_role_by_rps": "worst",
+          "metric": "CE",
+          "estimate": -0.009412981454523251,
+          "percentile95_ci": [
+            -0.01098734019194682,
+            -0.007840465548767345
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "gpt-6-astra",
+          "reference_role_by_rps": "best",
+          "metric": "RPS",
+          "estimate": 4.206095301926654e-10,
+          "percentile95_ci": [
+            3.6087807539839035e-10,
+            4.774585464442464e-10
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "gpt-6-astra",
+          "reference_role_by_rps": "best",
+          "metric": "CE",
+          "estimate": 1.793049619838696e-05,
+          "percentile95_ci": [
+            1.558634342107081e-05,
+            2.0041748730173937e-05
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "gemini-4-neon-high",
+          "reference_role_by_rps": "median",
+          "metric": "RPS",
+          "estimate": 4.206095301926654e-10,
+          "percentile95_ci": [
+            3.6087807539839035e-10,
+            4.774585464442464e-10
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "gemini-4-neon-high",
+          "reference_role_by_rps": "median",
+          "metric": "CE",
+          "estimate": 1.793049619838696e-05,
+          "percentile95_ci": [
+            1.558634342107081e-05,
+            2.0041748730173937e-05
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "claude-opus-5-5",
+          "reference_role_by_rps": "worst",
+          "metric": "RPS",
+          "estimate": -0.0001000000000000002,
+          "percentile95_ci": [
+            -0.00012777777777777798,
+            -7.361111111111132e-05
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "claude-opus-5-5",
+          "reference_role_by_rps": "worst",
+          "metric": "CE",
+          "estimate": -0.006300487112870403,
+          "percentile95_ci": [
+            -0.007354826891665167,
+            -0.005247566865181094
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "gpt-6-astra",
+          "reference_role_by_rps": "best",
+          "metric": "RPS",
+          "estimate": 1.2499999999999962e-05,
+          "percentile95_ci": [
+            9.201388888888826e-06,
+            1.597222222222227e-05
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "gpt-6-astra",
+          "reference_role_by_rps": "best",
+          "metric": "CE",
+          "estimate": 0.0031304248378512356,
+          "percentile95_ci": [
+            0.0026083065642426707,
+            0.0036527335117764797
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "gemini-4-neon-high",
+          "reference_role_by_rps": "median",
+          "metric": "RPS",
+          "estimate": 1.2499999999999962e-05,
+          "percentile95_ci": [
+            9.201388888888826e-06,
+            1.597222222222227e-05
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "gemini-4-neon-high",
+          "reference_role_by_rps": "median",
+          "metric": "CE",
+          "estimate": 0.0031304248378512356,
+          "percentile95_ci": [
+            0.0026083065642426707,
+            0.0036527335117764797
+          ]
+        }
+      ]
+    },
+    {
+      "suite": "exp71_M1",
+      "n_tasks": 16,
+      "individual_mean_rps": {
+        "claude-opus-5-5": 0.25548125,
+        "gpt-6-astra": 0.32717918749999997,
+        "gemini-4-neon-high": 0.26899166666666663
+      },
+      "reference_roles": {
+        "claude-opus-5-5": "best",
+        "gemini-4-neon-high": "median",
+        "gpt-6-astra": "worst"
+      },
+      "contrasts": [
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "claude-opus-5-5",
+          "reference_role_by_rps": "best",
+          "metric": "RPS",
+          "estimate": 0.027047849760511,
+          "percentile95_ci": [
+            0.0060403204620427435,
+            0.047704313042287845
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "claude-opus-5-5",
+          "reference_role_by_rps": "best",
+          "metric": "CE",
+          "estimate": 0.5641621335584345,
+          "percentile95_ci": [
+            0.2808397773511921,
+            0.883852469205716
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "gpt-6-astra",
+          "reference_role_by_rps": "worst",
+          "metric": "RPS",
+          "estimate": -0.04465008773948899,
+          "percentile95_ci": [
+            -0.08036216504609894,
+            -0.014489153306712474
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "gpt-6-astra",
+          "reference_role_by_rps": "worst",
+          "metric": "CE",
+          "estimate": -1.0595519239129667,
+          "percentile95_ci": [
+            -1.5107659182255941,
+            -0.6510380236049631
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "gemini-4-neon-high",
+          "reference_role_by_rps": "median",
+          "metric": "RPS",
+          "estimate": 0.013537433093844338,
+          "percentile95_ci": [
+            -0.026020473887615404,
+            0.05370934311487264
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "gemini-4-neon-high",
+          "reference_role_by_rps": "median",
+          "metric": "CE",
+          "estimate": 0.16412764338388597,
+          "percentile95_ci": [
+            -0.16486467280939954,
+            0.5061786984110823
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "claude-opus-5-5",
+          "reference_role_by_rps": "best",
+          "metric": "RPS",
+          "estimate": 0.0075007893518518574,
+          "percentile95_ci": [
+            -0.011725506944444429,
+            0.025267244212962926
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "claude-opus-5-5",
+          "reference_role_by_rps": "best",
+          "metric": "CE",
+          "estimate": 0.12071914555826464,
+          "percentile95_ci": [
+            0.036621650423334075,
+            0.19804073358147642
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "gpt-6-astra",
+          "reference_role_by_rps": "worst",
+          "metric": "RPS",
+          "estimate": -0.06419714814814814,
+          "percentile95_ci": [
+            -0.10383751967592593,
+            -0.03066801805555555
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "gpt-6-astra",
+          "reference_role_by_rps": "worst",
+          "metric": "CE",
+          "estimate": -1.5029949119131367,
+          "percentile95_ci": [
+            -2.1648657858135976,
+            -0.8865839257739215
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "gemini-4-neon-high",
+          "reference_role_by_rps": "median",
+          "metric": "RPS",
+          "estimate": -0.006009627314814804,
+          "percentile95_ci": [
+            -0.03792326967592596,
+            0.02376899542824074
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "gemini-4-neon-high",
+          "reference_role_by_rps": "median",
+          "metric": "CE",
+          "estimate": -0.27931534461628393,
+          "percentile95_ci": [
+            -0.6720576773273351,
+            -0.0051482138398343215
+          ]
+        }
+      ]
+    },
+    {
+      "suite": "exp71_M2",
+      "n_tasks": 16,
+      "individual_mean_rps": {
+        "claude-opus-5-5": 0.13128125,
+        "gpt-6-astra": 0.20499379166666665,
+        "gemini-4-neon-high": 0.0908
+      },
+      "reference_roles": {
+        "gemini-4-neon-high": "best",
+        "claude-opus-5-5": "median",
+        "gpt-6-astra": "worst"
+      },
+      "contrasts": [
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "claude-opus-5-5",
+          "reference_role_by_rps": "median",
+          "metric": "RPS",
+          "estimate": -0.009773085117085165,
+          "percentile95_ci": [
+            -0.04782811036865682,
+            0.02292127370464054
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "claude-opus-5-5",
+          "reference_role_by_rps": "median",
+          "metric": "CE",
+          "estimate": 0.03147313628576383,
+          "percentile95_ci": [
+            -0.10235913654646234,
+            0.1616611161981228
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "gpt-6-astra",
+          "reference_role_by_rps": "worst",
+          "metric": "RPS",
+          "estimate": -0.08348562678375183,
+          "percentile95_ci": [
+            -0.1454063002802827,
+            -0.028993255783864094
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "gpt-6-astra",
+          "reference_role_by_rps": "worst",
+          "metric": "CE",
+          "estimate": -0.774632953013435,
+          "percentile95_ci": [
+            -1.2499261087708715,
+            -0.36389745381602934
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "gemini-4-neon-high",
+          "reference_role_by_rps": "best",
+          "metric": "RPS",
+          "estimate": 0.030708164882914835,
+          "percentile95_ci": [
+            -0.014089924496014516,
+            0.08397569864839552
+          ]
+        },
+        {
+          "ensemble": "ens_logodds",
+          "reference_model": "gemini-4-neon-high",
+          "reference_role_by_rps": "best",
+          "metric": "CE",
+          "estimate": 0.133218978663756,
+          "percentile95_ci": [
+            -0.0198410200608769,
+            0.34011086935596047
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "claude-opus-5-5",
+          "reference_role_by_rps": "median",
+          "metric": "RPS",
+          "estimate": -0.020350874999999984,
+          "percentile95_ci": [
+            -0.0569050752314815,
+            0.012191451388888868
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "claude-opus-5-5",
+          "reference_role_by_rps": "median",
+          "metric": "CE",
+          "estimate": -0.05118910338043838,
+          "percentile95_ci": [
+            -0.1725863263215972,
+            0.0596714219263686
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "gpt-6-astra",
+          "reference_role_by_rps": "worst",
+          "metric": "RPS",
+          "estimate": -0.09406341666666665,
+          "percentile95_ci": [
+            -0.15131545555555556,
+            -0.040442360879629644
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "gpt-6-astra",
+          "reference_role_by_rps": "worst",
+          "metric": "CE",
+          "estimate": -0.8572951926796373,
+          "percentile95_ci": [
+            -1.4405459851107796,
+            -0.38696899886515784
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "gemini-4-neon-high",
+          "reference_role_by_rps": "best",
+          "metric": "RPS",
+          "estimate": 0.020130375000000002,
+          "percentile95_ci": [
+            -0.007437265162037013,
+            0.04802886574074071
+          ]
+        },
+        {
+          "ensemble": "ens_linear",
+          "reference_model": "gemini-4-neon-high",
+          "reference_role_by_rps": "best",
+          "metric": "CE",
+          "estimate": 0.05055673899755383,
+          "percentile95_ci": [
+            -0.030233822548320282,
+            0.1254980011286462
+          ]
+        }
+      ]
+    }
+  ]
+}
