@@ -1,0 +1,36 @@
+%% title: Real VeriBench VB256 subtle single-obligation defects: with-gold vs reference-free (12-23-2026)
+%% result-date: 12-23-2026
+%% result-time: 11:19
+%% experiment: 71_veribench_real_docstring_vs_formal_spec_illusion_start_23Dec2026
+%% headline: Numerical H71a confirmed (2/3) and H71c confirmed (3/3); M1 fails on all 3 models, while incomplete-label plan-QA closure and Carbon light QA remain pending.
+
+\subsection*{Bottom line}
+On $N=16$ real kernel-clean VeriBench VB256 tasks across 7 domains (48 specifications; 48 Lean~4.22.0 + Mathlib proofs verified with \texttt{\{Classical.choice, Quot.sound, propext\}} only; 48/48 proof-stripped candidate specifications compiled cleanly; \texttt{SequenceMatcher} cue gate \texttt{PASS} with bidirectional AUROC $0.6934$, directional AUROC $0.3066$, LOTO \texttt{SequenceMatcher} RPS $0.2221$ vs.\ constant $0.2222$; 288/288 valid replies across three frontier companies), reference-free judging (\texttt{M1}) fails on all three models ($0/3$ beat the constant, with $11/16$--$15/16$ rewrite false alarms; GPT-6 Astra is significantly worse than the constant, $\Delta\text{RPS}=+0.1050$, Holm $p=9.16\times 10^{-5}$).
+With the human-written gold specification and equivalence instruction (\texttt{M2}), \textbf{H71a} is confirmed ($2/3$): Gemini~4 Neon High ($\text{RPS}=0.0908$, $\text{AUROC}=1.0000$, $0/16$ rewrite FA, $\Delta\text{RPS}$ vs.\ constant $-0.1314$ and vs.\ edit-similarity $-0.1313$, both Holm $p=0.0100$) and Claude Opus~5.5 ($\text{RPS}=0.1313$, $\text{AUROC}=0.9473$, $1/16$ rewrite FA, $\Delta\text{RPS}=-0.0909$/$-0.0908$, Holm $p=0.0196$) beat both baselines, while GPT-6 Astra does not ($\text{RPS}=0.2050$, Holm $p=0.6130$).
+\textbf{H71c} (\texttt{M2} minus \texttt{M1}, measuring the combined gold-reference and equivalence-instruction contrast) is confirmed on all $3/3$ models (Holm $p=9.16\times 10^{-5}$ Gemini, $0.0004$ Opus, $0.0079$ Astra; $\Delta\text{RPS}=-0.1782 / -0.1242 / -0.1222$).
+All three models catch $16/16$ subtle unsound defects in both modes, while missing dropped obligations even with the gold ($8/16$--$11/16$ detected in \texttt{M2}; \textbf{H71b} \texttt{M1} unsound-minus-incomplete gaps $+6.25$ to $+18.75$ pp are not Holm-significant, $p\ge 0.75$).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l l r r r r r r@{}}
+\toprule
+Model & Mode & RPS [95\% CI] & $\Delta$RPS vs Const (Holm $p$) & CE ($10^{-6}$) & AUROC & Unsound / Incomp & Rewrite FA \\ \midrule
+\texttt{claude-opus-5-5} & \texttt{M1} & 0.2555 [0.2177, 0.2840] & $+0.0333$ (0.1567) & 0.8217 & 0.7715 & 16/16 / 13/16 & 12/16 \\
+\texttt{claude-opus-5-5} & \texttt{M2} & 0.1313 [0.0754, 0.1880] & $-0.0909$ (0.0196) & 0.3951 & 0.9473 & 16/16 / 8/16 & 1/16 \\
+\texttt{gpt-6-astra} & \texttt{M1} & 0.3272 [0.3243, 0.3296] & $+0.1050$ ($9.16{\times}10^{-5}$) & 2.4455 & 0.6885 & 16/16 / 15/16 & 15/16 \\
+\texttt{gpt-6-astra} & \texttt{M2} & 0.2050 [0.1230, 0.2867] & $-0.0172$ (0.6130) & 1.2012 & 0.8730 & 16/16 / 11/16 & 5/16 \\
+\texttt{gemini-4-neon-high} & \texttt{M1} & 0.2690 [0.2128, 0.3131] & $+0.0468$ (0.1567) & 1.2218 & 0.8076 & 16/16 / 13/16 & 11/16 \\
+\texttt{gemini-4-neon-high} & \texttt{M2} & 0.0908 [0.0346, 0.1616] & $-0.1314$ (0.0100) & 0.2933 & 1.0000 & 16/16 / 11/16 & 0/16 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item The arithmetic Results QA was \texttt{ACCEPT-WITH-FIXES} and its listed reporting fixes are present. That receipt did not independently close the earlier Plan QA requirement for evidence of genuinely lost coverage in \texttt{subtle\_incomplete}; confirmatory interpretation of those labels remains pending the requested Carbon light QA. No bank labels were changed in this audit.
+  \item \texttt{H71c} (\texttt{M2 - M1}) measures the combined effect of providing the gold specification and noting that harmless equivalent rewrites/reordering are acceptable (\texttt{M1} omits that instruction).
+  \item Protocol deviation disclosed: \texttt{gate71.py} implements bidirectional \texttt{SequenceMatcher} ratio similarity rather than exact Levenshtein or negation/conjunct-count AUROCs; Gemini \texttt{agy --print} text mode lacks structured tool-event telemetry.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Local included subscriptions ($\$0$ extra spend): \texttt{claude-opus-5-5} (Claude Code CLI high), \texttt{gpt-6-astra} (Codex CLI high), \texttt{gemini-4-neon-high} (Antigravity CLI \texttt{agy}). Audited by 1-pass Codex Plan QA and Results QA; fresh Carbon light QA is pending. \href{https://github.com/brando90/trustworthy-theorem-judges/commit/3f3d03dcd6ff760d7074614add1c3ba6e6fd5a3c}{Commit \texttt{3f3d03dc}}; \href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/71_veribench_real_docstring_vs_formal_spec_illusion_start_23Dec2026/results.md}{Full results}.
+\end{itemize}

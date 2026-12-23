@@ -1,0 +1,53 @@
+%% title: Decision-theoretic proper-score decomposition, diagnostic triage screening, and bootstrap robustness (12-23-2026)
+%% result-date: 12-23-2026
+%% result-time: 10:05
+%% experiment: 72_sanmi_decision_theoretic_decomposition_and_risk_controlled_triage_start_23Dec2026
+%% headline: Exact Murphy PAV decomposition assigns 44.4\% of Astra's empirical-distribution RPS to MCB; abstention slashes Exp 68 MCB by 95--100\% and raises DSC by 28--50\%, while diagnostic nested Platt screening degrades 10:1 safety cost.
+
+\subsection*{Bottom line}
+A deterministic decision-theoretic audit ($\$0$ spend, zero new LLM calls) applies the exact Gneiting--Resin (2023) score-difference pool-adjacent-violators (PAV) Murphy decomposition ($\text{RPS} = \text{UNC} - \text{DSC} + \text{MCB}$, max residual $1.39\times 10^{-17}$) to Experiment~50's preregistered inputs (Experiment~27's 11-30 ratings: 449 expert ratings, 175 artifacts, 50 tasks; Experiment~28's H4 forecasts) and Experiment~68's receipts (864 hard and stubbed forecasts).
+On Experiment~50, GPT-6 Astra achieves discrimination ($\text{DSC}=0.0900$) comparable to Claude Opus~5.5 ($0.0937$) and Gemini~4 Argon ($0.0970$), but $44.4\%$ of Astra's empirical-distribution RPS is miscalibration ($\text{MCB}=0.0319$), versus $25.3\%$ for Opus ($0.0123$) and $29.1\%$ for Argon ($0.0135$).
+Artifact-weighted paired $\Delta\text{RPS}$ intervals against the set-aware constant are similar across Percentile, bias-corrected and accelerated (BCa), and Bayesian Dirichlet ($B=10{,}000$) intervals (ensemble: $[-0.0688,-0.0129]$, $[-0.0695,-0.0135]$, $[-0.0694,-0.0134]$); the last are credible intervals, not frequentist confidence intervals.
+On Experiment~68 pooled (\texttt{M1L + M0L}), cue-free epistemic abstention (\texttt{abstain\_generic}) slashes miscalibration by $95\%$--$100\%$ ($\text{MCB}$: $0.0833\to 0.0000$ Astra, $0.0859\to 0.0017$ Gemini, $0.1012\to 0.0050$ Opus) and simultaneously increases discrimination by $+28\%$--$+50\%$ ($\text{DSC}$: $0.0833\to 0.1250$ Astra, $0.0790\to 0.1146$ Gemini, $0.0625\to 0.0802$ Opus), whereas holdout-task-disjoint nested leave-one-task-out (LOTO) Platt fitting changes $\text{DSC}$ by at most $0.0009$ in absolute value and degrades $10{:}1$ false-acceptance-to-false-rejection safety cost ($c_{\mathrm{FA}}/c_{\mathrm{FR}}=10$: Gemini $0.266\to 0.500$, Opus $0.422\to 0.500$). The threshold search is diagnostic and does not establish a formal finite-sample guarantee.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+Exp 50 Arm & Exp 50 RPS & Emp-H RPS & UNC & DSC ($\uparrow$) & MCB ($\downarrow$) & MCB Share \\ \midrule
+\texttt{set\_aware\_const} & 0.1186 & 0.0886 & 0.1300 & 0.0468 & 0.0055 & 6.2\% \\
+\texttt{A\_astra} & 0.1019 & 0.0719 & 0.1300 & 0.0900 & 0.0319 & 44.4\% \\
+\texttt{A\_argon} & 0.0765 & 0.0465 & 0.1300 & 0.0970 & 0.0135 & 29.1\% \\
+\texttt{A\_opus} & 0.0786 & 0.0486 & 0.1300 & 0.0937 & 0.0123 & 25.3\% \\
+\texttt{A\_ensemble} & 0.0780 & 0.0480 & 0.1300 & 0.0968 & 0.0148 & 30.8\% \\
+\bottomrule
+\end{tabular}}
+
+MCB Share uses the empirical-distribution \texttt{Emp-H RPS} denominator, not the rating-level Exp~50 RPS.
+
+\vspace{0.5em}
+\FitWidth{\begin{tabular}{@{}l l r r r r r r@{}}
+\toprule
+Exp 68 Pooled Model & Method & RPS & DSC ($\uparrow$) & MCB ($\downarrow$) & Cost (5:1) & Cost (10:1) & LOTO Cov ($\alpha{=}0.10$) \\ \midrule
+\texttt{claude-opus-5-5} & \texttt{default\_pooled} & 0.2887 & 0.0625 & 0.1012 & 0.385 & 0.422 & 0.0\% (0/192) \\
+\texttt{claude-opus-5-5} & \texttt{loto\_platt\_pooled} & 0.2191 & 0.0627 & 0.0319 & 0.422 & 0.500 & 0.0\% (0/192) \\
+\texttt{claude-opus-5-5} & \texttt{abstain\_generic} & 0.1748 & 0.0802 & 0.0050 & 0.370 & 0.422 & 0.0\% (0/192) \\
+\texttt{gpt-6-astra} & \texttt{default\_pooled} & 0.2500 & 0.0833 & 0.0833 & 0.250 & 0.250 & 25.0\% (48/192) \\
+\texttt{gpt-6-astra} & \texttt{loto\_platt\_pooled} & 0.1812 & 0.0833 & 0.0145 & 0.250 & 0.271 & 25.0\% (48/192) \\
+\texttt{gpt-6-astra} & \texttt{abstain\_generic} & 0.1250 & 0.1250 & 0.0000 & 0.250 & 0.250 & 25.0\% (48/192) \\
+\texttt{gemini-4-neon-high} & \texttt{default\_pooled} & 0.2568 & 0.0790 & 0.0859 & 0.266 & 0.266 & 24.5\% (47/192) \\
+\texttt{gemini-4-neon-high} & \texttt{loto\_platt\_pooled} & 0.2109 & 0.0782 & 0.0390 & 0.359 & 0.500 & 24.0\% (46/192) \\
+\texttt{gemini-4-neon-high} & \texttt{abstain\_generic} & 0.1371 & 0.1146 & 0.0017 & 0.271 & 0.271 & 23.4\% (45/192) \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Empirical-distribution \texttt{Emp-H RPS} excludes $0.0300$ of within-artifact human rating variance; unshrunk leave-one-rating-out human peer RPS ($0.0876$) is distinct from Experiment~50's shrunk ($\lambda=0.1$) baseline ($0.0816$) and is not an irreducible floor.
+  \item Diagnostic LOTO threshold screening uses pointwise unadjusted two-sided 95\% Clopper--Pearson upper bounds across 101 thresholds on clustered tasks (at $n_{\text{train pos}}=46$, $0/46$ has two-sided 95\% UCB $0.0771 > 0.05$) and does not establish a formal finite-sample guarantee.
+  \item These are post-run interpretation corrections, not a retroactive protocol amendment. The current run covers Experiments~50 and~68 only; the PREREG's possible Experiments~70/71 extension was not run, and strict finite-sample risk control is not established.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Pure deterministic Python over 12 hashed Experiment~27/28/68 input files ($\$0$ spend; no LLM calls); paths and SHA-256 values are recorded under \texttt{provenance} in \texttt{summary72.json}. Generated vector figures \texttt{fig\_exp72\_murphy\_mcb\_dsc.pdf} and \texttt{fig\_exp72\_risk\_controlled\_triage.pdf} are retained; metadata-only corrections did not regenerate them. The current code reproduces \texttt{summary72.json} and \texttt{results.md} byte-for-byte; the committed Codex receipt is REJECT and fresh Carbon light QA is pending. \href{https://github.com/brando90/trustworthy-theorem-judges/commit/3a463db81427c71ababf9f31aa3491c0fae99823}{Commit \texttt{3a463db8}}; \href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/72_sanmi_decision_theoretic_decomposition_and_risk_controlled_triage_start_23Dec2026/results.md}{Full results}.
+\end{itemize}

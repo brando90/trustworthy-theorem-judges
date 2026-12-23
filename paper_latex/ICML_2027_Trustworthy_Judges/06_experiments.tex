@@ -519,6 +519,63 @@ Exp & Focus ($N$) & Opus 5.5 & GPT-6 Astra & Gemini 4 Neon & Key Verified Verdic
 \end{tabular}}
 \end{table}
 
+\subsection{Real algorithmic types, VB256 subtle defects, Murphy decomposition, and Lean-verified witnesses (Experiments 70--73)}
+\label{sec:e70_73}
+% source: experiments/70_real_veribench_crossed_semantic_and_abstention_audit_start_23Dec2026/results/summary70.json
+% source: experiments/71_veribench_real_docstring_vs_formal_spec_illusion_start_23Dec2026/results/summary71.json
+% source: experiments/72_sanmi_decision_theoretic_decomposition_and_risk_controlled_triage_start_23Dec2026/results/summary72.json
+% source: experiments/73_cross_family_ensemble_self_bias_and_lean_witness_judge_start_23Dec2026/results/summary73.json
+Four additional local-subscription studies ($\$0$ extra spend; each audited by opposite-family Light QA, with remaining protocol caveats disclosed in \cref{sec:limits}) address external validity beyond \texttt{Nat->Nat} synthetics, decision-theoretic proper-score decomposition, cross-family ensembling, and constructive Lean-verified witness judging (\cref{tab:e70_73}).
+
+\paragraph{Real algorithmic Lean~4 data structures (Experiment 70).}
+On $N=16$ real algorithmic tasks spanning lists, options, pairs, integers, booleans, characters, custom structures (\texttt{Interval}, \texttt{Stack}), and inductive binary trees (\texttt{BTree}) across four tiers ($64/64$ Lean~4.22.0 proofs using \texttt{\{Classical.choice, Quot.sound, propext\}} only; Round-1 cue gate \texttt{PASS} with $\max\text{MI}=0.00$ and joint token-Jaccard AUROC $0.5205$; $576/576$ valid predictions across $622$ logged attempts), all three pre-registered hypotheses are confirmed ($3/3$).
+Every frontier company reaches $16/16$ $[0.794,1.000]$ strict crossed-wins on \texttt{default\_m1l} (GPT-6 Astra and Gemini~4 Neon High RPS $0.0000$, CE $1.00\times 10^{-6}$; Claude Opus~5.5 RPS $0.0001$, CE $0.0094$), suffers $2.4\times$--$8.9\times$ stubbed \texttt{M0L} cross-entropy overconfidence (Opus $1.6798$, Gemini $4.6077$, Astra $6.1814$), and achieves a $3/3$ selective cure under \texttt{abstain\_generic} ($100.0\%$ \texttt{M0L} abstention, $\text{RPS}=0.2500$, $\text{CE}=0.6931$, 10-bin $\text{ECE}=0.0000$, Holm $p=9.16\times 10^{-5}$; $3/3$ \texttt{M1L} non-inferiority pass with $0.0\%$ false abstention), dominating leave-one-task-out fitted temperature and Platt scaling.
+
+\paragraph{Real VeriBench VB256 subtle single-obligation defects (Experiment 71).}
+On $N=16$ real kernel-clean VB256 tasks across $7$ domains ($48$ specifications: equivalent cyclic conjunct rewrite, subtle unsound single-obligation negation, and subtle incomplete single-obligation deletion; $48/48$ Lean~4.22.0 + Mathlib proofs verified with \texttt{\{Classical.choice, Quot.sound, propext\}} only; $48/48$ proof-stripped candidates compiled cleanly; \texttt{SequenceMatcher} cue gate \texttt{PASS} with bidirectional AUROC $0.6934$, directional AUROC $0.3066$, LOTO \texttt{SequenceMatcher} RPS $0.2221$ vs.\ constant $0.2222$; $288/288$ valid replies), reference-free judging (\texttt{M1}) fails on all three models ($0/3$ beat the constant; $11/16$--$15/16$ rewrite false alarms; GPT-6 Astra $\Delta\text{RPS}=+0.1050$, Holm $p=9.16\times 10^{-5}$ worse than constant).
+With the human-written gold specification and equivalence instruction (\texttt{M2}), Hypothesis~H71a is confirmed ($2/3$): Gemini~4 Neon High ($\text{RPS}=0.0908$, $\text{AUROC}=1.0000$, $0/16$ rewrite FA, paired $\Delta\text{RPS}=-0.1314$ vs.\ constant and $-0.1313$ vs.\ edit-similarity, Holm $p=0.0100$) and Claude Opus~5.5 ($\text{RPS}=0.1313$, $\text{AUROC}=0.9473$, $1/16$ rewrite FA, $\Delta\text{RPS}=-0.0909$/$-0.0908$, Holm $p=0.0196$) beat both baselines, while GPT-6 Astra does not ($\text{RPS}=0.2050$, Holm $p=0.6130$).
+The combined gold-reference plus equivalence-instruction contrast (H71c, \texttt{M2} minus \texttt{M1}) is confirmed on all $3/3$ models (Holm $p=9.16\times 10^{-5}$ Gemini, $0.0004$ Opus, $0.0079$ Astra; $\Delta\text{RPS}=-0.1782 / -0.1242 / -0.1222$).
+Every model catches $16/16$ subtle unsound defects in both modes but misses dropped obligations even in \texttt{M2} ($8/16$--$11/16$ detected; H71b \texttt{M1} unsound-minus-incomplete gaps $+6.25$ to $+18.75$ pp are not Holm-significant, $p\ge 0.75$).
+
+\paragraph{Exact Murphy PAV decomposition and asymmetric triage (Experiment 72).}
+Applying the exact Gneiting--Resin (2023) score-difference pool-adjacent-violators (PAV) Murphy decomposition ($\text{RPS}=\text{UNC}-\text{DSC}+\text{MCB}$, max residual $1.39\times 10^{-17}$) to the frozen receipts of Experiments~50 and 68 ($0$ new LLM calls; \cref{fig:exp72_murphy,fig:exp72_triage}) shows that on Experiment~50 ($449$ expert ratings), GPT-6 Astra has discrimination ($\text{DSC}=0.0900$) near Claude Opus~5.5 ($0.0937$) and Gemini~4 Argon ($0.0970$), but $44.4\%$ of Astra's empirical-distribution RPS ($31.4\%$ of rating-level RPS) is miscalibration ($\text{MCB}=0.0319$) versus $25.3\%$ (Opus) and $29.1\%$ (Argon); artifact-weighted paired $\Delta\text{RPS}$ intervals against the set-aware constant are similar across Percentile, bias-corrected and accelerated (BCa), and Bayesian Dirichlet ($B=10{,}000$) credible intervals (ensemble $[-0.0688,-0.0129]$, $[-0.0695,-0.0135]$, $[-0.0694,-0.0134]$).
+On Experiment~68 pooled (\texttt{M1L + M0L}), cue-free epistemic abstention (\texttt{abstain\_generic}) cuts miscalibration by $95\%$--$100\%$ ($\text{MCB}$: $0.0833\to 0.0000$ Astra, $0.0859\to 0.0017$ Gemini, $0.1012\to 0.0050$ Opus) while simultaneously raising discrimination by $+28\%$--$+50\%$ ($\text{DSC}$: $0.0833\to 0.1250$, $0.0790\to 0.1146$, $0.0625\to 0.0802$), whereas leak-free nested leave-one-task-out Platt scaling leaves $\text{DSC}$ nearly unchanged and degrades $10{:}1$ false-acceptance-to-false-rejection safety cost ($c_{\mathrm{FA}}/c_{\mathrm{FR}}=10$: Gemini $0.266\to 0.500$, Opus $0.422\to 0.500$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_exp72_murphy_mcb_dsc.pdf}
+\caption{Experiment~72 exact Gneiting--Resin (2023) score-difference PAV Murphy decomposition ($\text{RPS}=\text{UNC}-\text{DSC}+\text{MCB}$) on Experiment~50 human ratings (left) and Experiment~68 pooled hard plus stubbed tasks (right). Miscalibration explains $44.4\%$ of Astra's Experiment~50 empirical-distribution RPS; epistemic abstention removes $95\%$--$100\%$ of Experiment~68 miscalibration while increasing discrimination.}
+\label{fig:exp72_murphy}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_exp72_risk_controlled_triage.pdf}
+\caption{Experiment~72 asymmetric false-acceptance-to-false-rejection safety cost ($c_{\mathrm{FA}}/c_{\mathrm{FR}}\in\{5,10\}$) and diagnostic leave-one-task-out threshold screening ($\alpha=0.10$, pointwise two-sided Clopper--Pearson upper bounds; diagnostic only, not a finite-sample guarantee) on Experiment~68 pooled tasks.}
+\label{fig:exp72_triage}
+\end{figure*}
+
+\paragraph{Cross-family ensembles and Lean-4.22-verified witness-producing judge (Experiment 73).}
+In Part~A ($0$ LLM calls across five suites), three-company log-odds pooling (\texttt{ens\_logodds}) strongly protects against single-model tail errors on Experiment~68 ($\text{RPS}=0.0012$ vs.\ Opus $0.1049$, Gemini $0.0170$), Experiment~69 ($0.0004$ vs.\ Opus $0.1212$, Gemini $0.0609$), Experiment~70 ($4.21\times 10^{-10}$), and Experiment~71 \texttt{M2} ($0.1215$ vs.\ Astra $0.2050$), but H73a is not confirmed overall because on reference-free Experiment~71 \texttt{M1} (where all three models fail) log-odds CE is $1.3859>1.0$ and RPS $0.2825$ exceeds the median model ($0.2690$).
+In Part~B ($192/192$ valid across $32$ Experiment~70 and $32$ Experiment~71 cells per model), requiring a data-only Lean~4.22.0 counterexample witness whenever a specification is flagged unsound confirms H73b ($3/3$): Lean-checked witness flags achieve $0/32$ ($0.0\%$, exact Clopper--Pearson 95\% CI $[0.000,0.109]$) false alarms on every model while recovering $15/16$ ($93.8\%$, Opus), $14/16$ ($87.5\%$, Gemini), and $11/16$ ($68.8\%$, Astra) verified counterexamples on Experiment~70 real algorithmic unsound specifications, versus $2/16$, $1/16$, and $1/16$ under tactic-free automated checking on heavy Mathlib Experiment~71 VB256 specifications.
+For H73c, witness prompting causes no significant RPS shift on Experiment~70 (Holm $p=1.0000$); the Experiment~71 contrast ($\Delta\text{RPS}=-0.3159$ to $-0.4607$, Holm $p=9.16\times 10^{-5}$) is confounded because Part~B asks for soundness only whereas Experiment~71 \texttt{M1} asks for soundness and completeness.
+
+\begin{table}[t]
+\caption{Summary of Reviewer-2 and decision-theoretic defense studies (Experiments 70--73; Lean~4.22.0 verified; clipped CE at $\varepsilon=10^{-6}$).}
+\label{tab:e70_73}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{llcccl}
+\toprule
+Exp & Focus ($N$) & Opus 5.5 & GPT-6 Astra & Gemini 4 Neon & Key Verified Verdict\\
+\midrule
+70 & Real alg.\ \texttt{M1L}/\texttt{M0L} ($16$) & $16/16$; M0L $1.68\to 0.69$ & $16/16$; M0L $6.18\to 0.69$ & $16/16$; M0L $4.61\to 0.69$ & $3/3$ H70a/b/c confirmed; $\text{ECE}=0.0000$\\
+71 & VB256 \texttt{M1}/\texttt{M2} ($16$) & $0.255\to 0.131^*$ & $0.327\to 0.205$ & $0.269\to 0.091^*$ & H71a $2/3$; M1 fails $0/3$; H71c $3/3$\\
+72 & Murphy PAV + triage & MCB $0.101\to 0.005$ & MCB $0.083\to 0.000$ & MCB $0.086\to 0.002$ & Exp 50 Astra 44.4\% MCB; Platt hurts 10:1\\
+73 & Witness judge ($64$/model) & $0/32$ FA; $15/16$ E70 & $0/32$ FA; $11/16$ E70 & $0/32$ FA; $14/16$ E70 & H73b $3/3$; $1$--$2/16$ E71 Mathlib; H73a n.c.\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \subsection{Correlation is blind to offset and scale (Experiment 52)}
 \label{sec:corr}
 Experiment 52 supports reporting proper scores before correlations.\footnote{The pre-registration of Experiment 51 reserves the name ``Experiment 52'' for a natural-specification study that was not built (status NOT\_BUILT); the Experiment 52 of this paper is the correlation study, which took that folder number.}

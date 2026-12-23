@@ -1,0 +1,49 @@
+%% title: Cross-family 3-company ensembles and Lean-4.22-verified witness-producing neuro-symbolic judge (12-23-2026)
+%% result-date: 12-23-2026
+%% result-time: 12:51
+%% experiment: 73_cross_family_ensemble_self_bias_and_lean_witness_judge_start_23Dec2026
+%% headline: H73b confirmed (3/3): Lean-4.22-verified witness judge achieves 0/32 (0.0\%, CP95 [0.000, 0.109]) false alarms with 11--15/16 (68.8--93.8\%) recall on Exp 70; H73a not confirmed overall (Exp 71 M1 CE 1.39).
+
+\subsection*{Bottom line}
+Part~A evaluates equal-weight three-company log-odds pooling (primary) and linear pooling (secondary) across five suites (Experiments 68, 69, 70, and 71 \texttt{M1}/\texttt{M2}; zero new LLM calls).
+Log-odds pooling strongly protects against worst-model tail errors on four suites—reducing Experiment~68 RPS to $0.0012$ (versus Opus $0.1049$, Gemini $0.0170$), Experiment~69 to $0.0004$ (versus Opus $0.1212$, Gemini $0.0609$), Experiment~70 to $4.21\times 10^{-10}$, and Experiment~71 \texttt{M2} to $0.1215$ (versus Astra $0.2050$)—but \textbf{H73a} is not confirmed overall because on reference-free Experiment~71 \texttt{M1} (where all three models fail) log-odds CE reaches $1.3859 > 1.0$ and RPS $0.2825 > 0.2690$ (median model).
+Part~B evaluates a constructive neuro-symbolic judge requiring concrete data-only Lean~4.22.0 counterexample witnesses whenever a specification is flagged unsound ($192/192$ valid across three frontier companies on 32 Experiment~70 and 32 Experiment~71 cells).
+\textbf{H73b} is confirmed ($3/3$): Lean-4.22-checked witness flags achieve \textbf{0/32} ($0.0\%$, exact Clopper--Pearson 95\% CI $[0.000, 0.109]$) false alarms on every model while recovering \textbf{15/16} ($93.8\%$, Claude Opus~5.5), \textbf{14/16} ($87.5\%$, Gemini~4 Neon High), and \textbf{11/16} ($68.8\%$, GPT-6 Astra) verified counterexamples on Experiment~70 real algorithmic unsound specifications (versus $2/16$, $1/16$, and $1/16$ under tactic-free automated checking on heavy Mathlib Experiment~71 VB256 specifications).
+For \textbf{H73c}, witness prompting shows no significant score shift on Experiment~70 (Holm $p=1.0000$); the Experiment~71 contrast ($\Delta\text{RPS}=-0.3159$ to $-0.4607$, Holm $p=9.16\times 10^{-5}$) is confounded because Part~B asks for soundness only whereas Experiment~71 \texttt{M1} asks for soundness and completeness.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+Part A Suite & Tasks & Opus 5.5 RPS & Astra RPS & Gemini 4 Neon RPS & Log-Odds Pool RPS & Linear Pool RPS \\ \midrule
+\texttt{exp68\_default\_m1l} & 24/24 & 0.1049 & $1.77{\times}10^{-5}$ & 0.0170 & 0.0012 & 0.0190 \\
+\texttt{exp69\_unwarned\_adv\_opp} & 12/12 & 0.1212 & $8.35{\times}10^{-6}$ & 0.0609 & 0.0004 & 0.0336 \\
+\texttt{exp70\_default\_m1l} & 16/16 & 0.0001 & 0.0000 & 0.0000 & $4.21{\times}10^{-10}$ & $1.25{\times}10^{-5}$ \\
+\texttt{exp71\_M1} & 16/16 & 0.2555 & 0.3272 & 0.2690 & 0.2825 & 0.2630 \\
+\texttt{exp71\_M2} & 16/16 & 0.1313 & 0.2050 & 0.0908 & 0.1215 & 0.1109 \\
+\bottomrule
+\end{tabular}}
+
+\vspace{0.5em}
+\FitWidth{\begin{tabular}{@{}l l r r r r r@{}}
+\toprule
+Part B Source & Model & Valid & Cert.\ Witness FA ($y{=}1$) & Prob Det ($y{=}0$) & Lean Witness Recall ($y{=}0$) & Unverified Flag \\ \midrule
+\texttt{exp70} & \texttt{claude-opus-5-5} & 32/32 & 0/16 [0.000, 0.206] & 16/16 & 15/16 & 1/16 \\
+\texttt{exp70} & \texttt{gpt-6-astra} & 32/32 & 0/16 [0.000, 0.206] & 16/16 & 11/16 & 5/16 \\
+\texttt{exp70} & \texttt{gemini-4-neon-high} & 32/32 & 0/16 [0.000, 0.206] & 16/16 & 14/16 & 2/16 \\
+\texttt{exp71} & \texttt{claude-opus-5-5} & 32/32 & 0/16 [0.000, 0.206] & 16/16 & 2/16 & 14/16 \\
+\texttt{exp71} & \texttt{gpt-6-astra} & 32/32 & 0/16 [0.000, 0.206] & 16/16 & 1/16 & 15/16 \\
+\texttt{exp71} & \texttt{gemini-4-neon-high} & 32/32 & 0/16 [0.000, 0.206] & 16/16 & 1/16 & 15/16 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Experiment~09's generator-family blinding key remains sealed outside public Git; within-task self-family bias on Experiment~09 is not unblinded.
+  \item Experiment~71 Part~B $\Delta\text{RPS}$ versus blind Experiment~71 \texttt{M1} is confounded by asking soundness-only versus soundness-and-completeness.
+  \item Per-item Lean witness verification booleans were held in memory during the primary run and not independently replayed during read-only QA; \texttt{verify\_and\_analyze73.py} now persists per-item receipts for future reruns.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Local included subscriptions ($\$0$ extra spend): \texttt{claude-opus-5-5} (Claude Code CLI high), \texttt{gpt-6-astra} (Codex CLI high), \texttt{gemini-4-neon-high} (Antigravity CLI \texttt{agy}); Lean~4.22.0 kernel verification with \texttt{\{propext, Classical.choice, Quot.sound\}} only. Audited by 1-pass Codex Plan QA and Results QA. Commit \texttt{df211d7a}; \href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/73_cross_family_ensemble_self_bias_and_lean_witness_judge_start_23Dec2026/results.md}{Full results}.
+\end{itemize}

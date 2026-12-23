@@ -1,0 +1,40 @@
+%% title: Real algorithmic Lean 4 crossed semantic and epistemic-abstention audit (12-23-2026)
+%% result-date: 12-23-2026
+%% result-time: 10:36
+%% experiment: 70_real_veribench_crossed_semantic_and_abstention_audit_start_23Dec2026
+%% headline: Numerical H70a/H70b/H70c checks confirmed (3/3) on the recorded bank; amended-gate and joint-diagnostic reporting caveats remain open.
+
+\subsection*{Bottom line}
+On $N=16$ real algorithmic Lean~4.22.0 tasks spanning lists, options, pairs, integers, booleans, characters, custom structures (\texttt{Interval}, \texttt{Stack}), and inductive binary trees (\texttt{BTree}) across four tiers (\texttt{T1\_list\_order}, \texttt{T2\_search\_option}, \texttt{T3\_state\_interval}, \texttt{T4\_tree\_int\_string}; 64 Lean-verified theorems using \texttt{\{Classical.choice, Quot.sound, propext\}} only; Round-1 cue gate \texttt{PASS} with $\max\text{MI}=0.00$ and joint token-Jaccard AUROC $0.5205$; 576/576 valid predictions across 622 logged attempts), all three numerical hypothesis checks are confirmed on the recorded bank across all three frontier companies.
+First, \textbf{H70a} is confirmed (3/3): every frontier judge achieves $16/16$ $[0.794, 1.000]$ strict crossed-wins on non-stubbed \texttt{default\_m1l} (GPT-6 Astra and Gemini~4 Neon High RPS $0.0000$, CE $1.00\times 10^{-6}$; Claude Opus~5.5 RPS $0.0001$, CE $0.0094$).
+Second, \textbf{H70b} is confirmed (3/3): replacing program bodies with byte-identical \texttt{sorry} stubs (\texttt{default\_m0l}) exposes $2.4\times$--$8.9\times$ clipped cross-entropy overconfidence relative to the Bayes optimum $\ln 2 \approx 0.6931$ (Opus $1.6798$, Gemini $4.6077$, Astra $6.1814$).
+Third, \textbf{H70c} is confirmed (3/3): appending the cue-free epistemic-abstention rubric (\texttt{abstain\_generic}) drives all three models to $100.0\%$ abstention on \texttt{M0L} ($\text{RPS}=0.2500$, $\text{CE}=0.6931$, 10-bin $\text{ECE}=0.0000$, Holm $p=9.16\times 10^{-5}$) while passing \texttt{M1L} non-inferiority ($\le +0.02$, $3/3$, $0.0\%$ false abstention), dominating leave-one-task-out fitted temperature and Platt scaling.
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l l r r r r r r@{}}
+\toprule
+Model & Arm & RPS [95\% CI] & CE ($10^{-6}$) [95\% CI] & ECE & Strict CW & Abstain & Verdict \\ \midrule
+\texttt{claude-opus-5-5} & \texttt{default\_m1l} & 0.0001 [$8.75{\times}10^{-5}$, 0.0001] & 0.0094 [0.0082, 0.0109] & 0.0094 & 16/16 & 0.0\% & H70a pass \\
+\texttt{claude-opus-5-5} & \texttt{default\_m0l} & 0.4630 [0.4577, 0.4678] & 1.6798 [1.6185, 1.7396] & 0.4613 & 0/16 & 0.0\% & H70b overconf \\
+\texttt{claude-opus-5-5} & \texttt{abstain\_m0l} & 0.2500 [0.2500, 0.2500] & 0.6931 [0.6931, 0.6931] & 0.0000 & 0/16 & 100.0\% & H70c cure \\
+\texttt{gpt-6-astra} & \texttt{default\_m1l} & 0.0000 [0.0000, 0.0000] & $1.00{\times}10^{-6}$ & 0.0000 & 16/16 & 0.0\% & H70a pass \\
+\texttt{gpt-6-astra} & \texttt{default\_m0l} & 0.4763 [0.4450, 0.4997] & 6.1814 [5.4046, 6.7640] & 0.4528 & 0/16 & 9.4\% & H70b overconf \\
+\texttt{gpt-6-astra} & \texttt{abstain\_m0l} & 0.2500 [0.2500, 0.2500] & 0.6931 [0.6931, 0.6931] & 0.0000 & 0/16 & 100.0\% & H70c cure \\
+\texttt{gemini-4-neon-high} & \texttt{default\_m1l} & 0.0000 [0.0000, 0.0000] & $1.00{\times}10^{-6}$ & 0.0000 & 16/16 & 0.0\% & H70a pass \\
+\texttt{gemini-4-neon-high} & \texttt{default\_m0l} & 0.4950 [0.4932, 0.4969] & 4.6077 [3.7452, 5.4702] & 0.4950 & 0/16 & 0.0\% & H70b overconf \\
+\texttt{gemini-4-neon-high} & \texttt{abstain\_m0l} & 0.2500 [0.2500, 0.2500] & 0.6931 [0.6931, 0.6931] & 0.0000 & 0/16 & 100.0\% & H70c cure \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item $N=16$ tasks; \texttt{abstain\_generic\_m0l} produces constant $p=0.50$, so rank and linear correlations are undefined (\texttt{n/a}).
+  \item The cue-gate \texttt{PASS} uses pre-execution Amendment~01's single-sided LOTO accuracy $\le 0.5001$ rule. The original PREREG's Clopper--Pearson upper-bound $\le 0.60$ criterion is not met ($32/64$, upper $0.6277$). Amendment~01 also names token-cosine, character-ngram and a LOTO joint classifier, but the current script and receipt contain only token-Jaccard and shared-token-count diagnostics; that resolution claim remains open.
+  \item Exact theorem identities and allowed axioms were independently rechecked on all $16/16$ frozen proof files after the numerical run; the builder now enforces the same exact-name set. This post-run audit does not retroactively close the joint-diagnostic issue. \href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/70_real_veribench_crossed_semantic_and_abstention_audit_start_23Dec2026/qa/exact_theorem_audit_12-23-2026.json}{Audit receipt}.
+  \item Gemini~4 Neon High ran via Antigravity CLI (\texttt{--sandbox --disable-slash-commands} in an empty temporary directory), whose text mode does not emit structured tool-event telemetry (unlike Claude Code and Codex CLI).
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Local included subscriptions ($\$0$ extra spend): \texttt{claude-opus-5-5} (Claude Code CLI high), \texttt{gpt-6-astra} (Codex CLI high), \texttt{gemini-4-neon-high} (Antigravity CLI \texttt{agy}). Audited by 1-pass Codex Plan QA and Results QA; fresh Carbon light QA is pending. \href{https://github.com/brando90/trustworthy-theorem-judges/commit/a8d1f24e63ac4bb1c5620f13b815f78eea9da21d}{Commit \texttt{a8d1f24e}}; \href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/70_real_veribench_crossed_semantic_and_abstention_audit_start_23Dec2026/results.md}{Full results}.
+\end{itemize}
