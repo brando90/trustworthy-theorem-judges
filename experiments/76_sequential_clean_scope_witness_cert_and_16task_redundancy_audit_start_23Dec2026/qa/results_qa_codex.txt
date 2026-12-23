@@ -1,0 +1,21 @@
+**ACCEPT-WITH-FIXES — 1 model, 1 stage.** Numerical results reproduce; semantic scoping needs correction.
+
+1. **Major: “13 non-redundant tasks” is unsupported.** Failed proof search—including timeout—leaves `lean_opaque_check_proved_redundant=False`; it does **not** prove non-redundancy. Report **3 identified redundant / 13 unresolved retained tasks**, not “13 clean.” Two known redundant tasks also returned `False`, demonstrating this limitation. See [redundancy_audit76.py:109](/Users/brandomiranda/trustworthy-theorem-judges/experiments/76_sequential_clean_scope_witness_cert_and_16task_redundancy_audit_start_23Dec2026/scripts/redundancy_audit76.py:109), [redundancy_audit76.json:35](/Users/brandomiranda/trustworthy-theorem-judges/experiments/76_sequential_clean_scope_witness_cert_and_16task_redundancy_audit_start_23Dec2026/results/redundancy_audit76.json:35), and [results.md:17](/Users/brandomiranda/trustworthy-theorem-judges/experiments/76_sequential_clean_scope_witness_cert_and_16task_redundancy_audit_start_23Dec2026/results.md:17).
+
+2. **Clarify Part A’s failed targets and execution counts.** The preregistered zero-timeout/16-of-16 target was **not met**. There was **one 120.091-second timeout**, reused in three model receipts; each model achieved **15/16** on Experiment 71. Also, `unique_lean_runs=65` counts cache entries, including 32 checks that skipped Lean: **33 main compilations plus 16 control compilations**. See [PREREG.md:16](/Users/brandomiranda/trustworthy-theorem-judges/experiments/76_sequential_clean_scope_witness_cert_and_16task_redundancy_audit_start_23Dec2026/PREREG.md:16), [witness_receipts76.jsonl:50](/Users/brandomiranda/trustworthy-theorem-judges/experiments/76_sequential_clean_scope_witness_cert_and_16task_redundancy_audit_start_23Dec2026/results/witness_receipts76.jsonl:50) (cached copies at lines 114 and 178), and [clean_scope_cert76.py:357](/Users/brandomiranda/trustworthy-theorem-judges/experiments/76_sequential_clean_scope_witness_cert_and_16task_redundancy_audit_start_23Dec2026/scripts/clean_scope_cert76.py:357).
+
+3. **H71a is only partially re-scored.** Experiment 76 tests against the constant baseline; original H71a requires beating **both constant and edit-similarity baselines**. Qualify the claim or include the missing comparison. See [redundancy_audit76.py:172](/Users/brandomiranda/trustworthy-theorem-judges/experiments/76_sequential_clean_scope_witness_cert_and_16task_redundancy_audit_start_23Dec2026/scripts/redundancy_audit76.py:172) and [Experiment 71 PREREG.md:26](/Users/brandomiranda/trustworthy-theorem-judges/experiments/71_veribench_real_docstring_vs_formal_spec_illusion_start_23Dec2026/PREREG.md:26).
+
+Verified: clean stripping on **16/16** source files; **5/5** sanitizer rejections; **192/192** unique receipt identities and source labels; matching bank hashes. Controls record **0/16** sound-control false positives ([controls76.json:5](/Users/brandomiranda/trustworthy-theorem-judges/experiments/76_sequential_clean_scope_witness_cert_and_16task_redundancy_audit_start_23Dec2026/results/controls76.json:5)); Lean controls were not independently rerun.
+
+For **N=13**, all **12 mean/95% confidence-interval triples** reproduce using 10,000 task bootstrap draws. All exact sign-flip tests and Holm adjustments reproduce:
+
+| Model / source | H71a vs constant | H71c | H75b |
+|---|---:|---:|---:|
+| [Opus — summary76.json:155](/Users/brandomiranda/trustworthy-theorem-judges/experiments/76_sequential_clean_scope_witness_cert_and_16task_redundancy_audit_start_23Dec2026/results/summary76.json:155) | .017090 | .000977 | .000977 |
+| [Astra — summary76.json:184](/Users/brandomiranda/trustworthy-theorem-judges/experiments/76_sequential_clean_scope_witness_cert_and_16task_redundancy_audit_start_23Dec2026/results/summary76.json:184) | .287354 | .008789 | .016602 |
+| [Gemini — summary76.json:213](/Users/brandomiranda/trustworthy-theorem-judges/experiments/76_sequential_clean_scope_witness_cert_and_16task_redundancy_audit_start_23Dec2026/results/summary76.json:213) | .005859 | .000732 | .000732 |
+
+Read-only audit; no files changed.
+
+**TLDR-end:** [trustworthy-theorem-judges: Experiment 76 Light Results QA] ACCEPT-WITH-FIXES: arithmetic passes; non-redundancy, execution-count, and H71a claims need qualification.

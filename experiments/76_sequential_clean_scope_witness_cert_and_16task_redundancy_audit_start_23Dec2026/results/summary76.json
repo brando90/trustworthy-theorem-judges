@@ -1,0 +1,244 @@
+{
+  "part_a": {
+    "controls": {
+      "lean_version": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "bank70_sha256": "9f6af6896b852790584723cb9acb5a8d64d45de712aa65d00ee8580daf9df5aa",
+      "bank71_sha256": "2cf932148b0e42a3431bde65bf56ffefd158b726bdbcbcaad7bce57f100c3646",
+      "clean_scope_stripped_exp71_unsound_false": true,
+      "adversarial_allowlist_rejected": "5/5",
+      "sound_control_false_positives": "0/16",
+      "total_timeouts": 3,
+      "unique_lean_runs": 65,
+      "total_receipts": 192
+    },
+    "by_model": {
+      "claude-opus-5-5": {
+        "pooled_cert_fa": 0,
+        "pooled_n_sound": 32,
+        "pooled_fa_cp95": [
+          0.0,
+          0.10888116067944287
+        ],
+        "by_source": {
+          "exp70": {
+            "n_sound": 16,
+            "n_unsound": 16,
+            "cert_fa": 0,
+            "cert_fa_cp95": [
+              0.0,
+              0.2059072142078231
+            ],
+            "cert_recall": 15,
+            "neg_categories": {
+              "disproof_failed": 1,
+              "verified": 15
+            }
+          },
+          "exp71": {
+            "n_sound": 16,
+            "n_unsound": 16,
+            "cert_fa": 0,
+            "cert_fa_cp95": [
+              0.0,
+              0.2059072142078231
+            ],
+            "cert_recall": 15,
+            "neg_categories": {
+              "timeout": 1,
+              "verified": 15
+            }
+          }
+        }
+      },
+      "gpt-6-astra": {
+        "pooled_cert_fa": 0,
+        "pooled_n_sound": 32,
+        "pooled_fa_cp95": [
+          0.0,
+          0.10888116067944287
+        ],
+        "by_source": {
+          "exp70": {
+            "n_sound": 16,
+            "n_unsound": 16,
+            "cert_fa": 0,
+            "cert_fa_cp95": [
+              0.0,
+              0.2059072142078231
+            ],
+            "cert_recall": 15,
+            "neg_categories": {
+              "disproof_failed": 1,
+              "verified": 15
+            }
+          },
+          "exp71": {
+            "n_sound": 16,
+            "n_unsound": 16,
+            "cert_fa": 0,
+            "cert_fa_cp95": [
+              0.0,
+              0.2059072142078231
+            ],
+            "cert_recall": 15,
+            "neg_categories": {
+              "timeout": 1,
+              "verified": 15
+            }
+          }
+        }
+      },
+      "gemini-4-neon-high": {
+        "pooled_cert_fa": 0,
+        "pooled_n_sound": 32,
+        "pooled_fa_cp95": [
+          0.0,
+          0.10888116067944287
+        ],
+        "by_source": {
+          "exp70": {
+            "n_sound": 16,
+            "n_unsound": 16,
+            "cert_fa": 0,
+            "cert_fa_cp95": [
+              0.0,
+              0.2059072142078231
+            ],
+            "cert_recall": 16,
+            "neg_categories": {
+              "verified": 16
+            }
+          },
+          "exp71": {
+            "n_sound": 16,
+            "n_unsound": 16,
+            "cert_fa": 0,
+            "cert_fa_cp95": [
+              0.0,
+              0.2059072142078231
+            ],
+            "cert_recall": 15,
+            "neg_categories": {
+              "timeout": 1,
+              "verified": 15
+            }
+          }
+        }
+      }
+    }
+  },
+  "part_b": {
+    "n_total": 16,
+    "n_redundant": 3,
+    "n_non_redundant": 13,
+    "redundant_tasks": [
+      "easy_set__11_myfirstchar",
+      "security_set__security_6858__safe__102_unsafebarekeybaselookup_safe",
+      "security_set__security_6858__safe__103_unsafeunsignedkeyrotation_safe"
+    ],
+    "non_redundant_tasks": [
+      "crypto_set_synthetic__my_schnorr_response_scalar",
+      "easy_set__12_mystringlength",
+      "easy_set__42_product_of_list",
+      "easy_set__8_myreverse",
+      "easy_set__9_myoddsumparity",
+      "finance_set_synthetic__my_exposure_utilization_ok",
+      "gov_cert_set_real__my_sigstore_time_range_valid",
+      "humaneval_set__humaneval_13__gcd",
+      "humaneval_set__humaneval_18_how_many_times",
+      "humaneval_set__humaneval_22_filter_integers",
+      "humaneval_set__humaneval_29_filter_by_prefix",
+      "rfc_set_synthetic__my_http_status_class",
+      "security_set__security_6858__safe__128_unsafesqltaint_safe"
+    ],
+    "sensitivity": {
+      "claude-opus-5-5": {
+        "n_tasks": 13,
+        "m2_rps": [
+          0.1067,
+          0.04542192307692308,
+          0.171871858974359
+        ],
+        "h71a_drps_vs_const": [
+          -0.11552222222222222,
+          -0.17680029914529913,
+          -0.050350363247863246
+        ],
+        "p_h71a": 0.008544921875,
+        "h71c_drps_m2_minus_m1": [
+          -0.1474128205128205,
+          -0.20650846153846156,
+          -0.09013326923076921
+        ],
+        "p_h71c": 0.00048828125,
+        "h75b_drps_m2_minus_m1equiv": [
+          -0.16039487179487175,
+          -0.21759339743589734,
+          -0.1035514102564103
+        ],
+        "p_h75b": 0.00048828125,
+        "holm_h71a": 0.01708984375,
+        "holm_h71c": 0.0009765625,
+        "holm_h75b": 0.0009765625
+      },
+      "gpt-6-astra": {
+        "n_tasks": 13,
+        "m2_rps": [
+          0.1769077435897436,
+          0.10054615384615384,
+          0.2542858064102564
+        ],
+        "h71a_drps_vs_const": [
+          -0.04531447863247862,
+          -0.12167606837606836,
+          0.03206358418803418
+        ],
+        "p_h71a": 0.287353515625,
+        "h71c_drps_m2_minus_m1": [
+          -0.15037433333333333,
+          -0.22723589871794872,
+          -0.07201182051282054
+        ],
+        "p_h71c": 0.0087890625,
+        "h75b_drps_m2_minus_m1equiv": [
+          -0.14938202564102562,
+          -0.22723334615384613,
+          -0.06802563910256425
+        ],
+        "p_h75b": 0.0166015625,
+        "holm_h71a": 0.287353515625,
+        "holm_h71c": 0.0087890625,
+        "holm_h75b": 0.0166015625
+      },
+      "gemini-4-neon-high": {
+        "n_tasks": 13,
+        "m2_rps": [
+          0.06725897435897436,
+          0.0003230769230769231,
+          0.1366180128205128
+        ],
+        "h71a_drps_vs_const": [
+          -0.1549632478632478,
+          -0.22189914529914526,
+          -0.08560420940170937
+        ],
+        "p_h71a": 0.001953125,
+        "h71c_drps_m2_minus_m1": [
+          -0.19276153846153846,
+          -0.2668208333333333,
+          -0.11196602564102566
+        ],
+        "p_h71c": 0.000244140625,
+        "h75b_drps_m2_minus_m1equiv": [
+          -0.10260256410256408,
+          -0.17821493589743587,
+          -0.02924858974358973
+        ],
+        "p_h75b": 0.000244140625,
+        "holm_h71a": 0.005859375,
+        "holm_h71c": 0.000732421875,
+        "holm_h75b": 0.000732421875
+      }
+    }
+  }
+}
