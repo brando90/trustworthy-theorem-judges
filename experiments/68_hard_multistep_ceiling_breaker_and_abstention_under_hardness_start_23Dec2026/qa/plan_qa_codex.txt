@@ -1,0 +1,19 @@
+**Verdict: REJECT — fix before judge execution.** Read-only review, **1 model, 1 stage**; no Lean or heavy scripts run.
+
+The current bank hashes match both receipts. All **96 stored specification bodies match the verifier’s proposition templates**. The Lean receipt reports **24 tasks, 96 theorems, Lean 4.22.0**, and only `propext`/`Quot.sound`; it reports neither `sorryAx` nor native-reduction axioms. The gate reports **64 scorers, PASS**, maximum surface-score upper bound **0.5000**. These checks do not resolve the following blockers.
+
+1. **Major — “Rendered” interaction gate actually uses metadata.** [gate68.py:66](/Users/brandomiranda/trustworthy-theorem-judges/experiments/68_hard_multistep_ceiling_breaker_and_abstention_under_hardness_start_23Dec2026/scripts/gate68.py:66) reads `rendered_prog_swap_pair` and `rendered_spec_val_pair`; it never parses rendered text. `v_other` is absent from the individual prompt. Modulus/conjunction indicators also come from metadata. Thus PASS establishes balance of selected metadata features, not absence of rendered or generator cues. Per-tier mutual information is not computed as preregistered. Add prompt-derived positional/numeric interaction checks and narrow the “cue-free” claim.
+
+2. **Major — Preflight is not fail-closed.** `run_judges68.py:75–85` checks the gate verdict and bank hashes against the Lean receipt, but never checks the gate’s bank hash, Lean version, theorem count, or axiom whitelist. The builder records rather than enforces the toolchain version and deletes proof sources. Preserve proof-source evidence and enforce all prerequisite checks against one frozen manifest.
+
+3. **Major — Tool and credential isolation are incomplete.** `cli_lanes.py` explicitly disables Claude tools; Codex read-only mode and Antigravity sandboxing do not establish tool prohibition. Tool events are not audited. A six-variable environment denylist does not establish subscription-only authentication across all lanes; effective model identity is not consistently verified.
+
+4. **Major — Resumption and attempt accounting are unsound.** Successful request IDs are reused without checking prompt hashes. Attempt counters restart on resume; internal account-failover calls disappear from the log, allowing up to six subprocess calls per nominal two-attempt request. Failed transport output containing parseable JSON can become `ok`. Partial JSONL writes also break resumption.
+
+5. **Major — Missing predictions can distort conclusions.** `analyze68.py:154–207` drops missing cells from losses but assigns incomplete tasks strict crossed-win failures, potentially manufacturing ceiling breaks. Entirely missing tasks produce unequal metric-array lengths. Freeze failure handling and require comparable task/cell sets before confirmatory inference.
+
+6. **Major — Hypothesis decisions need tightening.** H68a’s implemented thresholds match the plan. H68b lacks a falsifiable separation criterion. H68c can label statistically significant **worsening** a “cure”: two-sided significance plus absolute thresholds does not require negative loss differences. Explicitly define Holm families across endpoints and directional intersection–union testing. Sign-flip enumeration looks correct, but inferential exactness requires stated symmetry/exchangeability assumptions.
+
+7. **Minor — LOTO implementation.** Leave-one-task-out fitting correctly excludes the held-out task from both banks. However, optimizer success is unchecked, and negative Platt slopes permit ranking reversal; document these choices and retain the descriptive designation.
+
+**TLDR-end:** [trustworthy-theorem-judges: Reviewer-2 Plan QA] REJECT pending fixes; files unchanged.
