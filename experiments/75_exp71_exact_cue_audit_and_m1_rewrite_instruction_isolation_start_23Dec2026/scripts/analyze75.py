@@ -49,6 +49,8 @@ def main():
 
     m1_maps = {m: load_strict_map(E71_RES / f"preds71_{m}.jsonl", m, "item_id", shas71_m1, mode_filter="M1") for m in MODELS}
     m2_maps = {m: load_strict_map(E71_RES / f"preds71_{m}.jsonl", m, "item_id", shas71_m2, mode_filter="M2") for m in MODELS}
+    for m in MODELS:
+        assert len(m1_maps[m]) == 48 and len(m2_maps[m]) == 48, f"Upstream Exp 71 incomplete for {m}"
 
     part_b = {}
     p_inst_r, p_inst_c, p_gold_r, p_gold_c = [], [], [], []
@@ -132,14 +134,14 @@ def main():
     (RES / "summary75.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
 
     md = [
-        "# Experiment 75 Results — Complete Lexical Cue Audit & Pure Gold-Specification Isolation (`M1_equiv_instructed`)",
+        "# Experiment 75 Results — Complete Lexical Cue Audit & Gold-Reference Isolation (`M1_equiv_instructed`)",
         "",
         "- **Date:** 12-23-2026 (America/Chicago)",
-        "- **Spend & Harnesses:** `$0.00` extra spend (local included subscriptions: `claude-opus-5-5`, `gpt-6-astra`, `gemini-4-neon-high`). Note: `M1_equiv_instructed` matches Exp 71 `M1` plus the exact `M2` equivalence clause; frozen Exp 71 `M2` retains minor `/Post` and `CANDIDATE` wording differences.",
+        "- **Spend & Harnesses:** `$0.00` extra spend (local included subscriptions: `claude-opus-5-5`, `gpt-6-astra`, `gemini-4-neon-high`; note that Gemini `agy --print` text mode lacks structured tool-event telemetry). `M1_equiv_instructed` matches Exp 71 `M1` plus the exact `M2` equivalence clause; frozen Exp 71 `M2` retains minor `/Post` and `CANDIDATE` wording differences.",
         f"- **H75a (Nested-LOTO String-Similarity Baseline `RPS = {part_a['cue_loto_summary']['nested_loto_string_sim']['rps']:.4f}`):** **`{summary['h75a_sim_verdict']}`** (`{len(h75a_sim_hits)}/3`: {', '.join(h75a_sim_hits) if h75a_sim_hits else 'none'}).",
-        f"- **H75a (Nested-LOTO Full Lexical/Operator-Delta Baseline `RPS = {part_a['cue_loto_summary']['nested_loto_full_lexical']['rps']:.4f}`, `AUROC = {part_a['cue_loto_summary']['nested_loto_full_lexical']['auroc']:.4f}`):** **`{summary['h75a_full_verdict']}`** (`{len(h75a_full_hits)}/3` — operator-delta `neg_count_delta`/`conj_count_delta` diff features separate Exp 71's single-site edits when gold is supplied).",
-        f"- **H75b (Pure Gold-Specification Value `M2 - M1_equiv_instructed < 0` on `>= 2/3`):** **`{summary['h75b_verdict']}`** (`{len(h75b_hits)}/3`: {', '.join(h75b_hits) if h75b_hits else 'none'}).",
-        f"- **Syntactic Incomplete-Obligation Audit:** `{part_a['incomplete_obligation_audit']['n_strictly_fewer_conjuncts']}/16` strictly fewer conjuncts, `{part_a['incomplete_obligation_audit']['n_zero_predicate_duplication']}/16` zero dropped-predicate duplication in surviving conjuncts (syntactic non-duplication only; does not prove semantic non-redundancy).",
+        f"- **H75a (Nested-LOTO Full Lexical/Operator-Delta Baseline `RPS = {part_a['cue_loto_summary']['nested_loto_full_lexical']['rps']:.4f}`, `AUROC = {part_a['cue_loto_summary']['nested_loto_full_lexical']['auroc']:.4f}`):** **`{summary['h75a_full_verdict']}`** (`{len(h75a_full_hits)}/3` — operator-delta `neg_count_delta`/`conj_count_delta` diff features separate Exp 71's single-site edits when gold is supplied; even gold-free `loto_gold_free_2feat` reaches `RPS = 0.1528`, `AUROC = 0.8457` via `neg_count_cand == 1` on `16/16` unsound items).",
+        f"- **H75b (Gold-Reference Contrast with Equivalence Instruction Matched, `M2 - M1_equiv_instructed < 0` on `>= 2/3`):** **`{summary['h75b_verdict']}`** (`{len(h75b_hits)}/3`: {', '.join(h75b_hits) if h75b_hits else 'none'}).",
+        f"- **Syntactic Incomplete-Obligation Audit:** `{part_a['incomplete_obligation_audit']['n_strictly_fewer_conjuncts']}/16` strictly fewer conjuncts, `{part_a['incomplete_obligation_audit']['n_zero_predicate_duplication']}/16` zero dropped-predicate duplication in surviving conjuncts (syntactic non-duplication only; Exp 71's `qa/label_redundancy_examples_12-23-2026.json` already proved in Lean 4.22 that at least `2/16` omissions are semantically redundant).",
         "",
         "## 1. Part A — Full Lexical Cue Suite on Exp 71 (`48` VB256 specs)",
         "",

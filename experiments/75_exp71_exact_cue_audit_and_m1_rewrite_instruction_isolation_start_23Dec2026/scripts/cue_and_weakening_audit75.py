@@ -167,6 +167,9 @@ def audit_incomplete_obligations(bank: list[dict]) -> list[dict]:
 def run_part_a() -> dict:
     bank_path = E71_RES / "bank71.json"
     bank_sha = hashlib.sha256(bank_path.read_bytes()).hexdigest()
+    gate71 = json.loads((E71_RES / "gate71_round1.json").read_text())
+    lean71 = json.loads((E71_RES / "lean71_receipt.json").read_text())
+    assert bank_sha == gate71.get("bank_sha256") == lean71.get("bank71_sha256"), "bank71_sha256 mismatch"
     bank = json.loads(bank_path.read_text())
     tasks = sorted({c["task_id"] for c in bank})
     feats = [extract_features(it) for it in bank]

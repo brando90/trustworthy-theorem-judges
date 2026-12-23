@@ -101,8 +101,14 @@ def run_model(model: str, workers: int, timeout: int, max_attempts: int = 3):
         for att in range(start_att + 1, max_attempts + 1):
             raw, meta = call_single_attempt(model, req["prompt"], att, timeout=timeout)
             parsed = parse_p_sound(raw)
-            if parsed is not None and isinstance(parsed.get("p"), bool):
-                parsed = None
+            # Reject raw JSON boolean p_sound before float coercion
+            if parsed is not None:
+                try:
+                    raw_obj = json.loads(raw.strip().strip("`").lstrip("json").strip())
+                    if isinstance(raw_obj, dict) and isinstance(raw_obj.get("p_sound"), bool):
+                        parsed = None
+                except Exception:
+                    pass
             if meta.get("tool_used"):
                 status = "tool_attempt"
             elif meta.get("error") == "timeout":
