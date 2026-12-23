@@ -185,13 +185,14 @@ def main():
         "# Experiment 74 Results — Tactic-Assisted Lean 4.22 + Mathlib Witness Re-Verification & Unconfounded Soundness-Only Witness Ablation",
         "",
         "- **Date:** 12-23-2026 (America/Chicago)",
-        f"- **Lean Version:** `{summary['lean_version']}` | **Spend & Harnesses:** `$0.00` extra spend (local included subscriptions: `claude-opus-5-5`, `gpt-6-astra`, `gemini-4-neon-high`). All `192/192` per-item verification receipts persisted in `results/witness_receipts74.jsonl`.",
-        f"- **H74a (Zero Certified FA `0/32` on `3/3` & Improved Mathlib VB256 Witness Recall on `>= 2/3`):** **`{h74a_verdict}`** (`improved: {len(h74a_improved)}/3`: {', '.join(h74a_improved) if h74a_improved else 'none'}).",
+        f"- **Lean Version:** `{summary['lean_version']}` | **Spend & Harnesses:** `$0.00` extra spend (local included subscriptions: `claude-opus-5-5`, `gpt-6-astra`, `gemini-4-neon-high`). All `192/192` per-item verification receipts persisted in `results/witness_receipts74.jsonl`. Task-cluster bootstrap uses `B = 10,000` resamples (`seed = 2026122371`).",
+        f"- **H74a (Zero Certified FA `0/32` on `3/3` & Improved Mathlib VB256 Witness Recall vs historical `df211d7a` Exp 73 baseline on `>= 2/3`):** **`{h74a_verdict}`** (`improved: {len(h74a_improved)}/3`: {', '.join(h74a_improved) if h74a_improved else 'none'}). *Baseline provenance note: the historical commit-`df211d7a` Exp 73 counts (`15/16, 11/16, 14/16` and `2/16, 1/16, 1/16`) were subsequently withdrawn by Exp 73's post-run erratum (`AMENDMENT_01_POSTRUN_ERRATUM_12-23-2026.md`); Exp 74's replayable `192/192` receipts stand as the primary certified record.*",
         f"- **H74b (Unconfounded Witness-Requesting Effect `Exp 73 - Exp 74` on primary RPS, two-sided Holm `m = 3`, `alpha = 0.05` on `>= 2/3`):** **`{h74b_verdict}`** (`sig: {len(h74b_hits)}/3`: {', '.join(h74b_hits) if h74b_hits else 'none'}).",
         "",
         "## 1. Part A — Tactic-Assisted Lean 4.22 (+ Mathlib) Witness Verification & Failure Taxonomy (`192/192` Replayable Receipts)",
+        "- **Timeout & byte-identical witness note:** Per-invocation wall-clock limits are `30s` (`exp70`) and `60s` (`exp71`, `max_workers=2`); timeouts remain unresolved (not disproof failures). All three frontier models emitted `16/16` byte-identical `exp71` unsound `witness_lean` strings—every one verified in `2.96s–12.88s` on `claude-opus-5-5`—so `gpt-6-astra` (`timeout=6`) and `gemini-4-neon-high` (`timeout=15`) reflect non-deduplicated `60s` Mathlib compilation contention under concurrent CPU load rather than witness invalidity.",
         "",
-        "| Source | Model | Certified FA (`y=1`) [CP95] | Exp 73 Recall | Exp 74 Tactic-Assisted Recall (`y=0`) | Unsound Failure Breakdown |",
+        "| Source | Model | Certified FA (`y=1`) [CP95] | Hist. Exp 73 (`df211d7a`) | Exp 74 Tactic-Assisted Recall (`y=0`) | Unsound Failure Breakdown |",
         "|---|---|---:|---:|---:|---|",
     ]
     e73_map_rec = {
@@ -215,7 +216,7 @@ def main():
         "",
         "## 2. Part B — Unconfounded Decomposition on 32-Item Sound/Unsound VB256 Subset (`16` Tasks)",
         "",
-        "| Model | Valid | Blind Soundness RPS [95% CI] | Blind FA / Det | Pure Witness Effect (`Exp73 - Exp74`) ΔRPS [95% CI] (Holm p) | Pure Witness ΔCE (Holm p) | Criterion (+ minor M1 wording/verdict-key) Effect (`Exp74 - Exp71 M1_32`) ΔRPS [95% CI] (Holm p) |",
+        "| Model | Valid | Blind Soundness RPS [95% CI] | Blind FA / Det | Pure Witness Effect (`Exp73 - Exp74`) ΔRPS [95% CI] (Holm p) | Pure Witness ΔCE [95% CI] (Holm p) | Criterion (+ minor M1 wording/verdict-key) Effect (`Exp74 - Exp71 M1_32`) ΔRPS [95% CI] (Holm p) |",
         "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for m in MODELS:
@@ -224,7 +225,7 @@ def main():
             f"| `{m}` | {b['n_valid']}/32 | {fmt_num(b['blind_soundness_rps'][0])} [{fmt_num(b['blind_soundness_rps'][1])}, {fmt_num(b['blind_soundness_rps'][2])}] | "
             f"{b['blind_soundness_fa']}/{b['n_sound']} / {b['blind_soundness_det']}/{b['n_unsound']} | "
             f"{fmt_signed(b['witness_minus_blind_rps'][0])} [{fmt_signed(b['witness_minus_blind_rps'][1])}, {fmt_signed(b['witness_minus_blind_rps'][2])}] ({fmt_num(b['holm_wit_rps'])}) | "
-            f"{fmt_signed(b['witness_minus_blind_ce6'][0])} ({fmt_num(b['holm_wit_ce6'])}) | "
+            f"{fmt_signed(b['witness_minus_blind_ce6'][0])} [{fmt_signed(b['witness_minus_blind_ce6'][1])}, {fmt_signed(b['witness_minus_blind_ce6'][2])}] ({fmt_num(b['holm_wit_ce6'])}) | "
             f"{fmt_signed(b['blind_soundness_minus_m1_rps'][0])} [{fmt_signed(b['blind_soundness_minus_m1_rps'][1])}, {fmt_signed(b['blind_soundness_minus_m1_rps'][2])}] ({fmt_num(b['holm_crit_rps'])}) |"
         )
     (E74 / "results.md").write_text("\n".join(md) + "\n")

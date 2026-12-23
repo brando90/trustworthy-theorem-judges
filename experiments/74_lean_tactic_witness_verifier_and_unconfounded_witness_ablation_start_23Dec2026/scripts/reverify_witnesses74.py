@@ -21,7 +21,39 @@ ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 sys.path.insert(0, str(ROOT / "experiments/73_cross_family_ensemble_self_bias_and_lean_witness_judge_start_23Dec2026/scripts"))
 from run_witness73 import build_queue, sha_bytes  # noqa: E402
-from verify_and_analyze73 import _extract_defs, sanitize_witness  # noqa: E402
+
+DATA_ALLOWLIST_RE = re.compile(r'^[A-Za-z0-9_\s\[\]\(\),.\-":\'{}<>+*/:=]+$')
+FORBIDDEN_WORDS_RE = re.compile(
+    r"\b(?:sorry|admit|axiom|unsafe|implemented_by|extern|native_decide|decide|import|open|namespace|section|end|theorem|lemma|def|macro|syntax|elab|by|exact|apply|simp|omega|tactic|partial|noncomputable|opaque|attribute|set_option)\b",
+    re.I,
+)
+
+
+def sanitize_witness(w: str | None) -> str | None:
+    if not w:
+        return None
+    s = w.strip()
+    if not s or len(s) > 220 or "\n" in s or "\r" in s:
+        return None
+    if not DATA_ALLOWLIST_RE.match(s):
+        return None
+    if "--" in s or "/-" in s or "-/" in s or "#" in s or "@" in s or ";" in s or "`" in s:
+        return None
+    if FORBIDDEN_WORDS_RE.search(s):
+        return None
+    return s
+
+
+def _extract_defs(program_text: str, spec_text: str) -> list[str]:
+    defs = re.findall(r"^\s*(?:private\s+)?def\s+([A-Za-z_][A-Za-z0-9_']*)", program_text, re.M)
+    seen, out = set(), []
+    for d in defs:
+        if d not in seen:
+            seen.add(d)
+            out.append(d)
+    if "isPrefixOf" in (program_text + "\n" + spec_text):
+        out.append("List.isPrefixOf")
+    return out
 
 MODELS = ["claude-opus-5-5", "gpt-6-astra", "gemini-4-neon-high"]
 

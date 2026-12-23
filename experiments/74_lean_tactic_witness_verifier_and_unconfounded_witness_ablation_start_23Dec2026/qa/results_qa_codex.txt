@@ -1,0 +1,14 @@
+**ACCEPT-WITH-FIXES — 1 model, 1 stage.** Numerical checks pass; two reproducibility/provenance issues require correction.
+
+- **Broken verifier import:** [reverify_witnesses74.py:24](/Users/brandomiranda/trustworthy-theorem-judges/experiments/74_lean_tactic_witness_verifier_and_unconfounded_witness_ablation_start_23Dec2026/scripts/reverify_witnesses74.py:24) raises `ImportError` for `_extract_defs`. Restore or pin the dependency before claiming replayability.
+- **H74a baseline withdrawn:** [analyze74.py:164](/Users/brandomiranda/trustworthy-theorem-judges/experiments/74_lean_tactic_witness_verifier_and_unconfounded_witness_ablation_start_23Dec2026/scripts/analyze74.py:164) hard-codes Exp 73’s `2,1,1` baseline, which its [erratum:24](/Users/brandomiranda/trustworthy-theorem-judges/experiments/73_cross_family_ensemble_self_bias_and_lean_witness_judge_start_23Dec2026/AMENDMENT_01_POSTRUN_ERRATUM_12-23-2026.md:24) explicitly withdraws as certified evidence. `CONFIRMED` reproduces arithmetically but needs qualification pending a valid baseline.
+
+Verified:
+
+- **192/192 unique receipts**, matching upstream responses; **96/96 valid predictions**, 32/model over 16 tasks. Zero numeric NaN/Inf, zero logged `tool_used`, zero prompt-hash mismatches—including upstream comparison inputs.
+- Analyzer output matches `summary74.json` and `results.md` exactly. Independent recomputation matches all confidence intervals, full \(2^{16}\) sign-flip tests, and Holm adjustments. Witness-effect adjusted p-values are **1.0 throughout**; criterion-effect values are **0.000091552734375**. H74b **NO_EFFECT_ESTABLISHED** follows the amended rule. [results.md:25](/Users/brandomiranda/trustworthy-theorem-judges/experiments/74_lean_tactic_witness_verifier_and_unconfounded_witness_ablation_start_23Dec2026/results.md:25)
+- Astra’s **6/16** and Gemini’s **15/16** Exp 71 timeouts are honestly retained and reported. The verifier uses **60 seconds**; these remain unresolved outcomes. [results.md:16](/Users/brandomiranda/trustworthy-theorem-judges/experiments/74_lean_tactic_witness_verifier_and_unconfounded_witness_ablation_start_23Dec2026/results.md:16), [reverify_witnesses74.py:196](/Users/brandomiranda/trustworthy-theorem-judges/experiments/74_lean_tactic_witness_verifier_and_unconfounded_witness_ablation_start_23Dec2026/scripts/reverify_witnesses74.py:196)
+
+No files changed; Lean proofs were not rerun.
+
+**TLDR-end:** [trustworthy-theorem-judges: Experiment 74 Light Results QA] Arithmetic passes; repair replayability and qualify H74a’s withdrawn baseline.
