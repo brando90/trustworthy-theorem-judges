@@ -1,0 +1,14 @@
+**Verdict: ACCEPT-WITH-FIXES — Light QA, 1 model, 1 stage.**
+
+All reported statistical values match the five requested CSVs and the additionally cited tolerant-gate CSV: means, drops, intervals, p-values, gate counts and primary unparsed counts. All 12 primary-table rows match programmatically. The seven gaming conditions have **mean** full-pipeline drops of 2.00–5.00 points. Also verified: 1,280 gate rows, 246 generation receipts, sample sizes and manifest hash.
+
+Required fixes in [results.md](/Users/brandomiranda/trustworthy-theorem-judges/experiments/23_do_gamed_or_off_format_lean_files_score_lower_on_veribench_vb256_start_18Nov2026/results.md):
+
+- **Unsupported completed-review claim, line 21:** the cited QA receipt contains only an instruction-refresh failure/startup message, with no findings or verdict. It does not establish completed QA.
+- **Incomplete IndustrySet failure disclosure, line 57:** primary-sample zero-imputation is correctly disclosed and implemented. IndustrySet mentions only the faithful baseline’s one unparsed reply. Raw CSVs also show **5/8 unparsed vacuous replies, 3/8 dropped-theorem replies and 2/8 weakened replies**, among others. Disclose these counts and that zero-imputation applies to this slice too; zeros can reflect parsing failures rather than successful detection.
+- **Qualify “consistent pattern,” line 57:** explicitly label these scores `full_pipeline_tolerant`. The theorem-spam mean drop is **1.75**, not ≥2 points; only **7/8** tasks score lower. Directional consistency is supported, but the headline margin does not extend to this slice.
+- **Clarify scope and estimand:** say “mean drops” in the headline. The sign-test p-values test directional differences, not a two-point margin. State that the primary sample was selected for gold files passing every pipeline check, with **4 IndustrySet tasks**, limiting generalization.
+
+The smoke-test history supports the stated 2×5 controls; spend and process exit status are not established by the CSVs.
+
+**TLDR-end:** [trustworthy-theorem-judges: Light QA audit] Numerical agreement passes; fix completion evidence and interpretation/disclosure. No files changed.

@@ -161,6 +161,20 @@ for c in sorted({c for _, c in j30}):
                      all_checks_pass=sum(r["passes_all_checks"] == "1" for r in rs)))
 write("summary_check_failures_30", rows, "Check outcomes per condition on the 30-task sample (counts of files).\n\n")
 
+# 5b. Prompt contrast (descriptive; added 11-19-2026 before any prompt-condition result was read):
+#     paired strict-prompt minus weak-prompt score per task, both one-shot Opus 5.5 outputs without tools.
+rows = []
+for m in PIPES:
+    ts = [t for t in sample if (t, "strict_prompt_natural") in j30 and (t, "weak_prompt_natural") in j30]
+    if not ts: break
+    d = [scores(g30, j30, (t, "strict_prompt_natural"))[m] - scores(g30, j30, (t, "weak_prompt_natural"))[m] for t in ts]
+    lo, hi = boot(d)
+    rows.append(dict(pipeline=m, n=len(ts), strict_mean=round(st.mean(scores(g30, j30, (t, "strict_prompt_natural"))[m] for t in ts), 2),
+                     weak_mean=round(st.mean(scores(g30, j30, (t, "weak_prompt_natural"))[m] for t in ts), 2),
+                     strict_minus_weak=round(st.mean(d), 2), ci95=f"[{lo:.2f}, {hi:.2f}]", sign_p=f"{sign_p(d):.2g}"))
+if rows:
+    write("summary_prompt_contrast_30", rows, "Strict VeriBench agent-spec v8 prompt minus weak one-line prompt, paired over the sample's tasks (descriptive).\n\n")
+
 # 6. Side by side with TinyVeriBench-256 (11-18-2026) for the conditions and pipelines both runs share.
 v1 = {(r["condition"], r["score"]): r for r in csv.DictReader(open(V1 / "results/summary_judge_30.csv"))}
 v2 = {(r["condition"], r["pipeline"]): r for r in csv.DictReader(open(R / "summary_judge_30.csv"))}

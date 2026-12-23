@@ -8,7 +8,7 @@
 - Authorization: Brando, chat 11-19-2026, "Yes, rerun on VB256" (relayed by the coordinator). No paid API; no VeriBench prover; light QA (one Codex round).
 - Notifier (Rule 14/70): this session sends `[RUN START]` and `[RUN DONE]` to brando.science; the coordinator does not.
 - Design: README.md (pre-registered 11-19-2026). Live results: results.md.
-- Phase: 5. Running: generation for vb256_sample30, vb256_industry_ext, vb256_perm_sorted_pairwise; `gate.py vb256 4 --kernel-audit --conditions=empty_file,sorry_proofs,false_axiom_proofs,theorem_spam`. Next: gate + judge on the three sets, then analyze_vb256.py.
+- Phase: COMPLETE (`12-23-2026`). All 8 phases done: `gate_vb256.csv` (`1,280/1,280`), `gate/judge_vb256_sample30.csv` (`30×12`), `perm_sorted_pairwise` (`8×2`), `industry_ext` (`4×12`), `analyze_vb256.py` (`rc=0`), `results.md` updated, and 1-pass Codex Light QA (`expt_v2_vb256/results/qa_vb256_codex_12-23-2026.txt`, `ACCEPT-WITH-FIXES` applied).
 - Resume commands (from `scripts/`):
   1. `python3 build_variants.py vb256`
   2. `python3 gate.py vb256 5 --kernel-audit`
