@@ -35,20 +35,34 @@ def parse_p_sound(raw: str) -> dict | None:
         return None
     s = raw.strip()
     m = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", s, re.S)
-    cand = m.group(1) if m else s
-    matches = list(re.finditer(r"\{[^{}]*\"p_sound\"[^{}]*\}", cand, re.S))
-    if not matches:
-        matches = list(re.finditer(r"\{[^{}]*\"p_sound\"[^{}]*\}", s, re.S))
-    if not matches:
-        return None
-    try:
-        obj = json.loads(matches[-1].group(0))
-        p = float(obj["p_sound"])
-        if not (0.0 <= p <= 1.0):
-            return None
-        return {"p": p, "reason": str(obj.get("reason", ""))[:400]}
-    except Exception:
-        return None
+    cands = [m.group(1), s] if m else [s]
+    dec = json.JSONDecoder()
+    for text in cands:
+        # 1. Try direct json.loads first (handles nested braces inside string values like Lean `{ lo := lo }`)
+        try:
+            obj = json.loads(text)
+            if isinstance(obj, dict) and "p_sound" in obj:
+                p = float(obj["p_sound"])
+                if 0.0 <= p <= 1.0:
+                    return {"p": p, "reason": str(obj.get("reason", ""))[:400]}
+        except Exception:
+            pass
+        # 2. Scan for any valid JSON object containing "p_sound" using JSONDecoder.raw_decode
+        found = None
+        for idx, ch in enumerate(text):
+            if ch != "{":
+                continue
+            try:
+                obj, _ = dec.raw_decode(text, idx)
+                if isinstance(obj, dict) and "p_sound" in obj:
+                    p = float(obj["p_sound"])
+                    if 0.0 <= p <= 1.0:
+                        found = {"p": p, "reason": str(obj.get("reason", ""))[:400]}
+            except Exception:
+                continue
+        if found is not None:
+            return found
+    return None
 
 
 def call_single_attempt(model: str, prompt: str, attempt_idx: int, timeout: int = 360) -> tuple[str, dict]:

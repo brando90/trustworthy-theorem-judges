@@ -1,0 +1,14 @@
+**ACCEPT-WITH-FIXES — 1 model, 1 stage.**
+
+Two fixes required:
+
+- **Undefined correlations reported as zero.** [analyze70.py:93](/Users/brandomiranda/trustworthy-theorem-judges/experiments/70_real_veribench_crossed_semantic_and_abstention_audit_start_23Dec2026/scripts/analyze70.py:93) hardcodes stub-arm correlations to zero, including constant `p=0.5` predictions. Pearson and Spearman are undefined there; serialize `null` and display `n/a`. This affects [results.md:19](/Users/brandomiranda/trustworthy-theorem-judges/experiments/70_real_veribench_crossed_semantic_and_abstention_audit_start_23Dec2026/results.md:19), also lines 23 and 27. Headline verdicts are unaffected.
+- **Tool-use claim exceeds evidence.** [results.md:4](/Users/brandomiranda/trustworthy-theorem-judges/experiments/70_real_veribench_crossed_semantic_and_abstention_audit_start_23Dec2026/results.md:4) says “tools disabled,” but [AMENDMENT_01.md:14](/Users/brandomiranda/trustworthy-theorem-judges/experiments/70_real_veribench_crossed_semantic_and_abstention_audit_start_23Dec2026/AMENDMENT_01.md:14) explicitly marks Gemini tool use unverified. Carry that caveat into the results.
+
+Checks passed:
+
+- In-memory regeneration matched `summary70.json` exactly and `results.md` byte-for-byte, including displayed numbers, confidence intervals and verdicts. Independently verified **18 exact p-values, six Holm families and 12 Clopper–Pearson intervals**.
+- **21 selected recovered predictions** came directly from logged raw JSON; no fabricated probabilities found. [analyze70.py:40](/Users/brandomiranda/trustworthy-theorem-judges/experiments/70_real_veribench_crossed_semantic_and_abstention_audit_start_23Dec2026/scripts/analyze70.py:40) enforces matching `prompt_sha256`; line 45 requires `rc == 0` and no error/tool flags. Eight recovery checks passed.
+- Strict JSON passed: no NaN/Infinity. All four Markdown tables rendered correctly. No secrets or rater names found in the five audited files.
+
+**TLDR-end:** [trustworthy-theorem-judges: Experiment 70 Light QA] Numerical results reproduce; correct undefined correlations and qualify Gemini tool-use reporting. No files changed.

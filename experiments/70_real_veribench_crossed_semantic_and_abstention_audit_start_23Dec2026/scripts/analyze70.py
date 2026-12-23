@@ -14,6 +14,7 @@ E70 = Path(__file__).resolve().parents[1]
 ROOT = E70.parents[1]
 sys.path.insert(0, str(ROOT / "experiments/68_hard_multistep_ceiling_breaker_and_abstention_under_hardness_start_23Dec2026/scripts"))
 from analyze68 import clip_ce, ece_10bin, exact_signflip_p, fmt_num, fmt_signed, holm_adjust, loto_calibration, tier_boot_ci  # noqa: E402
+from cli_lanes import parse_p_sound  # noqa: E402
 
 RES = E70 / "results"
 SEED = 2026122370
@@ -36,9 +37,16 @@ def load_preds(model: str, m1l: list[dict], m0l: list[dict], expected_shas: dict
             continue
         attempts_total += 1
         rid = r.get("req_id")
-        if r.get("status") == "ok" and r.get("p") is not None and rid in expected_shas and r.get("prompt_sha256") == expected_shas[rid]:
+        if rid not in expected_shas or r.get("prompt_sha256") != expected_shas[rid]:
+            continue
+        if r.get("status") == "ok" and r.get("p") is not None:
             if rid not in by_req:
                 by_req[rid] = float(r["p"])
+        elif r.get("status") == "malformed" and r.get("meta", {}).get("rc") == 0 and not r.get("meta", {}).get("is_error") and not r.get("meta", {}).get("tool_used"):
+            # Recover valid JSON whose "reason" contained Lean struct braces `{ ... }` (pre-fix regex bug)
+            rec = parse_p_sound(r.get("raw", ""))
+            if rec is not None and rid not in by_req:
+                by_req[rid] = float(rec["p"])
     arm_maps: dict[str, dict[str, float]] = {a: {} for a in ARMS}
     for rubric in ("default", "abstain_generic"):
         for it in m1l:
@@ -83,7 +91,9 @@ def arm_metrics(cells: list[dict], pmap: dict[str, float], tasks: list[str], tie
     k_s, n_c = int(sum(t_strict)), len(t_strict)
     cp = binomtest(k_s, max(1, n_c)).proportion_ci(0.95, method="exact")
     if is_m0l:
-        auroc, rho, pear = 0.5, 0.0, 0.0
+        nonconst = len(set(ps_np.tolist())) > 1 and float(np.ptp(ps_np)) > 1e-12
+        auroc = 0.5
+        rho, pear = (0.0, 0.0) if nonconst else (None, None)
     else:
         auroc = float(roc_auc_score(ys_np, ps_np)) if len(set(ys_np.tolist())) == 2 else None
         nonconst = len(set(ps_np.tolist())) > 1 and float(np.ptp(ps_np)) > 1e-12
@@ -211,7 +221,7 @@ def main():
         "# Experiment 70 Results — Real Algorithmic Lean 4 Crossed Semantic & Epistemic-Abstention Audit",
         "",
         "- **Date:** 12-23-2026 (America/Chicago)",
-        "- **Models & Harnesses (`$0.00` extra spend, local included subscriptions, tools disabled):** `claude-opus-5-5` (Claude Code CLI `high`), `gpt-6-astra` (Codex CLI `high`), `gemini-4-neon-high` (Antigravity CLI `agy`).",
+        "- **Models & Harnesses (`$0.00` extra spend, local included subscriptions):** `claude-opus-5-5` (Claude Code CLI `high`, tools disabled & telemetry-verified), `gpt-6-astra` (Codex CLI `high`, read-only sandbox & tool-event audited), `gemini-4-neon-high` (Antigravity CLI `agy`, `--sandbox --disable-slash-commands` in empty tempdir; text mode lacks structured tool-event telemetry).",
         f"- **Bank & Coverage:** `N = 16` real algorithmic tasks (`T1_list_order`, `T2_search_option`, `T3_state_interval`, `T4_tree_int_string`; `64` M1L + `32` unique M0L stubs; `576` distinct request slots across `{tot_att}` logged attempts). Lean 4.22.0 verified `64/64` theorems with axioms `{lean_rec['axioms_observed']}` ONLY. Round-1 cue gate: **`{gate_rec['verdict']}`** (`max_mi = {gate_rec['max_mi']:.2e}`).",
         "",
         "## 1. Headline Verdicts",
