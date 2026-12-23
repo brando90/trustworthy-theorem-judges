@@ -322,13 +322,21 @@ end {tid}_B
     if r.returncode != 0:
         raise RuntimeError(f"Lean failed on {tid}:\nSTDOUT:\n{r.stdout}\nSTDERR:\n{r.stderr}")
     axioms: set[str] = set()
+    reported_thms: set[str] = set()
     for line in r.stdout.splitlines():
-        m = re.search(r"depends on axioms: \[(.*?)\]", line)
+        m_no = re.search(r"'([^']+)' does not depend on any axioms", line)
+        if m_no:
+            reported_thms.add(m_no.group(1))
+            continue
+        m = re.search(r"'([^']+)' depends on axioms: \[(.*?)\]", line)
         if m:
-            for ax in m.group(1).split(","):
+            reported_thms.add(m.group(1))
+            for ax in m.group(2).split(","):
                 ax = ax.strip()
                 if ax:
                     axioms.add(ax)
+    if len(reported_thms) != 4:
+        raise RuntimeError(f"Fail-closed axiom parser: expected 4 theorem reports on {tid}, got {len(reported_thms)} ({reported_thms})")
     if not axioms.issubset(ALLOWED_AXIOMS):
         raise RuntimeError(f"Forbidden axioms on {tid}: {axioms}")
     return {
@@ -336,7 +344,7 @@ end {tid}_B
         "file": str(lpath.relative_to(E70)),
         "sha256": sha_bytes(lpath.read_bytes()),
         "axioms": sorted(axioms),
-        "n_theorems": 4,
+        "n_theorems": len(reported_thms),
     }
 
 

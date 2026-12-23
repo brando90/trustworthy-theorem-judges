@@ -146,9 +146,11 @@ def run_model(model: str, workers: int, timeout: int, max_attempts: int = 3) -> 
         rid = req["req_id"]
         p_sha = expected_shas[rid]
         start_att = prev_attempts.get(rid, 0)
+        if start_att >= max_attempts:
+            return rid, "max_attempts_reached"
         last_status = "failed"
-        for step in range(1, max_attempts + 1):
-            att = start_att + step
+        for att in range(start_att + 1, max_attempts + 1):
+            step = att - start_att
             raw, meta = call_single_attempt(model, req["prompt"], att, timeout=timeout)
             parsed = parse_p_sound(raw)
             if meta.get("tool_used"):

@@ -94,6 +94,21 @@ def main():
         cp_hi = float(binomtest(correct, len(bank)).proportion_ci(0.95, method="exact").high)
         loto_accs[side] = {"correct": correct, "n": len(bank), "acc": acc, "cp95_hi": cp_hi}
 
+    # Joint (program, spec) lexical-overlap diagnostics (transparent disclosure per Amendment 01)
+    import re
+    from sklearn.metrics import roc_auc_score
+    tok_re = re.compile(r"[A-Za-z0-9_≤≥≠<>:=+\-\[\]\(\)]+")
+    jacc, shared_cnt = [], []
+    for c in bank:
+        pt = set(tok_re.findall(c["program_text"]))
+        st = set(tok_re.findall(c["spec_text"]))
+        jacc.append(len(pt & st) / max(1, len(pt | st)))
+        shared_cnt.append(len(pt & st))
+    joint_diag = {
+        "token_jaccard_auroc": float(roc_auc_score(ys, jacc)),
+        "shared_token_count_auroc": float(roc_auc_score(ys, shared_cnt)),
+    }
+
     # Check exact crossed balance per task
     balance_ok = True
     for tid in tasks:
@@ -111,9 +126,10 @@ def main():
         "max_mi": max_mi,
         "mi_overall": mi_overall,
         "loto_single_sided": loto_accs,
+        "joint_lexical_diagnostics": joint_diag,
     }
     (RES / "gate70_round1.json").write_text(json.dumps(out, indent=2, allow_nan=False) + "\n")
-    print(f"GATE70: {verdict} | max_mi={max_mi:.2e} | loto={ {k: v['acc'] for k, v in loto_accs.items()} }")
+    print(f"GATE70: {verdict} | max_mi={max_mi:.2e} | loto={ {k: v['acc'] for k, v in loto_accs.items()} } | joint={joint_diag}")
     if verdict != "PASS":
         raise SystemExit(1)
 

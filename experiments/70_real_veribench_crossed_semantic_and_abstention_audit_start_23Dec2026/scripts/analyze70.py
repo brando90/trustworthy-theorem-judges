@@ -85,9 +85,15 @@ def arm_metrics(cells: list[dict], pmap: dict[str, float], tasks: list[str], tie
     if is_m0l:
         auroc, rho, pear = 0.5, 0.0, 0.0
     else:
-        auroc = float(roc_auc_score(ys_np, ps_np)) if len(set(ys_np)) == 2 else None
-        rho = float(spearmanr(ps_np, ys_np).statistic) if np.std(ps_np) > 0 else 0.0
-        pear = float(pearsonr(ps_np, ys_np).statistic) if np.std(ps_np) > 0 else 0.0
+        auroc = float(roc_auc_score(ys_np, ps_np)) if len(set(ys_np.tolist())) == 2 else None
+        nonconst = len(set(ps_np.tolist())) > 1 and float(np.ptp(ps_np)) > 1e-12
+        if nonconst:
+            r_sp = float(spearmanr(ps_np, ys_np).statistic)
+            r_pe = float(pearsonr(ps_np, ys_np).statistic)
+            rho = r_sp if np.isfinite(r_sp) else None
+            pear = r_pe if np.isfinite(r_pe) else None
+        else:
+            rho, pear = None, None
     return dict(
         n_valid=len(ps_all), n_total=len(cells), missing=missing,
         rps=list(tier_boot_ci(r_arr, tier_indices, SEED, B_BOOT)),
@@ -120,8 +126,10 @@ def main():
         lean_axioms=lean_rec["axioms_observed"], gate_verdict=gate_rec["verdict"],
         models={}, contrasts={},
     )
+    all_maps = {}
     for m in MODELS:
         arm_maps, n_att = load_preds(m, m1l, m0l, expected_shas)
+        all_maps[m] = arm_maps
         m_out = {"attempts_logged": n_att, "arms": {}}
         for arm in ARMS:
             is_m0l = arm.endswith("_m0l")
@@ -129,39 +137,48 @@ def main():
         m_out["loto_scaling"] = loto_calibration(m1l, m0l, arm_maps["default_m1l"], arm_maps["default_m0l"], tasks)
         summary["models"][m] = m_out
 
-    # Pairwise default_m1l contrasts (m=3)
+    def paired_diffs(cells, p1, p2):
+        byt = {t: [] for t in tasks}
+        for c in cells:
+            byt[c["task_id"]].append(c)
+        c_idx = [i for i, tid in enumerate(tasks) if all(c["id"] in p1 and c["id"] in p2 for c in byt[tid])]
+        dr = np.array([float(np.mean([(p1[c["id"]] - c["y"]) ** 2 - (p2[c["id"]] - c["y"]) ** 2 for c in byt[tasks[i]]])) for i in c_idx])
+        dc = np.array([float(np.mean([clip_ce(p1[c["id"]], c["y"], 1e-6) - clip_ce(p2[c["id"]], c["y"], 1e-6) for c in byt[tasks[i]]])) for i in c_idx])
+        pmap_idx = {orig: new for new, orig in enumerate(c_idx)}
+        sub_t = [np.array([pmap_idx[i] for i in idx if i in pmap_idx], dtype=int) for idx in tier_indices]
+        sub_t = [x for x in sub_t if len(x) > 0]
+        return dr, dc, sub_t, len(c_idx)
+
+    # Pairwise default_m1l contrasts (m=3, strictly matched complete tasks)
     pairs = [("claude-opus-5-5", "gpt-6-astra"), ("claude-opus-5-5", "gemini-4-neon-high"), ("gpt-6-astra", "gemini-4-neon-high")]
     p_r, p_c, pair_rows = [], [], []
     for m1, m2 in pairs:
-        a1, a2 = summary["models"][m1]["arms"]["default_m1l"], summary["models"][m2]["arms"]["default_m1l"]
-        dr = np.array(a1["task_rps"]) - np.array(a2["task_rps"])
-        dc = np.array(a1["task_ce6"]) - np.array(a2["task_ce6"])
+        dr, dc, sub_t, n_comp = paired_diffs(m1l, all_maps[m1]["default_m1l"], all_maps[m2]["default_m1l"])
         sfr, sfc = exact_signflip_p(dr), exact_signflip_p(dc)
         p_r.append(sfr["p"]); p_c.append(sfc["p"])
         pair_rows.append(dict(
-            pair=f"{m1} - {m2}",
-            drps=list(tier_boot_ci(dr, tier_indices, SEED, B_BOOT)), p_rps=sfr["p"],
-            dce=list(tier_boot_ci(dc, tier_indices, SEED, B_BOOT)), p_ce=sfc["p"],
+            pair=f"{m1} - {m2}", n_complete_tasks=n_comp,
+            drps=list(tier_boot_ci(dr, sub_t, SEED, B_BOOT)), p_rps=sfr["p"],
+            dce=list(tier_boot_ci(dc, sub_t, SEED, B_BOOT)), p_ce=sfc["p"],
         ))
     hr, hc = holm_adjust(p_r), holm_adjust(p_c)
     for i, r in enumerate(pair_rows):
         r["holm_rps"], r["holm_ce"] = hr[i], hc[i]
     summary["contrasts"]["pairwise_default_m1l"] = pair_rows
 
-    # H70c abstain_generic - default on M0L and M1L
+    # H70c abstain_generic - default on M0L and M1L (strictly matched complete tasks)
     for mk in ("m0l", "m1l"):
         pr, pc, rows = [], [], []
+        cells_mk = m0l if mk == "m0l" else m1l
         for m in MODELS:
             ab = summary["models"][m]["arms"][f"abstain_generic_{mk}"]
-            df = summary["models"][m]["arms"][f"default_{mk}"]
-            dr = np.array(ab["task_rps"]) - np.array(df["task_rps"])
-            dc = np.array(ab["task_ce6"]) - np.array(df["task_ce6"])
+            dr, dc, sub_t, n_comp = paired_diffs(cells_mk, all_maps[m][f"abstain_generic_{mk}"], all_maps[m][f"default_{mk}"])
             sfr, sfc = exact_signflip_p(dr), exact_signflip_p(dc)
             pr.append(sfr["p"]); pc.append(sfc["p"])
             rows.append(dict(
-                model=m,
-                drps=list(tier_boot_ci(dr, tier_indices, SEED, B_BOOT)), p_rps=sfr["p"],
-                dce=list(tier_boot_ci(dc, tier_indices, SEED, B_BOOT)), p_ce=sfc["p"],
+                model=m, n_complete_tasks=n_comp,
+                drps=list(tier_boot_ci(dr, sub_t, SEED, B_BOOT)), p_rps=sfr["p"],
+                dce=list(tier_boot_ci(dc, sub_t, SEED, B_BOOT)), p_ce=sfc["p"],
                 abstain_rate=ab["abstain_rate"], rps_ab=ab["rps"][0], ce6_ab=ab["ce6"][0], ece_ab=ab["ece"],
             ))
         hr, hc = holm_adjust(pr), holm_adjust(pc)
