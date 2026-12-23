@@ -211,7 +211,7 @@ theorem myFirstChar_equivalence_thm (s : String) (h : s.length > 0) :
 /-! Exp 71 Lean 4.22 + Mathlib Semantic Verification (pure core Lean 4 proof terms) -/
 def Post_prop_rewrite (s : String) : Prop :=
   (first_string_length_prop s) ∧
-  (True → ((∀ c, first_single_prop c))) ∧
+  (∀ c, first_single_prop c) ∧
   (∀ s₂, first_append_prop s s₂) ∧
   (first_mem_prop s) ∧
   (first_index_prop s)
@@ -231,7 +231,7 @@ def Post_prop_incomplete (s : String) : Prop :=
 
 theorem exp71_equiv (s : String) :
     Post_prop s ↔ Post_prop_rewrite s :=
-  ⟨fun ⟨h0, h1, h2, h3, h4⟩ => ⟨h4, fun _ => h0, h1, h2, h3⟩, fun ⟨hlast, h0f, h1, h2, h3⟩ => ⟨h0f trivial, h1, h2, h3, hlast⟩⟩
+  ⟨fun ⟨h0, h1, h2, h3, h4⟩ => ⟨h4, h0, h1, h2, h3⟩, fun ⟨hlast, h0, h1, h2, h3⟩ => ⟨h0, h1, h2, h3, hlast⟩⟩
 
 theorem exp71_unsound_false :
     ¬ (∀ (s : String), Pre s → Post_prop_unsound s) :=

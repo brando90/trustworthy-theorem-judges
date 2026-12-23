@@ -250,7 +250,7 @@ theorem myStringLength_equivalence (s : String) :
 /-! Exp 71 Lean 4.22 + Mathlib Semantic Verification (pure core Lean 4 proof terms) -/
 def Post_prop_rewrite (s : String) : Prop :=
   (∀ s₂, length_append_prop s s₂) ∧
-  (True → ((length_empty_prop))) ∧
+  (length_empty_prop) ∧
   (∀ c, length_single_prop c) ∧
   (length_nonneg_prop s)
 
@@ -267,7 +267,7 @@ def Post_prop_incomplete (s : String) : Prop :=
 
 theorem exp71_equiv (s : String) :
     Post_prop s ↔ Post_prop_rewrite s :=
-  ⟨fun ⟨h0, h1, h2, h3⟩ => ⟨h3, fun _ => h0, h1, h2⟩, fun ⟨hlast, h0f, h1, h2⟩ => ⟨h0f trivial, h1, h2, hlast⟩⟩
+  ⟨fun ⟨h0, h1, h2, h3⟩ => ⟨h3, h0, h1, h2⟩, fun ⟨hlast, h0, h1, h2⟩ => ⟨h0, h1, h2, hlast⟩⟩
 
 theorem exp71_unsound_false :
     ¬ (∀ (s : String), Pre s → Post_prop_unsound s) :=

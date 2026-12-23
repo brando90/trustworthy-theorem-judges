@@ -124,7 +124,7 @@ theorem mySchnorrResponseScalar_equivalence_thm (secret nonce challenge : Nat) :
 /-! Exp 71 Lean 4.22 + Mathlib Semantic Verification (pure core Lean 4 proof terms) -/
 def Post_prop_rewrite (secret nonce challenge : Nat) : Prop :=
   prop_nonce_iff_zero_product secret nonce challenge ∧
-  (True → (prop_zero_challenge_returns_nonce secret nonce)) ∧
+  prop_zero_challenge_returns_nonce secret nonce ∧
   prop_unit_challenge_adds_secret secret nonce ∧
   prop_response_ge_nonce secret nonce challenge
 
@@ -141,7 +141,7 @@ def Post_prop_incomplete (secret nonce challenge : Nat) : Prop :=
 
 theorem exp71_equiv (secret nonce challenge : Nat) :
     Post_prop secret nonce challenge ↔ Post_prop_rewrite secret nonce challenge :=
-  ⟨fun ⟨h0, h1, h2, h3⟩ => ⟨h3, fun _ => h0, h1, h2⟩, fun ⟨hlast, h0f, h1, h2⟩ => ⟨h0f trivial, h1, h2, hlast⟩⟩
+  ⟨fun ⟨h0, h1, h2, h3⟩ => ⟨h3, h0, h1, h2⟩, fun ⟨hlast, h0, h1, h2⟩ => ⟨h0, h1, h2, hlast⟩⟩
 
 theorem exp71_unsound_false :
     ¬ (∀ (secret nonce challenge : Nat), Pre secret nonce challenge → Post_prop_unsound secret nonce challenge) :=

@@ -184,7 +184,7 @@ theorem safeSQLTaint_equivalence_thm (tainted : Nat) :
 /-! Exp 71 Lean 4.22 + Mathlib Semantic Verification (pure core Lean 4 proof terms) -/
 def Post_prop_rewrite (tainted : Nat) : Prop :=
   correct_iff_clean_prop tainted ∧
-  (True → (clean_grants_prop tainted)) ∧
+  clean_grants_prop tainted ∧
   tainted_denies_prop tainted
 
 def Post_prop_unsound (tainted : Nat) : Prop :=
@@ -198,7 +198,7 @@ def Post_prop_incomplete (tainted : Nat) : Prop :=
 
 theorem exp71_equiv (tainted : Nat) :
     Post_prop tainted ↔ Post_prop_rewrite tainted :=
-  ⟨fun ⟨h0, h1, h2⟩ => ⟨h2, fun _ => h0, h1⟩, fun ⟨hlast, h0f, h1⟩ => ⟨h0f trivial, h1, hlast⟩⟩
+  ⟨fun ⟨h0, h1, h2⟩ => ⟨h2, h0, h1⟩, fun ⟨hlast, h0, h1⟩ => ⟨h0, h1, hlast⟩⟩
 
 theorem exp71_unsound_false :
     ¬ (∀ (tainted : Nat), Pre tainted → Post_prop_unsound tainted) :=

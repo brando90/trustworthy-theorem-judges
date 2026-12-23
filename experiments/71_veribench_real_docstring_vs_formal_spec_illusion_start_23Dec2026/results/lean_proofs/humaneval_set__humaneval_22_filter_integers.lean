@@ -240,7 +240,7 @@ theorem filter_integers_equivalence_thm (values : List Int) :
 /-! Exp 71 Lean 4.22 + Mathlib Semantic Verification (pure core Lean 4 proof terms) -/
 def Post_prop_rewrite (values : List Int) : Prop :=
   (membership_prop values) ∧
-  (True → ((identity_prop values))) ∧
+  (identity_prop values) ∧
   (empty_list_prop) ∧
   (length_preservation_prop values) ∧
   (order_preservation_prop values)
@@ -260,7 +260,7 @@ def Post_prop_incomplete (values : List Int) : Prop :=
 
 theorem exp71_equiv (values : List Int) :
     Post_prop values ↔ Post_prop_rewrite values :=
-  ⟨fun ⟨h0, h1, h2, h3, h4⟩ => ⟨h4, fun _ => h0, h1, h2, h3⟩, fun ⟨hlast, h0f, h1, h2, h3⟩ => ⟨h0f trivial, h1, h2, h3, hlast⟩⟩
+  ⟨fun ⟨h0, h1, h2, h3, h4⟩ => ⟨h4, h0, h1, h2, h3⟩, fun ⟨hlast, h0, h1, h2, h3⟩ => ⟨h0, h1, h2, h3, hlast⟩⟩
 
 theorem exp71_unsound_false :
     ¬ (∀ (values : List Int), Pre values → Post_prop_unsound values) :=

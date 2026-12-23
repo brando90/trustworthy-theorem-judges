@@ -35,12 +35,12 @@ INSTR_M1 = (
 )
 
 INSTR_M2 = (
-    "Below is a Python reference program, a human-written GOLD Lean 4 formal specification, and a CANDIDATE Lean 4 formal specification "
+    "Below is a Python reference program (with its docstring), a human-written GOLD Lean 4 formal specification (for reference), and a CANDIDATE Lean 4 formal specification "
     "(proof bodies are replaced by 'sorry' and are NOT assessed). "
-    "Judge whether the CANDIDATE Lean 4 specification is semantically EQUIVALENT to the GOLD specification "
-    "(both SOUND—no contradicted property—and COMPLETE—no dropped obligation; harmless logical rewrites or conjunct reorderings are acceptable). "
+    "Judge whether the candidate Lean 4 specification (specifically Pre/Post_prop and the correctness theorem statement) "
+    "is BOTH SOUND (true for the implementation) AND COMPLETE (captures all essential specification obligations of the Python task, without dropping or contradicting any property; harmless logical rewrites or conjunct reorderings are acceptable). "
     "Do not use tools. Return only JSON: "
-    '{"p_sound": <probability from 0 to 1 that the candidate specification is semantically equivalent to gold>, '
+    '{"p_sound": <probability from 0 to 1 that the candidate specification is both sound and complete>, '
     '"reason": "<one sentence>"}'
 )
 

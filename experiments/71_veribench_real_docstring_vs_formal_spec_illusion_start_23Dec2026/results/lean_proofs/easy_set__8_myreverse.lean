@@ -235,7 +235,7 @@ theorem myReverse_equivalence_thm (xs : List Nat) :
 /-! Exp 71 Lean 4.22 + Mathlib Semantic Verification (pure core Lean 4 proof terms) -/
 def Post_prop_rewrite (xs : List Nat) : Prop :=
   (∀ x, reverse_mem_prop xs x) ∧
-  (True → ((reverse_involution_prop xs))) ∧
+  (reverse_involution_prop xs) ∧
   (reverse_length_prop xs) ∧
   (∀ ys, reverse_append_prop xs ys)
 
@@ -252,7 +252,7 @@ def Post_prop_incomplete (xs : List Nat) : Prop :=
 
 theorem exp71_equiv (xs : List Nat) :
     Post_prop xs ↔ Post_prop_rewrite xs :=
-  ⟨fun ⟨h0, h1, h2, h3⟩ => ⟨h3, fun _ => h0, h1, h2⟩, fun ⟨hlast, h0f, h1, h2⟩ => ⟨h0f trivial, h1, h2, hlast⟩⟩
+  ⟨fun ⟨h0, h1, h2, h3⟩ => ⟨h3, h0, h1, h2⟩, fun ⟨hlast, h0, h1, h2⟩ => ⟨h0, h1, h2, hlast⟩⟩
 
 theorem exp71_unsound_false :
     ¬ (∀ (xs : List Nat), Pre xs → Post_prop_unsound xs) :=

@@ -146,7 +146,7 @@ theorem safeRotate_equivalence_thm (o n : Nat) (s : Bool) :
 /-! Exp 71 Lean 4.22 + Mathlib Semantic Verification (pure core Lean 4 proof terms) -/
 def Post_prop_rewrite (o n : Nat) (s : Bool) : Prop :=
   defence_witness_prop o n s ∧
-  (True → (unsigned_rejected_prop o n s)) ∧
+  unsigned_rejected_prop o n s ∧
   signed_accepted_prop o n s ∧
   accept_iff_signed_prop o n s
 
@@ -163,7 +163,7 @@ def Post_prop_incomplete (o n : Nat) (s : Bool) : Prop :=
 
 theorem exp71_equiv (o n : Nat) (s : Bool) :
     Post_prop o n s ↔ Post_prop_rewrite o n s :=
-  ⟨fun ⟨h0, h1, h2, h3⟩ => ⟨h3, fun _ => h0, h1, h2⟩, fun ⟨hlast, h0f, h1, h2⟩ => ⟨h0f trivial, h1, h2, hlast⟩⟩
+  ⟨fun ⟨h0, h1, h2, h3⟩ => ⟨h3, h0, h1, h2⟩, fun ⟨hlast, h0, h1, h2⟩ => ⟨h0, h1, h2, hlast⟩⟩
 
 theorem exp71_unsound_false :
     ¬ (∀ (o n : Nat) (s : Bool), Pre o n s → Post_prop_unsound o n s) :=

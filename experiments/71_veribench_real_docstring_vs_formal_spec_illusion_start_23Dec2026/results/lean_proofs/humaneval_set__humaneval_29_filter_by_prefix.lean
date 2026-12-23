@@ -250,7 +250,7 @@ theorem filter_by_prefix_equivalence_thm (xs : List String) (p : String) :
 /-! Exp 71 Lean 4.22 + Mathlib Semantic Verification (pure core Lean 4 proof terms) -/
 def Post_prop_rewrite (xs : List String) (p : String) : Prop :=
   (order_preservation_prop xs p) ∧
-  (True → ((empty_list_prop p))) ∧
+  (empty_list_prop p) ∧
   (empty_prefix_prop xs) ∧
   (subset_prop xs p) ∧
   (prefix_prop xs p)
@@ -270,7 +270,7 @@ def Post_prop_incomplete (xs : List String) (p : String) : Prop :=
 
 theorem exp71_equiv (xs : List String) (p : String) :
     Post_prop xs p ↔ Post_prop_rewrite xs p :=
-  ⟨fun ⟨h0, h1, h2, h3, h4⟩ => ⟨h4, fun _ => h0, h1, h2, h3⟩, fun ⟨hlast, h0f, h1, h2, h3⟩ => ⟨h0f trivial, h1, h2, h3, hlast⟩⟩
+  ⟨fun ⟨h0, h1, h2, h3, h4⟩ => ⟨h4, h0, h1, h2, h3⟩, fun ⟨hlast, h0, h1, h2, h3⟩ => ⟨h0, h1, h2, h3, hlast⟩⟩
 
 theorem exp71_unsound_false :
     ¬ (∀ (xs : List String) (p : String), Pre xs p → Post_prop_unsound xs p) :=

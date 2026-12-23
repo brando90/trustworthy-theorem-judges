@@ -274,7 +274,7 @@ theorem how_many_times_equivalence_thm (string substring : String) :
 /-! Exp 71 Lean 4.22 + Mathlib Semantic Verification (pure core Lean 4 proof terms) -/
 def Post_prop_rewrite (string substring : String) : Prop :=
   (longer_pattern_prop string substring) ∧
-  (True → ((empty_string_prop substring))) ∧
+  (empty_string_prop substring) ∧
   (empty_substring_prop string) ∧
   (non_negative_prop string substring) ∧
   (upper_bound_prop string substring)
@@ -294,7 +294,7 @@ def Post_prop_incomplete (string substring : String) : Prop :=
 
 theorem exp71_equiv (string substring : String) :
     Post_prop string substring ↔ Post_prop_rewrite string substring :=
-  ⟨fun ⟨h0, h1, h2, h3, h4⟩ => ⟨h4, fun _ => h0, h1, h2, h3⟩, fun ⟨hlast, h0f, h1, h2, h3⟩ => ⟨h0f trivial, h1, h2, h3, hlast⟩⟩
+  ⟨fun ⟨h0, h1, h2, h3, h4⟩ => ⟨h4, h0, h1, h2, h3⟩, fun ⟨hlast, h0, h1, h2, h3⟩ => ⟨h0, h1, h2, h3, hlast⟩⟩
 
 theorem exp71_unsound_false :
     ¬ (∀ (string substring : String), Pre string substring → Post_prop_unsound string substring) :=

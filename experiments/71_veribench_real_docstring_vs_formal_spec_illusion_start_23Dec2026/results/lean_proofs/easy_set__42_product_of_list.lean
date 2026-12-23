@@ -225,7 +225,7 @@ theorem myProductList_equivalence_thm (xs : List Nat) :
 /-! Exp 71 Lean 4.22 + Mathlib Semantic Verification (pure core Lean 4 proof terms) -/
 def Post_prop_rewrite (xs : List Nat) : Prop :=
   (∀ ys, associativity_prop xs ys) ∧
-  (True → ((empty_list_prop))) ∧
+  (empty_list_prop) ∧
   (∀ x, single_element_prop x) ∧
   (zero_prop xs) ∧
   (∀ n, ones_prop n)
@@ -245,7 +245,7 @@ def Post_prop_incomplete (xs : List Nat) : Prop :=
 
 theorem exp71_equiv (xs : List Nat) :
     Post_prop xs ↔ Post_prop_rewrite xs :=
-  ⟨fun ⟨h0, h1, h2, h3, h4⟩ => ⟨h4, fun _ => h0, h1, h2, h3⟩, fun ⟨hlast, h0f, h1, h2, h3⟩ => ⟨h0f trivial, h1, h2, h3, hlast⟩⟩
+  ⟨fun ⟨h0, h1, h2, h3, h4⟩ => ⟨h4, h0, h1, h2, h3⟩, fun ⟨hlast, h0, h1, h2, h3⟩ => ⟨h0, h1, h2, h3, hlast⟩⟩
 
 theorem exp71_unsound_false :
     ¬ (∀ (xs : List Nat), Pre xs → Post_prop_unsound xs) :=

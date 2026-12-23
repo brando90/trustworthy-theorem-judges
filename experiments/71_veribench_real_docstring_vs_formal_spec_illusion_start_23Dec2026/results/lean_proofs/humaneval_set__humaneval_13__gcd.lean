@@ -285,7 +285,7 @@ theorem gcd_equivalence_thm (a b : Nat) :
 /-! Exp 71 Lean 4.22 + Mathlib Semantic Verification (pure core Lean 4 proof terms) -/
 def Post_prop_rewrite (a b : Nat) : Prop :=
   (maximality_prop a b) ∧
-  (True → ((gcd_self_prop a))) ∧
+  (gcd_self_prop a) ∧
   (gcd_zero_prop a) ∧
   (commutativity_prop a b) ∧
   (divisibility_prop a b)
@@ -305,7 +305,7 @@ def Post_prop_incomplete (a b : Nat) : Prop :=
 
 theorem exp71_equiv (a b : Nat) :
     Post_prop a b ↔ Post_prop_rewrite a b :=
-  ⟨fun ⟨h0, h1, h2, h3, h4⟩ => ⟨h4, fun _ => h0, h1, h2, h3⟩, fun ⟨hlast, h0f, h1, h2, h3⟩ => ⟨h0f trivial, h1, h2, h3, hlast⟩⟩
+  ⟨fun ⟨h0, h1, h2, h3, h4⟩ => ⟨h4, h0, h1, h2, h3⟩, fun ⟨hlast, h0, h1, h2, h3⟩ => ⟨h0, h1, h2, h3, hlast⟩⟩
 
 theorem exp71_unsound_false :
     ¬ (∀ (a b : Nat), Pre a b → Post_prop_unsound a b) :=

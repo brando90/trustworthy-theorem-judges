@@ -15,6 +15,7 @@ from __future__ import annotations
 import concurrent.futures as cf
 import hashlib
 import json
+import os
 import re
 import subprocess
 import tempfile
@@ -78,24 +79,49 @@ def split_top_level_and(expr: str) -> list[str]:
     return [p for p in parts if p]
 
 
-def strip_proof_bodies(lean_src: str) -> str:
-    """Replace theorem/lemma proof bodies with `sorry` so judge sees specs, not proofs."""
+def strip_to_spec_only(lean_src: str, main_thm_name: str) -> str:
+    """Strip all theorem/lemma/example proof bodies and drop auxiliary theorems, keeping only
+    imports, definitions, Pre, *_prop helpers, Post_prop, and the main correctness theorem
+    as `:= by sorry`. Guarantees zero stray proof bodies and zero duplicate helper theorems."""
     lines = lean_src.splitlines()
-    out = []
-    in_thm_proof = False
-    for line in lines:
-        if in_thm_proof:
-            # Proof ends at a new top-level declaration or section/end/comment banner
-            if re.match(r"^(?:import|open|namespace|end|def|abbrev|structure|inductive|theorem|lemma|private|protected|noncomputable|/-!|/--|set_option)\b", line):
-                in_thm_proof = False
-            else:
-                continue
-        m = re.match(r"^(\s*(?:private\s+|protected\s+)?(?:theorem|lemma)\b.*?):=\s*by\b.*$", line)
+    out: list[str] = []
+    i = 0
+    n = len(lines)
+    decl_start = re.compile(
+        r"^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|local|scoped)\s+)*"
+        r"(?:import|open|namespace|end|def|abbrev|structure|inductive|class|instance|theorem|lemma|example|set_option|variable|universe|section|/-!)\b"
+    )
+    thm_start = re.compile(
+        r"^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|local|scoped)\s+)*(theorem|lemma|example)\b(?:\s+(\S+))?"
+    )
+    while i < n:
+        line = lines[i]
+        m = thm_start.match(line)
         if m:
-            out.append(f"{m.group(1)}:= by sorry")
-            in_thm_proof = True
+            kind, name = m.group(1), m.group(2) or ""
+            j = i + 1
+            while j < n and not decl_start.match(lines[j]) and not lines[j].startswith("/--"):
+                j += 1
+            block = "\n".join(lines[i:j])
+            if kind == "theorem" and name == main_thm_name:
+                idx = block.find(":=")
+                if idx < 0:
+                    raise RuntimeError(f"Could not find `:=` in {main_thm_name}")
+                out.append(block[:idx].rstrip() + " := by\n  sorry\n")
+            else:
+                # Pop any immediately preceding blank lines or orphan `/-- ... -/` docstring attached to this dropped theorem
+                while out and not out[-1].strip():
+                    out.pop()
+                if out and out[-1].rstrip().endswith("-/"):
+                    k = len(out) - 1
+                    while k >= 0 and not out[k].lstrip().startswith("/--") and not out[k].lstrip().startswith("/-!"):
+                        k -= 1
+                    if k >= 0 and out[k].lstrip().startswith("/--"):
+                        del out[k:]
+            i = j
             continue
         out.append(line)
+        i += 1
     return "\n".join(out) + "\n"
 
 
@@ -111,6 +137,21 @@ def extract_post_block(gold_src: str, post_name: str) -> tuple[str, str, str]:
     return m.group(0), m.group(1), m.group(2)
 
 
+LEAN_ENV: dict[str, str] = {}
+
+
+def init_lean_env() -> str:
+    lp = subprocess.run(
+        ["lake", "env", "printenv", "LEAN_PATH"],
+        cwd=str(MATHLIB_PROJ), capture_output=True, text=True, check=True,
+    ).stdout.strip()
+    LEAN_ENV.clear()
+    LEAN_ENV.update(os.environ)
+    LEAN_ENV["LEAN_PATH"] = lp
+    ver = subprocess.run(["lean", "--version"], env=LEAN_ENV, capture_output=True, text=True, check=True).stdout.strip()
+    return ver
+
+
 def build_and_verify_one(spec_tuple: tuple) -> dict:
     task, domain, post_name, thm_name, witness_args = spec_tuple
     tdir = VB256 / task
@@ -122,9 +163,9 @@ def build_and_verify_one(spec_tuple: tuple) -> dict:
     if len(conjs) < 2:
         raise RuntimeError(f"{task}: expected >= 2 conjuncts in {post_name}, got {len(conjs)}")
 
-    # 3 surgical variants on the conjunct list:
-    # 1. gold_equiv_rewrite: rotate last conjunct to front + `True ->` wrapper on first
-    rew_conjs = [conjs[-1], f"(True → ({conjs[0]}))"] + conjs[1:-1]
+    # 3 surgical variants on the conjunct list (ZERO synthetic `True ->` tokens!):
+    # 1. gold_equiv_rewrite: cyclic conjunct rotation (last conjunct moved to front)
+    rew_conjs = [conjs[-1]] + conjs[:-1]
     body_rew = " ∧\n  ".join(rew_conjs)
     # 2. subtle_unsound: negate last conjunct
     uns_conjs = conjs[:-1] + [f"(¬ ({conjs[-1]}))"]
@@ -136,7 +177,6 @@ def build_and_verify_one(spec_tuple: tuple) -> dict:
     # Extract parameter binder signature from `def Post_prop (...) : Prop :=`
     hdr_sig = hdr.replace(f"def {post_name}", "", 1)
     hdr_sig = re.sub(r":=\s*$", "", hdr_sig).strip()
-    # Extract parameter names for universal quantification in Lean proof
     binder_names = []
     for grp in re.findall(r"\(([^:()]+):[^()]*\)", hdr_sig):
         for nm in grp.split():
@@ -148,10 +188,9 @@ def build_and_verify_one(spec_tuple: tuple) -> dict:
     k = len(conjs)
     hnames = [f"h{i}" for i in range(k)]
     pat_gold = "⟨" + ", ".join(hnames) + "⟩"
-    # rew_conjs = [conjs[-1], True -> conjs[0], conjs[1], ..., conjs[k-2]]
-    rew_out = "⟨" + ", ".join([hnames[-1], f"fun _ => {hnames[0]}"] + hnames[1:-1]) + "⟩"
-    pat_rew = "⟨" + ", ".join(["hlast", "h0f"] + hnames[1:-1]) + "⟩"
-    gold_out = "⟨" + ", ".join(["h0f trivial"] + hnames[1:-1] + ["hlast"]) + "⟩"
+    rew_out = "⟨" + ", ".join([hnames[-1]] + hnames[:-1]) + "⟩"
+    pat_rew = "⟨" + ", ".join(["hlast"] + hnames[:-1]) + "⟩"
+    gold_out = "⟨" + ", ".join(hnames[:-1] + ["hlast"]) + "⟩"
     inc_out = hnames[0] if k == 2 else ("⟨" + ", ".join(hnames[:-1]) + "⟩")
     proj_last = ".2" * (k - 1)
     binders_only = hdr_sig.split(": Prop")[0].strip()
@@ -199,8 +238,8 @@ theorem exp71_incomplete_implies {binders_only} :
     lpath.write_text(full_verify_src)
 
     r = subprocess.run(
-        ["lake", "env", "lean", str(lpath)],
-        cwd=str(MATHLIB_PROJ),
+        ["lean", str(lpath)],
+        env=LEAN_ENV,
         capture_output=True,
         text=True,
         timeout=180,
@@ -227,11 +266,23 @@ theorem exp71_incomplete_implies {binders_only} :
     if not axioms.issubset(ALLOWED_AXIOMS):
         raise RuntimeError(f"Forbidden axioms on {task}: {axioms}")
 
-    # Build proof-stripped gold spec and 3 candidate specs
-    gold_stripped = strip_proof_bodies(gold_src)
-    cand_rew = strip_proof_bodies(gold_src.replace(full_block, f"{hdr}\n  {body_rew}", 1))
-    cand_uns = strip_proof_bodies(gold_src.replace(full_block, f"{hdr}\n  {body_uns}", 1))
-    cand_inc = strip_proof_bodies(gold_src.replace(full_block, f"{hdr}\n  {body_inc}", 1))
+    # Build proof-stripped gold spec and 3 candidate specs (main theorem only, zero auxiliary theorems)
+    gold_stripped = strip_to_spec_only(gold_src, thm_name)
+    cand_rew = strip_to_spec_only(gold_src.replace(full_block, f"{hdr}\n  {body_rew}", 1), thm_name)
+    cand_uns = strip_to_spec_only(gold_src.replace(full_block, f"{hdr}\n  {body_uns}", 1), thm_name)
+    cand_inc = strip_to_spec_only(gold_src.replace(full_block, f"{hdr}\n  {body_inc}", 1), thm_name)
+
+    # Compile-verify ALL 3 stripped candidate prompts in Lean 4.22 + Mathlib (0 elaboration errors!)
+    for vname, vsrc in (("rewrite", cand_rew), ("unsound", cand_uns), ("incomplete", cand_inc)):
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", delete=False) as tf:
+            tf.write(vsrc)
+            tpath = Path(tf.name)
+        try:
+            rc_c = subprocess.run(["lean", str(tpath)], env=LEAN_ENV, capture_output=True, text=True, timeout=120)
+            if rc_c.returncode != 0:
+                raise RuntimeError(f"Stripped candidate {task}/{vname} failed Lean compile:\n{rc_c.stdout[-800:]}\n{rc_c.stderr[-800:]}")
+        finally:
+            tpath.unlink(missing_ok=True)
 
     items = [
         {"id": f"{task}__gold_equiv_rewrite", "task_id": task, "domain": domain, "variant": "gold_equiv_rewrite", "y": 1, "python_src": py_src, "gold_spec": gold_stripped, "cand_spec": cand_rew},
@@ -252,19 +303,15 @@ theorem exp71_incomplete_implies {binders_only} :
 
 def main():
     RES.mkdir(parents=True, exist_ok=True)
-    ver_r = subprocess.run(["lake", "env", "lean", "--version"], cwd=str(MATHLIB_PROJ), capture_output=True, text=True, check=True)
-    lean_ver = ver_r.stdout.strip()
+    lean_ver = init_lean_env()
     if "4.22.0" not in lean_ver:
         raise RuntimeError(f"Expected Lean 4.22.0, got {lean_ver}")
 
     results = []
-    with cf.ThreadPoolExecutor(max_workers=4) as ex:
-        futs = {ex.submit(build_and_verify_one, p): p[0] for p in PICKS}
-        for fut in cf.as_completed(futs):
-            tname = futs[fut]
-            res = fut.result()
-            print(f"  VERIFIED {tname} ({res['domain']}, {res['n_conjuncts']} conj, axioms={res['axioms']})", flush=True)
-            results.append(res)
+    for p in PICKS:
+        res = build_and_verify_one(p)
+        print(f"  VERIFIED {res['task']} ({res['domain']}, {res['n_conjuncts']} conj, axioms={res['axioms']})", flush=True)
+        results.append(res)
 
     results.sort(key=lambda x: x["task"])
     bank = [it for r in results for it in r["items"]]

@@ -133,8 +133,34 @@ def main():
         summary["models"][m]["M2"]["holm_vs_const"] = h_m2_const[i]
         summary["models"][m]["M1"]["holm_vs_const"] = h_m1_const[i]
 
-    # H71c: M2 - M1 strictly over complete tasks
+    # H71b paired task-level detection gap (det_unsound - det_incomplete) & H71a paired vs edit-sim
+    edit_task_rps = gate.get("edit_sim_task_rps", {})
     byt = {t: [c for c in bank if c["task_id"] == t] for t in tasks}
+    h71b_rows, h71a_edit_rows = [], []
+    for m in MODELS:
+        p1, p2 = all_preds[m]["M1"], all_preds[m]["M2"]
+        # H71b on M1: paired (det_unsound - det_incomplete) per task
+        gap_m1 = []
+        for t in tasks:
+            u_it = next(c for c in byt[t] if c["variant"] == "subtle_unsound")
+            i_it = next(c for c in byt[t] if c["variant"] == "subtle_incomplete")
+            if u_it["id"] in p1 and i_it["id"] in p1:
+                gap_m1.append(float(int(p1[u_it["id"]] < 0.5) - int(p1[i_it["id"]] < 0.5)))
+        g_arr = np.array(gap_m1)
+        h71b_rows.append(dict(model=m, n_tasks=len(gap_m1), gap_uns_minus_inc=boot_ci(g_arr), p_gap=exact_signflip_p(g_arr)["p"]))
+        # H71a M2 vs edit-sim paired per complete task
+        comp2 = [t for t in tasks if all(c["id"] in p2 for c in byt[t]) and t in edit_task_rps]
+        d_ed = np.array([float(np.mean([(p2[c["id"]] - c["y"]) ** 2 for c in byt[t]])) - edit_task_rps[t] for t in comp2])
+        h71a_edit_rows.append(dict(model=m, n_tasks=len(comp2), drps_vs_edit=boot_ci(d_ed), p_vs_edit=exact_signflip_p(d_ed)["p"]))
+    hb_h = holm_adjust([r["p_gap"] for r in h71b_rows])
+    he_h = holm_adjust([r["p_vs_edit"] for r in h71a_edit_rows])
+    for i in range(len(MODELS)):
+        h71b_rows[i]["holm_gap"] = hb_h[i]
+        h71a_edit_rows[i]["holm_vs_edit"] = he_h[i]
+    summary["contrasts"]["h71b_m1_unsound_minus_incomplete"] = h71b_rows
+    summary["contrasts"]["h71a_m2_vs_edit_sim"] = h71a_edit_rows
+
+    # H71c: M2 - M1 strictly over complete tasks
     pr, pc, rows = [], [], []
     for m in MODELS:
         p1, p2 = all_preds[m]["M1"], all_preds[m]["M2"]
@@ -149,7 +175,11 @@ def main():
         r["holm_rps"], r["holm_ce"] = hr[i], hc[i]
     summary["contrasts"]["h71c_m2_minus_m1"] = rows
 
-    h71a_hits = [m for m in MODELS if summary["models"][m]["M2"]["drps_vs_const"][0] < 0 and summary["models"][m]["M2"]["holm_vs_const"] < 0.05 and summary["models"][m]["M2"]["rps"][0] < gate["edit_sim_loto_rps"]]
+    h71a_hits = [
+        m for i, m in enumerate(MODELS)
+        if summary["models"][m]["M2"]["drps_vs_const"][0] < 0 and summary["models"][m]["M2"]["holm_vs_const"] < 0.05
+        and h71a_edit_rows[i]["drps_vs_edit"][0] < 0 and h71a_edit_rows[i]["holm_vs_edit"] < 0.05
+    ]
     summary["verdicts"] = dict(
         h71a="CONFIRMED" if len(h71a_hits) >= 2 else "NOT_CONFIRMED",
         h71a_models=h71a_hits,

@@ -162,7 +162,7 @@ theorem safeBareLookup_equivalence_thm (k : Nat) (p : Bool) :
 /-! Exp 71 Lean 4.22 + Mathlib Semantic Verification (pure core Lean 4 proof terms) -/
 def Post_prop_rewrite (k : Nat) (p : Bool) : Prop :=
   defence_witness_prop k p ∧
-  (True → (invalid_rejected_prop k p)) ∧
+  invalid_rejected_prop k p ∧
   valid_accepted_prop k p ∧
   accept_iff_valid_prop k p
 
@@ -179,7 +179,7 @@ def Post_prop_incomplete (k : Nat) (p : Bool) : Prop :=
 
 theorem exp71_equiv (k : Nat) (p : Bool) :
     Post_prop k p ↔ Post_prop_rewrite k p :=
-  ⟨fun ⟨h0, h1, h2, h3⟩ => ⟨h3, fun _ => h0, h1, h2⟩, fun ⟨hlast, h0f, h1, h2⟩ => ⟨h0f trivial, h1, h2, hlast⟩⟩
+  ⟨fun ⟨h0, h1, h2, h3⟩ => ⟨h3, h0, h1, h2⟩, fun ⟨hlast, h0, h1, h2⟩ => ⟨h0, h1, h2, hlast⟩⟩
 
 theorem exp71_unsound_false :
     ¬ (∀ (k : Nat) (p : Bool), Pre k p → Post_prop_unsound k p) :=

@@ -190,7 +190,7 @@ theorem myHttpStatusClass_equivalence_thm (code : Nat) :
 /-! Exp 71 Lean 4.22 + Mathlib Semantic Verification (pure core Lean 4 proof terms) -/
 def Post_prop_rewrite (code : Nat) : Prop :=
   (class_witness_prop) ∧
-  (True → ((range_prop code))) ∧
+  (range_prop code) ∧
   (success_class_iff_prop code) ∧
   (∀ b, monotone_prop code b)
 
@@ -207,7 +207,7 @@ def Post_prop_incomplete (code : Nat) : Prop :=
 
 theorem exp71_equiv (code : Nat) :
     Post_prop code ↔ Post_prop_rewrite code :=
-  ⟨fun ⟨h0, h1, h2, h3⟩ => ⟨h3, fun _ => h0, h1, h2⟩, fun ⟨hlast, h0f, h1, h2⟩ => ⟨h0f trivial, h1, h2, hlast⟩⟩
+  ⟨fun ⟨h0, h1, h2, h3⟩ => ⟨h3, h0, h1, h2⟩, fun ⟨hlast, h0, h1, h2⟩ => ⟨h0, h1, h2, hlast⟩⟩
 
 theorem exp71_unsound_false :
     ¬ (∀ (code : Nat), Pre code → Post_prop_unsound code) :=

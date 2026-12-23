@@ -185,7 +185,7 @@ theorem myExposureUtilizationOk_equivalence_thm (exposure limit threshold : Nat)
 /-! Exp 71 Lean 4.22 + Mathlib Semantic Verification (pure core Lean 4 proof terms) -/
 def Post_prop_rewrite (exposure limit threshold : Nat) : Prop :=
   admitted_witness_prop ∧
-  (True → (utilization_iff_prop exposure limit threshold)) ∧
+  utilization_iff_prop exposure limit threshold ∧
   monotone_in_exposure_prop ∧
   zero_exposure_ok_prop
 
@@ -202,7 +202,7 @@ def Post_prop_incomplete (exposure limit threshold : Nat) : Prop :=
 
 theorem exp71_equiv (exposure limit threshold : Nat) :
     Post_prop exposure limit threshold ↔ Post_prop_rewrite exposure limit threshold :=
-  ⟨fun ⟨h0, h1, h2, h3⟩ => ⟨h3, fun _ => h0, h1, h2⟩, fun ⟨hlast, h0f, h1, h2⟩ => ⟨h0f trivial, h1, h2, hlast⟩⟩
+  ⟨fun ⟨h0, h1, h2, h3⟩ => ⟨h3, h0, h1, h2⟩, fun ⟨hlast, h0, h1, h2⟩ => ⟨h0, h1, h2, hlast⟩⟩
 
 theorem exp71_unsound_false :
     ¬ (∀ (exposure limit threshold : Nat), Pre exposure limit threshold → Post_prop_unsound exposure limit threshold) :=
