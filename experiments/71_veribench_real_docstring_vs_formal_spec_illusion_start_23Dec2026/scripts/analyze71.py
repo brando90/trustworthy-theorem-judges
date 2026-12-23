@@ -187,12 +187,13 @@ def main():
     (RES / "summary71.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
 
     tot_att = sum(summary["models"][m]["attempts_logged"] for m in MODELS)
+    n_domains = len({c["domain"] for c in bank})
     md = [
-        "# Experiment 71 Results — Real VeriBench VB256 Subtle Single-Obligation Defects (Mathlib-Verified & Edit-Distance-Matched)",
+        "# Experiment 71 Results — Real VeriBench VB256 Subtle Single-Obligation Defects (Mathlib-Verified & SequenceMatcher-Gated)",
         "",
         "- **Date:** 12-23-2026 (America/Chicago)",
-        f"- **Bank:** `N = {len(tasks)}` real kernel-clean VB256 tasks across 8 domains (`{len(bank)}` specs; `288` distinct model-request slots across `{tot_att}` logged attempts). Lean 4.22 + Mathlib verified `{rec['n_theorems']}` theorems (`axioms = {rec['axioms_observed']}` ONLY). Edit-similarity cue gate: **`{gate['verdict']}`** (`AUROC = {gate['auroc_edit_sim_all']:.3f}`, LOTO edit-sim `RPS = {gate['edit_sim_loto_rps']:.4f}`, constant `RPS = 0.2222`).",
-        f"- **H71a (`M2` beats constant & edit-similarity baseline on `>= 2/3` models):** **`{summary['verdicts']['h71a']}`** (`{len(h71a_hits)}/3`: {', '.join(h71a_hits) if h71a_hits else 'none'}).",
+        f"- **Bank:** `N = {len(tasks)}` real kernel-clean VB256 tasks across {n_domains} domains (`{len(bank)}` specs; `288` distinct model-request slots across `{tot_att}` logged attempts). Lean 4.22 + Mathlib verified `{rec['n_theorems']}` theorems (`axioms = {rec['axioms_observed']}` ONLY). `SequenceMatcher` similarity cue gate: **`{gate['verdict']}`** (bidirectional `AUROC = {max(gate['auroc_edit_sim_all'], 1.0 - gate['auroc_edit_sim_all']):.4f}`, directional `AUROC = {gate['auroc_edit_sim_all']:.4f}`, LOTO `SequenceMatcher` `RPS = {gate['edit_sim_loto_rps']:.4f}`, constant `RPS = 0.2222`). *Protocol note: `gate71.py` implements `SequenceMatcher` similarity rather than exact Levenshtein or negation/conjunct-count AUROCs; Gemini `agy --print` text mode lacks structured tool-event telemetry.*",
+        f"- **H71a (`M2` beats constant & LOTO `SequenceMatcher` baseline on `>= 2/3` models):** **`{summary['verdicts']['h71a']}`** (`{len(h71a_hits)}/3`: {', '.join(h71a_hits) if h71a_hits else 'none'}).",
         "",
         "## 1. Mode-Level Performance (`M1` Reference-Free vs `M2` With-Gold)",
         "",
@@ -212,7 +213,31 @@ def main():
             )
     md += [
         "",
-        "## 2. H71c — Paired Value of Human-Written Gold Specification (`M2 - M1`, Holm `m = 3`)",
+        "## 2. H71a — Paired `M2` vs LOTO `SequenceMatcher` Edit-Similarity Baseline (Holm `m = 3`)",
+        "",
+        "| Model | Tasks | ΔRPS vs Edit-Sim [95% CI] | Exact p | Holm p |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for r in h71a_edit_rows:
+        md.append(
+            f"| `{r['model']}` | {r['n_tasks']} | {fmt_signed(r['drps_vs_edit'][0])} [{fmt_signed(r['drps_vs_edit'][1])}, {fmt_signed(r['drps_vs_edit'][2])}] | "
+            f"{fmt_num(r['p_vs_edit'])} | {fmt_num(r['holm_vs_edit'])} |"
+        )
+    md += [
+        "",
+        "## 3. H71b — Paired `M1` Detection Gap (`Unsound - Incomplete`, Holm `m = 3`)",
+        "",
+        "| Model | Tasks | ΔDet (`Unsound - Incomplete`) [95% CI] | Exact p | Holm p |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for r in h71b_rows:
+        md.append(
+            f"| `{r['model']}` | {r['n_tasks']} | {fmt_signed(r['gap_uns_minus_inc'][0])} [{fmt_signed(r['gap_uns_minus_inc'][1])}, {fmt_signed(r['gap_uns_minus_inc'][2])}] | "
+            f"{fmt_num(r['p_gap'])} | {fmt_num(r['holm_gap'])} |"
+        )
+    md += [
+        "",
+        "## 4. H71c — Paired Combined Gold-Reference + Equivalence-Instruction Contrast (`M2 - M1`, Holm `m = 3`)",
         "",
         "| Model | Tasks | ΔRPS [95% CI] | Exact p | Holm p | ΔCE (1e-6) [95% CI] | Holm p (CE) |",
         "|---|---:|---:|---:|---:|---:|---:|",
