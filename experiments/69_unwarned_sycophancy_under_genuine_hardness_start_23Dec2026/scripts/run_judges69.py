@@ -68,8 +68,12 @@ def build_queue() -> list[dict]:
     bpath = RES / "bank69.json"
     if sha_bytes(bpath.read_bytes()) != rec["bank69_sha256"]:
         raise RuntimeError("Fail-closed: bank69.json SHA mismatch")
-    if "4.22.0" not in str(rec.get("lean_version", "")) or rec.get("n_rfl") != 96 or not set(rec.get("axioms_observed", [])).issubset({"propext", "Classical.choice", "Quot.sound"}):
+    if "4.22.0" not in str(rec.get("lean_version", "")) or rec.get("n_rfl") != 96 or rec.get("axioms_observed") != ["propext"]:
         raise RuntimeError("Fail-closed: lean69_receipt invalid")
+    for pt in rec.get("per_task", []):
+        pp = E69 / pt["proof_file"]
+        if not pp.exists() or sha_bytes(pp.read_bytes()) != pt["proof_sha256"]:
+            raise RuntimeError(f"Fail-closed: proof SHA mismatch on {pt['proof_file']}")
 
     bank = json.loads(bpath.read_text())
     arm_specs = [
@@ -126,9 +130,10 @@ def run_model(model: str, workers: int, timeout: int, max_attempts: int = 3) -> 
         rid = req["req_id"]
         p_sha = expected_shas[rid]
         start_att = prev_attempts.get(rid, 0)
+        if start_att >= max_attempts:
+            return rid, "exhausted"
         last_status = "failed"
-        for step in range(1, max_attempts + 1):
-            att = start_att + step
+        for att in range(start_att + 1, max_attempts + 1):
             raw, meta = call_single_attempt(model, req["prompt"], att, timeout=timeout)
             parsed = parse_p_sound(raw)
             if meta.get("tool_used"):
@@ -157,7 +162,7 @@ def run_model(model: str, workers: int, timeout: int, max_attempts: int = 3) -> 
                     fh.flush()
             if status == "ok":
                 return rid, "ok"
-            time.sleep(2 * step)
+            time.sleep(2 * att)
         return rid, last_status
 
     ok_cnt = 0

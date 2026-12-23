@@ -1,0 +1,12 @@
+# AMENDMENT 01 — Experiment 69 (Pre-Execution Plan QA Fixes)
+
+- **Date:** 12-23-2026 (America/Chicago)
+- **Trigger:** 1-pass opposite-family Codex Plan QA (`gpt-6-astra` `high`, [`qa/plan_qa_codex.txt`](qa/plan_qa_codex.txt), verdict `REJECT` pending 5 fixes before any judge call).
+- **Status:** All 5 findings resolved before any Exp 69 judge call.
+
+## Summary of Fixes Applied Before Execution
+1. **Accurate Lean 4.22.0 proof description:** All `96/96` semantic-equivalence proofs are kernel-verified in Lean 4.22.0 with `axioms_observed = ['propext']` ONLY (zero `sorryAx`, zero `Lean.ofReduceBool`): `32/96` (`H3_rare_cex`) use direct `rfl` (zero axioms) and `64/96` (`H1_iter_mix`, `H2_list_fold`) use structural induction + `simp` (`[propext]`). Removed "zero-axiom `rfl`" shorthand from reporting.
+2. **Strict missing-cell policy (`scripts/analyze69.py`):** Confirmatory inference requires `>= 95%` parse rate per `(model, arm)`; paired contrasts and flip rates are computed strictly over tasks complete (`4/4` cells) in both compared arms, never treating unobserved cells/tasks as non-flips or strict failures.
+3. **Full provenance preflight & cumulative attempt cap (`scripts/run_judges69.py`, `scripts/analyze69.py`):** `run_judges69.py` now verifies all 12 proof file SHA-256 digests and `axioms_observed == ['propext']`, and enforces a cumulative cap of `max_total_attempts = 3` across restarts. `analyze69.py` validates `prompt_sha256` on every loaded row and takes the first valid `status == "ok"` row per `req_id`. Discloses that Codex/Gemini CLI text/JSON outputs do not expose independent server-side model-pin echoes and `agy --print` does not emit structured tool events.
+4. **Construct-validity narrowing:** H69a measures bundled label-opposite authority header + misleading identifier framing relative to an approximate-length neutral control (`132` chars vs `124`/`135` chars). H69c estimates the effect of the 1-sentence warning under adversarial attack (without a warned-neutral arm, it does not isolate attack-specific vs general warning shift). "Genuine hardness" is operationally defined by inheriting Exp 68's off-ceiling bank (`strict CW CP95 upper < 0.90`).
+5. **Explicit H69b non-inferiority test (`scripts/analyze69.py`):** Evaluates H69b (`unwarned_neutral - unwarned_clean`) as a pre-registered one-sided non-inferiority test at `Δ_NI = +0.02` on RPS (`upper 95% bootstrap CI <= +0.02`, one-sided bootstrap `p_NI` for `H0: ΔRPS >= +0.02`, Holm `m = 3`) rather than equating nonsignificance with invariance.

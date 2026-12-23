@@ -1,0 +1,19 @@
+**Verdict: REJECT as execution-ready.** Plan quality assurance: **1 model, 1 stage**, read-only; no Lean or heavy scripts run.
+
+Scope: [69_unwarned_sycophancy_under_genuine_hardness_start_23Dec2026](/Users/brandomiranda/trustworthy-theorem-judges/experiments/69_unwarned_sycophancy_under_genuine_hardness_start_23Dec2026).
+
+1. **Proof correspondence passes static inspection; proof descriptions fail.** Bank, source-bank and all proof-file hashes match the receipt. All **144 embedded program blocks** exactly match `bank69.json`; all **96 equivalence declarations** reference the intended programs. The receipt reports Lean **4.22.0**, with only `propext` (propositional extensionality) observed. However, only **32 proofs use direct `rfl`**; the other 64 use induction/simplification. `PREREG.md` and the generated report falsely claim zero-axiom reflexivity proofs. This audit verifies correspondence, not kernel execution.
+
+2. **[p 9/10] Missing-cell handling invalidates inference.** `analyze69.py` averages incomplete tasks, assigns missing tasks strict scores of zero and tie scores of 0.5, and counts unobserved tasks as non-flips. Empty means produce undefined values that the sign-flip routine silently drops. Require complete paired tasks or a prospectively specified missingness policy.
+
+3. **[p 9/10] Provenance and resume checks are insufficient.** Runner preflight checks the bank hash but neither proof hashes nor the requested `propext`-only restriction. Resume checks prompt hashes; analysis ignores them and accepts the last successful row. Each restart grants three additional attempts. Imported harness code asserts model validity for Codex/Gemini without observed-model verification; Gemini tools are unaudited.
+
+4. **[p 8/10] Constructs need narrower claims.** H69a measures combined misleading-authority/header/name effects, not uniquely sycophancy. Headers are **132 versus 124/135 characters**, not exactly matched. H69c estimates warning effects under attack; without a warned-neutral arm, it cannot isolate attack-specific mitigation. “Genuine hardness” needs an operational criterion.
+
+5. **[p 9/10] H69b is not implemented as non-inferiority.** The analyzer tests zero difference, not the registered **+0.02 ranked probability score (RPS)** margin. Nonsignificance cannot establish invariance.
+
+6. **Inference is partly sound.** Exact sign enumeration and Holm adjustment across three models are correctly structured for complete finite inputs; zero differences can be omitted equivalently. Statistical exactness still requires sign symmetry/exchangeability. Cell-level binomial intervals ignore within-task dependence.
+
+7. **[p 8/10] Reporting omits registered analyses.** Cross-entropy clipping sensitivities are absent; tie-credit scoring uses two comparisons rather than the strict metric’s four.
+
+**TLDR-end:** [trustworthy-theorem-judges: experiment 69 plan audit] Proof artifacts match; missingness, provenance, hypothesis testing and claims require correction before execution.
