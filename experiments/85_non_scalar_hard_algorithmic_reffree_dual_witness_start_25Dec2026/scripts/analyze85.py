@@ -46,13 +46,26 @@ def task_boot_ci(vals: np.ndarray, seed: int, n_boot: int = 10000) -> list[float
 
 
 def paired_sign_flip_onesided(diffs: np.ndarray, seed: int, n_flips: int = 10000) -> float:
-    """One-sided paired sign-flip test for H1: mean(diffs) < 0."""
-    obs = float(diffs.mean())
-    if np.allclose(diffs, 0.0):
+    """Exact one-sided paired sign-flip test for H1: mean(diffs) < 0 (exact 2^-k enumeration when <=16 nonzero diffs)."""
+    nz = diffs[np.abs(diffs) > 1e-15]
+    k = len(nz)
+    if k == 0:
         return 1.0
+    obs = float(nz.sum())
+    if k <= 16:
+        # Exact enumeration over all 2^k sign combinations
+        cnt = 0
+        total = 1 << k
+        for mask in range(total):
+            s = 0.0
+            for j in range(k):
+                s += nz[j] if ((mask >> j) & 1) else -nz[j]
+            if s <= obs + 1e-15:
+                cnt += 1
+        return float(cnt / total)
     rng = np.random.default_rng(seed)
-    signs = rng.choice([-1.0, 1.0], size=(n_flips, len(diffs)))
-    null = (signs * diffs[None, :]).mean(axis=1)
+    signs = rng.choice([-1.0, 1.0], size=(n_flips, k))
+    null = (signs * nz[None, :]).sum(axis=1)
     return float((1 + np.sum(null <= obs + 1e-15)) / (n_flips + 1))
 
 
@@ -217,6 +230,10 @@ def main():
         p_rps_gain.append(p_rps)
 
         tot_cert = dw_cert_uns + dw_cert_inc
+        task_def_rec = np.array([by_family_task for by_family_task in [
+            sum(1 for it in bank if it["task_id"] == tid and it["y"] == 0 and rec_by_mi[(m, it["id"])]["certified"]) / 2.0
+            for tid in tasks
+        ]])
         by_model[m] = dict(
             m1_equiv=dict(
                 rps=task_boot_ci(m1_arr, SEED + 300 + mi),
@@ -235,6 +252,7 @@ def main():
                 cert_inc=f"{dw_cert_inc}/30", cert_inc_n=dw_cert_inc,
                 cert_total_recall=f"{tot_cert}/60",
                 cert_total_pct=round(100.0 * tot_cert / 60.0, 2),
+                cert_total_task_boot_ci=task_boot_ci(task_def_rec, SEED + 450 + mi),
             ),
             h85a_fa_diff=task_boot_ci(d_fa, SEED + 500 + mi),
             h85c_cert_minus_m1_drps=task_boot_ci(d_rps, SEED + 600 + mi),
@@ -341,12 +359,14 @@ def main():
             f"\\textbf{{{dw['cert_total_recall']}}} ({dw['cert_uns']}+{dw['cert_inc']}) & "
             f"${fmt_rps(dr[0], True)}$ ($p={fmt_p(r['holm_joint6_rps'])}$) \\\\"
         )
+    pooled_fa = sum(by_model[m]["reffree_dual_witness"]["cert_fa_n"] for m in MODELS)
+    pooled_cp = clopper_pearson_95(pooled_fa, 90)
     MTR_OUT.write_text(
         "%% title: Non-scalar hard algorithmic reference-free dual-channel witness verification across 30 tasks and 6 data-structure families (12-25-2026)\n"
         "%% result-date: 12-25-2026\n"
         "%% result-time: 17:30\n"
         "%% experiment: 85_non_scalar_hard_algorithmic_reffree_dual_witness_start_25Dec2026\n"
-        f"%% headline: ZERO human gold Lean spec across N=30 genuinely non-scalar tasks (6 data-structure families, 210 Lean proofs, 3,300 Python-Lean diff checks, 540/540 valid calls): RefFree-DualWitness achieves 0/30 certified FA across 3/3 frontier models (0/90 pooled, CP95 [0.000, 0.116]); verdicts H85a={'CONFIRMED' if summary['h85a_confirmed'] else 'NOT_CONFIRMED'}, H85b={'CONFIRMED' if summary['h85b_confirmed'] else 'NOT_CONFIRMED'}, H85c={'CONFIRMED' if summary['h85c_confirmed'] else 'NOT_CONFIRMED'}.\n\n"
+        f"%% headline: ZERO human gold Lean spec across N=30 genuinely non-scalar tasks (6 data-structure families, 210 Lean proofs, 3,300 Python-Lean diff checks, 540/540 valid calls): RefFree-DualWitness achieves {pooled_fa}/90 pooled certified FA (CP95 [{pooled_cp[0]:.3f}, {pooled_cp[1]:.3f}]); verdicts H85a={'CONFIRMED' if summary['h85a_confirmed'] else 'NOT_CONFIRMED'}, H85b={'CONFIRMED' if summary['h85b_confirmed'] else 'NOT_CONFIRMED'}, H85c={'CONFIRMED' if summary['h85c_confirmed'] else 'NOT_CONFIRMED'}.\n\n"
         "\\subsection*{Bottom line}\n"
         "Experiment~85 moves reference-free dual-channel executable-oracle + Lean~4.22.0 witness verification off Experiment~81's scalar \\texttt{Nat}/\\texttt{Bool} signatures onto $N=30$ genuinely non-scalar algorithmic tasks spanning $6$ structured data-structure families (\\texttt{List Nat}, \\texttt{List Int}, \\texttt{Option Nat}, \\texttt{Nat $\\times$ Nat}, algebraic \\texttt{BTree}, and \\texttt{List (Nat $\\times$ Nat)}; $210/210$ standard-axiom Lean~4.22.0 proofs; $3{,}300/3{,}300$ Python--Lean differential checks; 18-feature gold-free Outer-LOTO cue gate passed; $100\\%$ trusted controls; $540/540$ valid calls, $\\$0.00$).\n\n"
         "\\subsection*{Results ($N=30$ Non-Scalar Tasks, $540/540$ Valid Reference-Free Calls)}\n"

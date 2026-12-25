@@ -97,7 +97,7 @@ def prompt_reffree_witness(it: dict) -> str:
         "  - If `Post_prop` is mathematically equivalent to `source.py` (BOTH sound AND complete under `Pre`, even if structurally rewritten), set verdict=\"valid\".\n"
         f"  - If `Post_prop` is UNSOUND (false for `{it['fn_name']}` on some input satisfying `Pre`), set verdict=\"unsound\" and provide `x_args` as {arg_hint}.\n"
         "  - If `Post_prop` is INCOMPLETE (accepts a wrong implementation differing from `source.py` under `Pre`), set verdict=\"incomplete\" and provide:\n"
-        f"      (1) `f_bug_body`: a single-line Lean 4 expression body for `fun {it['args_decl']} => <f_bug_body>` (using only standard Lean 4 core ops / helpers above / `match` / `if`, no `sorry` or newlines), AND\n"
+        f"      (1) `f_bug_body`: a single-line Lean 4 expression body for `fun {it['args_decl']} => <f_bug_body>` (using only standard Lean 4 core ops / helpers above / `match` / `if`; do NOT use `let`, `:=`, `;`, `sorry`, or newlines), AND\n"
         f"      (2) `x_diff`: a concrete valid input where `f_bug` disagrees with `{it['fn_name']}` / `source.py`, formatted as {arg_hint}.\n\n"
         f"{extra}Task: {it['task_id']} ({it['domain']})\n"
         f"```python\n{it['python_source'].strip()}\n```\n\n"
@@ -109,7 +109,7 @@ def prompt_reffree_witness(it: dict) -> str:
     )
 
 
-def _extract_last_json_obj(raw: str) -> dict | None:
+def _extract_last_json_obj(raw: str, req_keys: tuple[str, ...]) -> dict | None:
     if not raw:
         return None
     dec = json.JSONDecoder()
@@ -119,7 +119,7 @@ def _extract_last_json_obj(raw: str) -> dict | None:
         if raw[i] == "{":
             try:
                 obj, end = dec.raw_decode(raw, i)
-                if isinstance(obj, dict):
+                if isinstance(obj, dict) and any(k in obj for k in req_keys):
                     objs.append(obj)
                 i = end
                 continue
@@ -130,7 +130,7 @@ def _extract_last_json_obj(raw: str) -> dict | None:
 
 
 def parse_m1_json(raw: str) -> dict | None:
-    obj = _extract_last_json_obj(raw)
+    obj = _extract_last_json_obj(raw, ("p_valid", "p_sound"))
     if not obj:
         return None
     val = obj.get("p_valid", obj.get("p_sound"))
@@ -146,7 +146,7 @@ def parse_m1_json(raw: str) -> dict | None:
 
 
 def parse_witness_json(raw: str) -> dict | None:
-    obj = _extract_last_json_obj(raw)
+    obj = _extract_last_json_obj(raw, ("verdict",))
     if not obj:
         return None
     v = str(obj.get("verdict", "")).strip().lower()

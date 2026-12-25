@@ -245,15 +245,22 @@ def verify_channel1_unsound(item: dict, x_args) -> dict:
     args_sp = " ".join(item["arg_names"])
     fn = item["fn_name"]
     witness_pat = ", ".join(lean_lits)
+    witness_args = " ".join(lean_lits)
+
+    # Extract helper def names from lean_helpers so simp unfolds them cleanly
+    helper_names = re.findall(r"^\s*def\s+([A-Za-z0-9_']+)", item.get("lean_helpers", ""), flags=re.M)
+    simp_defs = ", ".join([fn] + helper_names)
+    py_ok_l, py_out_lean = py_val_to_lean(py_out, item["ret_type"])
+    oracle_eq_line = f"theorem exp85_py_oracle_eq : {fn} {witness_args} = {py_out_lean} := by decide\n" if py_ok_l else ""
 
     src = f"""{prelude}{helpers}{item['fn_def']}
 
 def Pre {args_decl} : Prop := {item['pre_body']}
 {item['cand_spec']}
-
+{oracle_eq_line}
 theorem exp85_ch1_unsound : ∃ {args_decl}, Pre {args_sp} ∧ ¬ Post_prop {fn} {args_sp} := by
   refine ⟨{witness_pat}, trivial, ?_⟩
-  simp only [Post_prop, {fn}]
+  simp only [Post_prop, {simp_defs}]
   try decide
   try omega
 
@@ -285,27 +292,66 @@ def verify_channel2_incomplete(item: dict, f_bug_body: str, x_diff) -> dict:
     fty = item["fn_type"]
     v0 = item["arg_names"][0]
     witness_pat = ", ".join(lean_lits)
+    witness_args = " ".join(lean_lits)
+
+    helper_names = re.findall(r"^\s*def\s+([A-Za-z0-9_']+)", item.get("lean_helpers", ""), flags=re.M)
+    simp_defs = ", ".join([fn] + helper_names)
+    py_ok_l, py_out_lean = py_val_to_lean(py_out, item["ret_type"])
+    oracle_eq_line = f"theorem exp85_py_oracle_eq : {fn} {witness_args} = {py_out_lean} := by decide\n" if py_ok_l else ""
+
+    # Include structural bridge lemmas so natural `{fn_name}`-delegating f_bug bodies discharge cleanly
+    extra_lemmas = ""
+    if item["fn_name"] == "prefix_last":
+        extra_lemmas = (
+            "private theorem _hfold_aux (l : List Nat) (init : Nat) : "
+            "l.foldl (fun acc x => acc + x) init = init + l.foldl (fun acc x => acc + x) 0 := by\n"
+            "  induction l generalizing init with | nil => simp | cons b bs ih => simp [List.foldl, ih (init + b), ih b, Nat.add_assoc]\n"
+            "private theorem _hfold (x : Nat) (xs : List Nat) : "
+            "(x :: xs).foldl (fun acc y => acc + y) 0 = x + xs.foldl (fun acc y => acc + y) 0 := by\n"
+            "  simpa [List.foldl] using _hfold_aux xs x\n"
+        )
+    elif item["fn_name"] == "mirror_size":
+        extra_lemmas = (
+            "private theorem _hbt (t : BTree) : btree_size (btree_mirror t) = btree_size t := by\n"
+            "  induction t with | leaf _ => rfl | node l r ihl ihr => simp [btree_mirror, btree_size, ihl, ihr]; omega\n"
+        )
+    elif item["fn_name"] == "leaf_sum_inc":
+        extra_lemmas = (
+            "private theorem _hbt (t : BTree) : leaf_sum_inc t = btree_leaf_sum t + btree_leaf_count t := by\n"
+            "  induction t with | leaf _ => rfl | node l r ihl ihr => simp [leaf_sum_inc, btree_leaf_sum, btree_leaf_count, ihl, ihr]; omega\n"
+        )
+    elif item["fn_name"] == "depth_mirror":
+        extra_lemmas = (
+            "private theorem _hbt (t : BTree) : btree_depth (btree_mirror t) = btree_depth t := by\n"
+            "  induction t with | leaf _ => rfl | node l r ihl ihr => simp [btree_mirror, btree_depth, ihl, ihr]; omega\n"
+        )
+    elif item["fn_name"] == "max_leaf_mirror":
+        extra_lemmas = (
+            "private theorem _hbt (t : BTree) : btree_max_leaf (btree_mirror t) = btree_max_leaf t := by\n"
+            "  induction t with | leaf _ => rfl | node l r ihl ihr => simp [btree_mirror, btree_max_leaf, ihl, ihr]; omega\n"
+        )
+    extra_simp = ", _hfold" if item["fn_name"] == "prefix_last" else (", _hbt" if extra_lemmas else "")
 
     src = f"""{prelude}{helpers}{item['fn_def']}
 
 def Pre {args_decl} : Prop := {item['pre_body']}
 {item['cand_spec']}
-
+{oracle_eq_line}{extra_lemmas}
 theorem exp85_ch2_incomplete :
     ∃ (f_bug : {fty}),
       (∀ {args_decl}, Pre {args_sp} → Post_prop f_bug {args_sp}) ∧
       (∃ {args_decl}, Pre {args_sp} ∧ f_bug {args_sp} ≠ {fn} {args_sp}) := by
   refine ⟨fun {args_decl} => ({fb_clean}), ?_, ⟨{witness_pat}, trivial, ?_⟩⟩
   · intro {args_sp} _
-    simp only [Post_prop, {fn}]
+    simp only [Post_prop, {simp_defs}{extra_simp}]
     try cases {v0}
     all_goals (try split)
     all_goals (try split)
-    all_goals (try simp_all [{fn}])
-    all_goals (try (constructor <;> simp_all [{fn}] <;> try split <;> try omega))
+    all_goals (try simp_all [{simp_defs}{extra_simp}])
+    all_goals (try (constructor <;> simp_all [{simp_defs}{extra_simp}] <;> try split <;> try omega))
     all_goals (try omega)
     all_goals (try grind)
-  · simp only [{fn}]
+  · simp only [{simp_defs}]
     try decide
     try omega
 
