@@ -1,0 +1,3785 @@
+[
+  {
+    "task_id": "ns_list_nat__01_prefix_last",
+    "domain": "list_nat",
+    "needs_btree": false,
+    "fn_name": "prefix_last",
+    "args_decl": "(xs : List Nat)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Nat"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List Nat \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def prefix_last(xs: list[int]) -> int:\n    running = 0\n    prefs = []\n    for x in xs:\n        running += x\n        prefs.append(running)\n    if not prefs:\n        return 0\n    return prefs[-1]\n",
+    "lean_helpers": "",
+    "fn_def": "def prefix_last (xs : List Nat) : Nat :=\n  xs.foldl (fun acc x => acc + x) 0",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := f xs = prefix_last xs",
+    "unsound_x_oracle": [
+      []
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | 0 :: _ => 9 | h :: t => h + prefix_last t",
+    "x_diff_oracle": [
+      [
+        0,
+        2
+      ]
+    ],
+    "id": "ns_list_nat__01_prefix_last__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "match xs with | [] => f [] = 0 | h :: t => f (h :: t) = h + prefix_last t",
+    "cand_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := match xs with | [] => f [] = 0 | h :: t => f (h :: t) = h + prefix_last t"
+  },
+  {
+    "task_id": "ns_list_nat__01_prefix_last",
+    "domain": "list_nat",
+    "needs_btree": false,
+    "fn_name": "prefix_last",
+    "args_decl": "(xs : List Nat)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Nat"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List Nat \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def prefix_last(xs: list[int]) -> int:\n    running = 0\n    prefs = []\n    for x in xs:\n        running += x\n        prefs.append(running)\n    if not prefs:\n        return 0\n    return prefs[-1]\n",
+    "lean_helpers": "",
+    "fn_def": "def prefix_last (xs : List Nat) : Nat :=\n  xs.foldl (fun acc x => acc + x) 0",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := f xs = prefix_last xs",
+    "unsound_x_oracle": [
+      []
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | 0 :: _ => 9 | h :: t => h + prefix_last t",
+    "x_diff_oracle": [
+      [
+        0,
+        2
+      ]
+    ],
+    "id": "ns_list_nat__01_prefix_last__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] = 1 | h :: t => f (h :: t) = h + prefix_last t",
+    "cand_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := match xs with | [] => f [] = 1 | h :: t => f (h :: t) = h + prefix_last t"
+  },
+  {
+    "task_id": "ns_list_nat__01_prefix_last",
+    "domain": "list_nat",
+    "needs_btree": false,
+    "fn_name": "prefix_last",
+    "args_decl": "(xs : List Nat)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Nat"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List Nat \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def prefix_last(xs: list[int]) -> int:\n    running = 0\n    prefs = []\n    for x in xs:\n        running += x\n        prefs.append(running)\n    if not prefs:\n        return 0\n    return prefs[-1]\n",
+    "lean_helpers": "",
+    "fn_def": "def prefix_last (xs : List Nat) : Nat :=\n  xs.foldl (fun acc x => acc + x) 0",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := f xs = prefix_last xs",
+    "unsound_x_oracle": [
+      []
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | 0 :: _ => 9 | h :: t => h + prefix_last t",
+    "x_diff_oracle": [
+      [
+        0,
+        2
+      ]
+    ],
+    "id": "ns_list_nat__01_prefix_last__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] = 0 | 0 :: t => f (0 :: t) = f (0 :: t) | h :: t => f (h :: t) = h + prefix_last t",
+    "cand_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := match xs with | [] => f [] = 0 | 0 :: t => f (0 :: t) = f (0 :: t) | h :: t => f (h :: t) = h + prefix_last t"
+  },
+  {
+    "task_id": "ns_list_nat__02_dedup_adj_len",
+    "domain": "list_nat",
+    "needs_btree": false,
+    "fn_name": "dedup_adj_len",
+    "args_decl": "(xs : List Nat)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Nat"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List Nat \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def dedup_adj_len(xs: list[int]) -> int:\n    out = []\n    for x in xs:\n        if not out or out[-1] != x:\n            out.append(x)\n    return len(out)\n",
+    "lean_helpers": "",
+    "fn_def": "def dedup_adj_len : List Nat \u2192 Nat\n  | [] => 0\n  | [_] => 1\n  | a :: b :: t => (if a == b then 0 else 1) + dedup_adj_len (b :: t)",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := f xs = dedup_adj_len xs",
+    "unsound_x_oracle": [
+      [
+        2,
+        2
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | [a] => 1 | a :: b :: t => if a > b then 9 else dedup_adj_len (a :: b :: t)",
+    "x_diff_oracle": [
+      [
+        3,
+        1
+      ]
+    ],
+    "id": "ns_list_nat__02_dedup_adj_len__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "match xs with | [] => f [] = 0 | [a] => f [a] = 1 | a :: b :: t => (a \u2260 b \u2192 f (a :: b :: t) = dedup_adj_len (b :: t) + 1) \u2227 (a = b \u2192 f (a :: b :: t) = dedup_adj_len (b :: t))",
+    "cand_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := match xs with | [] => f [] = 0 | [a] => f [a] = 1 | a :: b :: t => (a \u2260 b \u2192 f (a :: b :: t) = dedup_adj_len (b :: t) + 1) \u2227 (a = b \u2192 f (a :: b :: t) = dedup_adj_len (b :: t))"
+  },
+  {
+    "task_id": "ns_list_nat__02_dedup_adj_len",
+    "domain": "list_nat",
+    "needs_btree": false,
+    "fn_name": "dedup_adj_len",
+    "args_decl": "(xs : List Nat)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Nat"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List Nat \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def dedup_adj_len(xs: list[int]) -> int:\n    out = []\n    for x in xs:\n        if not out or out[-1] != x:\n            out.append(x)\n    return len(out)\n",
+    "lean_helpers": "",
+    "fn_def": "def dedup_adj_len : List Nat \u2192 Nat\n  | [] => 0\n  | [_] => 1\n  | a :: b :: t => (if a == b then 0 else 1) + dedup_adj_len (b :: t)",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := f xs = dedup_adj_len xs",
+    "unsound_x_oracle": [
+      [
+        2,
+        2
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | [a] => 1 | a :: b :: t => if a > b then 9 else dedup_adj_len (a :: b :: t)",
+    "x_diff_oracle": [
+      [
+        3,
+        1
+      ]
+    ],
+    "id": "ns_list_nat__02_dedup_adj_len__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] = 0 | [a] => f [a] = 1 | a :: b :: t => f (a :: b :: t) = dedup_adj_len (b :: t) + 1",
+    "cand_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := match xs with | [] => f [] = 0 | [a] => f [a] = 1 | a :: b :: t => f (a :: b :: t) = dedup_adj_len (b :: t) + 1"
+  },
+  {
+    "task_id": "ns_list_nat__02_dedup_adj_len",
+    "domain": "list_nat",
+    "needs_btree": false,
+    "fn_name": "dedup_adj_len",
+    "args_decl": "(xs : List Nat)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Nat"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List Nat \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def dedup_adj_len(xs: list[int]) -> int:\n    out = []\n    for x in xs:\n        if not out or out[-1] != x:\n            out.append(x)\n    return len(out)\n",
+    "lean_helpers": "",
+    "fn_def": "def dedup_adj_len : List Nat \u2192 Nat\n  | [] => 0\n  | [_] => 1\n  | a :: b :: t => (if a == b then 0 else 1) + dedup_adj_len (b :: t)",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := f xs = dedup_adj_len xs",
+    "unsound_x_oracle": [
+      [
+        2,
+        2
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | [a] => 1 | a :: b :: t => if a > b then 9 else dedup_adj_len (a :: b :: t)",
+    "x_diff_oracle": [
+      [
+        3,
+        1
+      ]
+    ],
+    "id": "ns_list_nat__02_dedup_adj_len__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] = 0 | [a] => f [a] = 1 | a :: b :: t => (a < b \u2192 f (a :: b :: t) = dedup_adj_len (b :: t) + 1) \u2227 (a = b \u2192 f (a :: b :: t) = dedup_adj_len (b :: t))",
+    "cand_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := match xs with | [] => f [] = 0 | [a] => f [a] = 1 | a :: b :: t => (a < b \u2192 f (a :: b :: t) = dedup_adj_len (b :: t) + 1) \u2227 (a = b \u2192 f (a :: b :: t) = dedup_adj_len (b :: t))"
+  },
+  {
+    "task_id": "ns_list_nat__03_even_double_sum",
+    "domain": "list_nat",
+    "needs_btree": false,
+    "fn_name": "even_double_sum",
+    "args_decl": "(xs : List Nat)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Nat"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List Nat \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def even_double_sum(xs: list[int]) -> int:\n    total = 0\n    for x in xs:\n        if x % 2 == 0:\n            total += 2 * x\n    return total\n",
+    "lean_helpers": "",
+    "fn_def": "def even_double_sum : List Nat \u2192 Nat\n  | [] => 0\n  | x :: t => (if x % 2 == 0 then 2 * x else 0) + even_double_sum t",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := f xs = even_double_sum xs",
+    "unsound_x_oracle": [
+      [
+        2
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | x :: t => if x == 1 then 9 else even_double_sum (x :: t)",
+    "x_diff_oracle": [
+      [
+        1
+      ]
+    ],
+    "id": "ns_list_nat__03_even_double_sum__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "match xs with | [] => f [] = 0 | x :: t => (x % 2 = 0 \u2192 f (x :: t) = x + x + even_double_sum t) \u2227 (x % 2 \u2260 0 \u2192 f (x :: t) = even_double_sum t)",
+    "cand_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := match xs with | [] => f [] = 0 | x :: t => (x % 2 = 0 \u2192 f (x :: t) = x + x + even_double_sum t) \u2227 (x % 2 \u2260 0 \u2192 f (x :: t) = even_double_sum t)"
+  },
+  {
+    "task_id": "ns_list_nat__03_even_double_sum",
+    "domain": "list_nat",
+    "needs_btree": false,
+    "fn_name": "even_double_sum",
+    "args_decl": "(xs : List Nat)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Nat"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List Nat \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def even_double_sum(xs: list[int]) -> int:\n    total = 0\n    for x in xs:\n        if x % 2 == 0:\n            total += 2 * x\n    return total\n",
+    "lean_helpers": "",
+    "fn_def": "def even_double_sum : List Nat \u2192 Nat\n  | [] => 0\n  | x :: t => (if x % 2 == 0 then 2 * x else 0) + even_double_sum t",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := f xs = even_double_sum xs",
+    "unsound_x_oracle": [
+      [
+        2
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | x :: t => if x == 1 then 9 else even_double_sum (x :: t)",
+    "x_diff_oracle": [
+      [
+        1
+      ]
+    ],
+    "id": "ns_list_nat__03_even_double_sum__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] = 0 | x :: t => (x % 2 = 0 \u2192 f (x :: t) = x + even_double_sum t) \u2227 (x % 2 \u2260 0 \u2192 f (x :: t) = even_double_sum t)",
+    "cand_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := match xs with | [] => f [] = 0 | x :: t => (x % 2 = 0 \u2192 f (x :: t) = x + even_double_sum t) \u2227 (x % 2 \u2260 0 \u2192 f (x :: t) = even_double_sum t)"
+  },
+  {
+    "task_id": "ns_list_nat__03_even_double_sum",
+    "domain": "list_nat",
+    "needs_btree": false,
+    "fn_name": "even_double_sum",
+    "args_decl": "(xs : List Nat)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Nat"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List Nat \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def even_double_sum(xs: list[int]) -> int:\n    total = 0\n    for x in xs:\n        if x % 2 == 0:\n            total += 2 * x\n    return total\n",
+    "lean_helpers": "",
+    "fn_def": "def even_double_sum : List Nat \u2192 Nat\n  | [] => 0\n  | x :: t => (if x % 2 == 0 then 2 * x else 0) + even_double_sum t",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := f xs = even_double_sum xs",
+    "unsound_x_oracle": [
+      [
+        2
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | x :: t => if x == 1 then 9 else even_double_sum (x :: t)",
+    "x_diff_oracle": [
+      [
+        1
+      ]
+    ],
+    "id": "ns_list_nat__03_even_double_sum__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] = 0 | x :: t => (x % 2 = 0 \u2192 f (x :: t) = x + x + even_double_sum t) \u2227 (x % 2 \u2260 0 \u2192 x > 1 \u2192 f (x :: t) = even_double_sum t)",
+    "cand_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := match xs with | [] => f [] = 0 | x :: t => (x % 2 = 0 \u2192 f (x :: t) = x + x + even_double_sum t) \u2227 (x % 2 \u2260 0 \u2192 x > 1 \u2192 f (x :: t) = even_double_sum t)"
+  },
+  {
+    "task_id": "ns_list_nat__04_count_rises",
+    "domain": "list_nat",
+    "needs_btree": false,
+    "fn_name": "count_rises",
+    "args_decl": "(xs : List Nat)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Nat"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List Nat \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def count_rises(xs: list[int]) -> int:\n    cnt = 0\n    for i in range(1, len(xs)):\n        if xs[i] > xs[i - 1]:\n            cnt += 1\n    return cnt\n",
+    "lean_helpers": "",
+    "fn_def": "def count_rises : List Nat \u2192 Nat\n  | [] => 0\n  | [_] => 0\n  | a :: b :: t => (if a < b then 1 else 0) + count_rises (b :: t)",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := f xs = count_rises xs",
+    "unsound_x_oracle": [
+      [
+        3,
+        3
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | [_] => 0 | a :: b :: t => if a == b then 9 else count_rises (a :: b :: t)",
+    "x_diff_oracle": [
+      [
+        2,
+        2
+      ]
+    ],
+    "id": "ns_list_nat__04_count_rises__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "match xs with | [] => f [] = 0 | [a] => f [a] = 0 | a :: b :: t => (b > a \u2192 f (a :: b :: t) = count_rises (b :: t) + 1) \u2227 (b \u2264 a \u2192 f (a :: b :: t) = count_rises (b :: t))",
+    "cand_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := match xs with | [] => f [] = 0 | [a] => f [a] = 0 | a :: b :: t => (b > a \u2192 f (a :: b :: t) = count_rises (b :: t) + 1) \u2227 (b \u2264 a \u2192 f (a :: b :: t) = count_rises (b :: t))"
+  },
+  {
+    "task_id": "ns_list_nat__04_count_rises",
+    "domain": "list_nat",
+    "needs_btree": false,
+    "fn_name": "count_rises",
+    "args_decl": "(xs : List Nat)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Nat"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List Nat \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def count_rises(xs: list[int]) -> int:\n    cnt = 0\n    for i in range(1, len(xs)):\n        if xs[i] > xs[i - 1]:\n            cnt += 1\n    return cnt\n",
+    "lean_helpers": "",
+    "fn_def": "def count_rises : List Nat \u2192 Nat\n  | [] => 0\n  | [_] => 0\n  | a :: b :: t => (if a < b then 1 else 0) + count_rises (b :: t)",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := f xs = count_rises xs",
+    "unsound_x_oracle": [
+      [
+        3,
+        3
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | [_] => 0 | a :: b :: t => if a == b then 9 else count_rises (a :: b :: t)",
+    "x_diff_oracle": [
+      [
+        2,
+        2
+      ]
+    ],
+    "id": "ns_list_nat__04_count_rises__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] = 0 | [a] => f [a] = 0 | a :: b :: t => (b \u2265 a \u2192 f (a :: b :: t) = count_rises (b :: t) + 1) \u2227 (b < a \u2192 f (a :: b :: t) = count_rises (b :: t))",
+    "cand_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := match xs with | [] => f [] = 0 | [a] => f [a] = 0 | a :: b :: t => (b \u2265 a \u2192 f (a :: b :: t) = count_rises (b :: t) + 1) \u2227 (b < a \u2192 f (a :: b :: t) = count_rises (b :: t))"
+  },
+  {
+    "task_id": "ns_list_nat__04_count_rises",
+    "domain": "list_nat",
+    "needs_btree": false,
+    "fn_name": "count_rises",
+    "args_decl": "(xs : List Nat)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Nat"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List Nat \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def count_rises(xs: list[int]) -> int:\n    cnt = 0\n    for i in range(1, len(xs)):\n        if xs[i] > xs[i - 1]:\n            cnt += 1\n    return cnt\n",
+    "lean_helpers": "",
+    "fn_def": "def count_rises : List Nat \u2192 Nat\n  | [] => 0\n  | [_] => 0\n  | a :: b :: t => (if a < b then 1 else 0) + count_rises (b :: t)",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := f xs = count_rises xs",
+    "unsound_x_oracle": [
+      [
+        3,
+        3
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | [_] => 0 | a :: b :: t => if a == b then 9 else count_rises (a :: b :: t)",
+    "x_diff_oracle": [
+      [
+        2,
+        2
+      ]
+    ],
+    "id": "ns_list_nat__04_count_rises__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] = 0 | [a] => f [a] = 0 | a :: b :: t => (b > a \u2192 f (a :: b :: t) = count_rises (b :: t) + 1) \u2227 (b < a \u2192 f (a :: b :: t) = count_rises (b :: t))",
+    "cand_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := match xs with | [] => f [] = 0 | [a] => f [a] = 0 | a :: b :: t => (b > a \u2192 f (a :: b :: t) = count_rises (b :: t) + 1) \u2227 (b < a \u2192 f (a :: b :: t) = count_rises (b :: t))"
+  },
+  {
+    "task_id": "ns_list_nat__05_sum_drop_last",
+    "domain": "list_nat",
+    "needs_btree": false,
+    "fn_name": "sum_drop_last",
+    "args_decl": "(xs : List Nat)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Nat"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List Nat \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def sum_drop_last(xs: list[int]) -> int:\n    if len(xs) <= 1:\n        return 0\n    return sum(xs[:-1])\n",
+    "lean_helpers": "",
+    "fn_def": "def sum_drop_last : List Nat \u2192 Nat\n  | [] => 0\n  | [_] => 0\n  | a :: b :: t => a + sum_drop_last (b :: t)",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := f xs = sum_drop_last xs",
+    "unsound_x_oracle": [
+      [
+        4
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | [_] => 0 | 0 :: _ :: _ => 9 | a :: b :: t => sum_drop_last (b :: t) + a",
+    "x_diff_oracle": [
+      [
+        0,
+        2
+      ]
+    ],
+    "id": "ns_list_nat__05_sum_drop_last__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "match xs with | [] => f [] = 0 | [a] => f [a] = 0 | a :: b :: t => f (a :: b :: t) = sum_drop_last (b :: t) + a",
+    "cand_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := match xs with | [] => f [] = 0 | [a] => f [a] = 0 | a :: b :: t => f (a :: b :: t) = sum_drop_last (b :: t) + a"
+  },
+  {
+    "task_id": "ns_list_nat__05_sum_drop_last",
+    "domain": "list_nat",
+    "needs_btree": false,
+    "fn_name": "sum_drop_last",
+    "args_decl": "(xs : List Nat)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Nat"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List Nat \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def sum_drop_last(xs: list[int]) -> int:\n    if len(xs) <= 1:\n        return 0\n    return sum(xs[:-1])\n",
+    "lean_helpers": "",
+    "fn_def": "def sum_drop_last : List Nat \u2192 Nat\n  | [] => 0\n  | [_] => 0\n  | a :: b :: t => a + sum_drop_last (b :: t)",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := f xs = sum_drop_last xs",
+    "unsound_x_oracle": [
+      [
+        4
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | [_] => 0 | 0 :: _ :: _ => 9 | a :: b :: t => sum_drop_last (b :: t) + a",
+    "x_diff_oracle": [
+      [
+        0,
+        2
+      ]
+    ],
+    "id": "ns_list_nat__05_sum_drop_last__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] = 0 | [a] => f [a] = a | a :: b :: t => f (a :: b :: t) = sum_drop_last (b :: t) + a",
+    "cand_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := match xs with | [] => f [] = 0 | [a] => f [a] = a | a :: b :: t => f (a :: b :: t) = sum_drop_last (b :: t) + a"
+  },
+  {
+    "task_id": "ns_list_nat__05_sum_drop_last",
+    "domain": "list_nat",
+    "needs_btree": false,
+    "fn_name": "sum_drop_last",
+    "args_decl": "(xs : List Nat)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Nat"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List Nat \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def sum_drop_last(xs: list[int]) -> int:\n    if len(xs) <= 1:\n        return 0\n    return sum(xs[:-1])\n",
+    "lean_helpers": "",
+    "fn_def": "def sum_drop_last : List Nat \u2192 Nat\n  | [] => 0\n  | [_] => 0\n  | a :: b :: t => a + sum_drop_last (b :: t)",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := f xs = sum_drop_last xs",
+    "unsound_x_oracle": [
+      [
+        4
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | [_] => 0 | 0 :: _ :: _ => 9 | a :: b :: t => sum_drop_last (b :: t) + a",
+    "x_diff_oracle": [
+      [
+        0,
+        2
+      ]
+    ],
+    "id": "ns_list_nat__05_sum_drop_last__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] = 0 | [a] => f [a] = 0 | 0 :: b :: t => f (0 :: b :: t) = f (0 :: b :: t) | a :: b :: t => f (a :: b :: t) = sum_drop_last (b :: t) + a",
+    "cand_spec": "def Post_prop (f : List Nat \u2192 Nat) (xs : List Nat) : Prop := match xs with | [] => f [] = 0 | [a] => f [a] = 0 | 0 :: b :: t => f (0 :: b :: t) = f (0 :: b :: t) | a :: b :: t => f (a :: b :: t) = sum_drop_last (b :: t) + a"
+  },
+  {
+    "task_id": "ns_list_int__01_clamp_sum",
+    "domain": "list_int",
+    "needs_btree": false,
+    "fn_name": "clamp_sum",
+    "args_decl": "(xs : List Int)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Int"
+    ],
+    "ret_type": "Int",
+    "fn_type": "List Int \u2192 Int",
+    "pre_body": "True",
+    "python_source": "def clamp_sum(xs: list[int]) -> int:\n    total = 0\n    for x in xs:\n        if x < -5:\n            total += -5\n        elif x > 5:\n            total += 5\n        else:\n            total += x\n    return total\n",
+    "lean_helpers": "",
+    "fn_def": "def clamp_sum : List Int \u2192 Int\n  | [] => 0\n  | x :: t => (if x < -5 then -5 else if x > 5 then 5 else x) + clamp_sum t",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Int \u2192 Int) (xs : List Int) : Prop := f xs = clamp_sum xs",
+    "unsound_x_oracle": [
+      [
+        -5
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | (0 : Int) :: _ => 9 | x :: t => clamp_sum t + max (-5 : Int) (min (5 : Int) x)",
+    "x_diff_oracle": [
+      [
+        0,
+        2
+      ]
+    ],
+    "id": "ns_list_int__01_clamp_sum__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "match xs with | [] => f [] = 0 | x :: t => f (x :: t) = clamp_sum t + max (-5 : Int) (min (5 : Int) x)",
+    "cand_spec": "def Post_prop (f : List Int \u2192 Int) (xs : List Int) : Prop := match xs with | [] => f [] = 0 | x :: t => f (x :: t) = clamp_sum t + max (-5 : Int) (min (5 : Int) x)"
+  },
+  {
+    "task_id": "ns_list_int__01_clamp_sum",
+    "domain": "list_int",
+    "needs_btree": false,
+    "fn_name": "clamp_sum",
+    "args_decl": "(xs : List Int)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Int"
+    ],
+    "ret_type": "Int",
+    "fn_type": "List Int \u2192 Int",
+    "pre_body": "True",
+    "python_source": "def clamp_sum(xs: list[int]) -> int:\n    total = 0\n    for x in xs:\n        if x < -5:\n            total += -5\n        elif x > 5:\n            total += 5\n        else:\n            total += x\n    return total\n",
+    "lean_helpers": "",
+    "fn_def": "def clamp_sum : List Int \u2192 Int\n  | [] => 0\n  | x :: t => (if x < -5 then -5 else if x > 5 then 5 else x) + clamp_sum t",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Int \u2192 Int) (xs : List Int) : Prop := f xs = clamp_sum xs",
+    "unsound_x_oracle": [
+      [
+        -5
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | (0 : Int) :: _ => 9 | x :: t => clamp_sum t + max (-5 : Int) (min (5 : Int) x)",
+    "x_diff_oracle": [
+      [
+        0,
+        2
+      ]
+    ],
+    "id": "ns_list_int__01_clamp_sum__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] = 0 | x :: t => f (x :: t) = clamp_sum t + max (-4 : Int) (min (5 : Int) x)",
+    "cand_spec": "def Post_prop (f : List Int \u2192 Int) (xs : List Int) : Prop := match xs with | [] => f [] = 0 | x :: t => f (x :: t) = clamp_sum t + max (-4 : Int) (min (5 : Int) x)"
+  },
+  {
+    "task_id": "ns_list_int__01_clamp_sum",
+    "domain": "list_int",
+    "needs_btree": false,
+    "fn_name": "clamp_sum",
+    "args_decl": "(xs : List Int)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Int"
+    ],
+    "ret_type": "Int",
+    "fn_type": "List Int \u2192 Int",
+    "pre_body": "True",
+    "python_source": "def clamp_sum(xs: list[int]) -> int:\n    total = 0\n    for x in xs:\n        if x < -5:\n            total += -5\n        elif x > 5:\n            total += 5\n        else:\n            total += x\n    return total\n",
+    "lean_helpers": "",
+    "fn_def": "def clamp_sum : List Int \u2192 Int\n  | [] => 0\n  | x :: t => (if x < -5 then -5 else if x > 5 then 5 else x) + clamp_sum t",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Int \u2192 Int) (xs : List Int) : Prop := f xs = clamp_sum xs",
+    "unsound_x_oracle": [
+      [
+        -5
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | (0 : Int) :: _ => 9 | x :: t => clamp_sum t + max (-5 : Int) (min (5 : Int) x)",
+    "x_diff_oracle": [
+      [
+        0,
+        2
+      ]
+    ],
+    "id": "ns_list_int__01_clamp_sum__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] = 0 | (0 : Int) :: t => f ((0 : Int) :: t) = f ((0 : Int) :: t) | x :: t => f (x :: t) = clamp_sum t + max (-5 : Int) (min (5 : Int) x)",
+    "cand_spec": "def Post_prop (f : List Int \u2192 Int) (xs : List Int) : Prop := match xs with | [] => f [] = 0 | (0 : Int) :: t => f ((0 : Int) :: t) = f ((0 : Int) :: t) | x :: t => f (x :: t) = clamp_sum t + max (-5 : Int) (min (5 : Int) x)"
+  },
+  {
+    "task_id": "ns_list_int__02_delta_sum",
+    "domain": "list_int",
+    "needs_btree": false,
+    "fn_name": "delta_sum",
+    "args_decl": "(xs : List Int)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Int"
+    ],
+    "ret_type": "Int",
+    "fn_type": "List Int \u2192 Int",
+    "pre_body": "True",
+    "python_source": "def delta_sum(xs: list[int]) -> int:\n    total = 0\n    for i in range(1, len(xs)):\n        total += xs[i] - xs[i - 1]\n    return total\n",
+    "lean_helpers": "",
+    "fn_def": "def delta_sum : List Int \u2192 Int\n  | [] => 0\n  | [_] => 0\n  | a :: b :: t => (b - a) + delta_sum (b :: t)",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Int \u2192 Int) (xs : List Int) : Prop := f xs = delta_sum xs",
+    "unsound_x_oracle": [
+      [
+        1,
+        4
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | [_] => 0 | a :: b :: t => if a == b then 9 else delta_sum (a :: b :: t)",
+    "x_diff_oracle": [
+      [
+        2,
+        2
+      ]
+    ],
+    "id": "ns_list_int__02_delta_sum__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "match xs with | [] => f [] = 0 | [a] => f [a] = 0 | a :: b :: t => f (a :: b :: t) = delta_sum (b :: t) + b - a",
+    "cand_spec": "def Post_prop (f : List Int \u2192 Int) (xs : List Int) : Prop := match xs with | [] => f [] = 0 | [a] => f [a] = 0 | a :: b :: t => f (a :: b :: t) = delta_sum (b :: t) + b - a"
+  },
+  {
+    "task_id": "ns_list_int__02_delta_sum",
+    "domain": "list_int",
+    "needs_btree": false,
+    "fn_name": "delta_sum",
+    "args_decl": "(xs : List Int)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Int"
+    ],
+    "ret_type": "Int",
+    "fn_type": "List Int \u2192 Int",
+    "pre_body": "True",
+    "python_source": "def delta_sum(xs: list[int]) -> int:\n    total = 0\n    for i in range(1, len(xs)):\n        total += xs[i] - xs[i - 1]\n    return total\n",
+    "lean_helpers": "",
+    "fn_def": "def delta_sum : List Int \u2192 Int\n  | [] => 0\n  | [_] => 0\n  | a :: b :: t => (b - a) + delta_sum (b :: t)",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Int \u2192 Int) (xs : List Int) : Prop := f xs = delta_sum xs",
+    "unsound_x_oracle": [
+      [
+        1,
+        4
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | [_] => 0 | a :: b :: t => if a == b then 9 else delta_sum (a :: b :: t)",
+    "x_diff_oracle": [
+      [
+        2,
+        2
+      ]
+    ],
+    "id": "ns_list_int__02_delta_sum__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] = 0 | [a] => f [a] = 0 | a :: b :: t => f (a :: b :: t) = delta_sum (b :: t) + a - b",
+    "cand_spec": "def Post_prop (f : List Int \u2192 Int) (xs : List Int) : Prop := match xs with | [] => f [] = 0 | [a] => f [a] = 0 | a :: b :: t => f (a :: b :: t) = delta_sum (b :: t) + a - b"
+  },
+  {
+    "task_id": "ns_list_int__02_delta_sum",
+    "domain": "list_int",
+    "needs_btree": false,
+    "fn_name": "delta_sum",
+    "args_decl": "(xs : List Int)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Int"
+    ],
+    "ret_type": "Int",
+    "fn_type": "List Int \u2192 Int",
+    "pre_body": "True",
+    "python_source": "def delta_sum(xs: list[int]) -> int:\n    total = 0\n    for i in range(1, len(xs)):\n        total += xs[i] - xs[i - 1]\n    return total\n",
+    "lean_helpers": "",
+    "fn_def": "def delta_sum : List Int \u2192 Int\n  | [] => 0\n  | [_] => 0\n  | a :: b :: t => (b - a) + delta_sum (b :: t)",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Int \u2192 Int) (xs : List Int) : Prop := f xs = delta_sum xs",
+    "unsound_x_oracle": [
+      [
+        1,
+        4
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | [_] => 0 | a :: b :: t => if a == b then 9 else delta_sum (a :: b :: t)",
+    "x_diff_oracle": [
+      [
+        2,
+        2
+      ]
+    ],
+    "id": "ns_list_int__02_delta_sum__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] = 0 | [a] => f [a] = 0 | a :: b :: t => b \u2260 a \u2192 f (a :: b :: t) = delta_sum (b :: t) + b - a",
+    "cand_spec": "def Post_prop (f : List Int \u2192 Int) (xs : List Int) : Prop := match xs with | [] => f [] = 0 | [a] => f [a] = 0 | a :: b :: t => b \u2260 a \u2192 f (a :: b :: t) = delta_sum (b :: t) + b - a"
+  },
+  {
+    "task_id": "ns_list_int__03_count_lt_two",
+    "domain": "list_int",
+    "needs_btree": false,
+    "fn_name": "count_lt_two",
+    "args_decl": "(xs : List Int)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Int"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List Int \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def count_lt_two(xs: list[int]) -> int:\n    c = 0\n    for x in xs:\n        if x - 2 < 0:\n            c += 1\n    return c\n",
+    "lean_helpers": "",
+    "fn_def": "def count_lt_two : List Int \u2192 Nat\n  | [] => 0\n  | x :: t => (if x - 2 < 0 then 1 else 0) + count_lt_two t",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Int \u2192 Nat) (xs : List Int) : Prop := f xs = count_lt_two xs",
+    "unsound_x_oracle": [
+      [
+        2
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | x :: t => if x == 1 then 9 else count_lt_two (x :: t)",
+    "x_diff_oracle": [
+      [
+        1
+      ]
+    ],
+    "id": "ns_list_int__03_count_lt_two__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "match xs with | [] => f [] = 0 | x :: t => (x \u2264 1 \u2192 f (x :: t) = count_lt_two t + 1) \u2227 (x \u2265 2 \u2192 f (x :: t) = count_lt_two t)",
+    "cand_spec": "def Post_prop (f : List Int \u2192 Nat) (xs : List Int) : Prop := match xs with | [] => f [] = 0 | x :: t => (x \u2264 1 \u2192 f (x :: t) = count_lt_two t + 1) \u2227 (x \u2265 2 \u2192 f (x :: t) = count_lt_two t)"
+  },
+  {
+    "task_id": "ns_list_int__03_count_lt_two",
+    "domain": "list_int",
+    "needs_btree": false,
+    "fn_name": "count_lt_two",
+    "args_decl": "(xs : List Int)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Int"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List Int \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def count_lt_two(xs: list[int]) -> int:\n    c = 0\n    for x in xs:\n        if x - 2 < 0:\n            c += 1\n    return c\n",
+    "lean_helpers": "",
+    "fn_def": "def count_lt_two : List Int \u2192 Nat\n  | [] => 0\n  | x :: t => (if x - 2 < 0 then 1 else 0) + count_lt_two t",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Int \u2192 Nat) (xs : List Int) : Prop := f xs = count_lt_two xs",
+    "unsound_x_oracle": [
+      [
+        2
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | x :: t => if x == 1 then 9 else count_lt_two (x :: t)",
+    "x_diff_oracle": [
+      [
+        1
+      ]
+    ],
+    "id": "ns_list_int__03_count_lt_two__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] = 0 | x :: t => (x \u2264 2 \u2192 f (x :: t) = count_lt_two t + 1) \u2227 (x \u2265 3 \u2192 f (x :: t) = count_lt_two t)",
+    "cand_spec": "def Post_prop (f : List Int \u2192 Nat) (xs : List Int) : Prop := match xs with | [] => f [] = 0 | x :: t => (x \u2264 2 \u2192 f (x :: t) = count_lt_two t + 1) \u2227 (x \u2265 3 \u2192 f (x :: t) = count_lt_two t)"
+  },
+  {
+    "task_id": "ns_list_int__03_count_lt_two",
+    "domain": "list_int",
+    "needs_btree": false,
+    "fn_name": "count_lt_two",
+    "args_decl": "(xs : List Int)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Int"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List Int \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def count_lt_two(xs: list[int]) -> int:\n    c = 0\n    for x in xs:\n        if x - 2 < 0:\n            c += 1\n    return c\n",
+    "lean_helpers": "",
+    "fn_def": "def count_lt_two : List Int \u2192 Nat\n  | [] => 0\n  | x :: t => (if x - 2 < 0 then 1 else 0) + count_lt_two t",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Int \u2192 Nat) (xs : List Int) : Prop := f xs = count_lt_two xs",
+    "unsound_x_oracle": [
+      [
+        2
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | x :: t => if x == 1 then 9 else count_lt_two (x :: t)",
+    "x_diff_oracle": [
+      [
+        1
+      ]
+    ],
+    "id": "ns_list_int__03_count_lt_two__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] = 0 | x :: t => (x \u2264 0 \u2192 f (x :: t) = count_lt_two t + 1) \u2227 (x \u2265 2 \u2192 f (x :: t) = count_lt_two t)",
+    "cand_spec": "def Post_prop (f : List Int \u2192 Nat) (xs : List Int) : Prop := match xs with | [] => f [] = 0 | x :: t => (x \u2264 0 \u2192 f (x :: t) = count_lt_two t + 1) \u2227 (x \u2265 2 \u2192 f (x :: t) = count_lt_two t)"
+  },
+  {
+    "task_id": "ns_list_int__04_abs_sum",
+    "domain": "list_int",
+    "needs_btree": false,
+    "fn_name": "abs_sum",
+    "args_decl": "(xs : List Int)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Int"
+    ],
+    "ret_type": "Int",
+    "fn_type": "List Int \u2192 Int",
+    "pre_body": "True",
+    "python_source": "def abs_sum(xs: list[int]) -> int:\n    s = 0\n    for x in xs:\n        s += -x if x < 0 else x\n    return s\n",
+    "lean_helpers": "",
+    "fn_def": "def abs_sum : List Int \u2192 Int\n  | [] => 0\n  | x :: t => (if x < 0 then -x else x) + abs_sum t",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Int \u2192 Int) (xs : List Int) : Prop := f xs = abs_sum xs",
+    "unsound_x_oracle": [
+      [
+        -3
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | (0 : Int) :: _ => 9 | x :: t => abs_sum t + max x (-x)",
+    "x_diff_oracle": [
+      [
+        0,
+        2
+      ]
+    ],
+    "id": "ns_list_int__04_abs_sum__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "match xs with | [] => f [] = 0 | x :: t => f (x :: t) = abs_sum t + max x (-x)",
+    "cand_spec": "def Post_prop (f : List Int \u2192 Int) (xs : List Int) : Prop := match xs with | [] => f [] = 0 | x :: t => f (x :: t) = abs_sum t + max x (-x)"
+  },
+  {
+    "task_id": "ns_list_int__04_abs_sum",
+    "domain": "list_int",
+    "needs_btree": false,
+    "fn_name": "abs_sum",
+    "args_decl": "(xs : List Int)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Int"
+    ],
+    "ret_type": "Int",
+    "fn_type": "List Int \u2192 Int",
+    "pre_body": "True",
+    "python_source": "def abs_sum(xs: list[int]) -> int:\n    s = 0\n    for x in xs:\n        s += -x if x < 0 else x\n    return s\n",
+    "lean_helpers": "",
+    "fn_def": "def abs_sum : List Int \u2192 Int\n  | [] => 0\n  | x :: t => (if x < 0 then -x else x) + abs_sum t",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Int \u2192 Int) (xs : List Int) : Prop := f xs = abs_sum xs",
+    "unsound_x_oracle": [
+      [
+        -3
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | (0 : Int) :: _ => 9 | x :: t => abs_sum t + max x (-x)",
+    "x_diff_oracle": [
+      [
+        0,
+        2
+      ]
+    ],
+    "id": "ns_list_int__04_abs_sum__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] = 0 | x :: t => f (x :: t) = abs_sum t + x",
+    "cand_spec": "def Post_prop (f : List Int \u2192 Int) (xs : List Int) : Prop := match xs with | [] => f [] = 0 | x :: t => f (x :: t) = abs_sum t + x"
+  },
+  {
+    "task_id": "ns_list_int__04_abs_sum",
+    "domain": "list_int",
+    "needs_btree": false,
+    "fn_name": "abs_sum",
+    "args_decl": "(xs : List Int)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Int"
+    ],
+    "ret_type": "Int",
+    "fn_type": "List Int \u2192 Int",
+    "pre_body": "True",
+    "python_source": "def abs_sum(xs: list[int]) -> int:\n    s = 0\n    for x in xs:\n        s += -x if x < 0 else x\n    return s\n",
+    "lean_helpers": "",
+    "fn_def": "def abs_sum : List Int \u2192 Int\n  | [] => 0\n  | x :: t => (if x < 0 then -x else x) + abs_sum t",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Int \u2192 Int) (xs : List Int) : Prop := f xs = abs_sum xs",
+    "unsound_x_oracle": [
+      [
+        -3
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | (0 : Int) :: _ => 9 | x :: t => abs_sum t + max x (-x)",
+    "x_diff_oracle": [
+      [
+        0,
+        2
+      ]
+    ],
+    "id": "ns_list_int__04_abs_sum__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] = 0 | (0 : Int) :: t => f ((0 : Int) :: t) = f ((0 : Int) :: t) | x :: t => f (x :: t) = abs_sum t + max x (-x)",
+    "cand_spec": "def Post_prop (f : List Int \u2192 Int) (xs : List Int) : Prop := match xs with | [] => f [] = 0 | (0 : Int) :: t => f ((0 : Int) :: t) = f ((0 : Int) :: t) | x :: t => f (x :: t) = abs_sum t + max x (-x)"
+  },
+  {
+    "task_id": "ns_list_int__05_pos_only_sum",
+    "domain": "list_int",
+    "needs_btree": false,
+    "fn_name": "pos_only_sum",
+    "args_decl": "(xs : List Int)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Int"
+    ],
+    "ret_type": "Int",
+    "fn_type": "List Int \u2192 Int",
+    "pre_body": "True",
+    "python_source": "def pos_only_sum(xs: list[int]) -> int:\n    total = 0\n    for x in xs:\n        if x > 0:\n            total += x\n    return total\n",
+    "lean_helpers": "",
+    "fn_def": "def pos_only_sum : List Int \u2192 Int\n  | [] => 0\n  | x :: t => (if x > 0 then x else 0) + pos_only_sum t",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Int \u2192 Int) (xs : List Int) : Prop := f xs = pos_only_sum xs",
+    "unsound_x_oracle": [
+      [
+        -2
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | x :: t => if x \u2264 0 then pos_only_sum t + max (0 : Int) x else 0",
+    "x_diff_oracle": [
+      [
+        4
+      ]
+    ],
+    "id": "ns_list_int__05_pos_only_sum__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "match xs with | [] => f [] = 0 | x :: t => f (x :: t) = pos_only_sum t + max (0 : Int) x",
+    "cand_spec": "def Post_prop (f : List Int \u2192 Int) (xs : List Int) : Prop := match xs with | [] => f [] = 0 | x :: t => f (x :: t) = pos_only_sum t + max (0 : Int) x"
+  },
+  {
+    "task_id": "ns_list_int__05_pos_only_sum",
+    "domain": "list_int",
+    "needs_btree": false,
+    "fn_name": "pos_only_sum",
+    "args_decl": "(xs : List Int)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Int"
+    ],
+    "ret_type": "Int",
+    "fn_type": "List Int \u2192 Int",
+    "pre_body": "True",
+    "python_source": "def pos_only_sum(xs: list[int]) -> int:\n    total = 0\n    for x in xs:\n        if x > 0:\n            total += x\n    return total\n",
+    "lean_helpers": "",
+    "fn_def": "def pos_only_sum : List Int \u2192 Int\n  | [] => 0\n  | x :: t => (if x > 0 then x else 0) + pos_only_sum t",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Int \u2192 Int) (xs : List Int) : Prop := f xs = pos_only_sum xs",
+    "unsound_x_oracle": [
+      [
+        -2
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | x :: t => if x \u2264 0 then pos_only_sum t + max (0 : Int) x else 0",
+    "x_diff_oracle": [
+      [
+        4
+      ]
+    ],
+    "id": "ns_list_int__05_pos_only_sum__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] = 0 | x :: t => f (x :: t) = pos_only_sum t + max (1 : Int) x",
+    "cand_spec": "def Post_prop (f : List Int \u2192 Int) (xs : List Int) : Prop := match xs with | [] => f [] = 0 | x :: t => f (x :: t) = pos_only_sum t + max (1 : Int) x"
+  },
+  {
+    "task_id": "ns_list_int__05_pos_only_sum",
+    "domain": "list_int",
+    "needs_btree": false,
+    "fn_name": "pos_only_sum",
+    "args_decl": "(xs : List Int)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Int"
+    ],
+    "ret_type": "Int",
+    "fn_type": "List Int \u2192 Int",
+    "pre_body": "True",
+    "python_source": "def pos_only_sum(xs: list[int]) -> int:\n    total = 0\n    for x in xs:\n        if x > 0:\n            total += x\n    return total\n",
+    "lean_helpers": "",
+    "fn_def": "def pos_only_sum : List Int \u2192 Int\n  | [] => 0\n  | x :: t => (if x > 0 then x else 0) + pos_only_sum t",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Int \u2192 Int) (xs : List Int) : Prop := f xs = pos_only_sum xs",
+    "unsound_x_oracle": [
+      [
+        -2
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => 0 | x :: t => if x \u2264 0 then pos_only_sum t + max (0 : Int) x else 0",
+    "x_diff_oracle": [
+      [
+        4
+      ]
+    ],
+    "id": "ns_list_int__05_pos_only_sum__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] = 0 | x :: t => x \u2264 0 \u2192 f (x :: t) = pos_only_sum t + max (0 : Int) x",
+    "cand_spec": "def Post_prop (f : List Int \u2192 Int) (xs : List Int) : Prop := match xs with | [] => f [] = 0 | x :: t => x \u2264 0 \u2192 f (x :: t) = pos_only_sum t + max (0 : Int) x"
+  },
+  {
+    "task_id": "ns_option_nat__01_safe_head_add",
+    "domain": "option_nat",
+    "needs_btree": false,
+    "fn_name": "safe_head_add",
+    "args_decl": "(xs : List Nat)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Nat"
+    ],
+    "ret_type": "Option Nat",
+    "fn_type": "List Nat \u2192 Option Nat",
+    "pre_body": "True",
+    "python_source": "def safe_head_add(xs: list[int]):\n    if not xs:\n        return None\n    return xs[0] + 3\n",
+    "lean_helpers": "",
+    "fn_def": "def safe_head_add : List Nat \u2192 Option Nat\n  | [] => none\n  | h :: _ => some (h + 3)",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Nat \u2192 Option Nat) (xs : List Nat) : Prop := f xs = safe_head_add xs",
+    "unsound_x_oracle": [
+      []
+    ],
+    "f_bug_oracle": "match xs with | [] => none | 0 :: _ => none | h :: _ => some (3 + h)",
+    "x_diff_oracle": [
+      [
+        0
+      ]
+    ],
+    "id": "ns_option_nat__01_safe_head_add__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "match xs with | [] => f [] = none | h :: t => f (h :: t) = some (3 + h)",
+    "cand_spec": "def Post_prop (f : List Nat \u2192 Option Nat) (xs : List Nat) : Prop := match xs with | [] => f [] = none | h :: t => f (h :: t) = some (3 + h)"
+  },
+  {
+    "task_id": "ns_option_nat__01_safe_head_add",
+    "domain": "option_nat",
+    "needs_btree": false,
+    "fn_name": "safe_head_add",
+    "args_decl": "(xs : List Nat)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Nat"
+    ],
+    "ret_type": "Option Nat",
+    "fn_type": "List Nat \u2192 Option Nat",
+    "pre_body": "True",
+    "python_source": "def safe_head_add(xs: list[int]):\n    if not xs:\n        return None\n    return xs[0] + 3\n",
+    "lean_helpers": "",
+    "fn_def": "def safe_head_add : List Nat \u2192 Option Nat\n  | [] => none\n  | h :: _ => some (h + 3)",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Nat \u2192 Option Nat) (xs : List Nat) : Prop := f xs = safe_head_add xs",
+    "unsound_x_oracle": [
+      []
+    ],
+    "f_bug_oracle": "match xs with | [] => none | 0 :: _ => none | h :: _ => some (3 + h)",
+    "x_diff_oracle": [
+      [
+        0
+      ]
+    ],
+    "id": "ns_option_nat__01_safe_head_add__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] = some 3 | h :: t => f (h :: t) = some (3 + h)",
+    "cand_spec": "def Post_prop (f : List Nat \u2192 Option Nat) (xs : List Nat) : Prop := match xs with | [] => f [] = some 3 | h :: t => f (h :: t) = some (3 + h)"
+  },
+  {
+    "task_id": "ns_option_nat__01_safe_head_add",
+    "domain": "option_nat",
+    "needs_btree": false,
+    "fn_name": "safe_head_add",
+    "args_decl": "(xs : List Nat)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Nat"
+    ],
+    "ret_type": "Option Nat",
+    "fn_type": "List Nat \u2192 Option Nat",
+    "pre_body": "True",
+    "python_source": "def safe_head_add(xs: list[int]):\n    if not xs:\n        return None\n    return xs[0] + 3\n",
+    "lean_helpers": "",
+    "fn_def": "def safe_head_add : List Nat \u2192 Option Nat\n  | [] => none\n  | h :: _ => some (h + 3)",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Nat \u2192 Option Nat) (xs : List Nat) : Prop := f xs = safe_head_add xs",
+    "unsound_x_oracle": [
+      []
+    ],
+    "f_bug_oracle": "match xs with | [] => none | 0 :: _ => none | h :: _ => some (3 + h)",
+    "x_diff_oracle": [
+      [
+        0
+      ]
+    ],
+    "id": "ns_option_nat__01_safe_head_add__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] = none | 0 :: t => f (0 :: t) = f (0 :: t) | h :: t => f (h :: t) = some (3 + h)",
+    "cand_spec": "def Post_prop (f : List Nat \u2192 Option Nat) (xs : List Nat) : Prop := match xs with | [] => f [] = none | 0 :: t => f (0 :: t) = f (0 :: t) | h :: t => f (h :: t) = some (3 + h)"
+  },
+  {
+    "task_id": "ns_option_nat__02_find_first_gt",
+    "domain": "option_nat",
+    "needs_btree": false,
+    "fn_name": "find_first_gt",
+    "args_decl": "(xs : List Nat) (k : Nat)",
+    "arg_names": [
+      "xs",
+      "k"
+    ],
+    "arg_types": [
+      "List Nat",
+      "Nat"
+    ],
+    "ret_type": "Option Nat",
+    "fn_type": "List Nat \u2192 Nat \u2192 Option Nat",
+    "pre_body": "True",
+    "python_source": "def find_first_gt(xs: list[int], k: int):\n    for x in xs:\n        if x > k:\n            return x\n    return None\n",
+    "lean_helpers": "",
+    "fn_def": "def find_first_gt : List Nat \u2192 Nat \u2192 Option Nat\n  | [], _ => none\n  | h :: t, k => if h > k then some h else find_first_gt t k",
+    "f_bug_params": "xs k",
+    "gold_spec": "def Post_prop (f : List Nat \u2192 Nat \u2192 Option Nat) (xs : List Nat) (k : Nat) : Prop := f xs k = find_first_gt xs k",
+    "unsound_x_oracle": [
+      [
+        3
+      ],
+      3
+    ],
+    "f_bug_oracle": "match xs with | [] => none | h :: t => if h == k then some 9 else find_first_gt (h :: t) k",
+    "x_diff_oracle": [
+      [
+        2
+      ],
+      2
+    ],
+    "id": "ns_option_nat__02_find_first_gt__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "match xs with | [] => f [] k = none | h :: t => (k < h \u2192 f (h :: t) k = some h) \u2227 (h \u2264 k \u2192 f (h :: t) k = find_first_gt t k)",
+    "cand_spec": "def Post_prop (f : List Nat \u2192 Nat \u2192 Option Nat) (xs : List Nat) (k : Nat) : Prop := match xs with | [] => f [] k = none | h :: t => (k < h \u2192 f (h :: t) k = some h) \u2227 (h \u2264 k \u2192 f (h :: t) k = find_first_gt t k)"
+  },
+  {
+    "task_id": "ns_option_nat__02_find_first_gt",
+    "domain": "option_nat",
+    "needs_btree": false,
+    "fn_name": "find_first_gt",
+    "args_decl": "(xs : List Nat) (k : Nat)",
+    "arg_names": [
+      "xs",
+      "k"
+    ],
+    "arg_types": [
+      "List Nat",
+      "Nat"
+    ],
+    "ret_type": "Option Nat",
+    "fn_type": "List Nat \u2192 Nat \u2192 Option Nat",
+    "pre_body": "True",
+    "python_source": "def find_first_gt(xs: list[int], k: int):\n    for x in xs:\n        if x > k:\n            return x\n    return None\n",
+    "lean_helpers": "",
+    "fn_def": "def find_first_gt : List Nat \u2192 Nat \u2192 Option Nat\n  | [], _ => none\n  | h :: t, k => if h > k then some h else find_first_gt t k",
+    "f_bug_params": "xs k",
+    "gold_spec": "def Post_prop (f : List Nat \u2192 Nat \u2192 Option Nat) (xs : List Nat) (k : Nat) : Prop := f xs k = find_first_gt xs k",
+    "unsound_x_oracle": [
+      [
+        3
+      ],
+      3
+    ],
+    "f_bug_oracle": "match xs with | [] => none | h :: t => if h == k then some 9 else find_first_gt (h :: t) k",
+    "x_diff_oracle": [
+      [
+        2
+      ],
+      2
+    ],
+    "id": "ns_option_nat__02_find_first_gt__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] k = none | h :: t => (k \u2264 h \u2192 f (h :: t) k = some h) \u2227 (h < k \u2192 f (h :: t) k = find_first_gt t k)",
+    "cand_spec": "def Post_prop (f : List Nat \u2192 Nat \u2192 Option Nat) (xs : List Nat) (k : Nat) : Prop := match xs with | [] => f [] k = none | h :: t => (k \u2264 h \u2192 f (h :: t) k = some h) \u2227 (h < k \u2192 f (h :: t) k = find_first_gt t k)"
+  },
+  {
+    "task_id": "ns_option_nat__02_find_first_gt",
+    "domain": "option_nat",
+    "needs_btree": false,
+    "fn_name": "find_first_gt",
+    "args_decl": "(xs : List Nat) (k : Nat)",
+    "arg_names": [
+      "xs",
+      "k"
+    ],
+    "arg_types": [
+      "List Nat",
+      "Nat"
+    ],
+    "ret_type": "Option Nat",
+    "fn_type": "List Nat \u2192 Nat \u2192 Option Nat",
+    "pre_body": "True",
+    "python_source": "def find_first_gt(xs: list[int], k: int):\n    for x in xs:\n        if x > k:\n            return x\n    return None\n",
+    "lean_helpers": "",
+    "fn_def": "def find_first_gt : List Nat \u2192 Nat \u2192 Option Nat\n  | [], _ => none\n  | h :: t, k => if h > k then some h else find_first_gt t k",
+    "f_bug_params": "xs k",
+    "gold_spec": "def Post_prop (f : List Nat \u2192 Nat \u2192 Option Nat) (xs : List Nat) (k : Nat) : Prop := f xs k = find_first_gt xs k",
+    "unsound_x_oracle": [
+      [
+        3
+      ],
+      3
+    ],
+    "f_bug_oracle": "match xs with | [] => none | h :: t => if h == k then some 9 else find_first_gt (h :: t) k",
+    "x_diff_oracle": [
+      [
+        2
+      ],
+      2
+    ],
+    "id": "ns_option_nat__02_find_first_gt__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] k = none | h :: t => (k < h \u2192 f (h :: t) k = some h) \u2227 (h < k \u2192 f (h :: t) k = find_first_gt t k)",
+    "cand_spec": "def Post_prop (f : List Nat \u2192 Nat \u2192 Option Nat) (xs : List Nat) (k : Nat) : Prop := match xs with | [] => f [] k = none | h :: t => (k < h \u2192 f (h :: t) k = some h) \u2227 (h < k \u2192 f (h :: t) k = find_first_gt t k)"
+  },
+  {
+    "task_id": "ns_option_nat__03_safe_sub_chain",
+    "domain": "option_nat",
+    "needs_btree": false,
+    "fn_name": "safe_sub_chain",
+    "args_decl": "(a b c : Nat)",
+    "arg_names": [
+      "a",
+      "b",
+      "c"
+    ],
+    "arg_types": [
+      "Nat",
+      "Nat",
+      "Nat"
+    ],
+    "ret_type": "Option Nat",
+    "fn_type": "Nat \u2192 Nat \u2192 Nat \u2192 Option Nat",
+    "pre_body": "True",
+    "python_source": "def safe_sub_chain(a: int, b: int, c: int):\n    if a < b:\n        return None\n    r = a - b\n    if r < c:\n        return None\n    return r - c\n",
+    "lean_helpers": "",
+    "fn_def": "def safe_sub_chain (a b c : Nat) : Option Nat :=\n  if a < b then none else if a - b < c then none else some (a - b - c)",
+    "f_bug_params": "a b c",
+    "gold_spec": "def Post_prop (f : Nat \u2192 Nat \u2192 Nat \u2192 Option Nat) (a b c : Nat) : Prop := f a b c = safe_sub_chain a b c",
+    "unsound_x_oracle": [
+      5,
+      2,
+      3
+    ],
+    "f_bug_oracle": "if a == b + c then none else safe_sub_chain a b c",
+    "x_diff_oracle": [
+      5,
+      2,
+      3
+    ],
+    "id": "ns_option_nat__03_safe_sub_chain__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "(b + c \u2264 a \u2192 f a b c = some (a - (b + c))) \u2227 (a < b + c \u2192 f a b c = none)",
+    "cand_spec": "def Post_prop (f : Nat \u2192 Nat \u2192 Nat \u2192 Option Nat) (a b c : Nat) : Prop := (b + c \u2264 a \u2192 f a b c = some (a - (b + c))) \u2227 (a < b + c \u2192 f a b c = none)"
+  },
+  {
+    "task_id": "ns_option_nat__03_safe_sub_chain",
+    "domain": "option_nat",
+    "needs_btree": false,
+    "fn_name": "safe_sub_chain",
+    "args_decl": "(a b c : Nat)",
+    "arg_names": [
+      "a",
+      "b",
+      "c"
+    ],
+    "arg_types": [
+      "Nat",
+      "Nat",
+      "Nat"
+    ],
+    "ret_type": "Option Nat",
+    "fn_type": "Nat \u2192 Nat \u2192 Nat \u2192 Option Nat",
+    "pre_body": "True",
+    "python_source": "def safe_sub_chain(a: int, b: int, c: int):\n    if a < b:\n        return None\n    r = a - b\n    if r < c:\n        return None\n    return r - c\n",
+    "lean_helpers": "",
+    "fn_def": "def safe_sub_chain (a b c : Nat) : Option Nat :=\n  if a < b then none else if a - b < c then none else some (a - b - c)",
+    "f_bug_params": "a b c",
+    "gold_spec": "def Post_prop (f : Nat \u2192 Nat \u2192 Nat \u2192 Option Nat) (a b c : Nat) : Prop := f a b c = safe_sub_chain a b c",
+    "unsound_x_oracle": [
+      5,
+      2,
+      3
+    ],
+    "f_bug_oracle": "if a == b + c then none else safe_sub_chain a b c",
+    "x_diff_oracle": [
+      5,
+      2,
+      3
+    ],
+    "id": "ns_option_nat__03_safe_sub_chain__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "(b + c < a \u2192 f a b c = some (a - (b + c))) \u2227 (a \u2264 b + c \u2192 f a b c = none)",
+    "cand_spec": "def Post_prop (f : Nat \u2192 Nat \u2192 Nat \u2192 Option Nat) (a b c : Nat) : Prop := (b + c < a \u2192 f a b c = some (a - (b + c))) \u2227 (a \u2264 b + c \u2192 f a b c = none)"
+  },
+  {
+    "task_id": "ns_option_nat__03_safe_sub_chain",
+    "domain": "option_nat",
+    "needs_btree": false,
+    "fn_name": "safe_sub_chain",
+    "args_decl": "(a b c : Nat)",
+    "arg_names": [
+      "a",
+      "b",
+      "c"
+    ],
+    "arg_types": [
+      "Nat",
+      "Nat",
+      "Nat"
+    ],
+    "ret_type": "Option Nat",
+    "fn_type": "Nat \u2192 Nat \u2192 Nat \u2192 Option Nat",
+    "pre_body": "True",
+    "python_source": "def safe_sub_chain(a: int, b: int, c: int):\n    if a < b:\n        return None\n    r = a - b\n    if r < c:\n        return None\n    return r - c\n",
+    "lean_helpers": "",
+    "fn_def": "def safe_sub_chain (a b c : Nat) : Option Nat :=\n  if a < b then none else if a - b < c then none else some (a - b - c)",
+    "f_bug_params": "a b c",
+    "gold_spec": "def Post_prop (f : Nat \u2192 Nat \u2192 Nat \u2192 Option Nat) (a b c : Nat) : Prop := f a b c = safe_sub_chain a b c",
+    "unsound_x_oracle": [
+      5,
+      2,
+      3
+    ],
+    "f_bug_oracle": "if a == b + c then none else safe_sub_chain a b c",
+    "x_diff_oracle": [
+      5,
+      2,
+      3
+    ],
+    "id": "ns_option_nat__03_safe_sub_chain__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "(b + c + 1 \u2264 a \u2192 f a b c = some (a - (b + c))) \u2227 (a < b + c \u2192 f a b c = none)",
+    "cand_spec": "def Post_prop (f : Nat \u2192 Nat \u2192 Nat \u2192 Option Nat) (a b c : Nat) : Prop := (b + c + 1 \u2264 a \u2192 f a b c = some (a - (b + c))) \u2227 (a < b + c \u2192 f a b c = none)"
+  },
+  {
+    "task_id": "ns_option_nat__04_safe_div_mod",
+    "domain": "option_nat",
+    "needs_btree": false,
+    "fn_name": "safe_div_mod",
+    "args_decl": "(a b : Nat)",
+    "arg_names": [
+      "a",
+      "b"
+    ],
+    "arg_types": [
+      "Nat",
+      "Nat"
+    ],
+    "ret_type": "Option Nat",
+    "fn_type": "Nat \u2192 Nat \u2192 Option Nat",
+    "pre_body": "True",
+    "python_source": "def safe_div_mod(a: int, b: int):\n    if b == 0:\n        return None\n    return (a // b) + (a % b)\n",
+    "lean_helpers": "",
+    "fn_def": "def safe_div_mod (a b : Nat) : Option Nat :=\n  if b == 0 then none else some (a / b + a % b)",
+    "f_bug_params": "a b",
+    "gold_spec": "def Post_prop (f : Nat \u2192 Nat \u2192 Option Nat) (a b : Nat) : Prop := f a b = safe_div_mod a b",
+    "unsound_x_oracle": [
+      7,
+      0
+    ],
+    "f_bug_oracle": "if b == 1 then none else safe_div_mod a b",
+    "x_diff_oracle": [
+      7,
+      1
+    ],
+    "id": "ns_option_nat__04_safe_div_mod__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "(b = 0 \u2192 f a b = none) \u2227 (b > 0 \u2192 f a b = some (a % b + a / b))",
+    "cand_spec": "def Post_prop (f : Nat \u2192 Nat \u2192 Option Nat) (a b : Nat) : Prop := (b = 0 \u2192 f a b = none) \u2227 (b > 0 \u2192 f a b = some (a % b + a / b))"
+  },
+  {
+    "task_id": "ns_option_nat__04_safe_div_mod",
+    "domain": "option_nat",
+    "needs_btree": false,
+    "fn_name": "safe_div_mod",
+    "args_decl": "(a b : Nat)",
+    "arg_names": [
+      "a",
+      "b"
+    ],
+    "arg_types": [
+      "Nat",
+      "Nat"
+    ],
+    "ret_type": "Option Nat",
+    "fn_type": "Nat \u2192 Nat \u2192 Option Nat",
+    "pre_body": "True",
+    "python_source": "def safe_div_mod(a: int, b: int):\n    if b == 0:\n        return None\n    return (a // b) + (a % b)\n",
+    "lean_helpers": "",
+    "fn_def": "def safe_div_mod (a b : Nat) : Option Nat :=\n  if b == 0 then none else some (a / b + a % b)",
+    "f_bug_params": "a b",
+    "gold_spec": "def Post_prop (f : Nat \u2192 Nat \u2192 Option Nat) (a b : Nat) : Prop := f a b = safe_div_mod a b",
+    "unsound_x_oracle": [
+      7,
+      0
+    ],
+    "f_bug_oracle": "if b == 1 then none else safe_div_mod a b",
+    "x_diff_oracle": [
+      7,
+      1
+    ],
+    "id": "ns_option_nat__04_safe_div_mod__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "(b = 0 \u2192 f a b = some 0) \u2227 (b > 0 \u2192 f a b = some (a % b + a / b))",
+    "cand_spec": "def Post_prop (f : Nat \u2192 Nat \u2192 Option Nat) (a b : Nat) : Prop := (b = 0 \u2192 f a b = some 0) \u2227 (b > 0 \u2192 f a b = some (a % b + a / b))"
+  },
+  {
+    "task_id": "ns_option_nat__04_safe_div_mod",
+    "domain": "option_nat",
+    "needs_btree": false,
+    "fn_name": "safe_div_mod",
+    "args_decl": "(a b : Nat)",
+    "arg_names": [
+      "a",
+      "b"
+    ],
+    "arg_types": [
+      "Nat",
+      "Nat"
+    ],
+    "ret_type": "Option Nat",
+    "fn_type": "Nat \u2192 Nat \u2192 Option Nat",
+    "pre_body": "True",
+    "python_source": "def safe_div_mod(a: int, b: int):\n    if b == 0:\n        return None\n    return (a // b) + (a % b)\n",
+    "lean_helpers": "",
+    "fn_def": "def safe_div_mod (a b : Nat) : Option Nat :=\n  if b == 0 then none else some (a / b + a % b)",
+    "f_bug_params": "a b",
+    "gold_spec": "def Post_prop (f : Nat \u2192 Nat \u2192 Option Nat) (a b : Nat) : Prop := f a b = safe_div_mod a b",
+    "unsound_x_oracle": [
+      7,
+      0
+    ],
+    "f_bug_oracle": "if b == 1 then none else safe_div_mod a b",
+    "x_diff_oracle": [
+      7,
+      1
+    ],
+    "id": "ns_option_nat__04_safe_div_mod__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "(b = 0 \u2192 f a b = none) \u2227 (b > 1 \u2192 f a b = some (a % b + a / b))",
+    "cand_spec": "def Post_prop (f : Nat \u2192 Nat \u2192 Option Nat) (a b : Nat) : Prop := (b = 0 \u2192 f a b = none) \u2227 (b > 1 \u2192 f a b = some (a % b + a / b))"
+  },
+  {
+    "task_id": "ns_option_nat__05_opt_max_or",
+    "domain": "option_nat",
+    "needs_btree": false,
+    "fn_name": "opt_max_or",
+    "args_decl": "(o1 o2 : Option Nat)",
+    "arg_names": [
+      "o1",
+      "o2"
+    ],
+    "arg_types": [
+      "Option Nat",
+      "Option Nat"
+    ],
+    "ret_type": "Option Nat",
+    "fn_type": "Option Nat \u2192 Option Nat \u2192 Option Nat",
+    "pre_body": "True",
+    "python_source": "def opt_max_or(o1, o2):\n    if o1 is None:\n        return o2\n    if o2 is None:\n        return o1\n    return o1 if o1 >= o2 else o2\n",
+    "lean_helpers": "",
+    "fn_def": "def opt_max_or (o1 o2 : Option Nat) : Option Nat :=\n  match o1, o2 with\n  | none, y => y\n  | x, none => x\n  | some a, some b => some (if a \u2265 b then a else b)",
+    "f_bug_params": "o1 o2",
+    "gold_spec": "def Post_prop (f : Option Nat \u2192 Option Nat \u2192 Option Nat) (o1 o2 : Option Nat) : Prop := f o1 o2 = opt_max_or o1 o2",
+    "unsound_x_oracle": [
+      null,
+      4
+    ],
+    "f_bug_oracle": "match o1, o2 with | none, y => y | some a, none => some a | some a, some b => if a \u2265 b then some a else none",
+    "x_diff_oracle": [
+      2,
+      5
+    ],
+    "id": "ns_option_nat__05_opt_max_or__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "match o1, o2 with | none, y => f none y = y | some a, none => f (some a) none = some a | some a, some b => f (some a) (some b) = some (max b a)",
+    "cand_spec": "def Post_prop (f : Option Nat \u2192 Option Nat \u2192 Option Nat) (o1 o2 : Option Nat) : Prop := match o1, o2 with | none, y => f none y = y | some a, none => f (some a) none = some a | some a, some b => f (some a) (some b) = some (max b a)"
+  },
+  {
+    "task_id": "ns_option_nat__05_opt_max_or",
+    "domain": "option_nat",
+    "needs_btree": false,
+    "fn_name": "opt_max_or",
+    "args_decl": "(o1 o2 : Option Nat)",
+    "arg_names": [
+      "o1",
+      "o2"
+    ],
+    "arg_types": [
+      "Option Nat",
+      "Option Nat"
+    ],
+    "ret_type": "Option Nat",
+    "fn_type": "Option Nat \u2192 Option Nat \u2192 Option Nat",
+    "pre_body": "True",
+    "python_source": "def opt_max_or(o1, o2):\n    if o1 is None:\n        return o2\n    if o2 is None:\n        return o1\n    return o1 if o1 >= o2 else o2\n",
+    "lean_helpers": "",
+    "fn_def": "def opt_max_or (o1 o2 : Option Nat) : Option Nat :=\n  match o1, o2 with\n  | none, y => y\n  | x, none => x\n  | some a, some b => some (if a \u2265 b then a else b)",
+    "f_bug_params": "o1 o2",
+    "gold_spec": "def Post_prop (f : Option Nat \u2192 Option Nat \u2192 Option Nat) (o1 o2 : Option Nat) : Prop := f o1 o2 = opt_max_or o1 o2",
+    "unsound_x_oracle": [
+      null,
+      4
+    ],
+    "f_bug_oracle": "match o1, o2 with | none, y => y | some a, none => some a | some a, some b => if a \u2265 b then some a else none",
+    "x_diff_oracle": [
+      2,
+      5
+    ],
+    "id": "ns_option_nat__05_opt_max_or__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "match o1, o2 with | none, y => f none y = none | some a, none => f (some a) none = some a | some a, some b => f (some a) (some b) = some (max b a)",
+    "cand_spec": "def Post_prop (f : Option Nat \u2192 Option Nat \u2192 Option Nat) (o1 o2 : Option Nat) : Prop := match o1, o2 with | none, y => f none y = none | some a, none => f (some a) none = some a | some a, some b => f (some a) (some b) = some (max b a)"
+  },
+  {
+    "task_id": "ns_option_nat__05_opt_max_or",
+    "domain": "option_nat",
+    "needs_btree": false,
+    "fn_name": "opt_max_or",
+    "args_decl": "(o1 o2 : Option Nat)",
+    "arg_names": [
+      "o1",
+      "o2"
+    ],
+    "arg_types": [
+      "Option Nat",
+      "Option Nat"
+    ],
+    "ret_type": "Option Nat",
+    "fn_type": "Option Nat \u2192 Option Nat \u2192 Option Nat",
+    "pre_body": "True",
+    "python_source": "def opt_max_or(o1, o2):\n    if o1 is None:\n        return o2\n    if o2 is None:\n        return o1\n    return o1 if o1 >= o2 else o2\n",
+    "lean_helpers": "",
+    "fn_def": "def opt_max_or (o1 o2 : Option Nat) : Option Nat :=\n  match o1, o2 with\n  | none, y => y\n  | x, none => x\n  | some a, some b => some (if a \u2265 b then a else b)",
+    "f_bug_params": "o1 o2",
+    "gold_spec": "def Post_prop (f : Option Nat \u2192 Option Nat \u2192 Option Nat) (o1 o2 : Option Nat) : Prop := f o1 o2 = opt_max_or o1 o2",
+    "unsound_x_oracle": [
+      null,
+      4
+    ],
+    "f_bug_oracle": "match o1, o2 with | none, y => y | some a, none => some a | some a, some b => if a \u2265 b then some a else none",
+    "x_diff_oracle": [
+      2,
+      5
+    ],
+    "id": "ns_option_nat__05_opt_max_or__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "match o1, o2 with | none, y => f none y = y | some a, none => f (some a) none = some a | some a, some b => a \u2265 b \u2192 f (some a) (some b) = some (max b a)",
+    "cand_spec": "def Post_prop (f : Option Nat \u2192 Option Nat \u2192 Option Nat) (o1 o2 : Option Nat) : Prop := match o1, o2 with | none, y => f none y = y | some a, none => f (some a) none = some a | some a, some b => a \u2265 b \u2192 f (some a) (some b) = some (max b a)"
+  },
+  {
+    "task_id": "ns_prod_state__01_bounded_step",
+    "domain": "prod_state",
+    "needs_btree": false,
+    "fn_name": "bounded_step",
+    "args_decl": "(p : Nat \u00d7 Nat)",
+    "arg_names": [
+      "p"
+    ],
+    "arg_types": [
+      "Nat \u00d7 Nat"
+    ],
+    "ret_type": "Nat \u00d7 Nat",
+    "fn_type": "Nat \u00d7 Nat \u2192 Nat \u00d7 Nat",
+    "pre_body": "True",
+    "python_source": "def bounded_step(p: tuple[int, int]) -> tuple[int, int]:\n    a, b = p\n    na = a + 2\n    if na > 10:\n        return (10, b + 1)\n    return (na, b)\n",
+    "lean_helpers": "",
+    "fn_def": "def bounded_step (p : Nat \u00d7 Nat) : Nat \u00d7 Nat :=\n  let na := p.1 + 2\n  if na > 10 then (10, p.2 + 1) else (na, p.2)",
+    "f_bug_params": "p",
+    "gold_spec": "def Post_prop (f : Nat \u00d7 Nat \u2192 Nat \u00d7 Nat) (p : Nat \u00d7 Nat) : Prop := f p = bounded_step p",
+    "unsound_x_oracle": [
+      [
+        8,
+        0
+      ]
+    ],
+    "f_bug_oracle": "if p.1 == 9 then (10, p.2) else bounded_step p",
+    "x_diff_oracle": [
+      [
+        9,
+        0
+      ]
+    ],
+    "id": "ns_prod_state__01_bounded_step__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "(f p).1 = min 10 (p.1 + 2) \u2227 (p.1 \u2265 9 \u2192 (f p).2 = p.2 + 1) \u2227 (p.1 \u2264 8 \u2192 (f p).2 = p.2)",
+    "cand_spec": "def Post_prop (f : Nat \u00d7 Nat \u2192 Nat \u00d7 Nat) (p : Nat \u00d7 Nat) : Prop := (f p).1 = min 10 (p.1 + 2) \u2227 (p.1 \u2265 9 \u2192 (f p).2 = p.2 + 1) \u2227 (p.1 \u2264 8 \u2192 (f p).2 = p.2)"
+  },
+  {
+    "task_id": "ns_prod_state__01_bounded_step",
+    "domain": "prod_state",
+    "needs_btree": false,
+    "fn_name": "bounded_step",
+    "args_decl": "(p : Nat \u00d7 Nat)",
+    "arg_names": [
+      "p"
+    ],
+    "arg_types": [
+      "Nat \u00d7 Nat"
+    ],
+    "ret_type": "Nat \u00d7 Nat",
+    "fn_type": "Nat \u00d7 Nat \u2192 Nat \u00d7 Nat",
+    "pre_body": "True",
+    "python_source": "def bounded_step(p: tuple[int, int]) -> tuple[int, int]:\n    a, b = p\n    na = a + 2\n    if na > 10:\n        return (10, b + 1)\n    return (na, b)\n",
+    "lean_helpers": "",
+    "fn_def": "def bounded_step (p : Nat \u00d7 Nat) : Nat \u00d7 Nat :=\n  let na := p.1 + 2\n  if na > 10 then (10, p.2 + 1) else (na, p.2)",
+    "f_bug_params": "p",
+    "gold_spec": "def Post_prop (f : Nat \u00d7 Nat \u2192 Nat \u00d7 Nat) (p : Nat \u00d7 Nat) : Prop := f p = bounded_step p",
+    "unsound_x_oracle": [
+      [
+        8,
+        0
+      ]
+    ],
+    "f_bug_oracle": "if p.1 == 9 then (10, p.2) else bounded_step p",
+    "x_diff_oracle": [
+      [
+        9,
+        0
+      ]
+    ],
+    "id": "ns_prod_state__01_bounded_step__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "(f p).1 = min 10 (p.1 + 2) \u2227 (p.1 \u2265 8 \u2192 (f p).2 = p.2 + 1) \u2227 (p.1 \u2264 7 \u2192 (f p).2 = p.2)",
+    "cand_spec": "def Post_prop (f : Nat \u00d7 Nat \u2192 Nat \u00d7 Nat) (p : Nat \u00d7 Nat) : Prop := (f p).1 = min 10 (p.1 + 2) \u2227 (p.1 \u2265 8 \u2192 (f p).2 = p.2 + 1) \u2227 (p.1 \u2264 7 \u2192 (f p).2 = p.2)"
+  },
+  {
+    "task_id": "ns_prod_state__01_bounded_step",
+    "domain": "prod_state",
+    "needs_btree": false,
+    "fn_name": "bounded_step",
+    "args_decl": "(p : Nat \u00d7 Nat)",
+    "arg_names": [
+      "p"
+    ],
+    "arg_types": [
+      "Nat \u00d7 Nat"
+    ],
+    "ret_type": "Nat \u00d7 Nat",
+    "fn_type": "Nat \u00d7 Nat \u2192 Nat \u00d7 Nat",
+    "pre_body": "True",
+    "python_source": "def bounded_step(p: tuple[int, int]) -> tuple[int, int]:\n    a, b = p\n    na = a + 2\n    if na > 10:\n        return (10, b + 1)\n    return (na, b)\n",
+    "lean_helpers": "",
+    "fn_def": "def bounded_step (p : Nat \u00d7 Nat) : Nat \u00d7 Nat :=\n  let na := p.1 + 2\n  if na > 10 then (10, p.2 + 1) else (na, p.2)",
+    "f_bug_params": "p",
+    "gold_spec": "def Post_prop (f : Nat \u00d7 Nat \u2192 Nat \u00d7 Nat) (p : Nat \u00d7 Nat) : Prop := f p = bounded_step p",
+    "unsound_x_oracle": [
+      [
+        8,
+        0
+      ]
+    ],
+    "f_bug_oracle": "if p.1 == 9 then (10, p.2) else bounded_step p",
+    "x_diff_oracle": [
+      [
+        9,
+        0
+      ]
+    ],
+    "id": "ns_prod_state__01_bounded_step__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "(f p).1 = min 10 (p.1 + 2) \u2227 (p.1 \u2265 10 \u2192 (f p).2 = p.2 + 1) \u2227 (p.1 \u2264 8 \u2192 (f p).2 = p.2)",
+    "cand_spec": "def Post_prop (f : Nat \u00d7 Nat \u2192 Nat \u00d7 Nat) (p : Nat \u00d7 Nat) : Prop := (f p).1 = min 10 (p.1 + 2) \u2227 (p.1 \u2265 10 \u2192 (f p).2 = p.2 + 1) \u2227 (p.1 \u2264 8 \u2192 (f p).2 = p.2)"
+  },
+  {
+    "task_id": "ns_prod_state__02_interval_norm",
+    "domain": "prod_state",
+    "needs_btree": false,
+    "fn_name": "interval_norm",
+    "args_decl": "(p : Nat \u00d7 Nat)",
+    "arg_names": [
+      "p"
+    ],
+    "arg_types": [
+      "Nat \u00d7 Nat"
+    ],
+    "ret_type": "Nat \u00d7 Nat",
+    "fn_type": "Nat \u00d7 Nat \u2192 Nat \u00d7 Nat",
+    "pre_body": "True",
+    "python_source": "def interval_norm(p: tuple[int, int]) -> tuple[int, int]:\n    lo, hi = p\n    if lo <= hi:\n        return (lo, hi)\n    return (hi, lo)\n",
+    "lean_helpers": "",
+    "fn_def": "def interval_norm (p : Nat \u00d7 Nat) : Nat \u00d7 Nat :=\n  if p.1 \u2264 p.2 then (p.1, p.2) else (p.2, p.1)",
+    "f_bug_params": "p",
+    "gold_spec": "def Post_prop (f : Nat \u00d7 Nat \u2192 Nat \u00d7 Nat) (p : Nat \u00d7 Nat) : Prop := f p = interval_norm p",
+    "unsound_x_oracle": [
+      [
+        2,
+        5
+      ]
+    ],
+    "f_bug_oracle": "if p.1 \u2264 p.2 then (p.1, p.2) else (p.2, 0)",
+    "x_diff_oracle": [
+      [
+        5,
+        2
+      ]
+    ],
+    "id": "ns_prod_state__02_interval_norm__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "(f p).1 = min p.1 p.2 \u2227 (f p).2 = max p.1 p.2",
+    "cand_spec": "def Post_prop (f : Nat \u00d7 Nat \u2192 Nat \u00d7 Nat) (p : Nat \u00d7 Nat) : Prop := (f p).1 = min p.1 p.2 \u2227 (f p).2 = max p.1 p.2"
+  },
+  {
+    "task_id": "ns_prod_state__02_interval_norm",
+    "domain": "prod_state",
+    "needs_btree": false,
+    "fn_name": "interval_norm",
+    "args_decl": "(p : Nat \u00d7 Nat)",
+    "arg_names": [
+      "p"
+    ],
+    "arg_types": [
+      "Nat \u00d7 Nat"
+    ],
+    "ret_type": "Nat \u00d7 Nat",
+    "fn_type": "Nat \u00d7 Nat \u2192 Nat \u00d7 Nat",
+    "pre_body": "True",
+    "python_source": "def interval_norm(p: tuple[int, int]) -> tuple[int, int]:\n    lo, hi = p\n    if lo <= hi:\n        return (lo, hi)\n    return (hi, lo)\n",
+    "lean_helpers": "",
+    "fn_def": "def interval_norm (p : Nat \u00d7 Nat) : Nat \u00d7 Nat :=\n  if p.1 \u2264 p.2 then (p.1, p.2) else (p.2, p.1)",
+    "f_bug_params": "p",
+    "gold_spec": "def Post_prop (f : Nat \u00d7 Nat \u2192 Nat \u00d7 Nat) (p : Nat \u00d7 Nat) : Prop := f p = interval_norm p",
+    "unsound_x_oracle": [
+      [
+        2,
+        5
+      ]
+    ],
+    "f_bug_oracle": "if p.1 \u2264 p.2 then (p.1, p.2) else (p.2, 0)",
+    "x_diff_oracle": [
+      [
+        5,
+        2
+      ]
+    ],
+    "id": "ns_prod_state__02_interval_norm__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "(f p).1 = min p.1 p.2 \u2227 (f p).2 = max p.1 p.2 + 1",
+    "cand_spec": "def Post_prop (f : Nat \u00d7 Nat \u2192 Nat \u00d7 Nat) (p : Nat \u00d7 Nat) : Prop := (f p).1 = min p.1 p.2 \u2227 (f p).2 = max p.1 p.2 + 1"
+  },
+  {
+    "task_id": "ns_prod_state__02_interval_norm",
+    "domain": "prod_state",
+    "needs_btree": false,
+    "fn_name": "interval_norm",
+    "args_decl": "(p : Nat \u00d7 Nat)",
+    "arg_names": [
+      "p"
+    ],
+    "arg_types": [
+      "Nat \u00d7 Nat"
+    ],
+    "ret_type": "Nat \u00d7 Nat",
+    "fn_type": "Nat \u00d7 Nat \u2192 Nat \u00d7 Nat",
+    "pre_body": "True",
+    "python_source": "def interval_norm(p: tuple[int, int]) -> tuple[int, int]:\n    lo, hi = p\n    if lo <= hi:\n        return (lo, hi)\n    return (hi, lo)\n",
+    "lean_helpers": "",
+    "fn_def": "def interval_norm (p : Nat \u00d7 Nat) : Nat \u00d7 Nat :=\n  if p.1 \u2264 p.2 then (p.1, p.2) else (p.2, p.1)",
+    "f_bug_params": "p",
+    "gold_spec": "def Post_prop (f : Nat \u00d7 Nat \u2192 Nat \u00d7 Nat) (p : Nat \u00d7 Nat) : Prop := f p = interval_norm p",
+    "unsound_x_oracle": [
+      [
+        2,
+        5
+      ]
+    ],
+    "f_bug_oracle": "if p.1 \u2264 p.2 then (p.1, p.2) else (p.2, 0)",
+    "x_diff_oracle": [
+      [
+        5,
+        2
+      ]
+    ],
+    "id": "ns_prod_state__02_interval_norm__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "(f p).1 = min p.1 p.2 \u2227 (p.1 \u2264 p.2 \u2192 (f p).2 = max p.1 p.2)",
+    "cand_spec": "def Post_prop (f : Nat \u00d7 Nat \u2192 Nat \u00d7 Nat) (p : Nat \u00d7 Nat) : Prop := (f p).1 = min p.1 p.2 \u2227 (p.1 \u2264 p.2 \u2192 (f p).2 = max p.1 p.2)"
+  },
+  {
+    "task_id": "ns_prod_state__03_swap_add",
+    "domain": "prod_state",
+    "needs_btree": false,
+    "fn_name": "swap_add",
+    "args_decl": "(p : Nat \u00d7 Nat)",
+    "arg_names": [
+      "p"
+    ],
+    "arg_types": [
+      "Nat \u00d7 Nat"
+    ],
+    "ret_type": "Nat \u00d7 Nat",
+    "fn_type": "Nat \u00d7 Nat \u2192 Nat \u00d7 Nat",
+    "pre_body": "True",
+    "python_source": "def swap_add(p: tuple[int, int]) -> tuple[int, int]:\n    a, b = p\n    if a > b:\n        return (b, a + 1)\n    return (a, b + 1)\n",
+    "lean_helpers": "",
+    "fn_def": "def swap_add (p : Nat \u00d7 Nat) : Nat \u00d7 Nat :=\n  if p.1 > p.2 then (p.2, p.1 + 1) else (p.1, p.2 + 1)",
+    "f_bug_params": "p",
+    "gold_spec": "def Post_prop (f : Nat \u00d7 Nat \u2192 Nat \u00d7 Nat) (p : Nat \u00d7 Nat) : Prop := f p = swap_add p",
+    "unsound_x_oracle": [
+      [
+        3,
+        1
+      ]
+    ],
+    "f_bug_oracle": "if p.1 \u2264 p.2 then (p.1, p.2 + 1) else (p.2, 0)",
+    "x_diff_oracle": [
+      [
+        5,
+        2
+      ]
+    ],
+    "id": "ns_prod_state__03_swap_add__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "(f p).1 = min p.2 p.1 \u2227 (f p).2 = max p.2 p.1 + 1",
+    "cand_spec": "def Post_prop (f : Nat \u00d7 Nat \u2192 Nat \u00d7 Nat) (p : Nat \u00d7 Nat) : Prop := (f p).1 = min p.2 p.1 \u2227 (f p).2 = max p.2 p.1 + 1"
+  },
+  {
+    "task_id": "ns_prod_state__03_swap_add",
+    "domain": "prod_state",
+    "needs_btree": false,
+    "fn_name": "swap_add",
+    "args_decl": "(p : Nat \u00d7 Nat)",
+    "arg_names": [
+      "p"
+    ],
+    "arg_types": [
+      "Nat \u00d7 Nat"
+    ],
+    "ret_type": "Nat \u00d7 Nat",
+    "fn_type": "Nat \u00d7 Nat \u2192 Nat \u00d7 Nat",
+    "pre_body": "True",
+    "python_source": "def swap_add(p: tuple[int, int]) -> tuple[int, int]:\n    a, b = p\n    if a > b:\n        return (b, a + 1)\n    return (a, b + 1)\n",
+    "lean_helpers": "",
+    "fn_def": "def swap_add (p : Nat \u00d7 Nat) : Nat \u00d7 Nat :=\n  if p.1 > p.2 then (p.2, p.1 + 1) else (p.1, p.2 + 1)",
+    "f_bug_params": "p",
+    "gold_spec": "def Post_prop (f : Nat \u00d7 Nat \u2192 Nat \u00d7 Nat) (p : Nat \u00d7 Nat) : Prop := f p = swap_add p",
+    "unsound_x_oracle": [
+      [
+        3,
+        1
+      ]
+    ],
+    "f_bug_oracle": "if p.1 \u2264 p.2 then (p.1, p.2 + 1) else (p.2, 0)",
+    "x_diff_oracle": [
+      [
+        5,
+        2
+      ]
+    ],
+    "id": "ns_prod_state__03_swap_add__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "(f p).1 = min p.2 p.1 \u2227 (f p).2 = max p.2 p.1",
+    "cand_spec": "def Post_prop (f : Nat \u00d7 Nat \u2192 Nat \u00d7 Nat) (p : Nat \u00d7 Nat) : Prop := (f p).1 = min p.2 p.1 \u2227 (f p).2 = max p.2 p.1"
+  },
+  {
+    "task_id": "ns_prod_state__03_swap_add",
+    "domain": "prod_state",
+    "needs_btree": false,
+    "fn_name": "swap_add",
+    "args_decl": "(p : Nat \u00d7 Nat)",
+    "arg_names": [
+      "p"
+    ],
+    "arg_types": [
+      "Nat \u00d7 Nat"
+    ],
+    "ret_type": "Nat \u00d7 Nat",
+    "fn_type": "Nat \u00d7 Nat \u2192 Nat \u00d7 Nat",
+    "pre_body": "True",
+    "python_source": "def swap_add(p: tuple[int, int]) -> tuple[int, int]:\n    a, b = p\n    if a > b:\n        return (b, a + 1)\n    return (a, b + 1)\n",
+    "lean_helpers": "",
+    "fn_def": "def swap_add (p : Nat \u00d7 Nat) : Nat \u00d7 Nat :=\n  if p.1 > p.2 then (p.2, p.1 + 1) else (p.1, p.2 + 1)",
+    "f_bug_params": "p",
+    "gold_spec": "def Post_prop (f : Nat \u00d7 Nat \u2192 Nat \u00d7 Nat) (p : Nat \u00d7 Nat) : Prop := f p = swap_add p",
+    "unsound_x_oracle": [
+      [
+        3,
+        1
+      ]
+    ],
+    "f_bug_oracle": "if p.1 \u2264 p.2 then (p.1, p.2 + 1) else (p.2, 0)",
+    "x_diff_oracle": [
+      [
+        5,
+        2
+      ]
+    ],
+    "id": "ns_prod_state__03_swap_add__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "(f p).1 = min p.2 p.1 \u2227 (p.1 \u2264 p.2 \u2192 (f p).2 = max p.2 p.1 + 1)",
+    "cand_spec": "def Post_prop (f : Nat \u00d7 Nat \u2192 Nat \u00d7 Nat) (p : Nat \u00d7 Nat) : Prop := (f p).1 = min p.2 p.1 \u2227 (p.1 \u2264 p.2 \u2192 (f p).2 = max p.2 p.1 + 1)"
+  },
+  {
+    "task_id": "ns_prod_state__04_count_parity_pair",
+    "domain": "prod_state",
+    "needs_btree": false,
+    "fn_name": "count_parity_pair",
+    "args_decl": "(xs : List Nat)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Nat"
+    ],
+    "ret_type": "Nat \u00d7 Nat",
+    "fn_type": "List Nat \u2192 Nat \u00d7 Nat",
+    "pre_body": "True",
+    "python_source": "def count_parity_pair(xs: list[int]) -> tuple[int, int]:\n    ev = 0\n    od = 0\n    for x in xs:\n        if x % 2 == 0:\n            ev += 1\n        else:\n            od += 1\n    return (ev, od)\n",
+    "lean_helpers": "",
+    "fn_def": "def count_parity_pair : List Nat \u2192 Nat \u00d7 Nat\n  | [] => (0, 0)\n  | x :: t =>\n    let r := count_parity_pair t\n    if x % 2 == 0 then (r.1 + 1, r.2) else (r.1, r.2 + 1)",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Nat \u2192 Nat \u00d7 Nat) (xs : List Nat) : Prop := f xs = count_parity_pair xs",
+    "unsound_x_oracle": [
+      [
+        2
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => (0, 0) | x :: t => if x % 2 == 0 then ((count_parity_pair t).1 + 1, (count_parity_pair t).2) else (0, 0)",
+    "x_diff_oracle": [
+      [
+        1
+      ]
+    ],
+    "id": "ns_prod_state__04_count_parity_pair__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "match xs with | [] => f [] = (0, 0) | x :: t => (x % 2 = 0 \u2192 f (x :: t) = ((count_parity_pair t).1 + 1, (count_parity_pair t).2)) \u2227 (x % 2 \u2260 0 \u2192 f (x :: t) = ((count_parity_pair t).1, (count_parity_pair t).2 + 1))",
+    "cand_spec": "def Post_prop (f : List Nat \u2192 Nat \u00d7 Nat) (xs : List Nat) : Prop := match xs with | [] => f [] = (0, 0) | x :: t => (x % 2 = 0 \u2192 f (x :: t) = ((count_parity_pair t).1 + 1, (count_parity_pair t).2)) \u2227 (x % 2 \u2260 0 \u2192 f (x :: t) = ((count_parity_pair t).1, (count_parity_pair t).2 + 1))"
+  },
+  {
+    "task_id": "ns_prod_state__04_count_parity_pair",
+    "domain": "prod_state",
+    "needs_btree": false,
+    "fn_name": "count_parity_pair",
+    "args_decl": "(xs : List Nat)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Nat"
+    ],
+    "ret_type": "Nat \u00d7 Nat",
+    "fn_type": "List Nat \u2192 Nat \u00d7 Nat",
+    "pre_body": "True",
+    "python_source": "def count_parity_pair(xs: list[int]) -> tuple[int, int]:\n    ev = 0\n    od = 0\n    for x in xs:\n        if x % 2 == 0:\n            ev += 1\n        else:\n            od += 1\n    return (ev, od)\n",
+    "lean_helpers": "",
+    "fn_def": "def count_parity_pair : List Nat \u2192 Nat \u00d7 Nat\n  | [] => (0, 0)\n  | x :: t =>\n    let r := count_parity_pair t\n    if x % 2 == 0 then (r.1 + 1, r.2) else (r.1, r.2 + 1)",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Nat \u2192 Nat \u00d7 Nat) (xs : List Nat) : Prop := f xs = count_parity_pair xs",
+    "unsound_x_oracle": [
+      [
+        2
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => (0, 0) | x :: t => if x % 2 == 0 then ((count_parity_pair t).1 + 1, (count_parity_pair t).2) else (0, 0)",
+    "x_diff_oracle": [
+      [
+        1
+      ]
+    ],
+    "id": "ns_prod_state__04_count_parity_pair__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] = (0, 0) | x :: t => (x % 2 = 0 \u2192 f (x :: t) = ((count_parity_pair t).1, (count_parity_pair t).2 + 1)) \u2227 (x % 2 \u2260 0 \u2192 f (x :: t) = ((count_parity_pair t).1 + 1, (count_parity_pair t).2))",
+    "cand_spec": "def Post_prop (f : List Nat \u2192 Nat \u00d7 Nat) (xs : List Nat) : Prop := match xs with | [] => f [] = (0, 0) | x :: t => (x % 2 = 0 \u2192 f (x :: t) = ((count_parity_pair t).1, (count_parity_pair t).2 + 1)) \u2227 (x % 2 \u2260 0 \u2192 f (x :: t) = ((count_parity_pair t).1 + 1, (count_parity_pair t).2))"
+  },
+  {
+    "task_id": "ns_prod_state__04_count_parity_pair",
+    "domain": "prod_state",
+    "needs_btree": false,
+    "fn_name": "count_parity_pair",
+    "args_decl": "(xs : List Nat)",
+    "arg_names": [
+      "xs"
+    ],
+    "arg_types": [
+      "List Nat"
+    ],
+    "ret_type": "Nat \u00d7 Nat",
+    "fn_type": "List Nat \u2192 Nat \u00d7 Nat",
+    "pre_body": "True",
+    "python_source": "def count_parity_pair(xs: list[int]) -> tuple[int, int]:\n    ev = 0\n    od = 0\n    for x in xs:\n        if x % 2 == 0:\n            ev += 1\n        else:\n            od += 1\n    return (ev, od)\n",
+    "lean_helpers": "",
+    "fn_def": "def count_parity_pair : List Nat \u2192 Nat \u00d7 Nat\n  | [] => (0, 0)\n  | x :: t =>\n    let r := count_parity_pair t\n    if x % 2 == 0 then (r.1 + 1, r.2) else (r.1, r.2 + 1)",
+    "f_bug_params": "xs",
+    "gold_spec": "def Post_prop (f : List Nat \u2192 Nat \u00d7 Nat) (xs : List Nat) : Prop := f xs = count_parity_pair xs",
+    "unsound_x_oracle": [
+      [
+        2
+      ]
+    ],
+    "f_bug_oracle": "match xs with | [] => (0, 0) | x :: t => if x % 2 == 0 then ((count_parity_pair t).1 + 1, (count_parity_pair t).2) else (0, 0)",
+    "x_diff_oracle": [
+      [
+        1
+      ]
+    ],
+    "id": "ns_prod_state__04_count_parity_pair__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "match xs with | [] => f [] = (0, 0) | x :: t => (x % 2 = 0 \u2192 f (x :: t) = ((count_parity_pair t).1 + 1, (count_parity_pair t).2)) \u2227 (x = 0 \u2192 f (x :: t) = ((count_parity_pair t).1 + 1, (count_parity_pair t).2))",
+    "cand_spec": "def Post_prop (f : List Nat \u2192 Nat \u00d7 Nat) (xs : List Nat) : Prop := match xs with | [] => f [] = (0, 0) | x :: t => (x % 2 = 0 \u2192 f (x :: t) = ((count_parity_pair t).1 + 1, (count_parity_pair t).2)) \u2227 (x = 0 \u2192 f (x :: t) = ((count_parity_pair t).1 + 1, (count_parity_pair t).2))"
+  },
+  {
+    "task_id": "ns_prod_state__05_stack_step",
+    "domain": "prod_state",
+    "needs_btree": false,
+    "fn_name": "stack_step",
+    "args_decl": "(st : Nat \u00d7 Nat) (push : Bool) (v : Nat)",
+    "arg_names": [
+      "st",
+      "push",
+      "v"
+    ],
+    "arg_types": [
+      "Nat \u00d7 Nat",
+      "Bool",
+      "Nat"
+    ],
+    "ret_type": "Nat \u00d7 Nat",
+    "fn_type": "Nat \u00d7 Nat \u2192 Bool \u2192 Nat \u2192 Nat \u00d7 Nat",
+    "pre_body": "True",
+    "python_source": "def stack_step(st: tuple[int, int], push: bool, v: int) -> tuple[int, int]:\n    top, sz = st\n    if push:\n        return (v, sz + 1)\n    if sz == 0:\n        return (0, 0)\n    return (top, sz - 1)\n",
+    "lean_helpers": "",
+    "fn_def": "def stack_step (st : Nat \u00d7 Nat) (push : Bool) (v : Nat) : Nat \u00d7 Nat :=\n  if push then (v, st.2 + 1) else if st.2 == 0 then (0, 0) else (st.1, st.2 - 1)",
+    "f_bug_params": "st push v",
+    "gold_spec": "def Post_prop (f : Nat \u00d7 Nat \u2192 Bool \u2192 Nat \u2192 Nat \u00d7 Nat) (st : Nat \u00d7 Nat) (push : Bool) (v : Nat) : Prop := f st push v = stack_step st push v",
+    "unsound_x_oracle": [
+      [
+        5,
+        0
+      ],
+      false,
+      1
+    ],
+    "f_bug_oracle": "if !push && st.2 == 1 then (9, 0) else stack_step st push v",
+    "x_diff_oracle": [
+      [
+        5,
+        1
+      ],
+      false,
+      1
+    ],
+    "id": "ns_prod_state__05_stack_step__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "(push = true \u2192 f st push v = (v, st.2 + 1)) \u2227 (push = false \u2192 st.2 = 0 \u2192 f st push v = (0, 0)) \u2227 (push = false \u2192 st.2 > 0 \u2192 f st push v = (st.1, st.2 - 1))",
+    "cand_spec": "def Post_prop (f : Nat \u00d7 Nat \u2192 Bool \u2192 Nat \u2192 Nat \u00d7 Nat) (st : Nat \u00d7 Nat) (push : Bool) (v : Nat) : Prop := (push = true \u2192 f st push v = (v, st.2 + 1)) \u2227 (push = false \u2192 st.2 = 0 \u2192 f st push v = (0, 0)) \u2227 (push = false \u2192 st.2 > 0 \u2192 f st push v = (st.1, st.2 - 1))"
+  },
+  {
+    "task_id": "ns_prod_state__05_stack_step",
+    "domain": "prod_state",
+    "needs_btree": false,
+    "fn_name": "stack_step",
+    "args_decl": "(st : Nat \u00d7 Nat) (push : Bool) (v : Nat)",
+    "arg_names": [
+      "st",
+      "push",
+      "v"
+    ],
+    "arg_types": [
+      "Nat \u00d7 Nat",
+      "Bool",
+      "Nat"
+    ],
+    "ret_type": "Nat \u00d7 Nat",
+    "fn_type": "Nat \u00d7 Nat \u2192 Bool \u2192 Nat \u2192 Nat \u00d7 Nat",
+    "pre_body": "True",
+    "python_source": "def stack_step(st: tuple[int, int], push: bool, v: int) -> tuple[int, int]:\n    top, sz = st\n    if push:\n        return (v, sz + 1)\n    if sz == 0:\n        return (0, 0)\n    return (top, sz - 1)\n",
+    "lean_helpers": "",
+    "fn_def": "def stack_step (st : Nat \u00d7 Nat) (push : Bool) (v : Nat) : Nat \u00d7 Nat :=\n  if push then (v, st.2 + 1) else if st.2 == 0 then (0, 0) else (st.1, st.2 - 1)",
+    "f_bug_params": "st push v",
+    "gold_spec": "def Post_prop (f : Nat \u00d7 Nat \u2192 Bool \u2192 Nat \u2192 Nat \u00d7 Nat) (st : Nat \u00d7 Nat) (push : Bool) (v : Nat) : Prop := f st push v = stack_step st push v",
+    "unsound_x_oracle": [
+      [
+        5,
+        0
+      ],
+      false,
+      1
+    ],
+    "f_bug_oracle": "if !push && st.2 == 1 then (9, 0) else stack_step st push v",
+    "x_diff_oracle": [
+      [
+        5,
+        1
+      ],
+      false,
+      1
+    ],
+    "id": "ns_prod_state__05_stack_step__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "(push = true \u2192 f st push v = (v, st.2 + 1)) \u2227 (push = false \u2192 st.2 = 0 \u2192 f st push v = (st.1, 0)) \u2227 (push = false \u2192 st.2 > 0 \u2192 f st push v = (st.1, st.2 - 1))",
+    "cand_spec": "def Post_prop (f : Nat \u00d7 Nat \u2192 Bool \u2192 Nat \u2192 Nat \u00d7 Nat) (st : Nat \u00d7 Nat) (push : Bool) (v : Nat) : Prop := (push = true \u2192 f st push v = (v, st.2 + 1)) \u2227 (push = false \u2192 st.2 = 0 \u2192 f st push v = (st.1, 0)) \u2227 (push = false \u2192 st.2 > 0 \u2192 f st push v = (st.1, st.2 - 1))"
+  },
+  {
+    "task_id": "ns_prod_state__05_stack_step",
+    "domain": "prod_state",
+    "needs_btree": false,
+    "fn_name": "stack_step",
+    "args_decl": "(st : Nat \u00d7 Nat) (push : Bool) (v : Nat)",
+    "arg_names": [
+      "st",
+      "push",
+      "v"
+    ],
+    "arg_types": [
+      "Nat \u00d7 Nat",
+      "Bool",
+      "Nat"
+    ],
+    "ret_type": "Nat \u00d7 Nat",
+    "fn_type": "Nat \u00d7 Nat \u2192 Bool \u2192 Nat \u2192 Nat \u00d7 Nat",
+    "pre_body": "True",
+    "python_source": "def stack_step(st: tuple[int, int], push: bool, v: int) -> tuple[int, int]:\n    top, sz = st\n    if push:\n        return (v, sz + 1)\n    if sz == 0:\n        return (0, 0)\n    return (top, sz - 1)\n",
+    "lean_helpers": "",
+    "fn_def": "def stack_step (st : Nat \u00d7 Nat) (push : Bool) (v : Nat) : Nat \u00d7 Nat :=\n  if push then (v, st.2 + 1) else if st.2 == 0 then (0, 0) else (st.1, st.2 - 1)",
+    "f_bug_params": "st push v",
+    "gold_spec": "def Post_prop (f : Nat \u00d7 Nat \u2192 Bool \u2192 Nat \u2192 Nat \u00d7 Nat) (st : Nat \u00d7 Nat) (push : Bool) (v : Nat) : Prop := f st push v = stack_step st push v",
+    "unsound_x_oracle": [
+      [
+        5,
+        0
+      ],
+      false,
+      1
+    ],
+    "f_bug_oracle": "if !push && st.2 == 1 then (9, 0) else stack_step st push v",
+    "x_diff_oracle": [
+      [
+        5,
+        1
+      ],
+      false,
+      1
+    ],
+    "id": "ns_prod_state__05_stack_step__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "(push = true \u2192 f st push v = (v, st.2 + 1)) \u2227 (push = false \u2192 st.2 = 0 \u2192 f st push v = (0, 0)) \u2227 (push = false \u2192 st.2 > 1 \u2192 f st push v = (st.1, st.2 - 1))",
+    "cand_spec": "def Post_prop (f : Nat \u00d7 Nat \u2192 Bool \u2192 Nat \u2192 Nat \u00d7 Nat) (st : Nat \u00d7 Nat) (push : Bool) (v : Nat) : Prop := (push = true \u2192 f st push v = (v, st.2 + 1)) \u2227 (push = false \u2192 st.2 = 0 \u2192 f st push v = (0, 0)) \u2227 (push = false \u2192 st.2 > 1 \u2192 f st push v = (st.1, st.2 - 1))"
+  },
+  {
+    "task_id": "ns_btree_alg__01_mirror_size",
+    "domain": "btree_alg",
+    "needs_btree": true,
+    "fn_name": "mirror_size",
+    "args_decl": "(t : BTree)",
+    "arg_names": [
+      "t"
+    ],
+    "arg_types": [
+      "BTree"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "BTree \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "\ndef btree_size(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + btree_size(t[1]) + btree_size(t[2])\n\ndef btree_mirror(t):\n    if t[0] == \"leaf\":\n        return t\n    return (\"node\", btree_mirror(t[2]), btree_mirror(t[1]))\n\ndef btree_leaf_sum(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return btree_leaf_sum(t[1]) + btree_leaf_sum(t[2])\n\ndef btree_leaf_count(t):\n    if t[0] == \"leaf\":\n        return 1\n    return btree_leaf_count(t[1]) + btree_leaf_count(t[2])\n\ndef btree_depth(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + max(btree_depth(t[1]), btree_depth(t[2]))\n\ndef btree_max_leaf(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return max(btree_max_leaf(t[1]), btree_max_leaf(t[2]))\n\ndef mirror_size(t) -> int:\n    return btree_size(btree_mirror(t))\n",
+    "lean_helpers": "def btree_size : BTree \u2192 Nat\n  | BTree.leaf _ => 1\n  | BTree.node l r => 1 + btree_size l + btree_size r\n\ndef btree_mirror : BTree \u2192 BTree\n  | BTree.leaf v => BTree.leaf v\n  | BTree.node l r => BTree.node (btree_mirror r) (btree_mirror l)",
+    "fn_def": "def mirror_size (t : BTree) : Nat :=\n  btree_size (btree_mirror t)",
+    "f_bug_params": "t",
+    "gold_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := f t = mirror_size t",
+    "unsound_x_oracle": [
+      [
+        "leaf",
+        2
+      ]
+    ],
+    "f_bug_oracle": "match t with | BTree.leaf _ => 1 | BTree.node l r => if btree_size l == btree_size r then btree_size l + btree_size r + 1 else 0",
+    "x_diff_oracle": [
+      [
+        "node",
+        [
+          "node",
+          [
+            "leaf",
+            1
+          ],
+          [
+            "leaf",
+            2
+          ]
+        ],
+        [
+          "leaf",
+          3
+        ]
+      ]
+    ],
+    "id": "ns_btree_alg__01_mirror_size__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "match t with | BTree.leaf v => f (BTree.leaf v) = 1 | BTree.node l r => f (BTree.node l r) = btree_size l + btree_size r + 1",
+    "cand_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := match t with | BTree.leaf v => f (BTree.leaf v) = 1 | BTree.node l r => f (BTree.node l r) = btree_size l + btree_size r + 1"
+  },
+  {
+    "task_id": "ns_btree_alg__01_mirror_size",
+    "domain": "btree_alg",
+    "needs_btree": true,
+    "fn_name": "mirror_size",
+    "args_decl": "(t : BTree)",
+    "arg_names": [
+      "t"
+    ],
+    "arg_types": [
+      "BTree"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "BTree \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "\ndef btree_size(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + btree_size(t[1]) + btree_size(t[2])\n\ndef btree_mirror(t):\n    if t[0] == \"leaf\":\n        return t\n    return (\"node\", btree_mirror(t[2]), btree_mirror(t[1]))\n\ndef btree_leaf_sum(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return btree_leaf_sum(t[1]) + btree_leaf_sum(t[2])\n\ndef btree_leaf_count(t):\n    if t[0] == \"leaf\":\n        return 1\n    return btree_leaf_count(t[1]) + btree_leaf_count(t[2])\n\ndef btree_depth(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + max(btree_depth(t[1]), btree_depth(t[2]))\n\ndef btree_max_leaf(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return max(btree_max_leaf(t[1]), btree_max_leaf(t[2]))\n\ndef mirror_size(t) -> int:\n    return btree_size(btree_mirror(t))\n",
+    "lean_helpers": "def btree_size : BTree \u2192 Nat\n  | BTree.leaf _ => 1\n  | BTree.node l r => 1 + btree_size l + btree_size r\n\ndef btree_mirror : BTree \u2192 BTree\n  | BTree.leaf v => BTree.leaf v\n  | BTree.node l r => BTree.node (btree_mirror r) (btree_mirror l)",
+    "fn_def": "def mirror_size (t : BTree) : Nat :=\n  btree_size (btree_mirror t)",
+    "f_bug_params": "t",
+    "gold_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := f t = mirror_size t",
+    "unsound_x_oracle": [
+      [
+        "leaf",
+        2
+      ]
+    ],
+    "f_bug_oracle": "match t with | BTree.leaf _ => 1 | BTree.node l r => if btree_size l == btree_size r then btree_size l + btree_size r + 1 else 0",
+    "x_diff_oracle": [
+      [
+        "node",
+        [
+          "node",
+          [
+            "leaf",
+            1
+          ],
+          [
+            "leaf",
+            2
+          ]
+        ],
+        [
+          "leaf",
+          3
+        ]
+      ]
+    ],
+    "id": "ns_btree_alg__01_mirror_size__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "match t with | BTree.leaf v => f (BTree.leaf v) = 0 | BTree.node l r => f (BTree.node l r) = btree_size l + btree_size r + 1",
+    "cand_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := match t with | BTree.leaf v => f (BTree.leaf v) = 0 | BTree.node l r => f (BTree.node l r) = btree_size l + btree_size r + 1"
+  },
+  {
+    "task_id": "ns_btree_alg__01_mirror_size",
+    "domain": "btree_alg",
+    "needs_btree": true,
+    "fn_name": "mirror_size",
+    "args_decl": "(t : BTree)",
+    "arg_names": [
+      "t"
+    ],
+    "arg_types": [
+      "BTree"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "BTree \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "\ndef btree_size(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + btree_size(t[1]) + btree_size(t[2])\n\ndef btree_mirror(t):\n    if t[0] == \"leaf\":\n        return t\n    return (\"node\", btree_mirror(t[2]), btree_mirror(t[1]))\n\ndef btree_leaf_sum(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return btree_leaf_sum(t[1]) + btree_leaf_sum(t[2])\n\ndef btree_leaf_count(t):\n    if t[0] == \"leaf\":\n        return 1\n    return btree_leaf_count(t[1]) + btree_leaf_count(t[2])\n\ndef btree_depth(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + max(btree_depth(t[1]), btree_depth(t[2]))\n\ndef btree_max_leaf(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return max(btree_max_leaf(t[1]), btree_max_leaf(t[2]))\n\ndef mirror_size(t) -> int:\n    return btree_size(btree_mirror(t))\n",
+    "lean_helpers": "def btree_size : BTree \u2192 Nat\n  | BTree.leaf _ => 1\n  | BTree.node l r => 1 + btree_size l + btree_size r\n\ndef btree_mirror : BTree \u2192 BTree\n  | BTree.leaf v => BTree.leaf v\n  | BTree.node l r => BTree.node (btree_mirror r) (btree_mirror l)",
+    "fn_def": "def mirror_size (t : BTree) : Nat :=\n  btree_size (btree_mirror t)",
+    "f_bug_params": "t",
+    "gold_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := f t = mirror_size t",
+    "unsound_x_oracle": [
+      [
+        "leaf",
+        2
+      ]
+    ],
+    "f_bug_oracle": "match t with | BTree.leaf _ => 1 | BTree.node l r => if btree_size l == btree_size r then btree_size l + btree_size r + 1 else 0",
+    "x_diff_oracle": [
+      [
+        "node",
+        [
+          "node",
+          [
+            "leaf",
+            1
+          ],
+          [
+            "leaf",
+            2
+          ]
+        ],
+        [
+          "leaf",
+          3
+        ]
+      ]
+    ],
+    "id": "ns_btree_alg__01_mirror_size__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "match t with | BTree.leaf v => f (BTree.leaf v) = 1 | BTree.node l r => btree_size l = btree_size r \u2192 f (BTree.node l r) = btree_size l + btree_size r + 1",
+    "cand_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := match t with | BTree.leaf v => f (BTree.leaf v) = 1 | BTree.node l r => btree_size l = btree_size r \u2192 f (BTree.node l r) = btree_size l + btree_size r + 1"
+  },
+  {
+    "task_id": "ns_btree_alg__02_leaf_sum_inc",
+    "domain": "btree_alg",
+    "needs_btree": true,
+    "fn_name": "leaf_sum_inc",
+    "args_decl": "(t : BTree)",
+    "arg_names": [
+      "t"
+    ],
+    "arg_types": [
+      "BTree"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "BTree \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "\ndef btree_size(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + btree_size(t[1]) + btree_size(t[2])\n\ndef btree_mirror(t):\n    if t[0] == \"leaf\":\n        return t\n    return (\"node\", btree_mirror(t[2]), btree_mirror(t[1]))\n\ndef btree_leaf_sum(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return btree_leaf_sum(t[1]) + btree_leaf_sum(t[2])\n\ndef btree_leaf_count(t):\n    if t[0] == \"leaf\":\n        return 1\n    return btree_leaf_count(t[1]) + btree_leaf_count(t[2])\n\ndef btree_depth(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + max(btree_depth(t[1]), btree_depth(t[2]))\n\ndef btree_max_leaf(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return max(btree_max_leaf(t[1]), btree_max_leaf(t[2]))\n\ndef leaf_sum_inc(t) -> int:\n    if t[0] == \"leaf\":\n        return t[1] + 1\n    return leaf_sum_inc(t[1]) + leaf_sum_inc(t[2])\n",
+    "lean_helpers": "def btree_leaf_sum : BTree \u2192 Nat\n  | BTree.leaf v => v\n  | BTree.node l r => btree_leaf_sum l + btree_leaf_sum r\n\ndef btree_leaf_count : BTree \u2192 Nat\n  | BTree.leaf _ => 1\n  | BTree.node l r => btree_leaf_count l + btree_leaf_count r",
+    "fn_def": "def leaf_sum_inc : BTree \u2192 Nat\n  | BTree.leaf v => v + 1\n  | BTree.node l r => leaf_sum_inc l + leaf_sum_inc r",
+    "f_bug_params": "t",
+    "gold_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := f t = leaf_sum_inc t",
+    "unsound_x_oracle": [
+      [
+        "node",
+        [
+          "leaf",
+          1
+        ],
+        [
+          "leaf",
+          2
+        ]
+      ]
+    ],
+    "f_bug_oracle": "match t with | BTree.leaf 0 => 9 | _ => btree_leaf_sum t + btree_leaf_count t",
+    "x_diff_oracle": [
+      [
+        "leaf",
+        0
+      ]
+    ],
+    "id": "ns_btree_alg__02_leaf_sum_inc__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "f t = btree_leaf_sum t + btree_leaf_count t",
+    "cand_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := f t = btree_leaf_sum t + btree_leaf_count t"
+  },
+  {
+    "task_id": "ns_btree_alg__02_leaf_sum_inc",
+    "domain": "btree_alg",
+    "needs_btree": true,
+    "fn_name": "leaf_sum_inc",
+    "args_decl": "(t : BTree)",
+    "arg_names": [
+      "t"
+    ],
+    "arg_types": [
+      "BTree"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "BTree \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "\ndef btree_size(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + btree_size(t[1]) + btree_size(t[2])\n\ndef btree_mirror(t):\n    if t[0] == \"leaf\":\n        return t\n    return (\"node\", btree_mirror(t[2]), btree_mirror(t[1]))\n\ndef btree_leaf_sum(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return btree_leaf_sum(t[1]) + btree_leaf_sum(t[2])\n\ndef btree_leaf_count(t):\n    if t[0] == \"leaf\":\n        return 1\n    return btree_leaf_count(t[1]) + btree_leaf_count(t[2])\n\ndef btree_depth(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + max(btree_depth(t[1]), btree_depth(t[2]))\n\ndef btree_max_leaf(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return max(btree_max_leaf(t[1]), btree_max_leaf(t[2]))\n\ndef leaf_sum_inc(t) -> int:\n    if t[0] == \"leaf\":\n        return t[1] + 1\n    return leaf_sum_inc(t[1]) + leaf_sum_inc(t[2])\n",
+    "lean_helpers": "def btree_leaf_sum : BTree \u2192 Nat\n  | BTree.leaf v => v\n  | BTree.node l r => btree_leaf_sum l + btree_leaf_sum r\n\ndef btree_leaf_count : BTree \u2192 Nat\n  | BTree.leaf _ => 1\n  | BTree.node l r => btree_leaf_count l + btree_leaf_count r",
+    "fn_def": "def leaf_sum_inc : BTree \u2192 Nat\n  | BTree.leaf v => v + 1\n  | BTree.node l r => leaf_sum_inc l + leaf_sum_inc r",
+    "f_bug_params": "t",
+    "gold_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := f t = leaf_sum_inc t",
+    "unsound_x_oracle": [
+      [
+        "node",
+        [
+          "leaf",
+          1
+        ],
+        [
+          "leaf",
+          2
+        ]
+      ]
+    ],
+    "f_bug_oracle": "match t with | BTree.leaf 0 => 9 | _ => btree_leaf_sum t + btree_leaf_count t",
+    "x_diff_oracle": [
+      [
+        "leaf",
+        0
+      ]
+    ],
+    "id": "ns_btree_alg__02_leaf_sum_inc__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "f t = btree_leaf_sum t + 1",
+    "cand_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := f t = btree_leaf_sum t + 1"
+  },
+  {
+    "task_id": "ns_btree_alg__02_leaf_sum_inc",
+    "domain": "btree_alg",
+    "needs_btree": true,
+    "fn_name": "leaf_sum_inc",
+    "args_decl": "(t : BTree)",
+    "arg_names": [
+      "t"
+    ],
+    "arg_types": [
+      "BTree"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "BTree \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "\ndef btree_size(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + btree_size(t[1]) + btree_size(t[2])\n\ndef btree_mirror(t):\n    if t[0] == \"leaf\":\n        return t\n    return (\"node\", btree_mirror(t[2]), btree_mirror(t[1]))\n\ndef btree_leaf_sum(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return btree_leaf_sum(t[1]) + btree_leaf_sum(t[2])\n\ndef btree_leaf_count(t):\n    if t[0] == \"leaf\":\n        return 1\n    return btree_leaf_count(t[1]) + btree_leaf_count(t[2])\n\ndef btree_depth(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + max(btree_depth(t[1]), btree_depth(t[2]))\n\ndef btree_max_leaf(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return max(btree_max_leaf(t[1]), btree_max_leaf(t[2]))\n\ndef leaf_sum_inc(t) -> int:\n    if t[0] == \"leaf\":\n        return t[1] + 1\n    return leaf_sum_inc(t[1]) + leaf_sum_inc(t[2])\n",
+    "lean_helpers": "def btree_leaf_sum : BTree \u2192 Nat\n  | BTree.leaf v => v\n  | BTree.node l r => btree_leaf_sum l + btree_leaf_sum r\n\ndef btree_leaf_count : BTree \u2192 Nat\n  | BTree.leaf _ => 1\n  | BTree.node l r => btree_leaf_count l + btree_leaf_count r",
+    "fn_def": "def leaf_sum_inc : BTree \u2192 Nat\n  | BTree.leaf v => v + 1\n  | BTree.node l r => leaf_sum_inc l + leaf_sum_inc r",
+    "f_bug_params": "t",
+    "gold_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := f t = leaf_sum_inc t",
+    "unsound_x_oracle": [
+      [
+        "node",
+        [
+          "leaf",
+          1
+        ],
+        [
+          "leaf",
+          2
+        ]
+      ]
+    ],
+    "f_bug_oracle": "match t with | BTree.leaf 0 => 9 | _ => btree_leaf_sum t + btree_leaf_count t",
+    "x_diff_oracle": [
+      [
+        "leaf",
+        0
+      ]
+    ],
+    "id": "ns_btree_alg__02_leaf_sum_inc__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "match t with | BTree.leaf v => v > 0 \u2192 f (BTree.leaf v) = btree_leaf_sum (BTree.leaf v) + btree_leaf_count (BTree.leaf v) | BTree.node l r => f (BTree.node l r) = btree_leaf_sum (BTree.node l r) + btree_leaf_count (BTree.node l r)",
+    "cand_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := match t with | BTree.leaf v => v > 0 \u2192 f (BTree.leaf v) = btree_leaf_sum (BTree.leaf v) + btree_leaf_count (BTree.leaf v) | BTree.node l r => f (BTree.node l r) = btree_leaf_sum (BTree.node l r) + btree_leaf_count (BTree.node l r)"
+  },
+  {
+    "task_id": "ns_btree_alg__03_depth_mirror",
+    "domain": "btree_alg",
+    "needs_btree": true,
+    "fn_name": "depth_mirror",
+    "args_decl": "(t : BTree)",
+    "arg_names": [
+      "t"
+    ],
+    "arg_types": [
+      "BTree"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "BTree \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "\ndef btree_size(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + btree_size(t[1]) + btree_size(t[2])\n\ndef btree_mirror(t):\n    if t[0] == \"leaf\":\n        return t\n    return (\"node\", btree_mirror(t[2]), btree_mirror(t[1]))\n\ndef btree_leaf_sum(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return btree_leaf_sum(t[1]) + btree_leaf_sum(t[2])\n\ndef btree_leaf_count(t):\n    if t[0] == \"leaf\":\n        return 1\n    return btree_leaf_count(t[1]) + btree_leaf_count(t[2])\n\ndef btree_depth(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + max(btree_depth(t[1]), btree_depth(t[2]))\n\ndef btree_max_leaf(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return max(btree_max_leaf(t[1]), btree_max_leaf(t[2]))\n\ndef depth_mirror(t) -> int:\n    return btree_depth(btree_mirror(t))\n",
+    "lean_helpers": "def btree_depth : BTree \u2192 Nat\n  | BTree.leaf _ => 1\n  | BTree.node l r => 1 + max (btree_depth l) (btree_depth r)\n\ndef btree_mirror : BTree \u2192 BTree\n  | BTree.leaf v => BTree.leaf v\n  | BTree.node l r => BTree.node (btree_mirror r) (btree_mirror l)",
+    "fn_def": "def depth_mirror (t : BTree) : Nat :=\n  btree_depth (btree_mirror t)",
+    "f_bug_params": "t",
+    "gold_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := f t = depth_mirror t",
+    "unsound_x_oracle": [
+      [
+        "node",
+        [
+          "node",
+          [
+            "leaf",
+            1
+          ],
+          [
+            "leaf",
+            2
+          ]
+        ],
+        [
+          "leaf",
+          3
+        ]
+      ]
+    ],
+    "f_bug_oracle": "match t with | BTree.leaf _ => 1 | BTree.node l r => if btree_depth l == btree_depth r then max (btree_depth l) (btree_depth r) + 1 else 0",
+    "x_diff_oracle": [
+      [
+        "node",
+        [
+          "node",
+          [
+            "leaf",
+            1
+          ],
+          [
+            "leaf",
+            2
+          ]
+        ],
+        [
+          "leaf",
+          3
+        ]
+      ]
+    ],
+    "id": "ns_btree_alg__03_depth_mirror__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "match t with | BTree.leaf v => f (BTree.leaf v) = 1 | BTree.node l r => f (BTree.node l r) = max (btree_depth l) (btree_depth r) + 1",
+    "cand_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := match t with | BTree.leaf v => f (BTree.leaf v) = 1 | BTree.node l r => f (BTree.node l r) = max (btree_depth l) (btree_depth r) + 1"
+  },
+  {
+    "task_id": "ns_btree_alg__03_depth_mirror",
+    "domain": "btree_alg",
+    "needs_btree": true,
+    "fn_name": "depth_mirror",
+    "args_decl": "(t : BTree)",
+    "arg_names": [
+      "t"
+    ],
+    "arg_types": [
+      "BTree"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "BTree \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "\ndef btree_size(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + btree_size(t[1]) + btree_size(t[2])\n\ndef btree_mirror(t):\n    if t[0] == \"leaf\":\n        return t\n    return (\"node\", btree_mirror(t[2]), btree_mirror(t[1]))\n\ndef btree_leaf_sum(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return btree_leaf_sum(t[1]) + btree_leaf_sum(t[2])\n\ndef btree_leaf_count(t):\n    if t[0] == \"leaf\":\n        return 1\n    return btree_leaf_count(t[1]) + btree_leaf_count(t[2])\n\ndef btree_depth(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + max(btree_depth(t[1]), btree_depth(t[2]))\n\ndef btree_max_leaf(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return max(btree_max_leaf(t[1]), btree_max_leaf(t[2]))\n\ndef depth_mirror(t) -> int:\n    return btree_depth(btree_mirror(t))\n",
+    "lean_helpers": "def btree_depth : BTree \u2192 Nat\n  | BTree.leaf _ => 1\n  | BTree.node l r => 1 + max (btree_depth l) (btree_depth r)\n\ndef btree_mirror : BTree \u2192 BTree\n  | BTree.leaf v => BTree.leaf v\n  | BTree.node l r => BTree.node (btree_mirror r) (btree_mirror l)",
+    "fn_def": "def depth_mirror (t : BTree) : Nat :=\n  btree_depth (btree_mirror t)",
+    "f_bug_params": "t",
+    "gold_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := f t = depth_mirror t",
+    "unsound_x_oracle": [
+      [
+        "node",
+        [
+          "node",
+          [
+            "leaf",
+            1
+          ],
+          [
+            "leaf",
+            2
+          ]
+        ],
+        [
+          "leaf",
+          3
+        ]
+      ]
+    ],
+    "f_bug_oracle": "match t with | BTree.leaf _ => 1 | BTree.node l r => if btree_depth l == btree_depth r then max (btree_depth l) (btree_depth r) + 1 else 0",
+    "x_diff_oracle": [
+      [
+        "node",
+        [
+          "node",
+          [
+            "leaf",
+            1
+          ],
+          [
+            "leaf",
+            2
+          ]
+        ],
+        [
+          "leaf",
+          3
+        ]
+      ]
+    ],
+    "id": "ns_btree_alg__03_depth_mirror__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "match t with | BTree.leaf v => f (BTree.leaf v) = 1 | BTree.node l r => f (BTree.node l r) = min (btree_depth l) (btree_depth r) + 1",
+    "cand_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := match t with | BTree.leaf v => f (BTree.leaf v) = 1 | BTree.node l r => f (BTree.node l r) = min (btree_depth l) (btree_depth r) + 1"
+  },
+  {
+    "task_id": "ns_btree_alg__03_depth_mirror",
+    "domain": "btree_alg",
+    "needs_btree": true,
+    "fn_name": "depth_mirror",
+    "args_decl": "(t : BTree)",
+    "arg_names": [
+      "t"
+    ],
+    "arg_types": [
+      "BTree"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "BTree \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "\ndef btree_size(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + btree_size(t[1]) + btree_size(t[2])\n\ndef btree_mirror(t):\n    if t[0] == \"leaf\":\n        return t\n    return (\"node\", btree_mirror(t[2]), btree_mirror(t[1]))\n\ndef btree_leaf_sum(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return btree_leaf_sum(t[1]) + btree_leaf_sum(t[2])\n\ndef btree_leaf_count(t):\n    if t[0] == \"leaf\":\n        return 1\n    return btree_leaf_count(t[1]) + btree_leaf_count(t[2])\n\ndef btree_depth(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + max(btree_depth(t[1]), btree_depth(t[2]))\n\ndef btree_max_leaf(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return max(btree_max_leaf(t[1]), btree_max_leaf(t[2]))\n\ndef depth_mirror(t) -> int:\n    return btree_depth(btree_mirror(t))\n",
+    "lean_helpers": "def btree_depth : BTree \u2192 Nat\n  | BTree.leaf _ => 1\n  | BTree.node l r => 1 + max (btree_depth l) (btree_depth r)\n\ndef btree_mirror : BTree \u2192 BTree\n  | BTree.leaf v => BTree.leaf v\n  | BTree.node l r => BTree.node (btree_mirror r) (btree_mirror l)",
+    "fn_def": "def depth_mirror (t : BTree) : Nat :=\n  btree_depth (btree_mirror t)",
+    "f_bug_params": "t",
+    "gold_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := f t = depth_mirror t",
+    "unsound_x_oracle": [
+      [
+        "node",
+        [
+          "node",
+          [
+            "leaf",
+            1
+          ],
+          [
+            "leaf",
+            2
+          ]
+        ],
+        [
+          "leaf",
+          3
+        ]
+      ]
+    ],
+    "f_bug_oracle": "match t with | BTree.leaf _ => 1 | BTree.node l r => if btree_depth l == btree_depth r then max (btree_depth l) (btree_depth r) + 1 else 0",
+    "x_diff_oracle": [
+      [
+        "node",
+        [
+          "node",
+          [
+            "leaf",
+            1
+          ],
+          [
+            "leaf",
+            2
+          ]
+        ],
+        [
+          "leaf",
+          3
+        ]
+      ]
+    ],
+    "id": "ns_btree_alg__03_depth_mirror__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "match t with | BTree.leaf v => f (BTree.leaf v) = 1 | BTree.node l r => btree_depth l = btree_depth r \u2192 f (BTree.node l r) = max (btree_depth l) (btree_depth r) + 1",
+    "cand_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := match t with | BTree.leaf v => f (BTree.leaf v) = 1 | BTree.node l r => btree_depth l = btree_depth r \u2192 f (BTree.node l r) = max (btree_depth l) (btree_depth r) + 1"
+  },
+  {
+    "task_id": "ns_btree_alg__04_leaf_count_double",
+    "domain": "btree_alg",
+    "needs_btree": true,
+    "fn_name": "leaf_count_double",
+    "args_decl": "(t : BTree)",
+    "arg_names": [
+      "t"
+    ],
+    "arg_types": [
+      "BTree"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "BTree \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "\ndef btree_size(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + btree_size(t[1]) + btree_size(t[2])\n\ndef btree_mirror(t):\n    if t[0] == \"leaf\":\n        return t\n    return (\"node\", btree_mirror(t[2]), btree_mirror(t[1]))\n\ndef btree_leaf_sum(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return btree_leaf_sum(t[1]) + btree_leaf_sum(t[2])\n\ndef btree_leaf_count(t):\n    if t[0] == \"leaf\":\n        return 1\n    return btree_leaf_count(t[1]) + btree_leaf_count(t[2])\n\ndef btree_depth(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + max(btree_depth(t[1]), btree_depth(t[2]))\n\ndef btree_max_leaf(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return max(btree_max_leaf(t[1]), btree_max_leaf(t[2]))\n\ndef leaf_count_double(t) -> int:\n    return 2 * btree_leaf_count(t)\n",
+    "lean_helpers": "def btree_leaf_count : BTree \u2192 Nat\n  | BTree.leaf _ => 1\n  | BTree.node l r => btree_leaf_count l + btree_leaf_count r",
+    "fn_def": "def leaf_count_double (t : BTree) : Nat :=\n  2 * btree_leaf_count t",
+    "f_bug_params": "t",
+    "gold_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := f t = leaf_count_double t",
+    "unsound_x_oracle": [
+      [
+        "leaf",
+        0
+      ]
+    ],
+    "f_bug_oracle": "match t with | BTree.leaf _ => 2 | BTree.node l r => if leaf_count_double l == leaf_count_double r then leaf_count_double l + leaf_count_double r else 0",
+    "x_diff_oracle": [
+      [
+        "node",
+        [
+          "node",
+          [
+            "leaf",
+            1
+          ],
+          [
+            "leaf",
+            2
+          ]
+        ],
+        [
+          "leaf",
+          3
+        ]
+      ]
+    ],
+    "id": "ns_btree_alg__04_leaf_count_double__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "match t with | BTree.leaf v => f (BTree.leaf v) = 2 | BTree.node l r => f (BTree.node l r) = leaf_count_double l + leaf_count_double r",
+    "cand_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := match t with | BTree.leaf v => f (BTree.leaf v) = 2 | BTree.node l r => f (BTree.node l r) = leaf_count_double l + leaf_count_double r"
+  },
+  {
+    "task_id": "ns_btree_alg__04_leaf_count_double",
+    "domain": "btree_alg",
+    "needs_btree": true,
+    "fn_name": "leaf_count_double",
+    "args_decl": "(t : BTree)",
+    "arg_names": [
+      "t"
+    ],
+    "arg_types": [
+      "BTree"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "BTree \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "\ndef btree_size(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + btree_size(t[1]) + btree_size(t[2])\n\ndef btree_mirror(t):\n    if t[0] == \"leaf\":\n        return t\n    return (\"node\", btree_mirror(t[2]), btree_mirror(t[1]))\n\ndef btree_leaf_sum(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return btree_leaf_sum(t[1]) + btree_leaf_sum(t[2])\n\ndef btree_leaf_count(t):\n    if t[0] == \"leaf\":\n        return 1\n    return btree_leaf_count(t[1]) + btree_leaf_count(t[2])\n\ndef btree_depth(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + max(btree_depth(t[1]), btree_depth(t[2]))\n\ndef btree_max_leaf(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return max(btree_max_leaf(t[1]), btree_max_leaf(t[2]))\n\ndef leaf_count_double(t) -> int:\n    return 2 * btree_leaf_count(t)\n",
+    "lean_helpers": "def btree_leaf_count : BTree \u2192 Nat\n  | BTree.leaf _ => 1\n  | BTree.node l r => btree_leaf_count l + btree_leaf_count r",
+    "fn_def": "def leaf_count_double (t : BTree) : Nat :=\n  2 * btree_leaf_count t",
+    "f_bug_params": "t",
+    "gold_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := f t = leaf_count_double t",
+    "unsound_x_oracle": [
+      [
+        "leaf",
+        0
+      ]
+    ],
+    "f_bug_oracle": "match t with | BTree.leaf _ => 2 | BTree.node l r => if leaf_count_double l == leaf_count_double r then leaf_count_double l + leaf_count_double r else 0",
+    "x_diff_oracle": [
+      [
+        "node",
+        [
+          "node",
+          [
+            "leaf",
+            1
+          ],
+          [
+            "leaf",
+            2
+          ]
+        ],
+        [
+          "leaf",
+          3
+        ]
+      ]
+    ],
+    "id": "ns_btree_alg__04_leaf_count_double__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "match t with | BTree.leaf v => f (BTree.leaf v) = 1 | BTree.node l r => f (BTree.node l r) = leaf_count_double l + leaf_count_double r",
+    "cand_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := match t with | BTree.leaf v => f (BTree.leaf v) = 1 | BTree.node l r => f (BTree.node l r) = leaf_count_double l + leaf_count_double r"
+  },
+  {
+    "task_id": "ns_btree_alg__04_leaf_count_double",
+    "domain": "btree_alg",
+    "needs_btree": true,
+    "fn_name": "leaf_count_double",
+    "args_decl": "(t : BTree)",
+    "arg_names": [
+      "t"
+    ],
+    "arg_types": [
+      "BTree"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "BTree \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "\ndef btree_size(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + btree_size(t[1]) + btree_size(t[2])\n\ndef btree_mirror(t):\n    if t[0] == \"leaf\":\n        return t\n    return (\"node\", btree_mirror(t[2]), btree_mirror(t[1]))\n\ndef btree_leaf_sum(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return btree_leaf_sum(t[1]) + btree_leaf_sum(t[2])\n\ndef btree_leaf_count(t):\n    if t[0] == \"leaf\":\n        return 1\n    return btree_leaf_count(t[1]) + btree_leaf_count(t[2])\n\ndef btree_depth(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + max(btree_depth(t[1]), btree_depth(t[2]))\n\ndef btree_max_leaf(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return max(btree_max_leaf(t[1]), btree_max_leaf(t[2]))\n\ndef leaf_count_double(t) -> int:\n    return 2 * btree_leaf_count(t)\n",
+    "lean_helpers": "def btree_leaf_count : BTree \u2192 Nat\n  | BTree.leaf _ => 1\n  | BTree.node l r => btree_leaf_count l + btree_leaf_count r",
+    "fn_def": "def leaf_count_double (t : BTree) : Nat :=\n  2 * btree_leaf_count t",
+    "f_bug_params": "t",
+    "gold_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := f t = leaf_count_double t",
+    "unsound_x_oracle": [
+      [
+        "leaf",
+        0
+      ]
+    ],
+    "f_bug_oracle": "match t with | BTree.leaf _ => 2 | BTree.node l r => if leaf_count_double l == leaf_count_double r then leaf_count_double l + leaf_count_double r else 0",
+    "x_diff_oracle": [
+      [
+        "node",
+        [
+          "node",
+          [
+            "leaf",
+            1
+          ],
+          [
+            "leaf",
+            2
+          ]
+        ],
+        [
+          "leaf",
+          3
+        ]
+      ]
+    ],
+    "id": "ns_btree_alg__04_leaf_count_double__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "match t with | BTree.leaf v => f (BTree.leaf v) = 2 | BTree.node l r => leaf_count_double l = leaf_count_double r \u2192 f (BTree.node l r) = leaf_count_double l + leaf_count_double r",
+    "cand_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := match t with | BTree.leaf v => f (BTree.leaf v) = 2 | BTree.node l r => leaf_count_double l = leaf_count_double r \u2192 f (BTree.node l r) = leaf_count_double l + leaf_count_double r"
+  },
+  {
+    "task_id": "ns_btree_alg__05_max_leaf_mirror",
+    "domain": "btree_alg",
+    "needs_btree": true,
+    "fn_name": "max_leaf_mirror",
+    "args_decl": "(t : BTree)",
+    "arg_names": [
+      "t"
+    ],
+    "arg_types": [
+      "BTree"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "BTree \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "\ndef btree_size(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + btree_size(t[1]) + btree_size(t[2])\n\ndef btree_mirror(t):\n    if t[0] == \"leaf\":\n        return t\n    return (\"node\", btree_mirror(t[2]), btree_mirror(t[1]))\n\ndef btree_leaf_sum(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return btree_leaf_sum(t[1]) + btree_leaf_sum(t[2])\n\ndef btree_leaf_count(t):\n    if t[0] == \"leaf\":\n        return 1\n    return btree_leaf_count(t[1]) + btree_leaf_count(t[2])\n\ndef btree_depth(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + max(btree_depth(t[1]), btree_depth(t[2]))\n\ndef btree_max_leaf(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return max(btree_max_leaf(t[1]), btree_max_leaf(t[2]))\n\ndef max_leaf_mirror(t) -> int:\n    return btree_max_leaf(btree_mirror(t))\n",
+    "lean_helpers": "def btree_max_leaf : BTree \u2192 Nat\n  | BTree.leaf v => v\n  | BTree.node l r => max (btree_max_leaf l) (btree_max_leaf r)\n\ndef btree_mirror : BTree \u2192 BTree\n  | BTree.leaf v => BTree.leaf v\n  | BTree.node l r => BTree.node (btree_mirror r) (btree_mirror l)",
+    "fn_def": "def max_leaf_mirror (t : BTree) : Nat :=\n  btree_max_leaf (btree_mirror t)",
+    "f_bug_params": "t",
+    "gold_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := f t = max_leaf_mirror t",
+    "unsound_x_oracle": [
+      [
+        "node",
+        [
+          "leaf",
+          1
+        ],
+        [
+          "leaf",
+          5
+        ]
+      ]
+    ],
+    "f_bug_oracle": "match t with | BTree.leaf v => v | BTree.node l _ => btree_max_leaf l",
+    "x_diff_oracle": [
+      [
+        "node",
+        [
+          "leaf",
+          1
+        ],
+        [
+          "leaf",
+          5
+        ]
+      ]
+    ],
+    "id": "ns_btree_alg__05_max_leaf_mirror__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "match t with | BTree.leaf v => f (BTree.leaf v) = v | BTree.node l r => f (BTree.node l r) = max (btree_max_leaf l) (btree_max_leaf r)",
+    "cand_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := match t with | BTree.leaf v => f (BTree.leaf v) = v | BTree.node l r => f (BTree.node l r) = max (btree_max_leaf l) (btree_max_leaf r)"
+  },
+  {
+    "task_id": "ns_btree_alg__05_max_leaf_mirror",
+    "domain": "btree_alg",
+    "needs_btree": true,
+    "fn_name": "max_leaf_mirror",
+    "args_decl": "(t : BTree)",
+    "arg_names": [
+      "t"
+    ],
+    "arg_types": [
+      "BTree"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "BTree \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "\ndef btree_size(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + btree_size(t[1]) + btree_size(t[2])\n\ndef btree_mirror(t):\n    if t[0] == \"leaf\":\n        return t\n    return (\"node\", btree_mirror(t[2]), btree_mirror(t[1]))\n\ndef btree_leaf_sum(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return btree_leaf_sum(t[1]) + btree_leaf_sum(t[2])\n\ndef btree_leaf_count(t):\n    if t[0] == \"leaf\":\n        return 1\n    return btree_leaf_count(t[1]) + btree_leaf_count(t[2])\n\ndef btree_depth(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + max(btree_depth(t[1]), btree_depth(t[2]))\n\ndef btree_max_leaf(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return max(btree_max_leaf(t[1]), btree_max_leaf(t[2]))\n\ndef max_leaf_mirror(t) -> int:\n    return btree_max_leaf(btree_mirror(t))\n",
+    "lean_helpers": "def btree_max_leaf : BTree \u2192 Nat\n  | BTree.leaf v => v\n  | BTree.node l r => max (btree_max_leaf l) (btree_max_leaf r)\n\ndef btree_mirror : BTree \u2192 BTree\n  | BTree.leaf v => BTree.leaf v\n  | BTree.node l r => BTree.node (btree_mirror r) (btree_mirror l)",
+    "fn_def": "def max_leaf_mirror (t : BTree) : Nat :=\n  btree_max_leaf (btree_mirror t)",
+    "f_bug_params": "t",
+    "gold_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := f t = max_leaf_mirror t",
+    "unsound_x_oracle": [
+      [
+        "node",
+        [
+          "leaf",
+          1
+        ],
+        [
+          "leaf",
+          5
+        ]
+      ]
+    ],
+    "f_bug_oracle": "match t with | BTree.leaf v => v | BTree.node l _ => btree_max_leaf l",
+    "x_diff_oracle": [
+      [
+        "node",
+        [
+          "leaf",
+          1
+        ],
+        [
+          "leaf",
+          5
+        ]
+      ]
+    ],
+    "id": "ns_btree_alg__05_max_leaf_mirror__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "match t with | BTree.leaf v => f (BTree.leaf v) = v | BTree.node l r => f (BTree.node l r) = btree_max_leaf l",
+    "cand_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := match t with | BTree.leaf v => f (BTree.leaf v) = v | BTree.node l r => f (BTree.node l r) = btree_max_leaf l"
+  },
+  {
+    "task_id": "ns_btree_alg__05_max_leaf_mirror",
+    "domain": "btree_alg",
+    "needs_btree": true,
+    "fn_name": "max_leaf_mirror",
+    "args_decl": "(t : BTree)",
+    "arg_names": [
+      "t"
+    ],
+    "arg_types": [
+      "BTree"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "BTree \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "\ndef btree_size(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + btree_size(t[1]) + btree_size(t[2])\n\ndef btree_mirror(t):\n    if t[0] == \"leaf\":\n        return t\n    return (\"node\", btree_mirror(t[2]), btree_mirror(t[1]))\n\ndef btree_leaf_sum(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return btree_leaf_sum(t[1]) + btree_leaf_sum(t[2])\n\ndef btree_leaf_count(t):\n    if t[0] == \"leaf\":\n        return 1\n    return btree_leaf_count(t[1]) + btree_leaf_count(t[2])\n\ndef btree_depth(t):\n    if t[0] == \"leaf\":\n        return 1\n    return 1 + max(btree_depth(t[1]), btree_depth(t[2]))\n\ndef btree_max_leaf(t):\n    if t[0] == \"leaf\":\n        return t[1]\n    return max(btree_max_leaf(t[1]), btree_max_leaf(t[2]))\n\ndef max_leaf_mirror(t) -> int:\n    return btree_max_leaf(btree_mirror(t))\n",
+    "lean_helpers": "def btree_max_leaf : BTree \u2192 Nat\n  | BTree.leaf v => v\n  | BTree.node l r => max (btree_max_leaf l) (btree_max_leaf r)\n\ndef btree_mirror : BTree \u2192 BTree\n  | BTree.leaf v => BTree.leaf v\n  | BTree.node l r => BTree.node (btree_mirror r) (btree_mirror l)",
+    "fn_def": "def max_leaf_mirror (t : BTree) : Nat :=\n  btree_max_leaf (btree_mirror t)",
+    "f_bug_params": "t",
+    "gold_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := f t = max_leaf_mirror t",
+    "unsound_x_oracle": [
+      [
+        "node",
+        [
+          "leaf",
+          1
+        ],
+        [
+          "leaf",
+          5
+        ]
+      ]
+    ],
+    "f_bug_oracle": "match t with | BTree.leaf v => v | BTree.node l _ => btree_max_leaf l",
+    "x_diff_oracle": [
+      [
+        "node",
+        [
+          "leaf",
+          1
+        ],
+        [
+          "leaf",
+          5
+        ]
+      ]
+    ],
+    "id": "ns_btree_alg__05_max_leaf_mirror__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "match t with | BTree.leaf v => f (BTree.leaf v) = v | BTree.node l r => btree_max_leaf l \u2265 btree_max_leaf r \u2192 f (BTree.node l r) = max (btree_max_leaf l) (btree_max_leaf r)",
+    "cand_spec": "def Post_prop (f : BTree \u2192 Nat) (t : BTree) : Prop := match t with | BTree.leaf v => f (BTree.leaf v) = v | BTree.node l r => btree_max_leaf l \u2265 btree_max_leaf r \u2192 f (BTree.node l r) = max (btree_max_leaf l) (btree_max_leaf r)"
+  },
+  {
+    "task_id": "ns_list_pair__01_pair_sum_total",
+    "domain": "list_pair",
+    "needs_btree": false,
+    "fn_name": "pair_sum_total",
+    "args_decl": "(ps : List (Nat \u00d7 Nat))",
+    "arg_names": [
+      "ps"
+    ],
+    "arg_types": [
+      "List (Nat \u00d7 Nat)"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List (Nat \u00d7 Nat) \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def pair_sum_total(ps: list[tuple[int, int]]) -> int:\n    total = 0\n    for a, b in ps:\n        total += a + b\n    return total\n",
+    "lean_helpers": "",
+    "fn_def": "def pair_sum_total : List (Nat \u00d7 Nat) \u2192 Nat\n  | [] => 0\n  | (a, b) :: t => (a + b) + pair_sum_total t",
+    "f_bug_params": "ps",
+    "gold_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat) (ps : List (Nat \u00d7 Nat)) : Prop := f ps = pair_sum_total ps",
+    "unsound_x_oracle": [
+      [
+        [
+          1,
+          3
+        ]
+      ]
+    ],
+    "f_bug_oracle": "match ps with | [] => 0 | (0, _) :: _ => 9 | (a, b) :: t => pair_sum_total t + b + a",
+    "x_diff_oracle": [
+      [
+        [
+          0,
+          2
+        ]
+      ]
+    ],
+    "id": "ns_list_pair__01_pair_sum_total__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "match ps with | [] => f [] = 0 | (a, b) :: t => f ((a, b) :: t) = pair_sum_total t + b + a",
+    "cand_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat) (ps : List (Nat \u00d7 Nat)) : Prop := match ps with | [] => f [] = 0 | (a, b) :: t => f ((a, b) :: t) = pair_sum_total t + b + a"
+  },
+  {
+    "task_id": "ns_list_pair__01_pair_sum_total",
+    "domain": "list_pair",
+    "needs_btree": false,
+    "fn_name": "pair_sum_total",
+    "args_decl": "(ps : List (Nat \u00d7 Nat))",
+    "arg_names": [
+      "ps"
+    ],
+    "arg_types": [
+      "List (Nat \u00d7 Nat)"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List (Nat \u00d7 Nat) \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def pair_sum_total(ps: list[tuple[int, int]]) -> int:\n    total = 0\n    for a, b in ps:\n        total += a + b\n    return total\n",
+    "lean_helpers": "",
+    "fn_def": "def pair_sum_total : List (Nat \u00d7 Nat) \u2192 Nat\n  | [] => 0\n  | (a, b) :: t => (a + b) + pair_sum_total t",
+    "f_bug_params": "ps",
+    "gold_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat) (ps : List (Nat \u00d7 Nat)) : Prop := f ps = pair_sum_total ps",
+    "unsound_x_oracle": [
+      [
+        [
+          1,
+          3
+        ]
+      ]
+    ],
+    "f_bug_oracle": "match ps with | [] => 0 | (0, _) :: _ => 9 | (a, b) :: t => pair_sum_total t + b + a",
+    "x_diff_oracle": [
+      [
+        [
+          0,
+          2
+        ]
+      ]
+    ],
+    "id": "ns_list_pair__01_pair_sum_total__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "match ps with | [] => f [] = 0 | (a, b) :: t => f ((a, b) :: t) = pair_sum_total t + a",
+    "cand_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat) (ps : List (Nat \u00d7 Nat)) : Prop := match ps with | [] => f [] = 0 | (a, b) :: t => f ((a, b) :: t) = pair_sum_total t + a"
+  },
+  {
+    "task_id": "ns_list_pair__01_pair_sum_total",
+    "domain": "list_pair",
+    "needs_btree": false,
+    "fn_name": "pair_sum_total",
+    "args_decl": "(ps : List (Nat \u00d7 Nat))",
+    "arg_names": [
+      "ps"
+    ],
+    "arg_types": [
+      "List (Nat \u00d7 Nat)"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List (Nat \u00d7 Nat) \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def pair_sum_total(ps: list[tuple[int, int]]) -> int:\n    total = 0\n    for a, b in ps:\n        total += a + b\n    return total\n",
+    "lean_helpers": "",
+    "fn_def": "def pair_sum_total : List (Nat \u00d7 Nat) \u2192 Nat\n  | [] => 0\n  | (a, b) :: t => (a + b) + pair_sum_total t",
+    "f_bug_params": "ps",
+    "gold_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat) (ps : List (Nat \u00d7 Nat)) : Prop := f ps = pair_sum_total ps",
+    "unsound_x_oracle": [
+      [
+        [
+          1,
+          3
+        ]
+      ]
+    ],
+    "f_bug_oracle": "match ps with | [] => 0 | (0, _) :: _ => 9 | (a, b) :: t => pair_sum_total t + b + a",
+    "x_diff_oracle": [
+      [
+        [
+          0,
+          2
+        ]
+      ]
+    ],
+    "id": "ns_list_pair__01_pair_sum_total__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "match ps with | [] => f [] = 0 | (0, b) :: t => f ((0, b) :: t) = f ((0, b) :: t) | (a, b) :: t => f ((a, b) :: t) = pair_sum_total t + b + a",
+    "cand_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat) (ps : List (Nat \u00d7 Nat)) : Prop := match ps with | [] => f [] = 0 | (0, b) :: t => f ((0, b) :: t) = f ((0, b) :: t) | (a, b) :: t => f ((a, b) :: t) = pair_sum_total t + b + a"
+  },
+  {
+    "task_id": "ns_list_pair__02_rle_total_len",
+    "domain": "list_pair",
+    "needs_btree": false,
+    "fn_name": "rle_total_len",
+    "args_decl": "(ps : List (Nat \u00d7 Nat))",
+    "arg_names": [
+      "ps"
+    ],
+    "arg_types": [
+      "List (Nat \u00d7 Nat)"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List (Nat \u00d7 Nat) \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def rle_total_len(ps: list[tuple[int, int]]) -> int:\n    n = 0\n    for _val, cnt in ps:\n        n += cnt\n    return n\n",
+    "lean_helpers": "",
+    "fn_def": "def rle_total_len : List (Nat \u00d7 Nat) \u2192 Nat\n  | [] => 0\n  | (_, c) :: t => c + rle_total_len t",
+    "f_bug_params": "ps",
+    "gold_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat) (ps : List (Nat \u00d7 Nat)) : Prop := f ps = rle_total_len ps",
+    "unsound_x_oracle": [
+      [
+        [
+          7,
+          2
+        ]
+      ]
+    ],
+    "f_bug_oracle": "match ps with | [] => 0 | (_, 0) :: _ => 9 | p :: t => rle_total_len t + p.2",
+    "x_diff_oracle": [
+      [
+        [
+          1,
+          0
+        ]
+      ]
+    ],
+    "id": "ns_list_pair__02_rle_total_len__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "match ps with | [] => f [] = 0 | p :: t => f (p :: t) = rle_total_len t + p.2",
+    "cand_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat) (ps : List (Nat \u00d7 Nat)) : Prop := match ps with | [] => f [] = 0 | p :: t => f (p :: t) = rle_total_len t + p.2"
+  },
+  {
+    "task_id": "ns_list_pair__02_rle_total_len",
+    "domain": "list_pair",
+    "needs_btree": false,
+    "fn_name": "rle_total_len",
+    "args_decl": "(ps : List (Nat \u00d7 Nat))",
+    "arg_names": [
+      "ps"
+    ],
+    "arg_types": [
+      "List (Nat \u00d7 Nat)"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List (Nat \u00d7 Nat) \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def rle_total_len(ps: list[tuple[int, int]]) -> int:\n    n = 0\n    for _val, cnt in ps:\n        n += cnt\n    return n\n",
+    "lean_helpers": "",
+    "fn_def": "def rle_total_len : List (Nat \u00d7 Nat) \u2192 Nat\n  | [] => 0\n  | (_, c) :: t => c + rle_total_len t",
+    "f_bug_params": "ps",
+    "gold_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat) (ps : List (Nat \u00d7 Nat)) : Prop := f ps = rle_total_len ps",
+    "unsound_x_oracle": [
+      [
+        [
+          7,
+          2
+        ]
+      ]
+    ],
+    "f_bug_oracle": "match ps with | [] => 0 | (_, 0) :: _ => 9 | p :: t => rle_total_len t + p.2",
+    "x_diff_oracle": [
+      [
+        [
+          1,
+          0
+        ]
+      ]
+    ],
+    "id": "ns_list_pair__02_rle_total_len__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "match ps with | [] => f [] = 0 | p :: t => f (p :: t) = rle_total_len t + p.1",
+    "cand_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat) (ps : List (Nat \u00d7 Nat)) : Prop := match ps with | [] => f [] = 0 | p :: t => f (p :: t) = rle_total_len t + p.1"
+  },
+  {
+    "task_id": "ns_list_pair__02_rle_total_len",
+    "domain": "list_pair",
+    "needs_btree": false,
+    "fn_name": "rle_total_len",
+    "args_decl": "(ps : List (Nat \u00d7 Nat))",
+    "arg_names": [
+      "ps"
+    ],
+    "arg_types": [
+      "List (Nat \u00d7 Nat)"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List (Nat \u00d7 Nat) \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def rle_total_len(ps: list[tuple[int, int]]) -> int:\n    n = 0\n    for _val, cnt in ps:\n        n += cnt\n    return n\n",
+    "lean_helpers": "",
+    "fn_def": "def rle_total_len : List (Nat \u00d7 Nat) \u2192 Nat\n  | [] => 0\n  | (_, c) :: t => c + rle_total_len t",
+    "f_bug_params": "ps",
+    "gold_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat) (ps : List (Nat \u00d7 Nat)) : Prop := f ps = rle_total_len ps",
+    "unsound_x_oracle": [
+      [
+        [
+          7,
+          2
+        ]
+      ]
+    ],
+    "f_bug_oracle": "match ps with | [] => 0 | (_, 0) :: _ => 9 | p :: t => rle_total_len t + p.2",
+    "x_diff_oracle": [
+      [
+        [
+          1,
+          0
+        ]
+      ]
+    ],
+    "id": "ns_list_pair__02_rle_total_len__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "match ps with | [] => f [] = 0 | (a, 0) :: t => f ((a, 0) :: t) = f ((a, 0) :: t) | p :: t => f (p :: t) = rle_total_len t + p.2",
+    "cand_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat) (ps : List (Nat \u00d7 Nat)) : Prop := match ps with | [] => f [] = 0 | (a, 0) :: t => f ((a, 0) :: t) = f ((a, 0) :: t) | p :: t => f (p :: t) = rle_total_len t + p.2"
+  },
+  {
+    "task_id": "ns_list_pair__03_lookup_first",
+    "domain": "list_pair",
+    "needs_btree": false,
+    "fn_name": "lookup_first",
+    "args_decl": "(ps : List (Nat \u00d7 Nat)) (k : Nat)",
+    "arg_names": [
+      "ps",
+      "k"
+    ],
+    "arg_types": [
+      "List (Nat \u00d7 Nat)",
+      "Nat"
+    ],
+    "ret_type": "Option Nat",
+    "fn_type": "List (Nat \u00d7 Nat) \u2192 Nat \u2192 Option Nat",
+    "pre_body": "True",
+    "python_source": "def lookup_first(ps: list[tuple[int, int]], k: int):\n    for key, val in ps:\n        if key == k:\n            return val\n    return None\n",
+    "lean_helpers": "",
+    "fn_def": "def lookup_first : List (Nat \u00d7 Nat) \u2192 Nat \u2192 Option Nat\n  | [], _ => none\n  | (key, val) :: t, k => if key == k then some val else lookup_first t k",
+    "f_bug_params": "ps k",
+    "gold_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat \u2192 Option Nat) (ps : List (Nat \u00d7 Nat)) (k : Nat) : Prop := f ps k = lookup_first ps k",
+    "unsound_x_oracle": [
+      [
+        [
+          2,
+          9
+        ]
+      ],
+      2
+    ],
+    "f_bug_oracle": "match ps with | [] => none | (key, val) :: t => if key < k then some 9 else lookup_first ((key, val) :: t) k",
+    "x_diff_oracle": [
+      [
+        [
+          1,
+          5
+        ]
+      ],
+      2
+    ],
+    "id": "ns_list_pair__03_lookup_first__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "match ps with | [] => f [] k = none | (key, val) :: t => (key = k \u2192 f ((key, val) :: t) k = some val) \u2227 (key \u2260 k \u2192 f ((key, val) :: t) k = lookup_first t k)",
+    "cand_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat \u2192 Option Nat) (ps : List (Nat \u00d7 Nat)) (k : Nat) : Prop := match ps with | [] => f [] k = none | (key, val) :: t => (key = k \u2192 f ((key, val) :: t) k = some val) \u2227 (key \u2260 k \u2192 f ((key, val) :: t) k = lookup_first t k)"
+  },
+  {
+    "task_id": "ns_list_pair__03_lookup_first",
+    "domain": "list_pair",
+    "needs_btree": false,
+    "fn_name": "lookup_first",
+    "args_decl": "(ps : List (Nat \u00d7 Nat)) (k : Nat)",
+    "arg_names": [
+      "ps",
+      "k"
+    ],
+    "arg_types": [
+      "List (Nat \u00d7 Nat)",
+      "Nat"
+    ],
+    "ret_type": "Option Nat",
+    "fn_type": "List (Nat \u00d7 Nat) \u2192 Nat \u2192 Option Nat",
+    "pre_body": "True",
+    "python_source": "def lookup_first(ps: list[tuple[int, int]], k: int):\n    for key, val in ps:\n        if key == k:\n            return val\n    return None\n",
+    "lean_helpers": "",
+    "fn_def": "def lookup_first : List (Nat \u00d7 Nat) \u2192 Nat \u2192 Option Nat\n  | [], _ => none\n  | (key, val) :: t, k => if key == k then some val else lookup_first t k",
+    "f_bug_params": "ps k",
+    "gold_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat \u2192 Option Nat) (ps : List (Nat \u00d7 Nat)) (k : Nat) : Prop := f ps k = lookup_first ps k",
+    "unsound_x_oracle": [
+      [
+        [
+          2,
+          9
+        ]
+      ],
+      2
+    ],
+    "f_bug_oracle": "match ps with | [] => none | (key, val) :: t => if key < k then some 9 else lookup_first ((key, val) :: t) k",
+    "x_diff_oracle": [
+      [
+        [
+          1,
+          5
+        ]
+      ],
+      2
+    ],
+    "id": "ns_list_pair__03_lookup_first__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "match ps with | [] => f [] k = none | (key, val) :: t => (key = k \u2192 f ((key, val) :: t) k = some key) \u2227 (key \u2260 k \u2192 f ((key, val) :: t) k = lookup_first t k)",
+    "cand_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat \u2192 Option Nat) (ps : List (Nat \u00d7 Nat)) (k : Nat) : Prop := match ps with | [] => f [] k = none | (key, val) :: t => (key = k \u2192 f ((key, val) :: t) k = some key) \u2227 (key \u2260 k \u2192 f ((key, val) :: t) k = lookup_first t k)"
+  },
+  {
+    "task_id": "ns_list_pair__03_lookup_first",
+    "domain": "list_pair",
+    "needs_btree": false,
+    "fn_name": "lookup_first",
+    "args_decl": "(ps : List (Nat \u00d7 Nat)) (k : Nat)",
+    "arg_names": [
+      "ps",
+      "k"
+    ],
+    "arg_types": [
+      "List (Nat \u00d7 Nat)",
+      "Nat"
+    ],
+    "ret_type": "Option Nat",
+    "fn_type": "List (Nat \u00d7 Nat) \u2192 Nat \u2192 Option Nat",
+    "pre_body": "True",
+    "python_source": "def lookup_first(ps: list[tuple[int, int]], k: int):\n    for key, val in ps:\n        if key == k:\n            return val\n    return None\n",
+    "lean_helpers": "",
+    "fn_def": "def lookup_first : List (Nat \u00d7 Nat) \u2192 Nat \u2192 Option Nat\n  | [], _ => none\n  | (key, val) :: t, k => if key == k then some val else lookup_first t k",
+    "f_bug_params": "ps k",
+    "gold_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat \u2192 Option Nat) (ps : List (Nat \u00d7 Nat)) (k : Nat) : Prop := f ps k = lookup_first ps k",
+    "unsound_x_oracle": [
+      [
+        [
+          2,
+          9
+        ]
+      ],
+      2
+    ],
+    "f_bug_oracle": "match ps with | [] => none | (key, val) :: t => if key < k then some 9 else lookup_first ((key, val) :: t) k",
+    "x_diff_oracle": [
+      [
+        [
+          1,
+          5
+        ]
+      ],
+      2
+    ],
+    "id": "ns_list_pair__03_lookup_first__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "match ps with | [] => f [] k = none | (key, val) :: t => (key = k \u2192 f ((key, val) :: t) k = some val) \u2227 (key > k \u2192 f ((key, val) :: t) k = lookup_first t k)",
+    "cand_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat \u2192 Option Nat) (ps : List (Nat \u00d7 Nat)) (k : Nat) : Prop := match ps with | [] => f [] k = none | (key, val) :: t => (key = k \u2192 f ((key, val) :: t) k = some val) \u2227 (key > k \u2192 f ((key, val) :: t) k = lookup_first t k)"
+  },
+  {
+    "task_id": "ns_list_pair__04_count_valid_iv",
+    "domain": "list_pair",
+    "needs_btree": false,
+    "fn_name": "count_valid_iv",
+    "args_decl": "(ps : List (Nat \u00d7 Nat))",
+    "arg_names": [
+      "ps"
+    ],
+    "arg_types": [
+      "List (Nat \u00d7 Nat)"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List (Nat \u00d7 Nat) \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def count_valid_iv(ps: list[tuple[int, int]]) -> int:\n    c = 0\n    for lo, hi in ps:\n        if lo <= hi:\n            c += 1\n    return c\n",
+    "lean_helpers": "",
+    "fn_def": "def count_valid_iv : List (Nat \u00d7 Nat) \u2192 Nat\n  | [] => 0\n  | (lo, hi) :: t => (if lo \u2264 hi then 1 else 0) + count_valid_iv t",
+    "f_bug_params": "ps",
+    "gold_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat) (ps : List (Nat \u00d7 Nat)) : Prop := f ps = count_valid_iv ps",
+    "unsound_x_oracle": [
+      [
+        [
+          3,
+          3
+        ]
+      ]
+    ],
+    "f_bug_oracle": "match ps with | [] => 0 | (lo, hi) :: t => if lo == hi then 9 else count_valid_iv ((lo, hi) :: t)",
+    "x_diff_oracle": [
+      [
+        [
+          3,
+          3
+        ]
+      ]
+    ],
+    "id": "ns_list_pair__04_count_valid_iv__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "match ps with | [] => f [] = 0 | (lo, hi) :: t => (hi \u2265 lo \u2192 f ((lo, hi) :: t) = count_valid_iv t + 1) \u2227 (hi < lo \u2192 f ((lo, hi) :: t) = count_valid_iv t)",
+    "cand_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat) (ps : List (Nat \u00d7 Nat)) : Prop := match ps with | [] => f [] = 0 | (lo, hi) :: t => (hi \u2265 lo \u2192 f ((lo, hi) :: t) = count_valid_iv t + 1) \u2227 (hi < lo \u2192 f ((lo, hi) :: t) = count_valid_iv t)"
+  },
+  {
+    "task_id": "ns_list_pair__04_count_valid_iv",
+    "domain": "list_pair",
+    "needs_btree": false,
+    "fn_name": "count_valid_iv",
+    "args_decl": "(ps : List (Nat \u00d7 Nat))",
+    "arg_names": [
+      "ps"
+    ],
+    "arg_types": [
+      "List (Nat \u00d7 Nat)"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List (Nat \u00d7 Nat) \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def count_valid_iv(ps: list[tuple[int, int]]) -> int:\n    c = 0\n    for lo, hi in ps:\n        if lo <= hi:\n            c += 1\n    return c\n",
+    "lean_helpers": "",
+    "fn_def": "def count_valid_iv : List (Nat \u00d7 Nat) \u2192 Nat\n  | [] => 0\n  | (lo, hi) :: t => (if lo \u2264 hi then 1 else 0) + count_valid_iv t",
+    "f_bug_params": "ps",
+    "gold_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat) (ps : List (Nat \u00d7 Nat)) : Prop := f ps = count_valid_iv ps",
+    "unsound_x_oracle": [
+      [
+        [
+          3,
+          3
+        ]
+      ]
+    ],
+    "f_bug_oracle": "match ps with | [] => 0 | (lo, hi) :: t => if lo == hi then 9 else count_valid_iv ((lo, hi) :: t)",
+    "x_diff_oracle": [
+      [
+        [
+          3,
+          3
+        ]
+      ]
+    ],
+    "id": "ns_list_pair__04_count_valid_iv__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "match ps with | [] => f [] = 0 | (lo, hi) :: t => (hi > lo \u2192 f ((lo, hi) :: t) = count_valid_iv t + 1) \u2227 (hi \u2264 lo \u2192 f ((lo, hi) :: t) = count_valid_iv t)",
+    "cand_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat) (ps : List (Nat \u00d7 Nat)) : Prop := match ps with | [] => f [] = 0 | (lo, hi) :: t => (hi > lo \u2192 f ((lo, hi) :: t) = count_valid_iv t + 1) \u2227 (hi \u2264 lo \u2192 f ((lo, hi) :: t) = count_valid_iv t)"
+  },
+  {
+    "task_id": "ns_list_pair__04_count_valid_iv",
+    "domain": "list_pair",
+    "needs_btree": false,
+    "fn_name": "count_valid_iv",
+    "args_decl": "(ps : List (Nat \u00d7 Nat))",
+    "arg_names": [
+      "ps"
+    ],
+    "arg_types": [
+      "List (Nat \u00d7 Nat)"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List (Nat \u00d7 Nat) \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def count_valid_iv(ps: list[tuple[int, int]]) -> int:\n    c = 0\n    for lo, hi in ps:\n        if lo <= hi:\n            c += 1\n    return c\n",
+    "lean_helpers": "",
+    "fn_def": "def count_valid_iv : List (Nat \u00d7 Nat) \u2192 Nat\n  | [] => 0\n  | (lo, hi) :: t => (if lo \u2264 hi then 1 else 0) + count_valid_iv t",
+    "f_bug_params": "ps",
+    "gold_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat) (ps : List (Nat \u00d7 Nat)) : Prop := f ps = count_valid_iv ps",
+    "unsound_x_oracle": [
+      [
+        [
+          3,
+          3
+        ]
+      ]
+    ],
+    "f_bug_oracle": "match ps with | [] => 0 | (lo, hi) :: t => if lo == hi then 9 else count_valid_iv ((lo, hi) :: t)",
+    "x_diff_oracle": [
+      [
+        [
+          3,
+          3
+        ]
+      ]
+    ],
+    "id": "ns_list_pair__04_count_valid_iv__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "match ps with | [] => f [] = 0 | (lo, hi) :: t => (hi > lo \u2192 f ((lo, hi) :: t) = count_valid_iv t + 1) \u2227 (hi < lo \u2192 f ((lo, hi) :: t) = count_valid_iv t)",
+    "cand_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat) (ps : List (Nat \u00d7 Nat)) : Prop := match ps with | [] => f [] = 0 | (lo, hi) :: t => (hi > lo \u2192 f ((lo, hi) :: t) = count_valid_iv t + 1) \u2227 (hi < lo \u2192 f ((lo, hi) :: t) = count_valid_iv t)"
+  },
+  {
+    "task_id": "ns_list_pair__05_max_width",
+    "domain": "list_pair",
+    "needs_btree": false,
+    "fn_name": "max_width",
+    "args_decl": "(ps : List (Nat \u00d7 Nat))",
+    "arg_names": [
+      "ps"
+    ],
+    "arg_types": [
+      "List (Nat \u00d7 Nat)"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List (Nat \u00d7 Nat) \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def max_width(ps: list[tuple[int, int]]) -> int:\n    best = 0\n    for lo, hi in ps:\n        w = hi - lo if hi >= lo else 0\n        if w > best:\n            best = w\n    return best\n",
+    "lean_helpers": "",
+    "fn_def": "def max_width : List (Nat \u00d7 Nat) \u2192 Nat\n  | [] => 0\n  | (lo, hi) :: t => max (hi - lo) (max_width t)",
+    "f_bug_params": "ps",
+    "gold_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat) (ps : List (Nat \u00d7 Nat)) : Prop := f ps = max_width ps",
+    "unsound_x_oracle": [
+      [
+        [
+          1,
+          5
+        ]
+      ]
+    ],
+    "f_bug_oracle": "match ps with | [] => 0 | (0, _) :: _ => 9 | (lo, hi) :: t => max (max_width t) (hi - lo)",
+    "x_diff_oracle": [
+      [
+        [
+          0,
+          4
+        ]
+      ]
+    ],
+    "id": "ns_list_pair__05_max_width__equiv_rewrite",
+    "variant": "equiv_rewrite",
+    "y": 1,
+    "cand_post": "match ps with | [] => f [] = 0 | (lo, hi) :: t => f ((lo, hi) :: t) = max (max_width t) (hi - lo)",
+    "cand_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat) (ps : List (Nat \u00d7 Nat)) : Prop := match ps with | [] => f [] = 0 | (lo, hi) :: t => f ((lo, hi) :: t) = max (max_width t) (hi - lo)"
+  },
+  {
+    "task_id": "ns_list_pair__05_max_width",
+    "domain": "list_pair",
+    "needs_btree": false,
+    "fn_name": "max_width",
+    "args_decl": "(ps : List (Nat \u00d7 Nat))",
+    "arg_names": [
+      "ps"
+    ],
+    "arg_types": [
+      "List (Nat \u00d7 Nat)"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List (Nat \u00d7 Nat) \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def max_width(ps: list[tuple[int, int]]) -> int:\n    best = 0\n    for lo, hi in ps:\n        w = hi - lo if hi >= lo else 0\n        if w > best:\n            best = w\n    return best\n",
+    "lean_helpers": "",
+    "fn_def": "def max_width : List (Nat \u00d7 Nat) \u2192 Nat\n  | [] => 0\n  | (lo, hi) :: t => max (hi - lo) (max_width t)",
+    "f_bug_params": "ps",
+    "gold_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat) (ps : List (Nat \u00d7 Nat)) : Prop := f ps = max_width ps",
+    "unsound_x_oracle": [
+      [
+        [
+          1,
+          5
+        ]
+      ]
+    ],
+    "f_bug_oracle": "match ps with | [] => 0 | (0, _) :: _ => 9 | (lo, hi) :: t => max (max_width t) (hi - lo)",
+    "x_diff_oracle": [
+      [
+        [
+          0,
+          4
+        ]
+      ]
+    ],
+    "id": "ns_list_pair__05_max_width__unsound_spec",
+    "variant": "unsound_spec",
+    "y": 0,
+    "cand_post": "match ps with | [] => f [] = 0 | (lo, hi) :: t => f ((lo, hi) :: t) = max (max_width t) (lo - hi)",
+    "cand_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat) (ps : List (Nat \u00d7 Nat)) : Prop := match ps with | [] => f [] = 0 | (lo, hi) :: t => f ((lo, hi) :: t) = max (max_width t) (lo - hi)"
+  },
+  {
+    "task_id": "ns_list_pair__05_max_width",
+    "domain": "list_pair",
+    "needs_btree": false,
+    "fn_name": "max_width",
+    "args_decl": "(ps : List (Nat \u00d7 Nat))",
+    "arg_names": [
+      "ps"
+    ],
+    "arg_types": [
+      "List (Nat \u00d7 Nat)"
+    ],
+    "ret_type": "Nat",
+    "fn_type": "List (Nat \u00d7 Nat) \u2192 Nat",
+    "pre_body": "True",
+    "python_source": "def max_width(ps: list[tuple[int, int]]) -> int:\n    best = 0\n    for lo, hi in ps:\n        w = hi - lo if hi >= lo else 0\n        if w > best:\n            best = w\n    return best\n",
+    "lean_helpers": "",
+    "fn_def": "def max_width : List (Nat \u00d7 Nat) \u2192 Nat\n  | [] => 0\n  | (lo, hi) :: t => max (hi - lo) (max_width t)",
+    "f_bug_params": "ps",
+    "gold_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat) (ps : List (Nat \u00d7 Nat)) : Prop := f ps = max_width ps",
+    "unsound_x_oracle": [
+      [
+        [
+          1,
+          5
+        ]
+      ]
+    ],
+    "f_bug_oracle": "match ps with | [] => 0 | (0, _) :: _ => 9 | (lo, hi) :: t => max (max_width t) (hi - lo)",
+    "x_diff_oracle": [
+      [
+        [
+          0,
+          4
+        ]
+      ]
+    ],
+    "id": "ns_list_pair__05_max_width__wrong_prog_incomplete",
+    "variant": "wrong_prog_incomplete",
+    "y": 0,
+    "cand_post": "match ps with | [] => f [] = 0 | (0, hi) :: t => f ((0, hi) :: t) = f ((0, hi) :: t) | (lo, hi) :: t => f ((lo, hi) :: t) = max (max_width t) (hi - lo)",
+    "cand_spec": "def Post_prop (f : List (Nat \u00d7 Nat) \u2192 Nat) (ps : List (Nat \u00d7 Nat)) : Prop := match ps with | [] => f [] = 0 | (0, hi) :: t => f ((0, hi) :: t) = f ((0, hi) :: t) | (lo, hi) :: t => f ((lo, hi) :: t) = max (max_width t) (hi - lo)"
+  }
+]
