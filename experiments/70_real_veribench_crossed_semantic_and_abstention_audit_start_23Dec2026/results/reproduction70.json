@@ -1,0 +1,40 @@
+{
+  "artifacts": {
+    "joint_diagnostics70.json": {
+      "byte_identical": true,
+      "bytes": 453467,
+      "run1_sha256": "d320a4ca56505026059bf2e55b616b8768bc21530693a5e0f7b7ea7617b60ed4",
+      "run2_sha256": "d320a4ca56505026059bf2e55b616b8768bc21530693a5e0f7b7ea7617b60ed4"
+    },
+    "joint_diagnostics70_predictions.json": {
+      "byte_identical": true,
+      "bytes": 146408,
+      "run1_sha256": "f7878c5c1d7936619570684646a530d2f588ffb046381b01e7f8f671b0263431",
+      "run2_sha256": "f7878c5c1d7936619570684646a530d2f588ffb046381b01e7f8f671b0263431"
+    }
+  },
+  "byte_identical": true,
+  "command": "python3 scripts/reproduce_joint_diagnostics70.py",
+  "python": "3.11.6",
+  "python_hash_seed": "0",
+  "runs": [
+    {
+      "label": "run1",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "DIAGNOSTICS COMPLETE: branch=12/12; panels=7 x 2 banks x 16 folds; legacy=match; masked negative control=PASS\nGATES: historical original=False, historical amended=True; fold-fitted original=False, fold-fitted amended=True\nsingle_program_fold_fitted: 32/64 acc=0.500000 CP95=[0.372323,0.627677] AUROC=0.500000\nsingle_spec_fold_fitted: 32/64 acc=0.500000 CP95=[0.372323,0.627677] AUROC=0.500000\njoint_token_tfidf_12: 32/64 acc=0.500000 CP95=[0.372323,0.627677] AUROC=0.503906\njoint_token_tfidf_13: 32/64 acc=0.500000 CP95=[0.372323,0.627677] AUROC=0.505859\njoint_char_tfidf_35: 32/64 acc=0.500000 CP95=[0.372323,0.627677] AUROC=0.490234\njoint_overlap_logistic: 35/64 acc=0.546875 CP95=[0.417476,0.671793] AUROC=0.520996\njoint_overlap_random_forest: 31/64 acc=0.484375 CP95=[0.357502,0.612741] AUROC=0.491211\nWROTE /private<OUTPUT_DIR>/joint_diagnostics70.json\nWROTE /private<OUTPUT_DIR>/joint_diagnostics70_predictions.json\n"
+    },
+    {
+      "label": "run2",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "DIAGNOSTICS COMPLETE: branch=12/12; panels=7 x 2 banks x 16 folds; legacy=match; masked negative control=PASS\nGATES: historical original=False, historical amended=True; fold-fitted original=False, fold-fitted amended=True\nsingle_program_fold_fitted: 32/64 acc=0.500000 CP95=[0.372323,0.627677] AUROC=0.500000\nsingle_spec_fold_fitted: 32/64 acc=0.500000 CP95=[0.372323,0.627677] AUROC=0.500000\njoint_token_tfidf_12: 32/64 acc=0.500000 CP95=[0.372323,0.627677] AUROC=0.503906\njoint_token_tfidf_13: 32/64 acc=0.500000 CP95=[0.372323,0.627677] AUROC=0.505859\njoint_char_tfidf_35: 32/64 acc=0.500000 CP95=[0.372323,0.627677] AUROC=0.490234\njoint_overlap_logistic: 35/64 acc=0.546875 CP95=[0.417476,0.671793] AUROC=0.520996\njoint_overlap_random_forest: 31/64 acc=0.484375 CP95=[0.357502,0.612741] AUROC=0.491211\nWROTE /private<OUTPUT_DIR>/joint_diagnostics70.json\nWROTE /private<OUTPUT_DIR>/joint_diagnostics70_predictions.json\n"
+    }
+  ],
+  "schema_version": 1,
+  "script_sha256": "f0cf238e86cd20b67e9b7c5173e0502a438a9d21442c0160f8f7802dc372af35",
+  "status": "PASS",
+  "stderr_normalized_identical": true,
+  "stdout_normalized_identical": true,
+  "timeout_seconds_each": 1800
+}
