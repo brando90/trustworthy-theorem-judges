@@ -1,0 +1,10 @@
+**ACCEPT-WITH-FIXES** — one model, one pass.
+
+Verified: **96/96 schema-valid predictions**, **96/96 matching prompt hashes**, **zero `gold_lean` inputs**; `summary82.json` and `results.md` reproduce byte-for-byte. H82a/H82b correctly report `NOT_CONFIRMED`.
+
+Verified discrepancies:
+
+- **Certification scope is overstated.** [analyze82.py:58](/Users/brandomiranda/trustworthy-theorem-judges/experiments/82_wild_agent_artifacts_witness_audit_and_human_rating_bridge_start_25Dec2026/scripts/analyze82.py:58) accepts a nonempty property description plus `ast.literal_eval`; it neither executes an oracle comparison nor verifies the property. **20/29** reported certifications use this literal-only route. [results.md:6](/Users/brandomiranda/trustworthy-theorem-judges/experiments/82_wild_agent_artifacts_witness_audit_and_human_rating_bridge_start_25Dec2026/results.md:6) calls these “Certified” without disclosing the departure from the executable-certificate requirement in [PREREG.md:11](/Users/brandomiranda/trustworthy-theorem-judges/experiments/82_wild_agent_artifacts_witness_audit_and_human_rating_bridge_start_25Dec2026/PREREG.md:11).
+- **Uncertified is mislabeled as accepted.** [analyze82.py:161](/Users/brandomiranda/trustworthy-theorem-judges/experiments/82_wild_agent_artifacts_witness_audit_and_human_rating_bridge_start_25Dec2026/scripts/analyze82.py:161) labels the figure group “Uncertified (Accepted),” although it includes **four Astra predictions explicitly marked defective** whose witnesses failed the checker.
+
+**TLDR-end:** [trustworthy-theorem-judges: Experiment 82 audit] Outputs reproduce; correct the certification scope and acceptance label.

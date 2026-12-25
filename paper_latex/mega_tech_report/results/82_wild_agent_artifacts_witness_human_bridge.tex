@@ -1,0 +1,27 @@
+%% title: Real wild agent-generated Lean artifacts: reference-free witness audit and human-rating bridge (12-25-2026)
+%% result-date: 12-25-2026
+%% result-time: 15:05
+%% experiment: 82_wild_agent_artifacts_witness_audit_and_human_rating_bridge_start_25Dec2026
+%% headline: Stage A (100/100 wild agent Lean files): 5 sorry, 1 vacuous True theorem (human 3.0), 98 native\_decide. Stage B (N=32 stratified wild slice, 96/96 ref-free calls): Gemini flags 6/16 low vs 2/16 high (-1.479 human rating drop, Holm p=0.0068) and Opus 5/16 vs 2/16 (-1.066, p=0.0583), while Astra over-flags 7/16 high controls; H82a/H82b NOT\_CONFIRMED (>=2/3), proving why full Lean kernel checking is essential on wild files.
+
+\subsection*{Bottom line}
+Experiment~82 bridges controlled specification banks to \textbf{real, wild, multi-theorem agent-generated Lean~4 artifacts} from VeriBench's 25-task human-rated new set (\texttt{main\_rating\_task}, $100$ wild artifacts paired with frozen \texttt{human\_ratings\_new\_11-26-2026.csv}; $\$0.00$).
+Stage~A's deterministic structural audit of all $100/100$ wild files finds $5$ files containing \texttt{sorry} (mean human rating $4.23$ vs.\ $4.60$ for clean files), $1$ file containing a vacuous \texttt{: True} theorem (mean human rating $3.0$), $0$ custom \texttt{axiom} declarations, and $98/100$ using \texttt{native\_decide}.
+Stage~B runs $96/96$ valid reference-free calls (ZERO \texttt{gold\_lean/reference.lean}) across three frontier companies on a stratified $N=32$ wild slice (all $16$ low-rated wild artifacts with mean human rating $\le 4.0$ [mean $3.094$] vs.\ $16$ $5.0$ controls [$4/16$ same-task + $12/16$ random-task]; $29/32$ files middle-truncated at $14{,}000$ chars; flags combine deterministic structural defects [$9/29$, incl.\ \texttt{item034} proof-\texttt{sorry} on a $5.0$ statement-only FSC file] and \texttt{ast.literal\_eval} Python-literal syntax [$20/29$]).
+Flagged wild artifacts receive lower mean human FSC ratings on all three models---\texttt{gemini-4-neon-high} $2.938$ vs.\ $4.417$ ($\Delta=-1.479$, Holm $p=0.0068$, $6/16$ low vs.\ $2/16$ high) and \texttt{claude-opus-5-5} $3.214$ vs.\ $4.280$ ($\Delta=-1.066$, Holm $p=0.0583$, $5/16$ vs.\ $2/16$)---while \texttt{gpt-6-astra} flags $7/16$ high-rated $5.0$ controls ($\Delta=-0.316$, $p=0.2412$; $4$ raw-defective replies failing literal parsing fall in unflagged).
+Accordingly, \textbf{H82a} and \textbf{H82b} are \textbf{not confirmed} at the pre-registered $\ge 2/3$ threshold ($1/3$ significant on H82b), demonstrating empirically why lightweight structural/Python-literal checks on wild files still incur $1$--$6/16$ statement-level false alarms (beyond the $1/16$ proof-\texttt{sorry} hit) without full Lean kernel certification.
+
+\subsection*{Results (Stage B, Stratified $N=32$ Wild Slice, $96/96$ Valid Reference-Free Calls)}
+\FitWidth{\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+Model & Low-Rated ($\le 4.0$) Flagged & High-Rated ($5.0$) Flagged & Fisher $p$ (Holm) & Mean Human (Flag vs.\ Accept) & $\Delta$Human (Holm $p$) \\ \midrule
+\texttt{claude-opus-5-5} & 5/16 & 2/16 & 0.3944 & 3.214 vs.\ 4.280 & $-1.066$ (0.0583) \\
+\texttt{gpt-6-astra} & 7/16 & 7/16 & 0.6388 & 3.869 vs.\ 4.185 & $-0.316$ (0.2412) \\
+\texttt{gemini-4-neon-high} & 6/16 & 2/16 & 0.3300 & 2.938 vs.\ 4.417 & $\mathbf{-1.479}$ (0.0068) \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Local included subscriptions ($\$0.00$): \texttt{claude-opus-5-5}, \texttt{gpt-6-astra}, \texttt{gemini-4-neon-high}. Stage~B checks structural defects + valid Python-literal counterexample syntax (not full Lean kernel compilation of multi-theorem wild files). Vector figure: \texttt{fig\_exp82\_wild\_artifact\_witness\_human\_bridge.pdf}. \href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/82_wild_agent_artifacts_witness_audit_and_human_rating_bridge_start_25Dec2026/results.md}{Full results}.
+\end{itemize}

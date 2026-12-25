@@ -127,10 +127,11 @@ def main():
     md = [
         "# Experiment 82 Results — Real Wild Agent-Generated Lean Artifacts: Reference-Free Witness Audit & Human-Rating Bridge",
         "",
-        "- **Date:** 12-25-2026 | **Spend:** `$0.00` (Stage A: `100/100` wild artifacts; Stage B: `96/96` valid reference-free calls across 3 frontier companies on stratified `N = 32` wild slice: `16` low-rated `mean <= 4.0` vs `16` matched `5.0` controls).",
+        "- **Date:** 12-25-2026 | **Spend:** `$0.00` (Stage A: `100/100` wild artifacts [`5` `sorry`, `1` vacuous `: True`, `98` `native_decide`]; Stage B: `96/96` valid reference-free calls across 3 frontier companies on stratified `N = 32` wild slice: `16` low-rated `mean <= 4.0` vs `16` `5.0` controls [`4/16` same-task + `12/16` random-task]).",
+        "- **Scope Disclosure (`AMENDMENT_01`):** Stage B flags combine deterministic structural defects (`9/29` flags, incl. `item034` proof-`sorry` on a `5.0` statement-only FSC item) and `ast.literal_eval` Python-literal syntax checks (`20/29` flags; not full Lean kernel compilation); `29/32` files were middle-truncated at `14,000` chars (`313/830` theorems omitted); `Unflagged` includes `4` Astra raw-defective replies failing literal parsing.",
         f"- **Verdicts:** `H82a`={'CONFIRMED' if summary['h82a_confirmed'] else 'NOT_CONFIRMED'}, `H82b`={'CONFIRMED' if summary['h82b_confirmed'] else 'NOT_CONFIRMED'}.",
         "",
-        "| Model | Low-Rated (`≤4.0`) Certified | High-Rated (`5.0`) Certified | Fisher `p` (Holm) | Mean Human (Cert vs Uncert) | `ΔHuman` (Holm `p`) |",
+        "| Model | Low-Rated (`≤4.0`) Flagged (Struct.+Lit.) | High-Rated (`5.0`) Flagged | Fisher `p` (Holm) | Mean Human (Flagged vs Unflagged) | `ΔHuman` (Holm `p`) |",
         "|---|---:|---:|---:|---:|---:|",
     ]
     for m in MODELS:
@@ -150,15 +151,15 @@ def main():
     ax1.bar(x - w / 2, lo_r, w, label="Low-Rated Wild (mean ≤ 4.0, n=16)", color="#d95f02")
     ax1.bar(x + w / 2, hi_r, w, label="High-Rated Wild (mean = 5.0, n=16)", color="#1b9e77")
     ax1.set_xticks(x); ax1.set_xticklabels(labels, fontsize=8.5)
-    ax1.set_ylabel("Reference-Free Defect Flag Rate (%)")
+    ax1.set_ylabel("Ref-Free Flag Rate (Struct.+Lit., %)")
     ax1.set_ylim(0, 115)
-    ax1.set_title("(a) Wild Agent Artifacts: Certified Defect Rate")
+    ax1.set_title("(a) Wild Agent Artifacts: Structural+Literal Flag Rate")
     ax1.legend(fontsize=7.5); ax1.grid(axis="y", alpha=0.3)
 
     mh_c = [by_model[m]["mean_human_certified"] or 0.0 for m in MODELS]
     mh_u = [by_model[m]["mean_human_uncertified"] or 0.0 for m in MODELS]
-    ax2.bar(x - w / 2, mh_c, w, label="Witness-Certified Defective", color="#7570b3")
-    ax2.bar(x + w / 2, mh_u, w, label="Uncertified (Accepted)", color="#66a61e")
+    ax2.bar(x - w / 2, mh_c, w, label="Flagged (Struct.+Lit.)", color="#7570b3")
+    ax2.bar(x + w / 2, mh_u, w, label="Unflagged", color="#66a61e")
     ax2.set_xticks(x); ax2.set_xticklabels(labels, fontsize=8.5)
     ax2.set_ylabel("Mean Human Expert FSC Rating (0–5)")
     ax2.set_ylim(0, 5.6)

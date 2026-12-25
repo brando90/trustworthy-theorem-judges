@@ -1,0 +1,6 @@
+# Experiment 82 Amendment 01 — Scope & Reporting Clarifications (Dual-Company `agy` + `codex-su` QA)
+
+- **Date:** 12-25-2026 | **Sources:** `qa/results_qa_agy.txt`, `qa/results_qa_codex.txt`.
+1. **Stage B verification scope:** Stage B evaluates deterministic structural defects (`sorry`/`admit`/`axiom`/vacuous `: True`, `9/29` total flags) plus `ast.literal_eval` Python-literal witness syntax (`20/29` flags) rather than full executable-oracle or Lean kernel compilation on multi-theorem wild files (`PREREG.md` executable-oracle requirement deferred on wild files). Columns and figure legends are relabeled `"Flagged (Struct.+Lit.)"` and `"Unflagged"` (noting `4` `gpt-6-astra` raw-defective responses whose witnesses failed `ast.literal_eval` fall in `"Unflagged"`).
+2. **Middle truncation & control matching:** `run_exp82.py` truncated `29/32` wild Lean files at `14,000` characters (`313/830` middle theorems omitted); `build_slice82.py` matched `4/16` `5.0` controls 1-to-1 by task and drew `12/16` from remaining tasks.
+3. **Proof-`sorry` vs. statement-only human FSC on `item034`:** `item034` (`task_08_base32_encoding/agent_4.lean`) received human statement-only FSC `5.0` despite containing proof `sorry`, so `1/16` high-stratum flags across all `3/3` models is a real proof-`sorry` hit rather than a statement-level false alarm.
