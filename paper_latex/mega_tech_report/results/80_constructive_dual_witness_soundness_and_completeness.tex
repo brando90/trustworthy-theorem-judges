@@ -22,7 +22,7 @@ Model & Raw RPS (E79 M2) & Cert.\ FA ($y{=}1$) [CP95] & Cert.\ Unsound (/24) & C
 
 \subsection*{Caveats}
 \begin{itemize}
-  \item All $3/3$ models' sole \texttt{predicted\_valid} miss on \texttt{wrong\_prog\_incomplete} (\texttt{easy\_set\_\_32\_divisible\_by\_seven\_and\_eight\_count}) stems from \texttt{bank79.json} rendering \texttt{f := countDivBy7And8} into a displayed tautology; on the $23/24$ non-collapsed tasks, raw incomplete detection is $23/23$ ($100\%$) and Lean-verified wrong-program recall is $22$--$23/23$.
+  \item All $3/3$ models' sole \texttt{predicted\_valid} miss on \texttt{wrong\_prog\_incomplete} (\path{easy_set__32_divisible_by_seven_and_eight_count}) stems from \texttt{bank79.json} rendering \texttt{f := countDivBy7And8} into a displayed tautology; on the $23/24$ non-collapsed tasks, raw incomplete detection is $23/23$ ($100\%$) and Lean-verified wrong-program recall is $22$--$23/23$.
   \item Opus~5.5's single \texttt{bug\_failed\_cand\_spec} (\texttt{105\_unsafephishingvalidcert\_safe}) used \texttt{Nat.ble}, which is not unfolded by the frozen \texttt{simp} list (kept unchanged per preregistration).
 \end{itemize}
 

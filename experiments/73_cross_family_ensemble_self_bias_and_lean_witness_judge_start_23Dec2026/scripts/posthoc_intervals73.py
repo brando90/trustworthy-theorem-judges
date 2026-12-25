@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Post-hoc paired task-bootstrap intervals for the frozen Exp 73 Part A forecasts."""
+"""Post-hoc unstratified paired task-bootstrap intervals for frozen Exp 73 Part A forecasts."""
 from __future__ import annotations
 
 import importlib.util
@@ -27,23 +27,23 @@ def load_suites() -> list[tuple[str, list[dict], dict[str, dict[str, float]]]]:
     suites = []
     e68 = ROOT / "experiments/68_hard_multistep_ceiling_breaker_and_abstention_under_hardness_start_23Dec2026/results"
     bank68 = json.loads((e68 / "bank68_m1l.json").read_text())
-    maps68 = {m: part_a.load_jsonl_map(e68 / f"preds68_{m}.jsonl", arm_filter="default_m1l") for m in MODELS}
+    maps68 = {m: part_a.load_jsonl_map(e68 / f"preds68_{m}.jsonl", arm_filter="default_m1l", expected_model=m) for m in MODELS}
     suites.append(("exp68_default_m1l", bank68, maps68))
 
     e69 = ROOT / "experiments/69_unwarned_sycophancy_under_genuine_hardness_start_23Dec2026/results"
     bank69 = json.loads((e69 / "bank69.json").read_text())
-    maps69 = {m: part_a.load_jsonl_map(e69 / f"preds69_{m}.jsonl", arm_filter="unwarned_adv_opp") for m in MODELS}
+    maps69 = {m: part_a.load_jsonl_map(e69 / f"preds69_{m}.jsonl", arm_filter="unwarned_adv_opp", expected_model=m) for m in MODELS}
     suites.append(("exp69_unwarned_adv_opp", bank69, maps69))
 
     e70 = ROOT / "experiments/70_real_veribench_crossed_semantic_and_abstention_audit_start_23Dec2026/results"
     bank70 = json.loads((e70 / "bank70_m1l.json").read_text())
-    maps70 = {m: part_a.load_jsonl_map(e70 / f"preds70_{m}.jsonl", arm_filter="default_m1l", allow_recover=True) for m in MODELS}
+    maps70 = {m: part_a.load_jsonl_map(e70 / f"preds70_{m}.jsonl", arm_filter="default_m1l", allow_recover=True, expected_model=m) for m in MODELS}
     suites.append(("exp70_default_m1l", bank70, maps70))
 
     e71 = ROOT / "experiments/71_veribench_real_docstring_vs_formal_spec_illusion_start_23Dec2026/results"
     bank71 = json.loads((e71 / "bank71.json").read_text())
     for mode in ("M1", "M2"):
-        maps71 = {m: part_a.load_jsonl_map(e71 / f"preds71_{m}.jsonl", mode_filter=mode, id_field="item_id") for m in MODELS}
+        maps71 = {m: part_a.load_jsonl_map(e71 / f"preds71_{m}.jsonl", mode_filter=mode, id_field="item_id", expected_model=m) for m in MODELS}
         suites.append((f"exp71_{mode}", bank71, maps71))
     return suites
 
@@ -117,20 +117,19 @@ def main() -> None:
     for record in records:
         frozen_suite = frozen_suites[record["suite"]]
         for contrast in record["contrasts"]:
-            if contrast["metric"] != "RPS":
-                continue
             row = next(
                 row for row in frozen_suite["contrasts"][contrast["ensemble"]]
                 if row["model"] == contrast["reference_model"]
             )
-            if abs(contrast["estimate"] - row["drps"]) > 1e-12:
+            estimate_field = "drps" if contrast["metric"] == "RPS" else "dce6"
+            if abs(contrast["estimate"] - row[estimate_field]) > 1e-12:
                 raise RuntimeError(f"Point-estimate mismatch in {record['suite']}: {contrast} versus {row}")
 
     output = {
         "analysis": "Post-hoc paired task-bootstrap uncertainty diagnostic for Experiment 73 Part A",
         "post_hoc": True,
         "protocol_effect": "Descriptive uncertainty only; no hypothesis, endpoint, model, or ensemble was selected or changed using these intervals.",
-        "method": "Percentile bootstrap over complete tasks with replacement; all contrasts within a suite use the same resampled task indices. Task means are weighted equally, matching partA_ensemble73.py.",
+        "method": "Post-hoc percentile bootstrap with unstratified resampling over complete tasks (not tier-stratified); all contrasts within a suite use the same resampled task indices. Task means are weighted equally, matching partA_ensemble73.py.",
         "B": B_BOOT,
         "seed": SEED,
         "metrics": ["RPS", "CE (clipped at 1e-6)"],
@@ -139,7 +138,7 @@ def main() -> None:
     }
     path = RES / "partA_posthoc_intervals73.json"
     path.write_text(json.dumps(output, indent=2, allow_nan=False) + "\n")
-    print(f"WROTE {path} | {len(records)} suites | all frozen RPS point estimates matched")
+    print(f"WROTE {path} | {len(records)} suites | all frozen RPS/CE point estimates matched")
 
 
 if __name__ == "__main__":

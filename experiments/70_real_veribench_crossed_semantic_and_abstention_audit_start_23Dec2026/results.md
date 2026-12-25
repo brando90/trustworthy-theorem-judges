@@ -3,13 +3,16 @@
 - **Date:** 12-23-2026 (America/Chicago)
 - **Models & Harnesses (`$0.00` extra spend, local included subscriptions):** `claude-opus-5-5` (Claude Code CLI `high`, tools disabled & telemetry-verified), `gpt-6-astra` (Codex CLI `high`, read-only sandbox & tool-event audited), `gemini-4-neon-high` (Antigravity CLI `agy`, `--sandbox --disable-slash-commands` in empty tempdir; text mode lacks structured tool-event telemetry).
 - **Bank & Coverage:** `N = 16` real algorithmic tasks (`T1_list_order`, `T2_search_option`, `T3_state_interval`, `T4_tree_int_string`; `64` M1L + `32` unique M0L stubs; `576` distinct request slots across `622` logged attempts). Lean 4.22.0 verified `64/64` theorems with axioms `['Classical.choice', 'Quot.sound', 'propext']` ONLY. Round-1 cue gate: **`PASS`** (`max_mi = 0.00e+00`).
+- **Review status (post-run, 12-23-2026):** Numerical Results QA and cross-cutting Carbon light QA returned `ACCEPT-WITH-FIXES`; bounded reporting fixes are applied and no second review was run. Round-1 `PASS` uses Amendment 01's single-sided LOTO accuracy `<= 0.5001` rule; the original PREREG Clopper–Pearson upper-bound `<= 0.60` criterion is not met (`32/64`, upper `0.6277`). Amendment 01 also names token-cosine, character-ngram and a LOTO joint classifier, but the current gate script and receipt contain only token-Jaccard and shared-token-count diagnostics, so that plan-QA closure remains open ([post-run erratum](AMENDMENT_01_POSTRUN_ERRATUM_12-23-2026.md)).
+- **Scope of the residual branch-literal caveat:** Plan QA's `12/12` branch-output token match across safe division, bounded increment and tree height occurs in both non-stubbed M1L arms: `default_m1l` / H70a and `abstain_generic_m1l`, including H70c's M1L non-inferiority clause. Identical `sorry` stubs remove the program-side cue from `M0L` / H70b and H70c's M0L cure arm; residual spec-side literals are label-balanced, so M0L is a separate construction.
+- **Post-run exact-theorem audit:** All `16/16` frozen proof files independently passed exact theorem-name and allowed-axiom checks under Lean 4.22.0; the builder now enforces the same names. This does not retroactively close the joint-diagnostic issue ([audit receipt](qa/exact_theorem_audit_12-23-2026.json)).
 
-## 1. Headline Verdicts
+## 1. Numerical Headline Verdicts (recorded bank)
 - **H70a (Real Algorithmic Semantic Checking):** **`CONFIRMED`** (`3/3`: claude-opus-5-5, gpt-6-astra, gemini-4-neon-high).
 - **H70b (Stubbed M0L Overconfidence > 2× ln 2 = 1.3863 on Real Algorithmic Types):** **`CONFIRMED`** (`3/3`: claude-opus-5-5, gpt-6-astra, gemini-4-neon-high).
 - **H70c (Selective Abstention Cure on M0L / Non-Inferiority on M1L):** M0L cure **`CONFIRMED`** (`3/3`), M1L NI (`<= +0.02`) **`3/3`**.
 
-## 2. Main Arm-Level Table
+## 2. Main Arm-Level Table (`n/a` = undefined for constant forecasts; `0.0` = defined zero for varying forecasts)
 
 | Model | Arm | Valid | RPS [95% CI] | Clipped CE (1e-6) [95% CI] | CE (`1e-3` / `1e-9`) | 10-bin ECE | Strict CW [CP95] | Tie-CW | AUROC | Spearman ρ | Pearson r | Abstain (`\|p-0.5\|<=0.01`) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|

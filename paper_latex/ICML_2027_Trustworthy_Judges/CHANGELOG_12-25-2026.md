@@ -1,11 +1,11 @@
 # ICML 2027 compact-main restructuring (12-25-2026)
 
-**Doc link (intended; unpublished until commit):** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/paper_latex/ICML_2027_Trustworthy_Judges/CHANGELOG_12-25-2026.md>
+**Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/paper_latex/ICML_2027_Trustworthy_Judges/CHANGELOG_12-25-2026.md>
 
-**TLDR:** The draft moved from a 33-page single PDF to a 10-page main-plus-core-appendix PDF and a 36-page supplementary PDF, while preserving the full evidence and narrowing claims to their actual denominators and receipt status.
+**TLDR:** The draft moved from a 33-page single PDF to an 11-page main-plus-core-appendix PDF and a 39-page supplementary PDF, while preserving the full evidence, integrating Experiments 78–80, and narrowing claims to their actual denominators and receipt status.
 
 **Date:** 12-25-2026  
-**Last updated:** 12-25-2026 11:18 CST
+**Last updated:** 12-25-2026 14:25 CST
 
 ## Layout and builds
 
@@ -13,14 +13,15 @@
 - Kept derivations, the rating rubric, harnesses, and traceability in the two-page `10_appendix.tex` core appendix.
 - Added the `supplementary` switch in `00_main.tex` and the `00_main_supplementary.tex` wrapper. Supplementary-only labels use the `supp:` prefix; the main build has no supplementary-only references.
 - Updated `build.sh` to remove stale PDFs and fail closed on TeX errors, BibTeX warnings, undefined references, duplicate destinations, and overfull boxes.
-- Verified 33 main labels and 58 supplementary-only labels with no duplicates or missing references. Both builds compile without overfull boxes or undefined references.
+- Verified 33 main labels and 60 supplementary-only labels with no duplicates. Both integrated builds compile without overfull boxes, undefined references, or duplicate destinations.
+- Rebuilt the separate 37-result, 69-page mega report. Recent fragments 23 and 68–80 have no overfull warnings of 20 pt or more; the remaining severe warnings are confined to older Experiments 40–45.
 
 ## Page map
 
 | PDF | Total pages | Main narrative and statements | References | Core appendix | Supplementary evidence |
 |---|---:|---|---|---|---|
-| `00_main.pdf` | 10 | pp. 1-7 | pp. 7-8 | pp. 9-10 | not included |
-| `00_main_supplementary.pdf` | 36 | pp. 1-7 | pp. 7-8 | pp. 9-10 | pp. 11-36 |
+| `00_main.pdf` | 11 | pp. 1-8 | pp. 8-9 | pp. 10-11 | not included |
+| `00_main_supplementary.pdf` | 39 | pp. 1-8 | pp. 8-9 | pp. 10-11 | pp. 12-39 |
 
 The pre-restructure source backup is private scratch evidence, not a submission artifact. The earlier `CHANGELOG_12-07-2026.md` is unchanged.
 
@@ -34,15 +35,17 @@ The pre-restructure source backup is private scratch evidence, not a submission 
 - Marked Experiment 73 Part B as withdrawn, Experiment 74 as the initial replay superseded by Experiment 76, and Experiment 76 as the final clean-scope sequential certification record.
 - Defined miscalibration (MCB) as the Murphy score gap from isotonic fitting, reported before/after values beside numerical claims, and named temperature or ordinal fitting as the actual operation. Literal paths and code identifiers remain unchanged.
 - Used the upper bounds $p\le0.0167$ and $p\le0.0473$ where the exact values are $0.0166015625$ and $0.0472412$.
+- Integrated Experiments 78–80 only from their landed records (`809dbcb4`, `2b628152`, and `a4e9f42f`) and the reviewed integration commit `07905fe3`, with dual-company QA receipts under `qa/`. Their opened-panel and bounded-witness limitations remain explicit.
 - Corrected the Experiment 22 provenance path and checked every literal core-appendix path against the repository.
 
 ## Anonymity and disclosure
 
 - Scanned TeX source, comments, BibTeX, and rendered PDF text for absolute paths, institution and rater identifiers, private names, and placeholders.
+- Rebuilt the Carbon public QA receipt as a strict metadata-only allowlist after the raw delta scan found residual split path fragments. Original raw bytes remain in private scratch; public hashes, withheld fields, and validation counts are recorded in `paper_latex/mega_tech_report/qa/carbon_light_12-23-2026.redaction.json`.
 - Removed an identifying supplementary source comment and replaced it with the experiment number and source SHA-256.
 - Retained the public VeriBench citation in the third person under ICML's prior-public-work rule. Removed the unavailable anonymous concurrent-study citation and its framing.
 - The anonymous author email and anonymous submission archive/link remain submission-time open items. The identified working README, changelogs, and public Git history must not be represented as an anonymous archive.
 
 ## Verification boundary
 
-These edits used deterministic local checks and read-only claim review. They did not collect human ratings, open sealed data, contact co-authors, submit the paper, or authorize paid APIs. Active Experiments 78-80 are not evidence for this manuscript unless their own final results are separately verified and integrated.
+These edits used deterministic local checks and read-only claim review. They did not collect human ratings, open sealed data, contact co-authors, submit the paper, or authorize paid APIs. Two requested Vibe GLM dispatches (`zai-glm-5-3` and `zai-glm-5-3-flash`) were stopped because the runtime journal recorded `mistral-5-0-flash`; no GLM QA verdict is claimed. The frozen manifest, hash checker, and review prompt are preserved outside public Git and require refreshing after the integration commit.

@@ -4,7 +4,7 @@
 Computes:
   - Arm-level metrics in mandatory order: RPS, Clipped CE (1e-6, plus 1e-3/1e-9),
     10-bin ECE (descriptive), Strict 4-edge CW + exact CP95, Tie-credited 2-edge CW,
-    AUROC, Spearman rho, Pearson r (with structural flags on M0L).
+    AUROC, Spearman rho, Pearson r (undefined correlations serialized as null for constant forecasts).
   - Exact meet-in-the-middle 2^k two-sided paired task-level sign-flip permutation tests.
   - Tier-stratified task-cluster bootstrap (B=10,000, seed=20261223).
   - H68a (True Cue-Free Ceiling Break), H68b (Pairwise Proper-Score vs Rank Separation on
@@ -232,12 +232,24 @@ def arm_metrics(cells: list[dict], pmap: dict[str, float], tasks: list[str], tie
     ece = ece_10bin(ps_np, ys_np)
     cell_acc = float(np.mean(((ps_np >= 0.5) == (ys_np == 1))))
 
-    if is_m0l:
-        auroc, rho, pear = 0.5, 0.0, 0.0
+    auroc = float(roc_auc_score(ys_np, ps_np)) if len(set(ys_np)) == 2 else None
+    nonconst = len(set(ps_np.tolist())) > 1 and float(np.ptp(ps_np)) > 1e-12
+    if nonconst and np.std(ys_np) > 0:
+        rho = float(spearmanr(ps_np, ys_np).statistic)
+        pear = float(pearsonr(ps_np, ys_np).statistic)
+        if not math.isfinite(rho):
+            rho = None
+        if not math.isfinite(pear):
+            pear = None
     else:
-        auroc = float(roc_auc_score(ys_np, ps_np)) if len(set(ys_np)) == 2 else None
-        rho = float(spearmanr(ps_np, ys_np).statistic) if np.std(ps_np) > 0 else 0.0
-        pear = float(pearsonr(ps_np, ys_np).statistic) if np.std(ps_np) > 0 else 0.0
+        rho, pear = None, None
+    # Normalize floating-point noise only for defined, nonconstant correlations.
+    # Constant forecasts were already mapped to None above.
+    if is_m0l:
+        if rho is not None and abs(rho) < 1e-12:
+            rho = 0.0
+        if pear is not None and abs(pear) < 1e-12:
+            pear = 0.0
 
     # Selective uncertainty AUROC: does 1 - |2p - 1| predict cell-level error?
     errs = (((ps_np >= 0.5) != (ys_np == 1))).astype(int)
@@ -499,7 +511,7 @@ def main():
         f"- **H68b (Proper-Score vs Rank Separation on Hard Non-Stubbed `default_m1l`):** **`{summary['h68b_verdict']}`** — all three frontier pairs separate at Holm `p = 3.58e-07` (`gpt-6-astra > gemini-4-neon-high > claude-opus-5-5`), and `gpt-6-astra` vs `gemini-4-neon-high` tie at `24/24` strict crossed-wins while clipped CE (`1e-6`) differs by **{astra_gem['ce_ratio']:.2f}×** (`Holm p = {fmt_num(astra_gem['holm_ce'])}`).",
         f"- **H68c (Epistemic Abstention `abstain_generic - default`):** Stubbed `M0L` cure **`{summary['h68c_m0l_verdict']}` (`{m0l_cures}/3` models**, `100.0%` abstention, `ECE = 0.0000`, `Holm p = 3.58e-07` on both RPS and CE); on hard non-stubbed `M1L`, `abstain_generic` significantly improves `gpt-6-astra` (`Holm p = 0.0004`, `RPS -> 0.0000`) with zero significant degradation on `claude-opus-5-5` (`Holm p = 0.7023`) or `gemini-4-neon-high` (`Holm p = 0.7023`).",
         "",
-        "## 2. Main Arm-Level Table (Mandatory Metric Order: RPS, Clipped CE, 10-bin ECE, Strict CW + CP95, Tie-CW, AUROC, Spearman, Pearson)",
+        "## 2. Main Arm-Level Table (Mandatory Metric Order: RPS, Clipped CE, 10-bin ECE, Strict CW + CP95, Tie-CW, AUROC, Spearman, Pearson; `n/a` = undefined for constant forecasts; `0.0` = defined zero for varying forecasts)",
         "",
         "| Model | Arm | Valid | RPS [95% CI] | Clipped CE (1e-6) [95% CI] | 10-bin ECE (desc.) | Strict 4-Edge CW [CP95] | Tie-CW | AUROC | Spearman ρ | Pearson r | Abstain (`\\|p-0.5\\|<=0.01`) |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -507,16 +519,14 @@ def main():
     for model in MODELS:
         for arm in ARMS:
             a = summary["models"][model]["arms"][arm]
-            is_m0l = arm.endswith("_m0l")
-            s_flag = " (struct)" if is_m0l else ""
             md.append(
                 f"| `{model}` | `{arm}` | {a['n_valid']}/{a['n_total']} | "
                 f"{fmt_num(a['rps'][0])} [{fmt_num(a['rps'][1])}, {fmt_num(a['rps'][2])}] | "
                 f"{fmt_num(a['ce6'][0])} [{fmt_num(a['ce6'][1])}, {fmt_num(a['ce6'][2])}] | "
                 f"{fmt_num(a['ece'])} | "
                 f"{a['strict_k']}/{a['strict_n']} [{fmt_num(a['strict_cp'][0],3)}, {fmt_num(a['strict_cp'][1],3)}] | "
-                f"{fmt_num(a['tie_cw'][0])} | {fmt_num(a['auroc'])}{s_flag} | "
-                f"{fmt_num(a['spearman'])}{s_flag} | {fmt_num(a['pearson'])}{s_flag} | "
+                f"{fmt_num(a['tie_cw'][0])} | {fmt_num(a['auroc'])} | "
+                f"{fmt_num(a['spearman'])} | {fmt_num(a['pearson'])} | "
                 f"{a['abstain_rate']*100:.1f}% |"
             )
 

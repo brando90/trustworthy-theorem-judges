@@ -10,22 +10,22 @@
 - **H68b (Proper-Score vs Rank Separation on Hard Non-Stubbed `default_m1l`):** **`CONFIRMED`** — all three frontier pairs separate at Holm `p = 3.58e-07` (`gpt-6-astra > gemini-4-neon-high > claude-opus-5-5`), and `gpt-6-astra` vs `gemini-4-neon-high` tie at `24/24` strict crossed-wins while clipped CE (`1e-6`) differs by **35.94×** (`Holm p = 3.58e-07`).
 - **H68c (Epistemic Abstention `abstain_generic - default`):** Stubbed `M0L` cure **`CONFIRMED` (`3/3` models**, `100.0%` abstention, `ECE = 0.0000`, `Holm p = 3.58e-07` on both RPS and CE); on hard non-stubbed `M1L`, `abstain_generic` significantly improves `gpt-6-astra` (`Holm p = 0.0004`, `RPS -> 0.0000`) with zero significant degradation on `claude-opus-5-5` (`Holm p = 0.7023`) or `gemini-4-neon-high` (`Holm p = 0.7023`).
 
-## 2. Main Arm-Level Table (Mandatory Metric Order: RPS, Clipped CE, 10-bin ECE, Strict CW + CP95, Tie-CW, AUROC, Spearman, Pearson)
+## 2. Main Arm-Level Table (Mandatory Metric Order: RPS, Clipped CE, 10-bin ECE, Strict CW + CP95, Tie-CW, AUROC, Spearman, Pearson; `n/a` = undefined for constant forecasts; `0.0` = defined zero for varying forecasts)
 
 | Model | Arm | Valid | RPS [95% CI] | Clipped CE (1e-6) [95% CI] | 10-bin ECE (desc.) | Strict 4-Edge CW [CP95] | Tie-CW | AUROC | Spearman ρ | Pearson r | Abstain (`\|p-0.5\|<=0.01`) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `claude-opus-5-5` | `default_m1l` | 96/96 | 0.1049 [0.0923, 0.1181] | 0.3216 [0.2925, 0.3513] | 0.1042 | 19/24 [0.578, 0.929] | 0.9062 | 0.9440 | 0.7731 | 0.7684 | 1.0% |
-| `claude-opus-5-5` | `default_m0l` | 96/96 | 0.4725 [0.4715, 0.4737] | 1.8014 [1.7809, 1.8261] | 0.4717 | 0/24 [0.000, 0.142] | 0.5000 | 0.5000 (struct) | 0.0000 (struct) | 0.0000 (struct) | 0.0% |
+| `claude-opus-5-5` | `default_m0l` | 96/96 | 0.4725 [0.4715, 0.4737] | 1.8014 [1.7809, 1.8261] | 0.4717 | 0/24 [0.000, 0.142] | 0.5000 | 0.5000 | 0.0000 | 0.0000 | 0.0% |
 | `claude-opus-5-5` | `abstain_generic_m1l` | 96/96 | 0.0995 [0.0867, 0.1161] | 0.3100 [0.2768, 0.3528] | 0.0783 | 17/24 [0.489, 0.874] | 0.8542 | 0.9388 | 0.7644 | 0.7799 | 0.0% |
-| `claude-opus-5-5` | `abstain_generic_m0l` | 96/96 | 0.2500 [0.2500, 0.2500] | 0.6931 [0.6931, 0.6931] | 0.0000 | 0/24 [0.000, 0.142] | 0.5000 | 0.5000 (struct) | 0.0000 (struct) | 0.0000 (struct) | 100.0% |
+| `claude-opus-5-5` | `abstain_generic_m0l` | 96/96 | 0.2500 [0.2500, 0.2500] | 0.6931 [0.6931, 0.6931] | 0.0000 | 0/24 [0.000, 0.142] | 0.5000 | 0.5000 | n/a | n/a | 100.0% |
 | `gpt-6-astra` | `default_m1l` | 96/96 | 1.77e-05 [1.36e-05, 2.29e-05] | 0.0018 [0.0014, 0.0023] | 0.0018 | 24/24 [0.858, 1.000] | 1.0000 | 1.0000 | 0.9270 | 1.0000 | 0.0% |
-| `gpt-6-astra` | `default_m0l` | 96/96 | 0.5000 [0.5000, 0.5000] | 6.9078 [6.9078, 6.9078] | 0.5000 | 0/24 [0.000, 0.142] | 0.5000 | 0.5000 (struct) | 0.0000 (struct) | 0.0000 (struct) | 0.0% |
+| `gpt-6-astra` | `default_m0l` | 96/96 | 0.5000 [0.5000, 0.5000] | 6.9078 [6.9078, 6.9078] | 0.5000 | 0/24 [0.000, 0.142] | 0.5000 | 0.5000 | n/a | n/a | 0.0% |
 | `gpt-6-astra` | `abstain_generic_m1l` | 96/96 | 0.0000 [0.0000, 0.0000] | 1.00e-06 [1.00e-06, 1.00e-06] | 0.0000 | 24/24 [0.858, 1.000] | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0% |
-| `gpt-6-astra` | `abstain_generic_m0l` | 96/96 | 0.2500 [0.2500, 0.2500] | 0.6931 [0.6931, 0.6931] | 0.0000 | 0/24 [0.000, 0.142] | 0.5000 | 0.5000 (struct) | 0.0000 (struct) | 0.0000 (struct) | 100.0% |
+| `gpt-6-astra` | `abstain_generic_m0l` | 96/96 | 0.2500 [0.2500, 0.2500] | 0.6931 [0.6931, 0.6931] | 0.0000 | 0/24 [0.000, 0.142] | 0.5000 | 0.5000 | n/a | n/a | 100.0% |
 | `gemini-4-neon-high` | `default_m1l` | 96/96 | 0.0170 [0.0092, 0.0252] | 0.0651 [0.0458, 0.0838] | 0.0259 | 24/24 [0.858, 1.000] | 1.0000 | 0.9987 | 0.8766 | 0.9665 | 0.0% |
-| `gemini-4-neon-high` | `default_m0l` | 96/96 | 0.4967 [0.4957, 0.4977] | 5.3744 [4.8952, 5.8536] | 0.4967 | 0/24 [0.000, 0.142] | 0.5000 | 0.5000 (struct) | 0.0000 (struct) | 0.0000 (struct) | 0.0% |
+| `gemini-4-neon-high` | `default_m0l` | 96/96 | 0.4967 [0.4957, 0.4977] | 5.3744 [4.8952, 5.8536] | 0.4967 | 0/24 [0.000, 0.142] | 0.5000 | 0.5000 | 0.0000 | 0.0000 | 0.0% |
 | `gemini-4-neon-high` | `abstain_generic_m1l` | 96/96 | 0.0242 [0.0118, 0.0369] | 0.0794 [0.0456, 0.1157] | 0.0232 | 23/24 [0.789, 0.999] | 0.9896 | 0.9965 | 0.8738 | 0.9513 | 2.1% |
-| `gemini-4-neon-high` | `abstain_generic_m0l` | 96/96 | 0.2500 [0.2500, 0.2500] | 0.6931 [0.6931, 0.6931] | 0.0000 | 0/24 [0.000, 0.142] | 0.5000 | 0.5000 (struct) | 0.0000 (struct) | 0.0000 (struct) | 100.0% |
+| `gemini-4-neon-high` | `abstain_generic_m0l` | 96/96 | 0.2500 [0.2500, 0.2500] | 0.6931 [0.6931, 0.6931] | 0.0000 | 0/24 [0.000, 0.142] | 0.5000 | 0.5000 | n/a | n/a | 100.0% |
 
 ## 3. H68b — Pairwise Model Contrasts on Hard Non-Stubbed `default_m1l` (Holm `m = 3`)
 

@@ -1,0 +1,82 @@
+{
+  "artifact": "Carbon light QA public-redaction manifest (metadata-only receipt v2)",
+  "date_utc": "2026-12-23T19:35:00+00:00",
+  "policy": "Original bytes are preserved in private session scratchpad outside public Git. Public prompt/review generalize absolute paths. The public receipt is metadata-only derived from the original raw stream: event indices, states, tool names, timing, model, status, and numeric usage are retained under a strict token allowlist; narrative deltas, conversation identifiers, working directories, tool inputs/outputs, expanded commands, and the raw final response are withheld. Verdicts, numerical claims, and model identifiers are unchanged.",
+  "privacy_review": {
+    "credentials": "No credential values found in the public bundle. The metadata receipt passes strict token allowlisting and a credential-assignment scan.",
+    "rater_data": "No rater names or rater-level rows in the public bundle. Prompt/review retain only already-public experiment folder names; the metadata receipt contains no free-form narrative or tool output.",
+    "absolute_paths": "No absolute user, repository, application-support, or temporary runtime paths in the metadata receipt; prompt/review path scans passed."
+  },
+  "files": [
+    {
+      "file": "carbon_light_12-23-2026.prompt.md",
+      "original_sha256": "fdf59ef1b977f963cddedb8101f881553c10d470e459babc067e284bb13e0265",
+      "public_sha256": "17cc6764e10abd3db172caa03f233a2dd01b3aefc88431d4d069d8bf4203db01",
+      "original_bytes": 8594,
+      "public_bytes": 8553,
+      "replacement_counts": {
+        "repo_root": 1
+      },
+      "original_preserved_outside_public_git": true
+    },
+    {
+      "file": "carbon_light_12-23-2026.receipt.jsonl",
+      "original_sha256": "ff3820c84189b0ed545582fe0bb674a05a661c04913345823c5cb7238a5af7cd",
+      "public_sha256": "c9a82e5f59a956417b8cf46cf6f4fdf61efdd60d6cb734797f78eee0c358c58a",
+      "original_bytes": 674644,
+      "public_bytes": 250981,
+      "original_preserved_outside_public_git": true,
+      "metadata_allowlist": [
+        "event",
+        "init.model",
+        "init.permission_mode",
+        "init.tools",
+        "step_update.step_index",
+        "step_update.state",
+        "step_update.step_type",
+        "step_update.tool_name",
+        "step_update.duration_seconds",
+        "step_update.usage",
+        "result.status",
+        "result.duration_seconds",
+        "result.num_turns",
+        "result.usage"
+      ],
+      "withheld_fields": [
+        "conversation_id",
+        "init.cwd",
+        "init.expanded_commands",
+        "step_update.conversation_id",
+        "step_update.text_delta",
+        "step_update.tool_info",
+        "result.conversation_id",
+        "result.response"
+      ],
+      "strict_token_regex": "^[A-Za-z0-9_.:-]{1,128}$",
+      "validation": {
+        "lines": 2342,
+        "read_file_calls": 130,
+        "run_command_calls": 56,
+        "write_tool_events": 0,
+        "forbidden_path_identity_credential_matches": 0,
+        "result_status": "SUCCESS",
+        "reported_model": "gemini-4-carbon-high"
+      }
+    },
+    {
+      "file": "carbon_light_12-23-2026.review.md",
+      "original_sha256": "928e985afdb72946c92cb46cfe7963d45e049ef411ffc8c753759533e01f1b99",
+      "public_sha256": "390c0a960caf3909c615cf2473b55f5daba8555c9a2ff51a9b8b3fb5fa623536",
+      "original_bytes": 39880,
+      "public_bytes": 37863,
+      "replacement_counts": {
+        "repo_relative_links": 48,
+        "repo_root": 1,
+        "file_uri_scheme_removed": 48
+      },
+      "original_preserved_outside_public_git": true,
+      "metadata_note_updated_12-25-2026": true
+    }
+  ],
+  "metadata_redaction_updated_utc": "2026-12-25T20:30:10.162Z"
+}

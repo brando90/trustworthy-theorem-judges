@@ -1,6 +1,6 @@
 %% title: Multi-step cue-free ceiling-breaker and epistemic abstention under hardness (12-23-2026)
 %% result-date: 12-23-2026
-%% result-time: 10:09
+%% result-time: 04:09
 %% experiment: 68_hard_multistep_ceiling_breaker_and_abstention_under_hardness_start_23Dec2026
 %% headline: H68b confirmed (all 3 frontier pairs separated at Holm p=3.58e-7, 35.94x CE gap on tied 24/24 CW) and H68c M0L cure confirmed (3/3, ECE=0.0000); H68a not confirmed (0/3 overall).
 
@@ -14,21 +14,21 @@ H68c is confirmed on stubbed \texttt{M0L} (3/3 models cure to 100.0\% abstention
 \toprule
 Model & Arm & RPS [95\% CI] & CE ($10^{-6}$) [95\% CI] & ECE & Strict CW & Spearman & Pearson \\ \midrule
 \texttt{claude-opus-5-5} & \texttt{default\_m1l} & 0.1049 [0.0923, 0.1181] & 0.3216 [0.2925, 0.3513] & 0.1042 & 19/24 & 0.7731 & 0.7684 \\
-\texttt{claude-opus-5-5} & \texttt{abstain\_m0l} & 0.2500 [0.2500, 0.2500] & 0.6931 [0.6931, 0.6931] & 0.0000 & 0/24 & 0.0000 & 0.0000 \\
-\texttt{gpt-6-astra} & \texttt{default\_m1l} & $1.77\times 10^{-5}$ & 0.0018 [0.0014, 0.0023] & 0.0018 & 24/24 & 0.9270 & 1.0000 \\
-\texttt{gpt-6-astra} & \texttt{abstain\_m0l} & 0.2500 [0.2500, 0.2500] & 0.6931 [0.6931, 0.6931] & 0.0000 & 0/24 & 0.0000 & 0.0000 \\
+\texttt{claude-opus-5-5} & \texttt{abstain\_m0l} & 0.2500 [0.2500, 0.2500] & 0.6931 [0.6931, 0.6931] & 0.0000 & 0/24 & n/a & n/a \\
+\texttt{gpt-6-astra} & \texttt{default\_m1l} & $1.77\times 10^{-5}$ [$1.36\times 10^{-5}$, $2.29\times 10^{-5}$] & 0.0018 [0.0014, 0.0023] & 0.0018 & 24/24 & 0.9270 & 1.0000 \\
+\texttt{gpt-6-astra} & \texttt{abstain\_m0l} & 0.2500 [0.2500, 0.2500] & 0.6931 [0.6931, 0.6931] & 0.0000 & 0/24 & n/a & n/a \\
 \texttt{gemini-4-neon-high} & \texttt{default\_m1l} & 0.0170 [0.0092, 0.0252] & 0.0651 [0.0458, 0.0838] & 0.0259 & 24/24 & 0.8766 & 0.9665 \\
-\texttt{gemini-4-neon-high} & \texttt{abstain\_m0l} & 0.2500 [0.2500, 0.2500] & 0.6931 [0.6931, 0.6931] & 0.0000 & 0/24 & 0.0000 & 0.0000 \\
+\texttt{gemini-4-neon-high} & \texttt{abstain\_m0l} & 0.2500 [0.2500, 0.2500] & 0.6931 [0.6931, 0.6931] & 0.0000 & 0/24 & n/a & n/a \\
 \bottomrule
 \end{tabular}}
 
 \subsection*{Caveats}
 \begin{itemize}
-  \item Synthetic \texttt{Nat->Nat} multi-step tasks without natural-language docstrings; \texttt{M0L} correlations are structurally zero.
-  \item Mid-run Codex routing dropped \texttt{.codex-su} (which rejected \texttt{--ask-for-approval never}) and balanced across \texttt{.codex-vals} and \texttt{.codex} (recorded in \texttt{AMENDMENT\_01.md}).
+  \item Synthetic \texttt{Nat->Nat} tasks lack natural-language docstrings. All \texttt{abstain\_generic\_m0l} arms ($p=0.50$) and Astra \texttt{default\_m0l} ($p=0.00$) are constant on $96/96$ cells, so Spearman/Pearson are undefined (\texttt{n/a}), not zero; AUROC is $0.5$. Opus/Gemini \texttt{default\_m0l} vary and have defined zero correlations ($0.0$, not \texttt{n/a}).
+  \item Mid-run Codex routing dropped \texttt{.codex-su} and was balanced across \texttt{.codex-vals} and \texttt{.codex}; see \texttt{AMENDMENT\_01.md}.
 \end{itemize}
 
 \subsection*{Appendix: methods, harness and model}
 \begin{itemize}
-  \item Local included subscriptions ($\$0$ extra spend, tools disabled): \texttt{claude-opus-5-5} (Claude Code CLI high), \texttt{gpt-6-astra} (Codex CLI high), \texttt{gemini-4-neon-high} (Antigravity CLI \texttt{agy}). Audited by 1-pass Codex Plan QA and Results QA. Commit \texttt{cbf712e7}; \href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/68_hard_multistep_ceiling_breaker_and_abstention_under_hardness_start_23Dec2026/results.md}{Full results}.
+  \item Local included subscriptions ($\$0$): \texttt{claude-opus-5-5} (Claude Code CLI high), \texttt{gpt-6-astra} (Codex CLI high), \texttt{gemini-4-neon-high} (\texttt{agy --print}; structured tool telemetry unavailable, so tool use is unverified). Codex Plan/Results QA; Carbon light QA \texttt{ACCEPT-WITH-FIXES}; fixes applied. \href{https://github.com/brando90/trustworthy-theorem-judges/commit/cbf712e7}{Commit \texttt{cbf712e7}}; \href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/68_hard_multistep_ceiling_breaker_and_abstention_under_hardness_start_23Dec2026/results.md}{Full results}.
 \end{itemize}

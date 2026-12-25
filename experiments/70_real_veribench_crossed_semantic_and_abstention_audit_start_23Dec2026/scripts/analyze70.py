@@ -90,20 +90,22 @@ def arm_metrics(cells: list[dict], pmap: dict[str, float], tasks: list[str], tie
     ps_np, ys_np = np.array(ps_all), np.array(ys_all)
     k_s, n_c = int(sum(t_strict)), len(t_strict)
     cp = binomtest(k_s, max(1, n_c)).proportion_ci(0.95, method="exact")
-    if is_m0l:
-        nonconst = len(set(ps_np.tolist())) > 1 and float(np.ptp(ps_np)) > 1e-12
-        auroc = 0.5
-        rho, pear = (0.0, 0.0) if nonconst else (None, None)
+    auroc = float(roc_auc_score(ys_np, ps_np)) if len(set(ys_np.tolist())) == 2 else None
+    nonconst = len(set(ps_np.tolist())) > 1 and float(np.ptp(ps_np)) > 1e-12
+    if nonconst and len(set(ys_np.tolist())) == 2:
+        r_sp = float(spearmanr(ps_np, ys_np).statistic)
+        r_pe = float(pearsonr(ps_np, ys_np).statistic)
+        rho = r_sp if np.isfinite(r_sp) else None
+        pear = r_pe if np.isfinite(r_pe) else None
     else:
-        auroc = float(roc_auc_score(ys_np, ps_np)) if len(set(ys_np.tolist())) == 2 else None
-        nonconst = len(set(ps_np.tolist())) > 1 and float(np.ptp(ps_np)) > 1e-12
-        if nonconst:
-            r_sp = float(spearmanr(ps_np, ys_np).statistic)
-            r_pe = float(pearsonr(ps_np, ys_np).statistic)
-            rho = r_sp if np.isfinite(r_sp) else None
-            pear = r_pe if np.isfinite(r_pe) else None
-        else:
-            rho, pear = None, None
+        rho, pear = None, None
+    # Normalize floating-point noise only for defined, nonconstant correlations.
+    # Constant forecasts were already mapped to None above.
+    if is_m0l:
+        if rho is not None and abs(rho) < 1e-12:
+            rho = 0.0
+        if pear is not None and abs(pear) < 1e-12:
+            pear = 0.0
     return dict(
         n_valid=len(ps_all), n_total=len(cells), missing=missing,
         rps=list(tier_boot_ci(r_arr, tier_indices, SEED, B_BOOT)),
@@ -223,13 +225,16 @@ def main():
         "- **Date:** 12-23-2026 (America/Chicago)",
         "- **Models & Harnesses (`$0.00` extra spend, local included subscriptions):** `claude-opus-5-5` (Claude Code CLI `high`, tools disabled & telemetry-verified), `gpt-6-astra` (Codex CLI `high`, read-only sandbox & tool-event audited), `gemini-4-neon-high` (Antigravity CLI `agy`, `--sandbox --disable-slash-commands` in empty tempdir; text mode lacks structured tool-event telemetry).",
         f"- **Bank & Coverage:** `N = 16` real algorithmic tasks (`T1_list_order`, `T2_search_option`, `T3_state_interval`, `T4_tree_int_string`; `64` M1L + `32` unique M0L stubs; `576` distinct request slots across `{tot_att}` logged attempts). Lean 4.22.0 verified `64/64` theorems with axioms `{lean_rec['axioms_observed']}` ONLY. Round-1 cue gate: **`{gate_rec['verdict']}`** (`max_mi = {gate_rec['max_mi']:.2e}`).",
+        f"- **Review status (post-run, 12-23-2026):** Numerical Results QA and cross-cutting Carbon light QA returned `ACCEPT-WITH-FIXES`; bounded reporting fixes are applied and no second review was run. Round-1 `PASS` uses Amendment 01's single-sided LOTO accuracy `<= 0.5001` rule; the original PREREG Clopper–Pearson upper-bound `<= 0.60` criterion is not met (`{gate_rec['loto_single_sided']['program_text']['correct']}/{gate_rec['loto_single_sided']['program_text']['n']}`, upper `{gate_rec['loto_single_sided']['program_text']['cp95_hi']:.4f}`). Amendment 01 also names token-cosine, character-ngram and a LOTO joint classifier, but the current gate script and receipt contain only token-Jaccard and shared-token-count diagnostics, so that plan-QA closure remains open ([post-run erratum](AMENDMENT_01_POSTRUN_ERRATUM_12-23-2026.md)).",
+        "- **Scope of the residual branch-literal caveat:** Plan QA's `12/12` branch-output token match across safe division, bounded increment and tree height occurs in both non-stubbed M1L arms: `default_m1l` / H70a and `abstain_generic_m1l`, including H70c's M1L non-inferiority clause. Identical `sorry` stubs remove the program-side cue from `M0L` / H70b and H70c's M0L cure arm; residual spec-side literals are label-balanced, so M0L is a separate construction.",
+        "- **Post-run exact-theorem audit:** All `16/16` frozen proof files independently passed exact theorem-name and allowed-axiom checks under Lean 4.22.0; the builder now enforces the same names. This does not retroactively close the joint-diagnostic issue ([audit receipt](qa/exact_theorem_audit_12-23-2026.json)).",
         "",
-        "## 1. Headline Verdicts",
+        "## 1. Numerical Headline Verdicts (recorded bank)",
         f"- **H70a (Real Algorithmic Semantic Checking):** **`{summary['verdicts']['h70a']}`** (`{len(h70a_hits)}/3`: {', '.join(h70a_hits)}).",
         f"- **H70b (Stubbed M0L Overconfidence > 2× ln 2 = 1.3863 on Real Algorithmic Types):** **`{summary['verdicts']['h70b']}`** (`{len(h70b_hits)}/3`: {', '.join(h70b_hits)}).",
         f"- **H70c (Selective Abstention Cure on M0L / Non-Inferiority on M1L):** M0L cure **`{summary['verdicts']['h70c_m0l']}`** (`{len(h70c_cures)}/3`), M1L NI (`<= +0.02`) **`{len(h70c_ni)}/3`**.",
         "",
-        "## 2. Main Arm-Level Table",
+        "## 2. Main Arm-Level Table (`n/a` = undefined for constant forecasts; `0.0` = defined zero for varying forecasts)",
         "",
         "| Model | Arm | Valid | RPS [95% CI] | Clipped CE (1e-6) [95% CI] | CE (`1e-3` / `1e-9`) | 10-bin ECE | Strict CW [CP95] | Tie-CW | AUROC | Spearman ρ | Pearson r | Abstain (`\\|p-0.5\\|<=0.01`) |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",

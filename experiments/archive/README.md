@@ -2,7 +2,7 @@
 
 **Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/archive/README.md>
 
-**TLDR:** This archive holds completed studies, supporting references, paused work and one proposed study that has not been run. Each entry states what remains pending; moving a folder here does not accept a review, complete a paused study or discard its evidence. The active homes are 02, 09 and 15 in the [experiment index](../README.md).
+**TLDR:** This archive holds completed studies, supporting references, paused work and proposed studies that have not been run. Each entry states what remains pending; moving a folder here does not accept a review, complete a paused study or discard its evidence. The core active homes are 02, 09 and 15. Later active and path-pinned folders remain at the top level and are indexed with their actual status and dependencies in the [experiment index](../README.md); this archive does not authorize bulk moves.
 
 ## Local archive inventory
 
@@ -19,7 +19,7 @@
 | [17_measure_judge_learning_from_4_to_20_tasks_and_more_human_ratings_start_11Nov2026_end_11Nov2026](17_measure_judge_learning_from_4_to_20_tasks_and_more_human_ratings_start_11Nov2026_end_11Nov2026/README.md) | Completed cached learning-curve study; uses experiment 16's shared code. |
 | [18_train_judges_on_591_ai_rated_outputs_test_on_75_human_rated_outputs_start_10Nov2026_end_11Nov2026](18_train_judges_on_591_ai_rated_outputs_test_on_75_human_rated_outputs_start_10Nov2026_end_11Nov2026/README.md) | Completed cached AI-rating training-pool study; uses experiment 16's shared code. Its [data inventory and plan](18_train_judges_on_591_ai_rated_outputs_test_on_75_human_rated_outputs_start_10Nov2026_end_11Nov2026/big-training-data-inventory-11-10-2026.md) now sits beside it. |
 | [19_audit_gpt_5_3_codex_rubric_judge_on_75_rated_outputs_start_12Nov2026_end_12Nov2026](19_audit_gpt_5_3_codex_rubric_judge_on_75_rated_outputs_start_12Nov2026_end_12Nov2026/README.md) | Completed post hoc audit of the launch page's GPT-5.3-Codex judge–human correlation (r = 0.61) from archived scores, with no model calls or new ratings; evidence for the [TMLR paper](../../paper_latex/TMLR_2026_Formal_Specification_Coverage_Judge_Audit/README.md). Archive 01's receipts are unchanged. |
-| [does_a_gold_reference_help_or_bias_a_theorem_judge](does_a_gold_reference_help_or_bias_a_theorem_judge/README.md) | **Proposed, not run.** A plan to measure whether showing a judge the gold reference helps it or biases its rating. No experiment number is assigned; it receives one if Brando authorizes the study. |
+| [does_a_gold_reference_help_or_bias_a_theorem_judge](does_a_gold_reference_help_or_bias_a_theorem_judge/README.md) | **Full held-out study proposed, not run.** The limited [three-task Experiment 55 pilot](../55_test_reference_anchoring_on_three_lean_checked_specifications_start_18Dec2026/results.md) and [Experiment 56 fixed-partial-credit follow-up](../56_test_fixed_partial_credit_on_lean_reference_swaps_and_held_out_veribench_files_start_18Dec2026/results.md) test only subsets of this design; they do not establish the full study. No full-study number is assigned. |
 
 ## Start-and-end-date suffixes across all experiment folders — 11-12-2026
 
@@ -151,7 +151,7 @@ The complete pre-relocation layout is available at [commit 15f150d](https://gith
 
 Current consumers were repaired: the project verifier reads archived experiment 01; experiment 04 resolves experiment 03's recorded input paths into this archive while leaving its frozen configuration unchanged; experiment 07 now calls experiment 03’s preserved historical importer in the position-paper checkout, with `JUDGE_OBJECTIVES_REPO` as an optional location override. Current documentation and Google companion navigation point to the relocated homes. Historical source bodies and immutable commit URLs remain unchanged.
 
-The earlier placement kept supporting references, paused studies and experiment 10 at the top level. The active-folder cleanup above supersedes that placement: 02, 09 and 15 remain active homes, while the other studies are archived with their unfinished work explicitly preserved. The experiment 10 worktree remains owned and unchanged; its publication receipt is still unlanded.
+The earlier placement kept supporting references, paused studies and experiment 10 at the top level. The active-folder cleanup above supersedes that placement: 02, 09 and 15 remain active homes, while the other studies are archived with their unfinished work explicitly preserved. The experiment 10 worktree remains owned and unchanged; its publication-receipt text landed on 11-11-2026 as recorded above, and removal of the worktree awaits Brando's confirmation.
 
 ## Initial archive checks — 11-11-2026
 

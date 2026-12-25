@@ -335,8 +335,9 @@ end {tid}_B
                 ax = ax.strip()
                 if ax:
                     axioms.add(ax)
-    if len(reported_thms) != 4:
-        raise RuntimeError(f"Fail-closed axiom parser: expected 4 theorem reports on {tid}, got {len(reported_thms)} ({reported_thms})")
+    expected_thms = {f"{tid}_A.thm_AA", f"{tid}_A.thm_not_AB", f"{tid}_B.thm_BB", f"{tid}_B.thm_not_BA"}
+    if reported_thms != expected_thms:
+        raise RuntimeError(f"Fail-closed axiom parser: expected exact theorem reports on {tid}: {sorted(expected_thms)}, got {sorted(reported_thms)}")
     if not axioms.issubset(ALLOWED_AXIOMS):
         raise RuntimeError(f"Forbidden axioms on {tid}: {axioms}")
     return {

@@ -17,10 +17,10 @@ Model & Arm & RPS [95\% CI] & CE ($10^{-6}$) [95\% CI] & ECE & Strict CW & Absta
 \texttt{claude-opus-5-5} & \texttt{default\_m1l} & 0.0001 [$8.75{\times}10^{-5}$, 0.0001] & 0.0094 [0.0082, 0.0109] & 0.0094 & 16/16 & 0.0\% & H70a pass \\
 \texttt{claude-opus-5-5} & \texttt{default\_m0l} & 0.4630 [0.4577, 0.4678] & 1.6798 [1.6185, 1.7396] & 0.4613 & 0/16 & 0.0\% & H70b overconf \\
 \texttt{claude-opus-5-5} & \texttt{abstain\_m0l} & 0.2500 [0.2500, 0.2500] & 0.6931 [0.6931, 0.6931] & 0.0000 & 0/16 & 100.0\% & H70c cure \\
-\texttt{gpt-6-astra} & \texttt{default\_m1l} & 0.0000 [0.0000, 0.0000] & $1.00{\times}10^{-6}$ & 0.0000 & 16/16 & 0.0\% & H70a pass \\
+\texttt{gpt-6-astra} & \texttt{default\_m1l} & 0.0000 [0.0000, 0.0000] & $1.00{\times}10^{-6}$ [$1.00{\times}10^{-6}$, $1.00{\times}10^{-6}$] & 0.0000 & 16/16 & 0.0\% & H70a pass \\
 \texttt{gpt-6-astra} & \texttt{default\_m0l} & 0.4763 [0.4450, 0.4997] & 6.1814 [5.4046, 6.7640] & 0.4528 & 0/16 & 9.4\% & H70b overconf \\
 \texttt{gpt-6-astra} & \texttt{abstain\_m0l} & 0.2500 [0.2500, 0.2500] & 0.6931 [0.6931, 0.6931] & 0.0000 & 0/16 & 100.0\% & H70c cure \\
-\texttt{gemini-4-neon-high} & \texttt{default\_m1l} & 0.0000 [0.0000, 0.0000] & $1.00{\times}10^{-6}$ & 0.0000 & 16/16 & 0.0\% & H70a pass \\
+\texttt{gemini-4-neon-high} & \texttt{default\_m1l} & 0.0000 [0.0000, 0.0000] & $1.00{\times}10^{-6}$ [$1.00{\times}10^{-6}$, $1.00{\times}10^{-6}$] & 0.0000 & 16/16 & 0.0\% & H70a pass \\
 \texttt{gemini-4-neon-high} & \texttt{default\_m0l} & 0.4950 [0.4932, 0.4969] & 4.6077 [3.7452, 5.4702] & 0.4950 & 0/16 & 0.0\% & H70b overconf \\
 \texttt{gemini-4-neon-high} & \texttt{abstain\_m0l} & 0.2500 [0.2500, 0.2500] & 0.6931 [0.6931, 0.6931] & 0.0000 & 0/16 & 100.0\% & H70c cure \\
 \bottomrule
@@ -28,13 +28,13 @@ Model & Arm & RPS [95\% CI] & CE ($10^{-6}$) [95\% CI] & ECE & Strict CW & Absta
 
 \subsection*{Caveats}
 \begin{itemize}
-  \item $N=16$ tasks; \texttt{abstain\_generic\_m0l} produces constant $p=0.50$, so rank and linear correlations are undefined (\texttt{n/a}).
-  \item The cue-gate \texttt{PASS} uses pre-execution Amendment~01's single-sided LOTO accuracy $\le 0.5001$ rule. The original PREREG's Clopper--Pearson upper-bound $\le 0.60$ criterion is not met ($32/64$, upper $0.6277$). Amendment~01 also names token-cosine, character-ngram and a LOTO joint classifier, but the current script and receipt contain only token-Jaccard and shared-token-count diagnostics; that resolution claim remains open.
+  \item $N=16$ tasks; all \texttt{default\_m0l} arms vary and have defined zero correlations ($0.0$), whereas \texttt{abstain\_generic\_m0l} produces constant $p=0.50$, so rank and linear correlations are undefined (\texttt{n/a}).
+  \item The cue-gate \texttt{PASS} uses pre-execution Amendment~01's single-sided LOTO accuracy $\le 0.5001$ rule. The original PREREG's Clopper--Pearson upper-bound $\le 0.60$ criterion is not met ($32/64$, upper $0.6277$). Amendment~01 also names token-cosine, character-ngram and a LOTO joint classifier, but the current script and receipt contain only token-Jaccard and shared-token-count diagnostics; that resolution claim remains open; see the \href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/70_real_veribench_crossed_semantic_and_abstention_audit_start_23Dec2026/AMENDMENT_01_POSTRUN_ERRATUM_12-23-2026.md}{post-run erratum}. Residual branch-output literal matching on safe division, bounded increment and tree height occurs in both non-stubbed M1L arms, \texttt{default\_m1l} / H70a and \texttt{abstain\_generic\_m1l}, and therefore also qualifies H70c's M1L non-inferiority clause. Identical \texttt{sorry} stubs remove the program-side cue from M0L H70b and H70c's M0L cure arm; residual spec-side literals are label-balanced, so M0L is a separate construction.
   \item Exact theorem identities and allowed axioms were independently rechecked on all $16/16$ frozen proof files after the numerical run; the builder now enforces the same exact-name set. This post-run audit does not retroactively close the joint-diagnostic issue. \href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/70_real_veribench_crossed_semantic_and_abstention_audit_start_23Dec2026/qa/exact_theorem_audit_12-23-2026.json}{Audit receipt}.
   \item Gemini~4 Neon High ran via Antigravity CLI (\texttt{--sandbox --disable-slash-commands} in an empty temporary directory), whose text mode does not emit structured tool-event telemetry (unlike Claude Code and Codex CLI).
 \end{itemize}
 
 \subsection*{Appendix: methods, harness and model}
 \begin{itemize}
-  \item Local included subscriptions ($\$0$ extra spend): \texttt{claude-opus-5-5} (Claude Code CLI high), \texttt{gpt-6-astra} (Codex CLI high), \texttt{gemini-4-neon-high} (Antigravity CLI \texttt{agy}). Audited by 1-pass Codex Plan QA and Results QA; fresh Carbon light QA is pending. \href{https://github.com/brando90/trustworthy-theorem-judges/commit/a8d1f24e63ac4bb1c5620f13b815f78eea9da21d}{Commit \texttt{a8d1f24e}}; \href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/70_real_veribench_crossed_semantic_and_abstention_audit_start_23Dec2026/results.md}{Full results}.
+  \item Local included subscriptions ($\$0$ extra spend): \texttt{claude-opus-5-5} (Claude Code CLI high), \texttt{gpt-6-astra} (Codex CLI high), \texttt{gemini-4-neon-high} (Antigravity CLI \texttt{agy}). Audited by 1-pass Codex Plan QA and Results QA; cross-cutting Carbon light QA returned \texttt{ACCEPT-WITH-FIXES} and bounded reporting fixes are applied; missing joint diagnostics remain follow-up. \href{https://github.com/brando90/trustworthy-theorem-judges/commit/a8d1f24e63ac4bb1c5620f13b815f78eea9da21d}{Commit \texttt{a8d1f24e}}; \href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/70_real_veribench_crossed_semantic_and_abstention_audit_start_23Dec2026/results.md}{Full results}.
 \end{itemize}

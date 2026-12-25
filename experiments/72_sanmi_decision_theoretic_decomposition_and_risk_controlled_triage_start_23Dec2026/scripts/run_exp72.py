@@ -1,23 +1,25 @@
 #!/usr/bin/env python3
-"""Experiment 72: Sanmi Koyejo Decision-Theoretic Decomposition, Risk-Controlled Triage & Bootstrap Robustness.
+"""Experiment 72: Sanmi Koyejo Decision-Theoretic Decomposition, Diagnostic Triage Screening & Bootstrap Robustness.
 
 100% deterministic CPU Python ($0.00 spend). Runs over committed receipts of:
-  - Exp 50 (449 real expert ratings across 175 artifacts, 50 tasks; H4 Argon/Opus/Astra/Ensemble)
+  - Exp 50 preregistered inputs: Exp 27 11-30 ratings (449 real expert ratings across 175 artifacts, 50 tasks) and Exp 28 H4 Argon/Opus/Astra forecasts
   - Exp 68 (864 hard multi-step + stubbed forecasts across Opus/Astra/Gemini)
-  - Exp 70 & Exp 71 (automatically included if their preds70_*.jsonl / preds71_*.jsonl are complete)
+  - Exp 70 & Exp 71 are not included in this run
 
 Computes:
   1. Exact Isotonic PAV Murphy decomposition: RPS = UNC - DSC + MCB (verified to < 1e-10).
   2. Asymmetric safety-critical expected cost across c_FN / c_FP in {1, 2, 5, 10}.
-  3. LOTO finite-sample Clopper-Pearson risk-controlled selective triage (alpha in {0.05, 0.10}).
-  4. Inter-rater Bayes RPS floor & 3-method bootstrap robustness (Percentile, BCa, Bayesian Dirichlet).
+  3. Diagnostic LOTO Clopper-Pearson selective-triage screening (alpha in {0.05, 0.10}), without a finite-sample guarantee after threshold search.
+  4. Leave-one-rating-out human peer RPS baseline & 3-method bootstrap robustness (Percentile, BCa, Bayesian Dirichlet).
   5. Publication-ready vector PDF figures in paper_latex/ICML_2027_Trustworthy_Judges/figures/.
 """
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import math
+import os
 from pathlib import Path
 
 import matplotlib
@@ -36,6 +38,13 @@ SEED = 2026122372
 B_BOOT = 10000
 FLOOR = 1e-3
 K = 6
+
+
+def hash_sources(sources: dict[str, Path]) -> dict[str, dict[str, str]]:
+    return {
+        name: {"path": str(path.relative_to(ROOT)), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+        for name, path in sources.items()
+    }
 
 
 def norm_prob(p):
@@ -91,15 +100,25 @@ def pav_ordinal_rps_decomp(P: np.ndarray, emp_H: np.ndarray) -> dict:
 
 
 def load_exp50():
+    """Load Exp 50's preregistered Exp 27/28 inputs and hash every source file."""
     R27 = ROOT / "experiments/27_build_a_judge_that_beats_the_constant_forecast_on_held_out_tasks_old_new_ratings_start_24Nov2026/data_11-30-2026"
     D28 = ROOT / "experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/data_11-26-2026"
     R28 = ROOT / "experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/results"
+    sources = {
+        "exp27_ratings_old_11_30": R27 / "human_ratings_old_11-24-2026.csv",
+        "exp27_ratings_new_11_30": R27 / "human_ratings_new_11-24-2026.csv",
+        "exp28_fold_assignments_old_11_26": D28 / "human_ratings_old_11-26-2026.csv",
+        "exp28_fold_assignments_new_11_26": D28 / "human_ratings_new_11-26-2026.csv",
+        "exp28_h4_argon_11_26": R28 / "h4_agy_argon_11-26-2026.jsonl",
+        "exp28_h4_opus_11_26": R28 / "h4_agy_opus_11-26-2026.jsonl",
+        "exp28_h4_astra_11_26": R28 / "h4_codex_astra_11-26-2026.jsonl",
+    }
 
     folds = {r["item"]: int(r["cv5_fold"]) for s in ("old", "new")
-             for r in csv.DictReader(open(D28 / f"human_ratings_{s}_11-26-2026.csv"))}
+             for r in csv.DictReader(open(sources[f"exp28_fold_assignments_{s}_11_26"]))}
     items = {}
     for s in ("old", "new"):
-        for r in csv.DictReader(open(R27 / f"human_ratings_{s}_11-24-2026.csv")):
+        for r in csv.DictReader(open(sources[f"exp27_ratings_{s}_11_30"])):
             rats = [int(x) for x in r["ratings_sorted_0to5_rater_identity_removed"].split()]
             items[r["item"]] = {"task": r["task"], "set": s, "fold": folds[r["item"]], "rats": rats}
 
@@ -114,9 +133,9 @@ def load_exp50():
         consts[it] = norm_prob(h / h.sum())
 
     lanes = {
-        "A_argon": R28 / "h4_agy_argon_11-26-2026.jsonl",
-        "A_opus": R28 / "h4_agy_opus_11-26-2026.jsonl",
-        "A_astra": R28 / "h4_codex_astra_11-26-2026.jsonl",
+        "A_argon": sources["exp28_h4_argon_11_26"],
+        "A_opus": sources["exp28_h4_opus_11_26"],
+        "A_astra": sources["exp28_h4_astra_11_26"],
     }
     preds = {k: {} for k in lanes}
     for k, path in lanes.items():
@@ -128,7 +147,7 @@ def load_exp50():
                 preds[k][r["id"]] = norm_prob(r["parsed"]["probs"])
     preds["A_ensemble"] = {it: norm_prob(np.mean([preds[k][it] for k in lanes], axis=0)) for it in items}
     preds["set_aware_const"] = consts
-    return items, preds
+    return items, preds, hash_sources(sources)
 
 
 def item_rps_vs_ratings(p: np.ndarray, rats: list[int]) -> float:
@@ -142,7 +161,7 @@ def item_rps_vs_ratings(p: np.ndarray, rats: list[int]) -> float:
 
 
 def human_loro_floor(items: dict) -> float:
-    """Leave-one-rating-out human ceiling RPS (Exp 50 definition) across all 175 items."""
+    """Leave-one-rating-out human peer RPS across all 175 items; not an irreducible floor."""
     vals = []
     for it, d in items.items():
         rats = d["rats"]
@@ -265,7 +284,7 @@ def loto_platt_nested_triage(task_ids: list[str], ps: np.ndarray, ys: np.ndarray
 
 
 def loto_risk_controlled_triage(task_ids: list[str], ps: np.ndarray, ys: np.ndarray, alphas=(0.05, 0.10)) -> dict:
-    """Strict LOTO Clopper-Pearson risk-controlled auto-accept triage."""
+    """Diagnostic LOTO Clopper-Pearson auto-accept screening; no formal guarantee after threshold search."""
     t_arr = np.array(task_ids)
     uniq_t = sorted(set(task_ids))
     ps = np.asarray(ps, dtype=float)
@@ -299,13 +318,19 @@ def loto_risk_controlled_triage(task_ids: list[str], ps: np.ndarray, ys: np.ndar
 
 
 def load_exp68_pooled():
+    """Load Exp 68 banks/forecasts and hash every source file."""
     E68 = ROOT / "experiments/68_hard_multistep_ceiling_breaker_and_abstention_under_hardness_start_23Dec2026/results"
-    m1l = json.loads((E68 / "bank68_m1l.json").read_text())
-    m0l = json.loads((E68 / "bank68_m0l.json").read_text())
+    sources = {
+        "exp68_bank_m1l": E68 / "bank68_m1l.json",
+        "exp68_bank_m0l": E68 / "bank68_m0l.json",
+        **{f"exp68_predictions_{m}": E68 / f"preds68_{m}.jsonl" for m in ("claude-opus-5-5", "gpt-6-astra", "gemini-4-neon-high")},
+    }
+    m1l = json.loads(sources["exp68_bank_m1l"].read_text())
+    m0l = json.loads(sources["exp68_bank_m0l"].read_text())
     out = {}
     for m in ("claude-opus-5-5", "gpt-6-astra", "gemini-4-neon-high"):
         by_req = {}
-        for line in (E68 / f"preds68_{m}.jsonl").read_text().splitlines():
+        for line in sources[f"exp68_predictions_{m}"].read_text().splitlines():
             if not line.strip():
                 continue
             r = json.loads(line)
@@ -321,7 +346,7 @@ def load_exp68_pooled():
             out[m][f"{rubric}_pooled"] = (tids, np.array(ps), np.array(ys))
             out[m][f"{rubric}_m1l"] = (tids[:len(m1l)], np.array(ps[:len(m1l)]), np.array(ys[:len(m1l)]))
             out[m][f"{rubric}_m0l"] = (tids[len(m1l):], np.array(ps[len(m1l):]), np.array(ys[len(m1l):]))
-    return out
+    return out, hash_sources(sources)
 
 
 def make_loto_platt_pooled(tids: list[str], ps: np.ndarray, ys: np.ndarray) -> np.ndarray:
@@ -384,7 +409,7 @@ def plot_figures(exp50_murphy: dict, exp68_murphy: dict, exp68_asym: dict, exp68
     fig.savefig(FIG_DIR / "fig_exp72_murphy_mcb_dsc.pdf", bbox_inches="tight")
     plt.close(fig)
 
-    # Figure 2: Asymmetric Cost + Clopper-Pearson Risk-Controlled Triage (2 panels)
+    # Figure 2: Asymmetric Cost + Diagnostic Clopper-Pearson Triage Screening (2 panels)
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.4))
     ratios = [1, 2, 5, 10]
     for m, lab, col in [("gpt-6-astra", "Astra", "#2b6cb0"), ("gemini-4-neon-high", "Gemini", "#38a169"), ("claude-opus-5-5", "Opus", "#805ad5")]:
@@ -417,7 +442,7 @@ def plot_figures(exp50_murphy: dict, exp68_murphy: dict, exp68_asym: dict, exp68
 
 def main():
     RES.mkdir(parents=True, exist_ok=True)
-    items, preds50 = load_exp50()
+    items, preds50, sources50 = load_exp50()
     it_ids = sorted(items.keys())
     emp_H = np.zeros((len(it_ids), K))
     for i, it in enumerate(it_ids):
@@ -425,7 +450,7 @@ def main():
             emp_H[i, rv] += 1.0
         emp_H[i] /= emp_H[i].sum()
 
-    # 1. Exp 50 Murphy decomposition + LORO human floor + 3-bootstrap robustness
+    # 1. Exp 50 Murphy decomposition + LORO human peer baseline + 3-bootstrap robustness
     exp50_murphy = {}
     exp50_rps = {}
     for k, pmap in preds50.items():
@@ -457,7 +482,7 @@ def main():
         boot50[k] = three_bootstraps_weighted(np.array(td), np.array(tw))
 
     # 2. Exp 68 Murphy decomposition + Asymmetric cost + Diagnostic LOTO screening
-    e68 = load_exp68_pooled()
+    e68, sources68 = load_exp68_pooled()
     exp68_murphy, exp68_asym, exp68_triage = {}, {}, {}
     for m, d in e68.items():
         exp68_murphy[m] = {}
@@ -476,9 +501,16 @@ def main():
         exp68_asym[m]["loto_platt_pooled"] = asymmetric_cost_curve(oof_platt, ys_d)
         exp68_triage[m]["loto_platt_pooled"] = loto_platt_nested_triage(tids_d, ps_d, ys_d)
 
-    plot_figures(exp50_murphy, exp68_murphy, exp68_asym, exp68_triage)
+    regenerate_figures = os.environ.get("EXP72_REGENERATE_FIGURES") == "1"
+    if regenerate_figures:
+        plot_figures(exp50_murphy, exp68_murphy, exp68_asym, exp68_triage)
 
     summary = dict(
+        provenance=dict(
+            exp50_preregistered_inputs=sources50,
+            exp68_inputs=sources68,
+            exp70_71="not_run",
+        ),
         exp50=dict(
             n_items=len(it_ids), n_tasks=len(tasks50),
             unshrunk_loro_human_peer_rps=h_floor,
@@ -506,7 +538,8 @@ def main():
         "# Experiment 72 Results — Decision-Theoretic Proper-Score Decomposition, Diagnostic LOTO Triage Screening, and Bootstrap Robustness",
         "",
         "- **Date:** 12-23-2026 (America/Chicago)",
-        "- **Compute & Spend:** `$0.00` (100% deterministic CPU Python over committed frozen receipts of Experiments 50 and 68; exact Gneiting & Resin 2023 score-difference PAV identity `RPS = UNC - DSC + MCB` verified to `< 1e-12`).",
+        "- **Compute & Spend:** `$0.00` (100% deterministic CPU Python over Experiment 50's preregistered inputs—Experiment 27's 11-30 ratings and Experiment 28's H4 forecasts—and Experiment 68's receipts; exact Gneiting & Resin 2023 score-difference PAV identity `RPS = UNC - DSC + MCB` verified to `< 1e-12`). Experiments 70 and 71 are not included in this run.",
+        "- **Input Provenance & Review Status:** SHA-256 hashes for every actual input are recorded under `provenance` in `results/summary72.json`. These post-run diagnostic terminology corrections are not a retroactive protocol amendment; the committed Codex QA receipt is `REJECT`. Cross-cutting Carbon light QA returned `ACCEPT-WITH-FIXES`, bounded reporting fixes are applied, and no second review was run. Metadata-only corrections did not regenerate the two vector figures.",
         "",
         "## 1. Exp 50 Real Expert Ratings (449 Ratings, 175 Artifacts, 50 Tasks): Murphy PAV Decomposition",
         f"- **Set-aware constant RPS:** `{const_rps:.4f}` | **Unshrunk LORO human peer RPS:** `{h_floor:.4f}` (separate from Exp 50's shrunk `λ = 0.1` human baseline `0.0816`; not an irreducible floor). Note: empirical-distribution `Emp-H RPS` excludes `0.0300` of within-artifact human rating variance.",
@@ -520,6 +553,8 @@ def main():
         md.append(f"| `{k}` | {exp50_rps[k]:.4f} | {sk} | {m['rps']:.4f} | {m['unc']:.4f} | {m['dsc']:.4f} | {m['mcb']:.4f} | {m['mcb_share']*100:.1f}% |")
 
     md += [
+        "",
+        "MCB Share is MCB divided by empirical-distribution `Emp-H RPS`, not by the rating-level Exp 50 RPS.",
         "",
         "## 2. Exp 50 Artifact-Weighted Bootstrap Robustness (`paired ΔRPS vs set_aware_const`, `B = 10,000`)",
         "",
@@ -537,6 +572,7 @@ def main():
         "",
         "## 3. Exp 68 Hard + Stubbed Pooled (`M1L + M0L`): Murphy Decomposition, Asymmetric Cost (`c_FA / c_FR = 5, 10`), and Diagnostic LOTO Screening (`α = 0.10`)",
         "- *Diagnostic note:* LOTO threshold screening uses pointwise unadjusted two-sided 95% Clopper–Pearson bounds across 101 candidate thresholds on clustered tasks (does not establish a formal finite-sample guarantee; at `n_train_pos = 46`, `0/46` has two-sided 95% UCB `0.0771 > 0.05`). Platt screening uses leak-free nested LOTO fitting.",
+        "- *Nested-Platt DSC note:* Across the three models, the absolute DSC change is at most `0.0009` (maximum `0.000868` on `gemini-4-neon-high`).",
         "",
         "| Model | Method | RPS | DSC (↑) | MCB (↓) | Cost (`5:1`) | Cost (`10:1`) | LOTO Coverage (`α=0.10`) | Emp. FA Rate (`α=0.10`) |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|",
@@ -553,7 +589,8 @@ def main():
             )
 
     (E72 / "results.md").write_text("\n".join(md) + "\n")
-    print("EXP72_DONE: summary72.json, results.md, and 2 vector PDF figures written.")
+    figure_status = " and 2 vector PDF figures written" if regenerate_figures else "; existing vector PDF figures retained"
+    print(f"EXP72_DONE: summary72.json and results.md written{figure_status}.")
 
 
 if __name__ == "__main__":
