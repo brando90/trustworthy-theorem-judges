@@ -2,8 +2,8 @@
 
 **Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/83_finite_sample_task_clustered_selective_risk_control_lean_and_empirical_start_25Dec2026/results.md>
 
-**Status:** LANDED AS `dfa9e426`; POST-RUN AMENDMENT 03 SENSITIVITY WITH POST-REVIEW ERRATA; ORIGINAL PROTOCOL AND PROBABILITY PROOF NOT CLOSED; `agy` QA PENDING
-**Last updated:** 12-25-2026 16:52 CST
+**Status:** LANDED AS `dfa9e426`; POST-RUN AMENDMENT 03 SENSITIVITY WITH POST-REVIEW ERRATA; ORIGINAL PROTOCOL AND PROBABILITY PROOF NOT CLOSED; `agy` QA ACCEPT (1 MODEL, 1 STAGE)
+**Last updated:** 12-25-2026 17:09 CST
 **Experiment:** `experiments/83_finite_sample_task_clustered_selective_risk_control_lean_and_empirical_start_25Dec2026/`
 
 ## Live phase ledger
@@ -19,7 +19,7 @@
 | Deterministic verification | DONE | 14/14 tests with zero skips, including execution-disabled historical-source regression; 450 binary and 7,920 fractional numerical cases; 36/36 audited cells and 36,000 split-method evaluations with zero mismatches; four artifacts byte-identical |
 | Lean claim scope | DONE (NARROWED) | Lean 4.22.0 passed 5/5 deterministic declarations with expected axioms; no independence or probability bound proved |
 | Independent correction re-review | DONE; NO CONCRETE BLOCKERS | Independent review resolved both reporting blockers and the ceiling caveat; the final binary worst-excess metadata clamp was corrected and retested; this is not `agy` light QA |
-| Independent `agy` light QA | PENDING | `1 model, 1 stage` remains required after deterministic integration |
+| Independent `agy` light QA | DONE; ACCEPT | Exactly `1 model, 1 stage` at reviewed main `21d526f`: zero critical/major findings and two non-blocking documentation notes; [public receipt](qa/AGY_RESULTS_12-25-2026.md) |
 | Final public-scope checks | DONE | Coordinator validator passed 84/84 checks: receipt and source hashes, JSON, relative links, sensitive-pattern scan, canonical-panel equality, execution-disabled historical sources, and direct/staged whitespace checks |
 | Landing | DONE | [dfa9e426](https://github.com/brando90/trustworthy-theorem-judges/commit/dfa9e4261b2d35985a58fe1b950dc3e34b36672b) pushed to `main`; `HEAD == origin/main`, clean tree, and all post-commit checks passed |
 
@@ -34,6 +34,7 @@
 ## Evidence map
 
 - [Amendment 03 correction contract](AMENDMENT_03_HB_CEILING_CORRECTION_12-25-2026.md)
+- [Independent `agy` ACCEPT receipt](qa/AGY_RESULTS_12-25-2026.md) — exactly `1 model, 1 stage`, with post-fix deterministic verification and both minor-note dispositions
 - [Complete generated numerical report](results/generated_results83.md)
 - [Complete machine-readable summary](results/summary83.json) — SHA-256 `bb54966293e730b3ef023dd21f396a851d260156f5ab710e83a274458c0440a6`
 - [Saved splits](results/splits83.json) — SHA-256 `dd37f0b857699b104a544dff9cbd5d0989ba5ca27b0d1d8c71b05f8aad4f0501`
@@ -160,6 +161,12 @@ Numerical outputs are `results/summary83.json`, `results/splits83.json`, this ge
 
 ## Landing verification (12-25-2026 16:52 CST)
 
-[dfa9e4261b2d35985a58fe1b950dc3e34b36672b](https://github.com/brando90/trustworthy-theorem-judges/commit/dfa9e4261b2d35985a58fe1b950dc3e34b36672b) is on `origin/main`. The committed tree was clean and `HEAD == origin/main` after fetch. Post-commit verification passed `14/14` tests, `36/36` cells and `36,000` evaluations plus H83b records, four-file byte-identical reproduction, direct Lean compilation with output exactly matching all five saved axiom lines, `84/84` coordinator checks, and blob-for-blob equality with the 35-file scanned candidate. Independent re-review found no concrete blocker. Original-protocol, independence, population-risk, and probability-proof closure remain unclaimed; `agy` light QA is still pending.
+[dfa9e4261b2d35985a58fe1b950dc3e34b36672b](https://github.com/brando90/trustworthy-theorem-judges/commit/dfa9e4261b2d35985a58fe1b950dc3e34b36672b) is on `origin/main`. The committed tree was clean and `HEAD == origin/main` after fetch. Post-commit verification passed `14/14` tests, `36/36` cells and `36,000` evaluations plus H83b records, four-file byte-identical reproduction, direct Lean compilation with output exactly matching all five saved axiom lines, `84/84` coordinator checks, and blob-for-blob equality with the 35-file scanned candidate. Independent re-review found no concrete blocker. Original-protocol, independence, population-risk, and probability-proof closure remain unclaimed; `agy` light QA was still pending at that landing.
 
-**TLDR-end:** [trustworthy-theorem-judges: Experiment 83 Amendment 03] Post-run ceiling-correction sensitivity is reported with conditional and unconditional denominators; Amendment 02 floor is invalid for general fractional losses, and original-protocol, independence, and probability-proof closure are not claimed. Landed as `dfa9e426`; `agy` QA remains pending.
+## Post-`agy` verification (12-25-2026 17:09 CST)
+
+Independent Antigravity light QA returned **ACCEPT** at reviewed main `21d526fac47cbf43d79f5b2ac000b97e3827887d`, exactly **1 model, 1 stage**, with zero critical findings, zero major findings, and two non-blocking documentation notes. The [public QA receipt](qa/AGY_RESULTS_12-25-2026.md) records native model metadata and the separate-effort-field limitation. The section-cross-reference note is fixed in [Amendment 03 sections 9–10](AMENDMENT_03_HB_CEILING_CORRECTION_12-25-2026.md); the historical Amendment 02 report body remains byte-preserved for exact recoverability. No second model review was launched.
+
+After that documentation-only fix, the coordinator reran the complete runner/test/audit/reproduction/Lean/manifest chain and the safe validator. Every command exited `0`, no file changed during the chain, and the validator passed `84/84` checks. Summary, splits, generated report, and run receipt hashes remain `bb549662…`, `dd37f0b8…`, `46f5daa1…`, and `a55764fb…`, respectively; full hashes are in the QA receipt. This post-fix deterministic verification is not a second independent model review and does not close any original scientific limitation.
+
+**TLDR-end:** [trustworthy-theorem-judges: Experiment 83 Amendment 03] Post-run ceiling-correction sensitivity is reported with conditional and unconditional denominators; Amendment 02 floor is invalid for general fractional losses, and original-protocol, independence, and probability-proof closure are not claimed. Landed as `dfa9e426`; independent `agy` light QA returned ACCEPT (`1 model, 1 stage`) and post-fix deterministic verification passed with zero numerical drift.
