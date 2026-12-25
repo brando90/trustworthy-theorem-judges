@@ -80,11 +80,18 @@ def sanitize_expr(s: str, max_len: int = 300) -> tuple[bool, str]:
 
 
 def parse_args_tokens(x_args, expected_types: list[str]) -> tuple[bool, list[str], list]:
-    """Parse concrete Nat/Bool witness arguments into Lean literals + Python values."""
+    """Parse concrete Nat/Bool witness arguments (list, int/bool scalar, space- or comma-separated) into Lean + Python values."""
     if isinstance(x_args, list):
         toks = [str(v).strip() for v in x_args]
+    elif isinstance(x_args, bool):
+        toks = ["true" if x_args else "false"]
+    elif isinstance(x_args, int):
+        toks = [str(x_args)]
     elif isinstance(x_args, str):
-        toks = x_args.strip().split()
+        s = x_args.strip()
+        if s.startswith("[") and s.endswith("]"):
+            s = s[1:-1]
+        toks = [t for t in re.split(r"[\s,]+", s.strip()) if t]
     else:
         return False, [], []
     if len(toks) != len(expected_types):
@@ -231,7 +238,7 @@ def Post_cand (f : {fn_ty}) {ad} : Prop := {item['post_cand']}
 theorem cert81_incomplete : ∃ (f_bug : {fn_ty}), (∀ {ad}, Pre {vars_str} → Post_cand f_bug {vars_str}) ∧ ({ex_prefix} Pre {vars_str} ∧ f_bug {vars_str} ≠ {fn} {vars_str}) := by
   refine ⟨fun {item['f_bug_params']} => ({body}), ?_, ?_⟩
   · intro {vars_str} hpre
-    simp only [Pre, Post_cand, decide_eq_true_eq, decide_eq_false_iff_not,
+    simp only [Pre, Post_cand, {fn}, decide_eq_true_eq, decide_eq_false_iff_not,
       Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true', Bool.not_eq_false',
       Bool.and_eq_false_iff, Bool.or_eq_false_iff, beq_iff_eq, bne_iff_ne,
       Nat.ble_eq, Nat.blt_eq] at *

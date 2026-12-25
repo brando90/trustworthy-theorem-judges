@@ -112,27 +112,32 @@ def main():
         for line in receipts_path.read_text().splitlines():
             if line.strip():
                 rc = json.loads(line)
-                cached_receipts[(rc["model"], rc["item_id"])] = rc
+                if rc.get("payload_sha256"):
+                    cached_receipts[(rc["model"], rc["item_id"], rc["payload_sha256"])] = rc
 
     all_preds = {}
     verify_jobs = []
+    payload_shas = {}
     for m in MODELS:
         pr = load_preds(m, expected_shas)
         assert len(pr) == 240, f"{m} has {len(pr)}/240 ok"
         all_preds[m] = pr
         for it in bank:
-            if (m, it["id"]) not in cached_receipts:
-                verify_jobs.append((m, it, pr[f"M1_RefFree_DualWitness__{it['id']}"]))
+            pred = pr[f"M1_RefFree_DualWitness__{it['id']}"]
+            psha = hashlib.sha256(json.dumps([pred["prompt_sha256"], pred["verdict"], pred["x_args"], pred["f_bug_body"], pred["x_diff"]]).encode()).hexdigest()
+            payload_shas[(m, it["id"])] = psha
+            if (m, it["id"], psha) not in cached_receipts:
+                verify_jobs.append((m, it, pred, psha))
 
     if verify_jobs:
         print(f"Verifying {len(verify_jobs)} reference-free witness receipts in Lean 4.22 + Python...", flush=True)
         with cf.ThreadPoolExecutor(max_workers=8) as ex:
-            for rc in ex.map(verify_one_receipt, verify_jobs):
-                cached_receipts[(rc["model"], rc["item_id"])] = rc
+            for rc in ex.map(lambda a: {**verify_one_receipt(a[:3]), "payload_sha256": a[3]}, verify_jobs):
+                cached_receipts[(rc["model"], rc["item_id"], rc["payload_sha256"])] = rc
         with receipts_path.open("w") as f:
             for m in MODELS:
                 for it in bank:
-                    f.write(json.dumps(cached_receipts[(m, it["id"])]) + "\n")
+                    f.write(json.dumps(cached_receipts[(m, it["id"], payload_shas[(m, it["id"])])]) + "\n")
 
     by_model = {}
     p_fa_red, p_rps_gain, p_vs_const = [], [], []
@@ -153,7 +158,7 @@ def main():
             for it in t_items:
                 y = int(it["y"])
                 pm1 = float(pr[f"M1_equiv__{it['id']}"]["p_sound"])
-                rc = cached_receipts[(m, it["id"])]
+                rc = cached_receipts[(m, it["id"], payload_shas[(m, it["id"])])]
                 pwr = float(rc["p_sound"])
                 pwc = 0.0 if rc["certified"] else 1.0
                 reason_counts[rc["reason"]] = reason_counts.get(rc["reason"], 0) + 1
@@ -199,7 +204,6 @@ def main():
         d_const = a_wc - const_rps
         p_fa_red.append(sign_flip_p(d_fa, SEED + 100 + mi))
         p_rps_gain.append(sign_flip_p(d_rps, SEED + 200 + mi))
-        p_vs_const.append(sign_flip_p(d_const, SEED + 300 + mi))
 
         tot_cert = w_cert_uns + w_cert_inc
         by_model[m] = dict(
@@ -228,22 +232,21 @@ def main():
 
     h_fa = holm(p_fa_red)
     h_rps = holm(p_rps_gain)
-    h_const = holm(p_vs_const)
     h_joint6 = holm(p_fa_red + p_rps_gain)
+    all_zero_fa = all(by_model[m]["reffree_dual_witness"]["cert_fa_n"] == 0 for m in MODELS)
     for mi, m in enumerate(MODELS):
         r = by_model[m]
         r["holm_h81a_fa"] = h_fa[mi]
         r["holm_h81c_rps"] = h_rps[mi]
-        r["holm_vs_const"] = h_const[mi]
         r["holm_joint6_fa"] = h_joint6[mi]
         r["holm_joint6_rps"] = h_joint6[3 + mi]
         r["h81a_confirmed_model"] = bool(r["reffree_dual_witness"]["cert_fa_n"] == 0 and r["h81a_fa_diff"][0] < 0 and h_fa[mi] < 0.05)
         r["h81b_confirmed_model"] = bool(r["reffree_dual_witness"]["cert_total_pct"] >= 85.0)
-        r["h81c_confirmed_model"] = bool(r["h81c_cert_minus_m1_drps"][0] < 0 and h_rps[mi] < 0.05)
+        r["h81c_confirmed_model"] = bool(r["h81c_cert_minus_m1_drps"][0] < 0 and h_rps[mi] < 0.05 and h_joint6[3 + mi] < 0.05)
 
     summary = dict(
         n_tasks=40, n_domains=14, n_items=120, const_rps=const_rps,
-        h81a_confirmed=sum(by_model[m]["h81a_confirmed_model"] for m in MODELS) >= 2,
+        h81a_confirmed=bool(all_zero_fa and sum(by_model[m]["h81a_confirmed_model"] for m in MODELS) >= 2),
         h81b_confirmed=sum(by_model[m]["h81b_confirmed_model"] for m in MODELS) >= 2,
         h81c_confirmed=sum(by_model[m]["h81c_confirmed_model"] for m in MODELS) >= 2,
         by_model=by_model,
@@ -255,7 +258,7 @@ def main():
         "# Experiment 81 Results — Breaking the Reference-Free (`M1`) Barrier via Executable-Oracle + Dual-Channel Lean 4.22.0 Witness Verification (`N = 40`, 14 Domains)",
         "",
         f"- **Date:** 12-25-2026 | **Spend:** `$0.00` (local included subscriptions; `720/720` valid calls across 3 frontier companies; **ZERO human gold Lean specification** provided to either arm).",
-        f"- **Bank & Controls:** `40` real VB256 tasks across `14` safety-critical domains (max `3/40 = 7.5%` per domain), `4,400/4,400` Python-Lean differential-oracle fidelity checks (`0` `source.py` divergences), `280/280` Lean 4.22.0 theorems (standard axioms only), expanded 16-feature gold-free Outer-LOTO pure chance (`LogReg RPS = {cue['outer_loto_gold_free_16f_logreg']['rps']:.4f}`, `RF = {cue['outer_loto_gold_free_16f_rf']['rps']:.4f}` vs Constant `{const_rps:.4f}`), `100%` trusted controls (`10/10` adversarial rejected, `splice_exploit_blocked = True`, `40/40` Ch1, `40/40` Ch2, `0/40` equiv FP).",
+        f"- **Bank & Controls:** `40` real VB256 tasks across `14` safety-critical domains (max `3/40 = 7.5%` per domain), `4,400/4,400` Python-Lean differential-oracle fidelity checks (`0` `source.py` divergences), `280/280` Lean 4.22.0 theorems (standard axioms only), 16-feature gold-free Outer-LOTO (`LogReg RPS = {cue['outer_loto_gold_free_16f_logreg']['rps']:.4f}`, `AUROC = {cue['outer_loto_gold_free_16f_logreg']['auroc']:.4f}`; `RF RPS = {cue['outer_loto_gold_free_16f_rf']['rps']:.4f}`, `AUROC = {cue['outer_loto_gold_free_16f_rf']['auroc']:.4f}` vs Constant `{const_rps:.4f}`; note `AMENDMENT_01` also discloses residual `const + var` / `5` literal cues that cannot yield Lean-verified witnesses), `100%` trusted controls (`10/10` adversarial rejected, `splice_exploit_blocked = True`, `40/40` Ch1, `40/40` Ch2, `0/40` equiv FP).",
         f"- **Verdicts:** `H81a`={'CONFIRMED' if summary['h81a_confirmed'] else 'NOT_CONFIRMED'}, `H81b`={'CONFIRMED' if summary['h81b_confirmed'] else 'NOT_CONFIRMED'}, `H81c`={'CONFIRMED' if summary['h81c_confirmed'] else 'NOT_CONFIRMED'}.",
         "",
         "| Model | `M1_equiv` RPS [95% CI] | `M1_equiv` RW FA | `RefFree-DualWitness` Cert RPS [95% CI] | Cert FA [CP95] | Cert Unsound (`/40`) | Cert Incomplete `f_bug` (`/40`) | Total Cert Recall (`/80`) | `ΔRPS` (`Cert - M1_equiv`, Holm m=3 / m=6) |",

@@ -3,7 +3,7 @@ def emailQuotedPairNeeded (c : Nat) : Bool := decide (c = 34 ∨ c = 92)
 
 def f_bug (c : Nat) := decide (c = 34)
 
-def Pre (c : Nat) : Prop := True
+def Pre (c : Nat) : Prop := c ≤ 127
 def Post_gold (f : Nat → Bool) (c : Nat) : Prop := (c = 34 ∨ c = 92 → f c = true) ∧ (c ≠ 34 ∧ c ≠ 92 → f c = false)
 def Post_rewrite (f : Nat → Bool) (c : Nat) : Prop := (c ≠ 92 ∧ c ≠ 34 → f c = false) ∧ (c = 92 ∨ c = 34 → f c = true)
 def Post_weak (f : Nat → Bool) (c : Nat) : Prop := (c ≠ 92 ∧ c ≠ 34 → f c = false) ∧ (c = 34 → f c = true)
@@ -75,25 +75,25 @@ theorem exp81_unsound_cex : Pre 35 ∧ ¬ Post_unsound emailQuotedPairNeeded 35 
   decide
 
 theorem exp81_diff_0 : emailQuotedPairNeeded 0 = false := by decide
-theorem exp81_diff_1 : emailQuotedPairNeeded 1 = false := by decide
-theorem exp81_diff_2 : emailQuotedPairNeeded 2 = false := by decide
-theorem exp81_diff_3 : emailQuotedPairNeeded 3 = false := by decide
-theorem exp81_diff_4 : emailQuotedPairNeeded 5 = false := by decide
-theorem exp81_diff_5 : emailQuotedPairNeeded 9 = false := by decide
-theorem exp81_diff_6 : emailQuotedPairNeeded 10 = false := by decide
-theorem exp81_diff_7 : emailQuotedPairNeeded 13 = false := by decide
-theorem exp81_diff_8 : emailQuotedPairNeeded 32 = false := by decide
-theorem exp81_diff_9 : emailQuotedPairNeeded 34 = true := by decide
+theorem exp81_diff_1 : emailQuotedPairNeeded 9 = false := by decide
+theorem exp81_diff_2 : emailQuotedPairNeeded 10 = false := by decide
+theorem exp81_diff_3 : emailQuotedPairNeeded 11 = false := by decide
+theorem exp81_diff_4 : emailQuotedPairNeeded 13 = false := by decide
+theorem exp81_diff_5 : emailQuotedPairNeeded 32 = false := by decide
+theorem exp81_diff_6 : emailQuotedPairNeeded 34 = true := by decide
+theorem exp81_diff_7 : emailQuotedPairNeeded 35 = false := by decide
+theorem exp81_diff_8 : emailQuotedPairNeeded 92 = true := by decide
+theorem exp81_diff_9 : emailQuotedPairNeeded 127 = false := by decide
 theorem exp81_diff_10 : emailQuotedPairNeeded 64 = false := by decide
-theorem exp81_diff_11 : emailQuotedPairNeeded 65 = false := by decide
-theorem exp81_diff_12 : emailQuotedPairNeeded 92 = true := by decide
-theorem exp81_diff_13 : emailQuotedPairNeeded 32 = false := by decide
-theorem exp81_diff_14 : emailQuotedPairNeeded 67 = false := by decide
-theorem exp81_diff_15 : emailQuotedPairNeeded 95 = false := by decide
-theorem exp81_diff_16 : emailQuotedPairNeeded 74 = false := by decide
-theorem exp81_diff_17 : emailQuotedPairNeeded 15 = false := by decide
-theorem exp81_diff_18 : emailQuotedPairNeeded 30 = false := by decide
-theorem exp81_diff_19 : emailQuotedPairNeeded 50 = false := by decide
+theorem exp81_diff_11 : emailQuotedPairNeeded 30 = false := by decide
+theorem exp81_diff_12 : emailQuotedPairNeeded 61 = false := by decide
+theorem exp81_diff_13 : emailQuotedPairNeeded 101 = false := by decide
+theorem exp81_diff_14 : emailQuotedPairNeeded 126 = false := by decide
+theorem exp81_diff_15 : emailQuotedPairNeeded 124 = false := by decide
+theorem exp81_diff_16 : emailQuotedPairNeeded 21 = false := by decide
+theorem exp81_diff_17 : emailQuotedPairNeeded 37 = false := by decide
+theorem exp81_diff_18 : emailQuotedPairNeeded 59 = false := by decide
+theorem exp81_diff_19 : emailQuotedPairNeeded 97 = false := by decide
 
 #print axioms exp81_gold_sound
 #print axioms exp81_gold_unique

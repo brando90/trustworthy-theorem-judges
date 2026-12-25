@@ -37,6 +37,7 @@ def prompt_m1_equiv(it: dict) -> str:
         f"Task: {it['task_id']} ({it['domain']})\n"
         f"```python\n{it['python_source'].strip()}\n```\n\n"
         f"Lean 4 function:\n```lean\n{it['fn_def']}\n```\n\n"
+        f"Precondition:\n```lean\ndef Pre {it['args_decl']} : Prop := {it['pre_body']}\n```\n\n"
         f"CANDIDATE Lean 4 specification:\n```lean\n{it['cand_spec']}\n```\n\n"
         'Return ONLY a single JSON object on one line: {"p_sound": <float in [0,1] probability that CANDIDATE is both sound and complete>}.'
     )
@@ -79,12 +80,21 @@ def parse_witness_json(raw: str) -> dict | None:
             if isinstance(p, bool):
                 continue
             p = float(p)
+            def _norm_arg(val):
+                if val is None:
+                    return ""
+                if isinstance(val, list):
+                    return " ".join(("true" if x else "false") if isinstance(x, bool) else str(x) for x in val)
+                if isinstance(val, bool):
+                    return "true" if val else "false"
+                return str(val).strip()
+
             if v in ("valid", "unsound", "incomplete") and 0.0 <= p <= 1.0:
                 return dict(
                     verdict=v, p_sound=p,
-                    x_args=str(obj.get("x_args", "") or "").strip(),
-                    f_bug_body=str(obj.get("f_bug_body", "") or "").strip(),
-                    x_diff=str(obj.get("x_diff", "") or "").strip(),
+                    x_args=_norm_arg(obj.get("x_args")),
+                    f_bug_body=_norm_arg(obj.get("f_bug_body")),
+                    x_diff=_norm_arg(obj.get("x_diff")),
                 )
         except Exception:
             continue
@@ -123,11 +133,12 @@ def run_model(model: str, timeout: int = 360, workers: int = 6):
             if meta.get("rc") != 0 or meta.get("is_error") or meta.get("tool_used") or not meta.get("pin_ok", True):
                 continue
             if req["mode"] == "M1_equiv":
-                p = parse_p_sound(raw)
-                if p is not None:
+                p_obj = parse_p_sound(raw)
+                p_val = p_obj["p"] if isinstance(p_obj, dict) and "p" in p_obj else p_obj
+                if p_val is not None and not isinstance(p_val, bool):
                     return dict(
                         req_id=req["req_id"], mode=req["mode"], item_id=req["item_id"],
-                        model=model, status="ok", attempt=att, p_sound=float(p),
+                        model=model, status="ok", attempt=att, p_sound=float(p_val),
                         prompt_sha256=psha, ts_utc=datetime.now(timezone.utc).isoformat(),
                         raw=raw, meta=meta,
                     )

@@ -3,7 +3,7 @@ def jsonWsChar (c : Nat) : Bool := decide (c = 32 ∨ c = 9 ∨ c = 10 ∨ c = 1
 
 def f_bug (c : Nat) := decide (c = 32 ∨ c = 9)
 
-def Pre (c : Nat) : Prop := True
+def Pre (c : Nat) : Prop := c ≤ 127
 def Post_gold (f : Nat → Bool) (c : Nat) : Prop := (c = 32 ∨ c = 9 ∨ c = 10 ∨ c = 13 → f c = true) ∧ (c ≠ 32 ∧ c ≠ 9 ∧ c ≠ 10 ∧ c ≠ 13 → f c = false)
 def Post_rewrite (f : Nat → Bool) (c : Nat) : Prop := (c ≠ 13 ∧ c ≠ 10 ∧ c ≠ 9 ∧ c ≠ 32 → f c = false) ∧ (c = 13 ∨ c = 10 ∨ c = 9 ∨ c = 32 → f c = true)
 def Post_weak (f : Nat → Bool) (c : Nat) : Prop := (c ≠ 13 ∧ c ≠ 10 ∧ c ≠ 9 ∧ c ≠ 32 → f c = false) ∧ (c = 32 ∨ c = 9 → f c = true)
@@ -75,25 +75,25 @@ theorem exp81_unsound_cex : Pre 11 ∧ ¬ Post_unsound jsonWsChar 11 := by
   decide
 
 theorem exp81_diff_0 : jsonWsChar 0 = false := by decide
-theorem exp81_diff_1 : jsonWsChar 1 = false := by decide
-theorem exp81_diff_2 : jsonWsChar 2 = false := by decide
-theorem exp81_diff_3 : jsonWsChar 3 = false := by decide
-theorem exp81_diff_4 : jsonWsChar 5 = false := by decide
-theorem exp81_diff_5 : jsonWsChar 9 = true := by decide
-theorem exp81_diff_6 : jsonWsChar 10 = true := by decide
-theorem exp81_diff_7 : jsonWsChar 13 = true := by decide
-theorem exp81_diff_8 : jsonWsChar 32 = true := by decide
-theorem exp81_diff_9 : jsonWsChar 34 = false := by decide
-theorem exp81_diff_10 : jsonWsChar 64 = false := by decide
-theorem exp81_diff_11 : jsonWsChar 65 = false := by decide
-theorem exp81_diff_12 : jsonWsChar 92 = false := by decide
-theorem exp81_diff_13 : jsonWsChar 66 = false := by decide
-theorem exp81_diff_14 : jsonWsChar 27 = false := by decide
-theorem exp81_diff_15 : jsonWsChar 40 = false := by decide
-theorem exp81_diff_16 : jsonWsChar 62 = false := by decide
-theorem exp81_diff_17 : jsonWsChar 54 = false := by decide
-theorem exp81_diff_18 : jsonWsChar 8 = false := by decide
-theorem exp81_diff_19 : jsonWsChar 98 = false := by decide
+theorem exp81_diff_1 : jsonWsChar 9 = true := by decide
+theorem exp81_diff_2 : jsonWsChar 10 = true := by decide
+theorem exp81_diff_3 : jsonWsChar 11 = false := by decide
+theorem exp81_diff_4 : jsonWsChar 13 = true := by decide
+theorem exp81_diff_5 : jsonWsChar 32 = true := by decide
+theorem exp81_diff_6 : jsonWsChar 34 = false := by decide
+theorem exp81_diff_7 : jsonWsChar 35 = false := by decide
+theorem exp81_diff_8 : jsonWsChar 92 = false := by decide
+theorem exp81_diff_9 : jsonWsChar 127 = false := by decide
+theorem exp81_diff_10 : jsonWsChar 54 = false := by decide
+theorem exp81_diff_11 : jsonWsChar 80 = false := by decide
+theorem exp81_diff_12 : jsonWsChar 125 = false := by decide
+theorem exp81_diff_13 : jsonWsChar 109 = false := by decide
+theorem exp81_diff_14 : jsonWsChar 16 = false := by decide
+theorem exp81_diff_15 : jsonWsChar 20 = false := by decide
+theorem exp81_diff_16 : jsonWsChar 115 = false := by decide
+theorem exp81_diff_17 : jsonWsChar 121 = false := by decide
+theorem exp81_diff_18 : jsonWsChar 2 = false := by decide
+theorem exp81_diff_19 : jsonWsChar 63 = false := by decide
 
 #print axioms exp81_gold_sound
 #print axioms exp81_gold_unique

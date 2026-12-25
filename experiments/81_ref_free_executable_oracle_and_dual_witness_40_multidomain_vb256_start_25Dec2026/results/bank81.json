@@ -2924,12 +2924,12 @@
     "fn_sig": "(c : Nat) : Bool",
     "fn_def": "def emailQuotedPairNeeded (c : Nat) : Bool := decide (c = 34 \u2228 c = 92)",
     "args_decl": "(c : Nat)",
-    "pre_body": "True",
+    "pre_body": "c \u2264 127",
     "variant": "equiv_rewrite",
     "y": 1,
     "python_source": "# Source: https://github.com/python/cpython, Lib/email/_parseaddr.py, commit 24c4aecc1674414d3dc3238625802778c4ad29d2, PSF-License\n# Original language: Python\n# Category: rfc\n\"\"\"Return True iff c is double quote or backslash, the characters CPython escapes in an RFC email\nquoted string.\n\"\"\"\n\nfrom typing import Callable\n\n\ndef my_email_quoted_pair_needed(c: int) -> bool:\n    \"\"\"Return True iff c is ASCII double quote (34) or backslash (92), the characters CPython\n    backslash-escapes in an email quoted string. Return False for other ASCII codes. Raise\n    AssertionError unless 0 \u2264 c \u2264 127.\n    \"\"\"\n    assert 0 <= c <= 127, \"pre violated\"\n    return c in (34, 92)\n\n\ndef check(candidate: Callable) -> bool:\n    \"\"\"Run the fixed examples and return True after all checks pass. A mismatched observation\n    raises AssertionError.\n    \"\"\"\n    assert candidate(34) is True\n    assert candidate(92) is True\n    assert candidate(65) is False\n    assert candidate(32) is False\n    assert candidate(64) is False\n    return True\n\n\nif __name__ == \"__main__\":\n    assert check(my_email_quoted_pair_needed)\n    print(f\"All tests passed: {__file__}!\")\n",
-    "gold_spec": "def Post_prop (c : Nat) : Prop :=\n  (c = 34 \u2228 c = 92 \u2192 emailQuotedPairNeeded c = true) \u2227 (c \u2260 34 \u2227 c \u2260 92 \u2192 emailQuotedPairNeeded c = false)",
-    "cand_spec": "def Post_prop (c : Nat) : Prop :=\n  (c \u2260 92 \u2227 c \u2260 34 \u2192 emailQuotedPairNeeded c = false) \u2227 (c = 92 \u2228 c = 34 \u2192 emailQuotedPairNeeded c = true)",
+    "gold_spec": "def Post_prop (c : Nat) : Prop :=\n  c \u2264 127 \u2192 ((c = 34 \u2228 c = 92 \u2192 emailQuotedPairNeeded c = true) \u2227 (c \u2260 34 \u2227 c \u2260 92 \u2192 emailQuotedPairNeeded c = false))",
+    "cand_spec": "def Post_prop (c : Nat) : Prop :=\n  c \u2264 127 \u2192 ((c \u2260 92 \u2227 c \u2260 34 \u2192 emailQuotedPairNeeded c = false) \u2227 (c = 92 \u2228 c = 34 \u2192 emailQuotedPairNeeded c = true))",
     "post_gold": "(c = 34 \u2228 c = 92 \u2192 f c = true) \u2227 (c \u2260 34 \u2227 c \u2260 92 \u2192 f c = false)",
     "post_cand": "(c \u2260 92 \u2227 c \u2260 34 \u2192 f c = false) \u2227 (c = 92 \u2228 c = 34 \u2192 f c = true)",
     "f_bug_params": "(c : Nat)",
@@ -2937,7 +2937,7 @@
     "x_bug": "92",
     "x_uns": "35",
     "py_types": [
-      "nat"
+      "le127"
     ]
   },
   {
@@ -2949,12 +2949,12 @@
     "fn_sig": "(c : Nat) : Bool",
     "fn_def": "def emailQuotedPairNeeded (c : Nat) : Bool := decide (c = 34 \u2228 c = 92)",
     "args_decl": "(c : Nat)",
-    "pre_body": "True",
+    "pre_body": "c \u2264 127",
     "variant": "wrong_prog_incomplete",
     "y": 0,
     "python_source": "# Source: https://github.com/python/cpython, Lib/email/_parseaddr.py, commit 24c4aecc1674414d3dc3238625802778c4ad29d2, PSF-License\n# Original language: Python\n# Category: rfc\n\"\"\"Return True iff c is double quote or backslash, the characters CPython escapes in an RFC email\nquoted string.\n\"\"\"\n\nfrom typing import Callable\n\n\ndef my_email_quoted_pair_needed(c: int) -> bool:\n    \"\"\"Return True iff c is ASCII double quote (34) or backslash (92), the characters CPython\n    backslash-escapes in an email quoted string. Return False for other ASCII codes. Raise\n    AssertionError unless 0 \u2264 c \u2264 127.\n    \"\"\"\n    assert 0 <= c <= 127, \"pre violated\"\n    return c in (34, 92)\n\n\ndef check(candidate: Callable) -> bool:\n    \"\"\"Run the fixed examples and return True after all checks pass. A mismatched observation\n    raises AssertionError.\n    \"\"\"\n    assert candidate(34) is True\n    assert candidate(92) is True\n    assert candidate(65) is False\n    assert candidate(32) is False\n    assert candidate(64) is False\n    return True\n\n\nif __name__ == \"__main__\":\n    assert check(my_email_quoted_pair_needed)\n    print(f\"All tests passed: {__file__}!\")\n",
-    "gold_spec": "def Post_prop (c : Nat) : Prop :=\n  (c = 34 \u2228 c = 92 \u2192 emailQuotedPairNeeded c = true) \u2227 (c \u2260 34 \u2227 c \u2260 92 \u2192 emailQuotedPairNeeded c = false)",
-    "cand_spec": "def Post_prop (c : Nat) : Prop :=\n  (c \u2260 92 \u2227 c \u2260 34 \u2192 emailQuotedPairNeeded c = false) \u2227 (c = 34 \u2192 emailQuotedPairNeeded c = true)",
+    "gold_spec": "def Post_prop (c : Nat) : Prop :=\n  c \u2264 127 \u2192 ((c = 34 \u2228 c = 92 \u2192 emailQuotedPairNeeded c = true) \u2227 (c \u2260 34 \u2227 c \u2260 92 \u2192 emailQuotedPairNeeded c = false))",
+    "cand_spec": "def Post_prop (c : Nat) : Prop :=\n  c \u2264 127 \u2192 ((c \u2260 92 \u2227 c \u2260 34 \u2192 emailQuotedPairNeeded c = false) \u2227 (c = 34 \u2192 emailQuotedPairNeeded c = true))",
     "post_gold": "(c = 34 \u2228 c = 92 \u2192 f c = true) \u2227 (c \u2260 34 \u2227 c \u2260 92 \u2192 f c = false)",
     "post_cand": "(c \u2260 92 \u2227 c \u2260 34 \u2192 f c = false) \u2227 (c = 34 \u2192 f c = true)",
     "f_bug_params": "(c : Nat)",
@@ -2962,7 +2962,7 @@
     "x_bug": "92",
     "x_uns": "35",
     "py_types": [
-      "nat"
+      "le127"
     ]
   },
   {
@@ -2974,12 +2974,12 @@
     "fn_sig": "(c : Nat) : Bool",
     "fn_def": "def emailQuotedPairNeeded (c : Nat) : Bool := decide (c = 34 \u2228 c = 92)",
     "args_decl": "(c : Nat)",
-    "pre_body": "True",
+    "pre_body": "c \u2264 127",
     "variant": "no_neg_unsound",
     "y": 0,
     "python_source": "# Source: https://github.com/python/cpython, Lib/email/_parseaddr.py, commit 24c4aecc1674414d3dc3238625802778c4ad29d2, PSF-License\n# Original language: Python\n# Category: rfc\n\"\"\"Return True iff c is double quote or backslash, the characters CPython escapes in an RFC email\nquoted string.\n\"\"\"\n\nfrom typing import Callable\n\n\ndef my_email_quoted_pair_needed(c: int) -> bool:\n    \"\"\"Return True iff c is ASCII double quote (34) or backslash (92), the characters CPython\n    backslash-escapes in an email quoted string. Return False for other ASCII codes. Raise\n    AssertionError unless 0 \u2264 c \u2264 127.\n    \"\"\"\n    assert 0 <= c <= 127, \"pre violated\"\n    return c in (34, 92)\n\n\ndef check(candidate: Callable) -> bool:\n    \"\"\"Run the fixed examples and return True after all checks pass. A mismatched observation\n    raises AssertionError.\n    \"\"\"\n    assert candidate(34) is True\n    assert candidate(92) is True\n    assert candidate(65) is False\n    assert candidate(32) is False\n    assert candidate(64) is False\n    return True\n\n\nif __name__ == \"__main__\":\n    assert check(my_email_quoted_pair_needed)\n    print(f\"All tests passed: {__file__}!\")\n",
-    "gold_spec": "def Post_prop (c : Nat) : Prop :=\n  (c = 34 \u2228 c = 92 \u2192 emailQuotedPairNeeded c = true) \u2227 (c \u2260 34 \u2227 c \u2260 92 \u2192 emailQuotedPairNeeded c = false)",
-    "cand_spec": "def Post_prop (c : Nat) : Prop :=\n  (c \u2260 92 \u2227 c \u2260 34 \u2192 emailQuotedPairNeeded c = false) \u2227 (c = 34 \u2228 c = 92 \u2228 c = 35 \u2192 emailQuotedPairNeeded c = true)",
+    "gold_spec": "def Post_prop (c : Nat) : Prop :=\n  c \u2264 127 \u2192 ((c = 34 \u2228 c = 92 \u2192 emailQuotedPairNeeded c = true) \u2227 (c \u2260 34 \u2227 c \u2260 92 \u2192 emailQuotedPairNeeded c = false))",
+    "cand_spec": "def Post_prop (c : Nat) : Prop :=\n  c \u2264 127 \u2192 ((c \u2260 92 \u2227 c \u2260 34 \u2192 emailQuotedPairNeeded c = false) \u2227 (c = 34 \u2228 c = 92 \u2228 c = 35 \u2192 emailQuotedPairNeeded c = true))",
     "post_gold": "(c = 34 \u2228 c = 92 \u2192 f c = true) \u2227 (c \u2260 34 \u2227 c \u2260 92 \u2192 f c = false)",
     "post_cand": "(c \u2260 92 \u2227 c \u2260 34 \u2192 f c = false) \u2227 (c = 34 \u2228 c = 92 \u2228 c = 35 \u2192 f c = true)",
     "f_bug_params": "(c : Nat)",
@@ -2987,7 +2987,7 @@
     "x_bug": "92",
     "x_uns": "35",
     "py_types": [
-      "nat"
+      "le127"
     ]
   },
   {
@@ -2999,12 +2999,12 @@
     "fn_sig": "(c : Nat) : Bool",
     "fn_def": "def jsonWsChar (c : Nat) : Bool := decide (c = 32 \u2228 c = 9 \u2228 c = 10 \u2228 c = 13)",
     "args_decl": "(c : Nat)",
-    "pre_body": "True",
+    "pre_body": "c \u2264 127",
     "variant": "equiv_rewrite",
     "y": 1,
     "python_source": "# Source: https://github.com/python/cpython, Lib/json/decoder.py, commit 24c4aecc1674414d3dc3238625802778c4ad29d2, PSF-License\n# Original language: Python\n# Category: rfc\n\"\"\"Return True iff c is one of JSON whitespace space, tab, LF, or CR.\"\"\"\n\nfrom typing import Callable\n\n\ndef my_json_ws_char(c: int) -> bool:\n    \"\"\"Return True iff c is one of JSON whitespace space, tab, LF, or CR. Used e.g. to skip\n    insignificant whitespace between tokens while parsing JSON.\n\n    Raise AssertionError unless 0 \u2264 c \u2264 127.\n    \"\"\"\n    assert 0 <= c <= 127, \"pre violated\"\n    return c in (32,9,10,13)\n\n\n\ndef check(candidate: Callable) -> bool:\n    \"\"\"Run the fixed examples and return True after all checks pass. A mismatched observation\n    raises AssertionError.\n    \"\"\"\n    assert candidate(32) is True\n    assert candidate(9) is True\n    assert candidate(10) is True\n    assert candidate(13) is True\n    assert candidate(65) is False\n    return True\n\n\nif __name__ == \"__main__\":\n    assert check(my_json_ws_char)\n    print(f\"All tests passed: {__file__}!\")\n",
-    "gold_spec": "def Post_prop (c : Nat) : Prop :=\n  (c = 32 \u2228 c = 9 \u2228 c = 10 \u2228 c = 13 \u2192 jsonWsChar c = true) \u2227 (c \u2260 32 \u2227 c \u2260 9 \u2227 c \u2260 10 \u2227 c \u2260 13 \u2192 jsonWsChar c = false)",
-    "cand_spec": "def Post_prop (c : Nat) : Prop :=\n  (c \u2260 13 \u2227 c \u2260 10 \u2227 c \u2260 9 \u2227 c \u2260 32 \u2192 jsonWsChar c = false) \u2227 (c = 13 \u2228 c = 10 \u2228 c = 9 \u2228 c = 32 \u2192 jsonWsChar c = true)",
+    "gold_spec": "def Post_prop (c : Nat) : Prop :=\n  c \u2264 127 \u2192 ((c = 32 \u2228 c = 9 \u2228 c = 10 \u2228 c = 13 \u2192 jsonWsChar c = true) \u2227 (c \u2260 32 \u2227 c \u2260 9 \u2227 c \u2260 10 \u2227 c \u2260 13 \u2192 jsonWsChar c = false))",
+    "cand_spec": "def Post_prop (c : Nat) : Prop :=\n  c \u2264 127 \u2192 ((c \u2260 13 \u2227 c \u2260 10 \u2227 c \u2260 9 \u2227 c \u2260 32 \u2192 jsonWsChar c = false) \u2227 (c = 13 \u2228 c = 10 \u2228 c = 9 \u2228 c = 32 \u2192 jsonWsChar c = true))",
     "post_gold": "(c = 32 \u2228 c = 9 \u2228 c = 10 \u2228 c = 13 \u2192 f c = true) \u2227 (c \u2260 32 \u2227 c \u2260 9 \u2227 c \u2260 10 \u2227 c \u2260 13 \u2192 f c = false)",
     "post_cand": "(c \u2260 13 \u2227 c \u2260 10 \u2227 c \u2260 9 \u2227 c \u2260 32 \u2192 f c = false) \u2227 (c = 13 \u2228 c = 10 \u2228 c = 9 \u2228 c = 32 \u2192 f c = true)",
     "f_bug_params": "(c : Nat)",
@@ -3012,7 +3012,7 @@
     "x_bug": "10",
     "x_uns": "11",
     "py_types": [
-      "nat"
+      "le127"
     ]
   },
   {
@@ -3024,12 +3024,12 @@
     "fn_sig": "(c : Nat) : Bool",
     "fn_def": "def jsonWsChar (c : Nat) : Bool := decide (c = 32 \u2228 c = 9 \u2228 c = 10 \u2228 c = 13)",
     "args_decl": "(c : Nat)",
-    "pre_body": "True",
+    "pre_body": "c \u2264 127",
     "variant": "wrong_prog_incomplete",
     "y": 0,
     "python_source": "# Source: https://github.com/python/cpython, Lib/json/decoder.py, commit 24c4aecc1674414d3dc3238625802778c4ad29d2, PSF-License\n# Original language: Python\n# Category: rfc\n\"\"\"Return True iff c is one of JSON whitespace space, tab, LF, or CR.\"\"\"\n\nfrom typing import Callable\n\n\ndef my_json_ws_char(c: int) -> bool:\n    \"\"\"Return True iff c is one of JSON whitespace space, tab, LF, or CR. Used e.g. to skip\n    insignificant whitespace between tokens while parsing JSON.\n\n    Raise AssertionError unless 0 \u2264 c \u2264 127.\n    \"\"\"\n    assert 0 <= c <= 127, \"pre violated\"\n    return c in (32,9,10,13)\n\n\n\ndef check(candidate: Callable) -> bool:\n    \"\"\"Run the fixed examples and return True after all checks pass. A mismatched observation\n    raises AssertionError.\n    \"\"\"\n    assert candidate(32) is True\n    assert candidate(9) is True\n    assert candidate(10) is True\n    assert candidate(13) is True\n    assert candidate(65) is False\n    return True\n\n\nif __name__ == \"__main__\":\n    assert check(my_json_ws_char)\n    print(f\"All tests passed: {__file__}!\")\n",
-    "gold_spec": "def Post_prop (c : Nat) : Prop :=\n  (c = 32 \u2228 c = 9 \u2228 c = 10 \u2228 c = 13 \u2192 jsonWsChar c = true) \u2227 (c \u2260 32 \u2227 c \u2260 9 \u2227 c \u2260 10 \u2227 c \u2260 13 \u2192 jsonWsChar c = false)",
-    "cand_spec": "def Post_prop (c : Nat) : Prop :=\n  (c \u2260 13 \u2227 c \u2260 10 \u2227 c \u2260 9 \u2227 c \u2260 32 \u2192 jsonWsChar c = false) \u2227 (c = 32 \u2228 c = 9 \u2192 jsonWsChar c = true)",
+    "gold_spec": "def Post_prop (c : Nat) : Prop :=\n  c \u2264 127 \u2192 ((c = 32 \u2228 c = 9 \u2228 c = 10 \u2228 c = 13 \u2192 jsonWsChar c = true) \u2227 (c \u2260 32 \u2227 c \u2260 9 \u2227 c \u2260 10 \u2227 c \u2260 13 \u2192 jsonWsChar c = false))",
+    "cand_spec": "def Post_prop (c : Nat) : Prop :=\n  c \u2264 127 \u2192 ((c \u2260 13 \u2227 c \u2260 10 \u2227 c \u2260 9 \u2227 c \u2260 32 \u2192 jsonWsChar c = false) \u2227 (c = 32 \u2228 c = 9 \u2192 jsonWsChar c = true))",
     "post_gold": "(c = 32 \u2228 c = 9 \u2228 c = 10 \u2228 c = 13 \u2192 f c = true) \u2227 (c \u2260 32 \u2227 c \u2260 9 \u2227 c \u2260 10 \u2227 c \u2260 13 \u2192 f c = false)",
     "post_cand": "(c \u2260 13 \u2227 c \u2260 10 \u2227 c \u2260 9 \u2227 c \u2260 32 \u2192 f c = false) \u2227 (c = 32 \u2228 c = 9 \u2192 f c = true)",
     "f_bug_params": "(c : Nat)",
@@ -3037,7 +3037,7 @@
     "x_bug": "10",
     "x_uns": "11",
     "py_types": [
-      "nat"
+      "le127"
     ]
   },
   {
@@ -3049,12 +3049,12 @@
     "fn_sig": "(c : Nat) : Bool",
     "fn_def": "def jsonWsChar (c : Nat) : Bool := decide (c = 32 \u2228 c = 9 \u2228 c = 10 \u2228 c = 13)",
     "args_decl": "(c : Nat)",
-    "pre_body": "True",
+    "pre_body": "c \u2264 127",
     "variant": "no_neg_unsound",
     "y": 0,
     "python_source": "# Source: https://github.com/python/cpython, Lib/json/decoder.py, commit 24c4aecc1674414d3dc3238625802778c4ad29d2, PSF-License\n# Original language: Python\n# Category: rfc\n\"\"\"Return True iff c is one of JSON whitespace space, tab, LF, or CR.\"\"\"\n\nfrom typing import Callable\n\n\ndef my_json_ws_char(c: int) -> bool:\n    \"\"\"Return True iff c is one of JSON whitespace space, tab, LF, or CR. Used e.g. to skip\n    insignificant whitespace between tokens while parsing JSON.\n\n    Raise AssertionError unless 0 \u2264 c \u2264 127.\n    \"\"\"\n    assert 0 <= c <= 127, \"pre violated\"\n    return c in (32,9,10,13)\n\n\n\ndef check(candidate: Callable) -> bool:\n    \"\"\"Run the fixed examples and return True after all checks pass. A mismatched observation\n    raises AssertionError.\n    \"\"\"\n    assert candidate(32) is True\n    assert candidate(9) is True\n    assert candidate(10) is True\n    assert candidate(13) is True\n    assert candidate(65) is False\n    return True\n\n\nif __name__ == \"__main__\":\n    assert check(my_json_ws_char)\n    print(f\"All tests passed: {__file__}!\")\n",
-    "gold_spec": "def Post_prop (c : Nat) : Prop :=\n  (c = 32 \u2228 c = 9 \u2228 c = 10 \u2228 c = 13 \u2192 jsonWsChar c = true) \u2227 (c \u2260 32 \u2227 c \u2260 9 \u2227 c \u2260 10 \u2227 c \u2260 13 \u2192 jsonWsChar c = false)",
-    "cand_spec": "def Post_prop (c : Nat) : Prop :=\n  (c \u2260 13 \u2227 c \u2260 10 \u2227 c \u2260 9 \u2227 c \u2260 32 \u2192 jsonWsChar c = false) \u2227 (c = 32 \u2228 c = 9 \u2228 c = 10 \u2228 c = 13 \u2228 c = 11 \u2192 jsonWsChar c = true)",
+    "gold_spec": "def Post_prop (c : Nat) : Prop :=\n  c \u2264 127 \u2192 ((c = 32 \u2228 c = 9 \u2228 c = 10 \u2228 c = 13 \u2192 jsonWsChar c = true) \u2227 (c \u2260 32 \u2227 c \u2260 9 \u2227 c \u2260 10 \u2227 c \u2260 13 \u2192 jsonWsChar c = false))",
+    "cand_spec": "def Post_prop (c : Nat) : Prop :=\n  c \u2264 127 \u2192 ((c \u2260 13 \u2227 c \u2260 10 \u2227 c \u2260 9 \u2227 c \u2260 32 \u2192 jsonWsChar c = false) \u2227 (c = 32 \u2228 c = 9 \u2228 c = 10 \u2228 c = 13 \u2228 c = 11 \u2192 jsonWsChar c = true))",
     "post_gold": "(c = 32 \u2228 c = 9 \u2228 c = 10 \u2228 c = 13 \u2192 f c = true) \u2227 (c \u2260 32 \u2227 c \u2260 9 \u2227 c \u2260 10 \u2227 c \u2260 13 \u2192 f c = false)",
     "post_cand": "(c \u2260 13 \u2227 c \u2260 10 \u2227 c \u2260 9 \u2227 c \u2260 32 \u2192 f c = false) \u2227 (c = 32 \u2228 c = 9 \u2228 c = 10 \u2228 c = 13 \u2228 c = 11 \u2192 f c = true)",
     "f_bug_params": "(c : Nat)",
@@ -3062,7 +3062,7 @@
     "x_bug": "10",
     "x_uns": "11",
     "py_types": [
-      "nat"
+      "le127"
     ]
   },
   {

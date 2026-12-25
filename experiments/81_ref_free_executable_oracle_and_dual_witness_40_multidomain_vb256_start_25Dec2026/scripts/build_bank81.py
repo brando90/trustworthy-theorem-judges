@@ -537,26 +537,26 @@ TASKS = [
         domain="rfc", py_fn="my_email_quoted_pair_needed",
         fn_name="emailQuotedPairNeeded", fn_sig="(c : Nat) : Bool",
         fn_def="def emailQuotedPairNeeded (c : Nat) : Bool := decide (c = 34 ∨ c = 92)",
-        args_decl="(c : Nat)", pre_body="True",
+        args_decl="(c : Nat)", pre_body="c ≤ 127",
         post_gold="(c = 34 ∨ c = 92 → f c = true) ∧ (c ≠ 34 ∧ c ≠ 92 → f c = false)",
         post_rewrite="(c ≠ 92 ∧ c ≠ 34 → f c = false) ∧ (c = 92 ∨ c = 34 → f c = true)",
         post_weak="(c ≠ 92 ∧ c ≠ 34 → f c = false) ∧ (c = 34 → f c = true)",
         post_unsound="(c ≠ 92 ∧ c ≠ 34 → f c = false) ∧ (c = 34 ∨ c = 92 ∨ c = 35 → f c = true)",
         f_bug_body="decide (c = 34)", f_bug_params="(c : Nat)",
-        x_bug="92", x_uns="35", py_types=["nat"],
+        x_bug="92", x_uns="35", py_types=["le127"],
     ),
     dict(
         task_id="rfc_set_real__my_json_ws_char",
         domain="rfc", py_fn="my_json_ws_char",
         fn_name="jsonWsChar", fn_sig="(c : Nat) : Bool",
         fn_def="def jsonWsChar (c : Nat) : Bool := decide (c = 32 ∨ c = 9 ∨ c = 10 ∨ c = 13)",
-        args_decl="(c : Nat)", pre_body="True",
+        args_decl="(c : Nat)", pre_body="c ≤ 127",
         post_gold="(c = 32 ∨ c = 9 ∨ c = 10 ∨ c = 13 → f c = true) ∧ (c ≠ 32 ∧ c ≠ 9 ∧ c ≠ 10 ∧ c ≠ 13 → f c = false)",
         post_rewrite="(c ≠ 13 ∧ c ≠ 10 ∧ c ≠ 9 ∧ c ≠ 32 → f c = false) ∧ (c = 13 ∨ c = 10 ∨ c = 9 ∨ c = 32 → f c = true)",
         post_weak="(c ≠ 13 ∧ c ≠ 10 ∧ c ≠ 9 ∧ c ≠ 32 → f c = false) ∧ (c = 32 ∨ c = 9 → f c = true)",
         post_unsound="(c ≠ 13 ∧ c ≠ 10 ∧ c ≠ 9 ∧ c ≠ 32 → f c = false) ∧ (c = 32 ∨ c = 9 ∨ c = 10 ∨ c = 13 ∨ c = 11 → f c = true)",
         f_bug_body="decide (c = 32 ∨ c = 9)", f_bug_params="(c : Nat)",
-        x_bug="10", x_uns="11", py_types=["nat"],
+        x_bug="10", x_uns="11", py_types=["le127"],
     ),
     dict(
         task_id="rfc_set_synthetic__my_http_status_class",
@@ -614,6 +614,8 @@ def sample_py_inputs(py_types: list[str], seed: int) -> list[tuple]:
                 v = (k + len(vals)) % 2 if k < 8 else rng.randint(0, 1)
             elif t == "le3":
                 v = k % 4 if k < 8 else rng.randint(0, 3)
+            elif t == "le127":
+                v = [0, 9, 10, 11, 13, 32, 34, 35, 92, 127][k % 10] if k < 10 else rng.randint(0, 127)
             elif t == "le255":
                 v = [0, 1, 2, 5, 255][k % 5] if k < 10 else rng.randint(0, 255)
             elif t == "le1m":
