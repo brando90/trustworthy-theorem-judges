@@ -1,5 +1,7 @@
 # Experiment 81 coordination errata — 12-25-2026
 
+**Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/84_icml_bulletproof_open_gate_closure_start_25Dec2026/EXPERIMENT_81_ERRATA_12-25-2026.md>
+
 **Status:** Coordinator verification complete; source-owner documentation patch pending.
 **Scope:** Documentation and claim integrity only. Do not rerun the 720 model calls or alter the frozen bank, prompts, labels, predictions, or receipts.
 
