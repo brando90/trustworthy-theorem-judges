@@ -2,8 +2,8 @@
 
 **Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/83_finite_sample_task_clustered_selective_risk_control_lean_and_empirical_start_25Dec2026/results.md>
 
-**Status:** LANDED AS `dfa9e426`; POST-RUN AMENDMENT 03 SENSITIVITY WITH POST-REVIEW ERRATA; ORIGINAL PROTOCOL AND PROBABILITY PROOF NOT CLOSED; `agy` QA ACCEPT (1 MODEL, 1 STAGE)
-**Last updated:** 12-25-2026 17:09 CST
+**Status:** LANDED AS `dfa9e426`; POST-RUN AMENDMENT 03 SENSITIVITY WITH POST-REVIEW ERRATA; ORIGINAL PROTOCOL AND PROBABILITY PROOF NOT CLOSED; `agy` QA ACCEPT (1 MODEL, 1 STAGE); POST-QA DOC LANDED AS `abee95f9`
+**Last updated:** 12-25-2026 17:12 CST
 **Experiment:** `experiments/83_finite_sample_task_clustered_selective_risk_control_lean_and_empirical_start_25Dec2026/`
 
 ## Live phase ledger
@@ -169,4 +169,6 @@ Independent Antigravity light QA returned **ACCEPT** at reviewed main `21d526fac
 
 After that documentation-only fix, the coordinator reran the complete runner/test/audit/reproduction/Lean/manifest chain and the safe validator. Every command exited `0`, no file changed during the chain, and the validator passed `84/84` checks. Summary, splits, generated report, and run receipt hashes remain `bb549662…`, `dd37f0b8…`, `46f5daa1…`, and `a55764fb…`, respectively; full hashes are in the QA receipt. This post-fix deterministic verification is not a second independent model review and does not close any original scientific limitation.
 
-**TLDR-end:** [trustworthy-theorem-judges: Experiment 83 Amendment 03] Post-run ceiling-correction sensitivity is reported with conditional and unconditional denominators; Amendment 02 floor is invalid for general fractional losses, and original-protocol, independence, and probability-proof closure are not claimed. Landed as `dfa9e426`; independent `agy` light QA returned ACCEPT (`1 model, 1 stage`) and post-fix deterministic verification passed with zero numerical drift.
+The initial post-QA documentation commit is [abee95f9b6cfd9a1c19d1bc204533ddc62c0b296](https://github.com/brando90/trustworthy-theorem-judges/commit/abee95f9b6cfd9a1c19d1bc204533ddc62c0b296). This follow-up records that landing link; numerical artifacts are unchanged.
+
+**TLDR-end:** [trustworthy-theorem-judges: Experiment 83 Amendment 03] Post-run ceiling-correction sensitivity is reported with conditional and unconditional denominators; Amendment 02 floor is invalid for general fractional losses, and original-protocol, independence, and probability-proof closure are not claimed. Landed as `dfa9e426`; independent `agy` light QA returned ACCEPT (`1 model, 1 stage`), post-fix deterministic verification passed with zero numerical drift, and QA documentation landed as `abee95f9`.
