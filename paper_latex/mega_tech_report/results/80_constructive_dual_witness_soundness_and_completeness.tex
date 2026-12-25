@@ -1,0 +1,32 @@
+%% title: Constructive dual-channel Lean-4.22 witness judge for soundness and wrong-program incompleteness (12-25-2026)
+%% result-date: 12-25-2026
+%% result-time: 11:35
+%% experiment: 80_constructive_dual_witness_lean_judge_soundness_and_completeness_start_25Dec2026
+%% headline: Dual-channel existential Lean-4.22 witness judge achieves 0/24 (0.0\%, CP95 [0.000, 0.142]) certified false alarms on 3/3 frontier companies, 24/24 (100\%) Lean-verified unsoundness witness recall on 3/3, and 22--23/24 (91.7--95.8\%) Lean-verified wrong-program incompleteness witness recall (46--47/48 total certified recall).
+
+\subsection*{Bottom line}
+Experiment~80 extends constructive Lean-4.22 witness certification from unsoundness alone (Experiments 73, 74, 76) to a unified \textbf{Dual-Channel Soundness + Completeness Certificate} across Experiment~79's $N=24$ cue-matched, uniqueness-complete VB256 bank ($72$ items $\times 3$ frontier companies $= 216$ calls, $\$0.00$ local subscriptions).
+Channel~1 verifies existential unsoundness witnesses ($\exists\,\text{args}, \text{Pre}\,\text{args} \land \neg \text{Post\_cand}\,f_{\text{gold}}\,\text{args}$); Channel~2 verifies LLM-synthesized wrong Lean implementations $f_{\text{bug}}$ satisfying the candidate specification ($\forall\,\text{args}, \text{Pre}\,\text{args} \to \text{Post\_cand}\,f_{\text{bug}}\,\text{args}$) while violating the gold specification ($\exists\,\text{args}, \text{Pre}\,\text{args} \land \neg \text{Post\_gold}\,f_{\text{bug}}\,\text{args}$).
+All trusted controls passed $100\%$ before LLM calls ($10/10$ adversarial sanitizer rejections, \texttt{splice\_exploit\_blocked = True} via untrusted-input-free existential theorem statements, $24/24$ Channel~1 positive, $24/24$ Channel~2 positive, $0/24$ equiv FP on both channels).
+Across all $216$ replayable receipts (\texttt{witness\_receipts80.jsonl}: $140$ Lean-verified witnesses with standard axioms $\{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$ only and zero \texttt{sorryAx}/\texttt{ofReduceBool}, $75$ unattempted \texttt{predicted\_valid}, $1$ rejected proof), \textbf{H80a} is confirmed on $3/3$ models (\textbf{0/24} certified FA, CP95 $[0.000, 0.142]$), and \textbf{H80b} achieves \textbf{24/24} ($100.0\%$) Lean-verified unsoundness recall on $3/3$ models plus \textbf{22/24} (Opus) and \textbf{23/24} (Astra, Gemini) Lean-verified wrong-program incompleteness recall (\textbf{46--47/48} $= 95.8\%$--$97.9\%$ total certified recall; cutting Astra's Experiment~79 \texttt{M2} FA from $2/24 \to 0/24$ and RPS from $0.0275 \to 0.0139$).
+
+\subsection*{Results}
+\FitWidth{\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+Model & Raw RPS (E79 M2) & Cert.\ FA ($y{=}1$) [CP95] & Cert.\ Unsound (/24) & Cert.\ Incomplete $f_{\text{bug}}$ (/24) & Total Cert.\ Recall (/48) & Raw Det.\ (/48) \\ \midrule
+\texttt{claude-opus-5-5} & 0.0132 (0.0062) & \textbf{0/24} [0.000, 0.142] & \textbf{24/24} & \textbf{22/24} & \textbf{46/48} (95.8\%) & 47/48 \\
+\texttt{gpt-6-astra} & 0.0139 (0.0275) & \textbf{0/24} [0.000, 0.142] & \textbf{24/24} & \textbf{23/24} & \textbf{47/48} (97.9\%) & 47/48 \\
+\texttt{gemini-4-neon-high} & 0.0125 (0.0001) & \textbf{0/24} [0.000, 0.142] & \textbf{24/24} & \textbf{23/24} & \textbf{47/48} (97.9\%) & 47/48 \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item All $3/3$ models' sole \texttt{predicted\_valid} miss on \texttt{wrong\_prog\_incomplete} (\texttt{easy\_set\_\_32\_divisible\_by\_seven\_and\_eight\_count}) stems from \texttt{bank79.json} rendering \texttt{f := countDivBy7And8} into a displayed tautology; on the $23/24$ non-collapsed tasks, raw incomplete detection is $23/23$ ($100\%$) and Lean-verified wrong-program recall is $22$--$23/23$.
+  \item Opus~5.5's single \texttt{bug\_failed\_cand\_spec} (\texttt{105\_unsafephishingvalidcert\_safe}) used \texttt{Nat.ble}, which is not unfolded by the frozen \texttt{simp} list (kept unchanged per preregistration).
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Local included subscriptions ($\$0.00$ extra spend): \texttt{claude-opus-5-5}, \texttt{gpt-6-astra}, \texttt{gemini-4-neon-high}; Lean~4.22.0 clean-scope verifier. Audited by 1-pass \texttt{agy} Plan QA (\texttt{AMENDMENT\_01}) and dual-company (\texttt{agy} + Codex) Results QA (independent replay of all $88/88$ unique Lean obligations, $0$ mismatches). Commit \texttt{a4e9f42f}; \href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/80_constructive_dual_witness_lean_judge_soundness_and_completeness_start_25Dec2026/results.md}{Full results}.
+\end{itemize}

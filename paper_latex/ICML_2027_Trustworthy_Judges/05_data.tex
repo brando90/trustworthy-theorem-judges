@@ -1,38 +1,39 @@
 % !TEX root = 00_main.tex
-% TLDR: Human-rating setup and the three data sets; table of sizes.
+% Compact data freezes and judge summary; full harness inventory is in the core appendix.
 \section{Human Ratings, Data and Judges}
 \label{sec:data}
 \paragraph{Rating protocol.}
-Raters score the coverage of the reference's theorem statements by the artifact's statements on a 0 to 5 rubric, with an adjustment for theorem spam; between two adjacent scores they pick the lower unless they can justify the higher (\cref{app:rubric}).
-Each rater has a personal rating sheet with identifiers prefilled; raters state whether AI assistance was used, and the sheets record minutes spent and confidence.
-Per-artifact human distributions are noisy: most artifacts have two to three ratings.
+Raters compare the artifact's theorem statements with the human reference on a 0-to-5 coverage rubric, with an adjustment for theorem spam and a lower-score rule for unresolved adjacent ratings (\cref{app:rubric}).
+Sheets record AI-assistance attestation, time, and confidence; only aggregates appear here.
+Most artifacts have two or three ratings, so their empirical distributions are noisy.
 
-\paragraph{Data sets.}
-\Cref{tab:data} lists the three sets.
-The \emph{old set} (75 artifacts) was rated earlier by a three-expert subset and its judges were developed on it; it has a fixed split of $10/5/10$ train, validation and test tasks.
-The \emph{new set} (100 artifacts) has four frontier coding agents on each of 25 tasks, each in its vendor's own harness, with no task shared with the old set; its ratings arrived across dated freezes: 247 ratings on 11-24-2026 (5 raters, $73\%$ fives; \cref{sec:exp25,sec:exp27}), 250 ratings on 11-26-2026 (6 raters, $185/250 = 74.0\%$ fives, locked with the 195 old ratings as the 445-rating \texttt{DEV\_HISTORY\_445} diagnostic panel in \cref{sec:candidate}), 251 committed rows on 11-29-2026 (7 active raters, with two raters, Rater~A and Rater~B, contributing 100 each), and 254 rows on the 11-30-2026 Sheet re-score (\cref{sec:exp27}).
-The \emph{corrected-label set} belongs to an earlier judge panel and has 59 artifacts from 20 tasks, 4.5 ratings each, under a corrected rubric.
+\paragraph{Data sets and freezes.}
+\Cref{tab:data} separates the analysis freezes instead of treating later ratings as if they had always been available.
+The old set has 75 artifacts from 25 tasks and 195 ratings from a three-expert subset.
+The new set has 100 artifacts from 25 disjoint tasks, four frontier coding agents per task, and dated new-set freezes of 247, 250, 251, and 254 ratings.
+The pooled 449-rating freeze combines 195 old and 254 new ratings; the 445-rating development panel combines 195 old and 250 new ratings.
+A later local snapshot on 12-14-2026 contains 318 new-main numeric ratings across 100 items and seven raters, but it is not eligibility-reviewed, sealed, or retroactively inserted into these frozen analyses.
+The corrected-label panel has 59 artifacts from 20 tasks and averages 4.5 ratings per artifact.
 
-\begin{table}[t]
-\caption{Data sets. Ratings of the new set are a first wave (247 to 254 of 3{,}300 sheet rows returned, depending on the freeze).}
+\begin{table*}[t]
+\caption{Analysis panels and their actual denominators. Later collection is reported separately and is not used to rewrite a frozen result.}
 \label{tab:data}
 \centering\small
-\resizebox{\linewidth}{!}{\begin{tabular}{lrrrl}
+\begin{tabular}{lrrrl}
 \toprule
-Set & Tasks & Artifacts & Ratings & Used in\\
+Panel & Tasks & Artifacts & Ratings & Main use\\
 \midrule
 Old & 25 & 75 & 195 & \cref{sec:exp22,sec:exp25}\\
-New (11-24 / 11-26 / 11-30) & 25 & 100 & 247 / 250 / 254 & \cref{sec:exp25,sec:exp27,sec:candidate}\\
-Pooled (11-24 / 11-26 [\texttt{DEV\_HISTORY\_445}] / 11-30) & 50 & 175 & 442 / 445 / 449 & \cref{sec:exp25,sec:exp27,sec:candidate}\\
-Corrected labels & 20 & 59 & 4.5 per artifact & \cref{sec:cert}\\
+New (dated freezes) & 25 & 100 & 247 / 250 / 251 / 254 & \cref{sec:exp25,sec:exp27,sec:candidate}\\
+Pooled (11-30 freeze) & 50 & 175 & 449 & \cref{sec:human50,sec:e70_73}\\
+Development (11-26 freeze) & 50 & 175 & 445 & \cref{sec:candidate,sec:controls}\\
+Corrected labels & 20 & 59 & 4.5 / artifact & \cref{sec:cert}\\
 \bottomrule
-\end{tabular}}
-\end{table}
+\end{tabular}
+\end{table*}
 
-\paragraph{Judges.}
-The \emph{H2 judge} prompt gives the rater instructions and four rated demonstrations from other tasks, and asks for one integer score per call.
-We evaluate GPT-6 Sol, GPT-6 Astra, Gemini 4 Argon and Claude Opus 5.5, each with three calls per artifact (the selected judge pairs two models for six calls).
-Harness and model differ between old and new artifacts for two H2 judges (\cref{app:harness}); we say where pooled rows mix harnesses.
-In \cref{sec:exp27,sec:candidate}, a zero-demonstration distributional prompt (\emph{H4}) additionally elicits explicit six-category probabilities over $0,\dots,5$ in one pass from GPT-6 Astra, Gemini 4 Argon, and Claude Opus 5.5 across all 175 artifacts.
-Experiments 38 and 45 add old-set reruns in command-line harnesses and three open-weight extra arms (Kimi K3, GLM 5.3, DeepSeek V4.1 Flash), which are labelled as extra arms and never as headline judges (\cref{sec:controls}).
-The earlier panel has gpt-5.3-codex, claude-opus-4-7 and Qwen3-Coder-30B-A3B-Instruct under four prompts each, gpt-4o-mini under two, and an edit-distance and a random control, counted per family (24 series).
+\paragraph{Judges and harnesses.}
+The H2 prompt supplies rating instructions and four demonstrations and returns integer scores; H4 returns an explicit six-category distribution without demonstrations.
+Headline frontier judges include GPT-6 Astra, Claude Opus 5.5, and Gemini 4 Argon or Neon High, with model and harness recorded for every result in \cref{app:harness}.
+Open-weight models appear only as labelled extra arms, and deterministic re-scoring is distinguished from new model calls.
+Lean~4.22.0 is used to label specification defects and verify witnesses, not as a substitute for the FSC target.

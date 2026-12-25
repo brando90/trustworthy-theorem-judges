@@ -1,33 +1,28 @@
 % !TEX root = 00_main.tex
-% TLDR: LLM judges, proper scores for ordinal forecasts, evaluation validity, autoformalization, selection bias.
+% Compact related work; the anonymous concurrent-study citation was removed because its required anonymized supplement was unavailable.
 \section{Related Work}
 \label{sec:related}
 \paragraph{LLM judges.}
-\citet{zheng2023judging} measure agreement between LLM judges and human preferences and document position, verbosity and self-enhancement biases; \citet{wang2023fair} study position bias in particular; \citet{gu2024survey} survey the area.
-G-Eval and Prometheus score outputs with a rubric and report their correlation with human ratings~\citep{liu2023geval,kim2024prometheus}.
-We study a different target (formal statements checked against a reference), and a different standard: held-out performance against a constant forecast, not agreement alone.
+\citet{zheng2023judging} document position, verbosity, and self-enhancement biases in LLM judges; \citet{wang2023fair} study position bias, and \citet{gu2024survey} survey the area.
+G-Eval and Prometheus score outputs with rubrics and report correlation with human ratings~\citep{liu2023geval,kim2024prometheus}.
+We study a different target, formal statements checked against a reference, and a different standard: held-out proper-score performance against a constant forecast rather than agreement alone.
 
 \paragraph{Proper scores for ordinal forecasts.}
-Strictly proper scoring rules reward a forecaster only for reporting its true belief~\citep{gneiting2007strictly,gneiting2014probabilistic}.
-The ranked probability score (RPS) extends the Brier score~\citep{brier1950verification} to ordered categories~\citep{epstein1969scoring,murphy1971note}.
-We use it as the primary metric and cross-entropy and total variation distance as co-primary ones; the novelty is not the scores but the combination with a constant forecast, task-cluster bootstrap intervals and the human rating distribution as the target.
+Strictly proper scoring rules reward reporting the true predictive distribution~\citep{gneiting2007strictly,gneiting2014probabilistic}.
+The ranked probability score extends the Brier score~\citep{brier1950verification} to ordered categories~\citep{epstein1969scoring,murphy1971note}.
+We use RPS as the primary metric, CE as a second strictly proper metric, and TVD as a secondary distance to the empirical histogram.
+The contribution is the evaluation design around FSC: a constant forecast, task-clustered uncertainty, human rating distributions, and explicit negative verdicts.
 
 \paragraph{Fitting judges: correlation versus likelihood.}
-A concurrent study (cited anonymously for review) argues, on other judge panels, that judges should be fitted by cross-entropy rather than correlation and reports lower held-out RPS for cross-entropy-fitted maps in all 35 judge-by-budget cells~\citep{anon2026corrce}.
-That work is about the fitting objective on general judge panels; this paper is about the verdict on a specific judge family (FSC) against a constant forecast, with a new human-rating collection, and it reports where the earlier direction holds only weakly (\cref{sec:cert}).
-
-\paragraph{Prover equivalence is a different target.}
-An archived autumn 2025 report, stored with experiment 31, scores theorem equivalence on 41 EasySet files by whether both directions of an implication are proved.
-Aesop returned a nonzero file score on 8 of 41 files, and DeepSeek-Prover-V2-7B at pass@8 on 17 of 41.
-Against Claude Sonnet 4.5, that report states a Spearman correlation of 0.7 after files with Lean errors are excluded.
-The comparison is between a bounded prover and an LLM judge.
-It is not a forecast of the human rating distribution, and this paper does not treat it as evidence that a coverage judge is trustworthy.
-A fresh frontier rerun of those 41 proofs was not executed: the per-file score table is not in this repository, and this run had no prover binary and no frontier API credential for that step.
+Prior judge-fitting work commonly selects by agreement with humans.
+Our own old-panel comparison asks whether CE or Pearson fitting improves held-out forecasts and finds an RPS tie over 1{,}000 task splits but different CE and TVD behavior (\cref{sec:exp22}).
+The corrected-label panel in \cref{sec:cert} further warns that the direction of a fitting-objective comparison can disappear when the underlying judges carry little signal.
 
 \paragraph{Autoformalization and specification coverage.}
-Autoformalization benchmarks translate informal mathematics into formal statements and face the same question, whether a statement faithfully covers what was meant~\citep{wu2022autoformalization,azerbayev2023proofnet,zheng2022minif2f}; Lean~4~\citep{moura2021lean4} checks proofs but not coverage.
-We take the VeriBench benchmark~\citep{veribench2026} as the source of tasks and use its human-rating study to evaluate judges.
+Autoformalization benchmarks translate informal mathematics into formal statements and face the same question of whether a statement covers the intended meaning~\citep{wu2022autoformalization,azerbayev2023proofnet,zheng2022minif2f}.
+Lean~4~\citep{moura2021lean4} checks proofs but not coverage.
+We take the public VeriBench benchmark and its human-rating study~\citep{veribench2026} as the source of tasks and gold references.
 
 \paragraph{Selection bias and dependent data.}
 Repeated model selection biases subsequent performance estimates~\citep{cawley2010overfitting}; we select on validation tasks and score once on held-out tasks (\cref{sec:exp27}).
-Artifacts of one task share inputs, so we resample tasks, in the spirit of the cluster bootstrap~\citep{field2007bootstrapping}.
+Artifacts of one task share inputs, so we resample tasks in the spirit of the cluster bootstrap~\citep{field2007bootstrapping}.

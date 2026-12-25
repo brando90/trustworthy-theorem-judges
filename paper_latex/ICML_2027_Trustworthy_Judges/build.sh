@@ -1,10 +1,21 @@
 #!/bin/bash
-# Build the paper: pdflatex, bibtex, pdflatex x2. Prints errors, undefined references and page count.
+# Build both PDFs and fail closed on stale outputs, TeX errors, or layout/reference warnings.
+set -euo pipefail
 cd "$(dirname "$0")"
-pdflatex -interaction=nonstopmode 00_main.tex >build0.log 2>&1
-bibtex 00_main >bib.log 2>&1
-pdflatex -interaction=nonstopmode 00_main.tex >build.log 2>&1
-pdflatex -interaction=nonstopmode 00_main.tex >build.log 2>&1
-grep -n -e "^!" -e "Undefined" -e "undefined" -e "Overfull" build.log | head -30
-grep -n -i -e "warning" -e "error" bib.log | head
-pdfinfo 00_main.pdf | grep Pages
+for job in 00_main 00_main_supplementary; do
+  rm -f "${job}.pdf"
+  pdflatex -interaction=nonstopmode -halt-on-error "$job.tex" >"${job}.build0.log" 2>&1
+  bibtex "$job" >"${job}.bib.log" 2>&1
+  pdflatex -interaction=nonstopmode -halt-on-error "$job.tex" >"${job}.build.log" 2>&1
+  pdflatex -interaction=nonstopmode -halt-on-error "$job.tex" >"${job}.build.log" 2>&1
+  echo "===== $job"
+  if grep -n -E '^!|Undefined|undefined|Overfull|duplicate destination' "${job}.build.log"; then
+    echo "Final LaTeX log check failed for ${job}." >&2
+    exit 1
+  fi
+  if grep -n -i -E 'warning|error' "${job}.bib.log"; then
+    echo "BibTeX log check failed for ${job}." >&2
+    exit 1
+  fi
+  pdfinfo "$job.pdf" | grep -E '^(Pages|File size):'
+done

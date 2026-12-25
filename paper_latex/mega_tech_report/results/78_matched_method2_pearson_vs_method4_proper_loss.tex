@@ -1,0 +1,36 @@
+%% title: Matched Method 2 (Pearson, raw and post-hoc ordinal fitted) vs Method 4 (RPS, CE, Brier) on 449 real human ratings (12-25-2026)
+%% result-date: 12-25-2026
+%% result-time: 11:36
+%% experiment: 78_matched_method2_pearson_vs_method4_rps_ce_brier_with_recal_on_449_human_ratings_start_25Dec2026
+%% headline: Diagnostic on opened DEV\_HISTORY\_449 (50 tasks, 449 ratings): in Family B (6-feature ordinal judge), M4\_rps beats raw Pearson on 100.0\% (500/500) of stratified task splits (-0.0882 [-0.1225, -0.0538]) and edges post-hoc ordinal-fitted Pearson on 76.6\% of splits via higher Murphy DSC (+0.0035; CI crosses 0), while Family A simplex mixtures of already-distributional H4 forecasts tie.
+
+\subsection*{Bottom line}
+Experiment~78 directly tests the matched Method~2 (Pearson correlation training, both raw and with leak-free in-fold post-hoc ordinal fitting) versus Method~4 (proper-loss training: normalized ranked probability score [RPS] primary, plus cross-entropy [CE] and multiclass Brier) comparison on the full 50-task, 175-artifact, 449-rating real human expert panel (\texttt{DEV\_HISTORY\_449}; strictly diagnostic, $\$0.00$, zero LLM calls; Experiment~50 baseline anchors verified $<10^{-12}$; max Murphy PAV residual $2.78\times 10^{-17}$).
+Two matched model families are evaluated under 50-fold nested leave-one-task-out (LOTO) and 500 identical stratified task-disjoint splits ($25/10/15$ train/val/test):
+\begin{enumerate}
+  \item \textbf{Family A (3-company simplex mixture of already-distributional H4 forecasts + 2-param ordinal head):} \texttt{H78a} is not supported---\texttt{M4\_rps} ties \texttt{M2\_pearson\_raw} (LOTO $\Delta\text{RPS}=+0.0013$ $[-0.0006,+0.0032]$, 500-split $42.0\%$ win) and \texttt{M2\_pearson\_recal} (LOTO $+0.0002$ $[-0.0009,+0.0015]$, 500-split $63.8\%$ win), showing that when base inputs are already well-formed probability distributions on the target scale, simplex weighting is nearly insensitive to the objective.
+  \item \textbf{Family B (6-feature ordinal cumulative-logit judge on 3 judge means + 3 spreads):} \texttt{H78a} is confirmed---\texttt{M4\_rps} beats raw \texttt{M2\_pearson\_raw} on \textbf{100.0\% (500/500)} of stratified task splits (500-split $\Delta\text{RPS}=-0.0882$ $[-0.1225,-0.0538]$; LOTO $-0.0910$ $[-0.1165,-0.0642]$; cutting LOTO Murphy \texttt{MCB} from $0.1019 \to 0.0133$). Leak-free in-fold post-hoc ordinal fitting (\texttt{M2\_pearson\_recal}) closes the LOTO \texttt{MCB} gap ($0.0131$ vs.\ $0.0133$), while \texttt{M4\_rps} retains a \textbf{76.6\% (383/500)} split win rate driven by higher Murphy discrimination ($\Delta\text{DSC}=+0.0035$, LOTO $0.0944$ vs.\ $0.0920$), with both LOTO ($-0.0023$ $[-0.0061,+0.0005]$) and 500-split ($-0.0042$ $[-0.0176,+0.0097]$) 95\% intervals crossing $0$ (\texttt{H78b} directional, not statistically established at $N=50$).
+\end{enumerate}
+
+\subsection*{Results (Family B, 6-Feature Ordinal Judge — 50-Fold Nested LOTO)}
+\FitWidth{\begin{tabular}{@{}l r r r r r r r@{}}
+\toprule
+Method & Rating RPS (Old/New) & DSC ($\uparrow$) & MCB ($\downarrow$) & CE ($\downarrow$) & TVD ($\downarrow$) & Spearman / Pearson & $\Delta$RPS vs Const [95\% Pct] \\ \midrule
+\texttt{M2\_pearson\_raw} & 0.1698 (0.1529/0.1825) & 0.0920 & 0.1019 & 1.838 & 0.645 & 0.8119 / 0.8549 & $+0.0512$ [$+0.0165,+0.0831$] \\
+\texttt{M2\_pearson\_recal} & 0.0811 (0.1327/0.0424) & 0.0920 & 0.0131 & 1.096 & 0.380 & 0.8034 / 0.8438 & $-0.0375$ [$-0.0631,-0.0140$] \\
+\texttt{M4\_rps} & 0.0789 (0.1263/0.0433) & 0.0944 & 0.0133 & 1.082 & 0.382 & 0.8147 / 0.8577 & $-0.0397$ [$-0.0653,-0.0162$] \\
+\texttt{M4\_ce} & 0.0801 (0.1345/0.0393) & 0.0934 & 0.0135 & 1.046 & 0.381 & 0.8042 / 0.8463 & $-0.0386$ [$-0.0657,-0.0133$] \\
+\texttt{M4\_brier} & 0.0841 (0.1465/0.0372) & 0.0911 & 0.0151 & 1.080 & 0.371 & 0.8038 / 0.8249 & $-0.0346$ [$-0.0615,-0.0093$] \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Diagnostic study on opened \texttt{DEV\_HISTORY\_449}; not sealed Wave-2 confirmation. Nested LOTO bootstrap CIs condition on fixed out-of-fold predictions; 500-split intervals are central 95\% inter-split ranges.
+  \item In Family B \texttt{M2}, isotropic $L_2$ penalty on scale-invariant Pearson does not regularize the direction of $\beta$ (yielding the unregularized OLS direction); in nested LOTO, inner folds were drawn per method while all 500 stratified splits share identical partitions across methods.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Deterministic CPU Python (\texttt{no model, CPU Python}, $\$0.00$) over frozen Experiment~28/50 H4 forecasts. Audited by dual-company (\texttt{agy} \texttt{gemini-4-carbon-high} + Codex \texttt{gpt-6-astra} high) Results QA. \href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/78_matched_method2_pearson_vs_method4_rps_ce_brier_with_recal_on_449_human_ratings_start_25Dec2026/results.md}{Full results}.
+\end{itemize}

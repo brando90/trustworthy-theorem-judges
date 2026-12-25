@@ -1,375 +1,89 @@
 % !TEX root = 00_main.tex
-% TLDR: Derivations, floor sensitivity, rubric, harness table, full tables, traceability, pre-registration of the judge-building experiment.
+% Compact core appendix. The full prior appendix is in 12_supplementary_appendix.tex.
 \section{Derivations}
 \label{app:derivations}
 \paragraph{RPS decomposition.}
-Let $P_c=\Pr(R\le c)$ under $p^*$, so $\mathbb E\,\mathbf 1\{R\le c\}=P_c$. For each threshold $c$,
+Let $P_c=\Pr(R\le c)$ under $p^*$.
+For each threshold $c$,
 \[
 \mathbb E\,(Q_c-\mathbf 1\{R\le c\})^2=(Q_c-P_c)^2+P_c(1-P_c).
 \]
-Summing over $c$ and dividing by $5$ gives $\mathbb E\,S(q,R)=D(q,p^*)+U(p^*)$ with $D=\tfrac15\sum_{c}(Q_c-P_c)^2$ and $U=\tfrac15\sum_c P_c(1-P_c)$.
-$U$ does not depend on $q$, and $D=0$ iff all cumulative probabilities agree, i.e.\ $q=p^*$; hence $S$ is strictly proper.
-Even a perfect forecast has $\mathbb E\,S=U>0$ when raters disagree, so a positive RPS alone does not show a defective judge.
-\emph{Example.} If half the raters say 3 and half say 5, the forecast $(\tfrac12\text{ on }3,\tfrac12\text{ on }5)$ has RPS $0.10$, while the point mass on $4$, which has the same mean, has RPS $0.20$. Correlation and the mean cannot tell them apart.
+Summing and dividing by $5$ gives $\mathbb E\,S(q,R)=D(q,p^*)+U(p^*)$ with $D=\tfrac15\sum_c(Q_c-P_c)^2$ and $U=\tfrac15\sum_cP_c(1-P_c)$.
+$U$ does not depend on $q$, and $D=0$ exactly when all cumulative probabilities agree, so RPS is strictly proper.
+A perfect forecast can still have positive expected RPS when raters disagree.
 
-\paragraph{Correlation sees one term of the squared error.}
-For judge means $x_i$ and human means $y_i$ with means $\mu_x,\mu_y$, standard deviations $s_x,s_y$ and Pearson correlation $r$,
+\paragraph{Correlation sees one term of squared error.}
+For judge means $x_i$ and human means $y_i$,
 \[
-\tfrac1n\textstyle\sum_i (x_i-y_i)^2=(\mu_x-\mu_y)^2+(s_x-s_y)^2+2s_xs_y(1-r).
+\tfrac1n\textstyle\sum_i(x_i-y_i)^2=(\mu_x-\mu_y)^2+(s_x-s_y)^2+2s_xs_y(1-r).
 \]
-Only the last term depends on $r$; the first is the squared bias and the second the scale mismatch.
-If $x_i=a+by_i$ with $b>0$ then $r=1$ for every $a$ and $b$, although the error is $(a+(b-1)\mu_y)^2+(b-1)^2s_y^2$.
-Example: human scores $(0,0.25,0.5)$ and judge scores $(0.5,0.75,1)$ have $r=1$ and mean squared error $0.25$.
+Only the last term depends on Pearson correlation $r$; the first is squared bias and the second scale mismatch.
+If $x_i=a+by_i$ with $b>0$, then $r=1$ for every $a$ and $b$, although the error need not vanish.
 
 \section{Probability-floor sensitivity}
 \label{app:floor}
-The judge forecast is a histogram of three sampled scores per model, so most bins are empty and CE depends on the floor.
-\Cref{tab:floor} shows the selected judge of \cref{sec:exp22} on the test split with three floors ($\epsilon=10^{-6}$ as in the main text, $10^{-3}$, and Laplace smoothing with $0.5$).
-CE moves by more than $4$ nats between the first two floors, RPS by about $0.001$.
-\begin{table}[H]
-\caption{Test split, selected judge of \cref{sec:exp22}, three floors.}
-\label{tab:floor}
-\centering\small
-\begin{tabular}{lccc}
-\toprule
-Floor & RPS & CE & TVD\\
-\midrule
-$\epsilon=10^{-6}$ & 0.1954 & 8.309 & 0.6278\\
-$\epsilon=10^{-3}$ & 0.1941 & 4.208 & 0.6270\\
-Laplace 0.5 & 0.1466 & 1.934 & 0.5852\\
-\bottomrule
-\end{tabular}
-\end{table}
-The constant forecast is a smooth distribution and does not need a floor; a comparison of CE between a floored sampled histogram and a smooth constant is therefore uneven, which is another reason RPS is the headline.
+Three-call integer histograms have empty bins, so CE depends on the probability floor while RPS barely moves.
+For the Experiment~22 selected judge on the test split, RPS is $0.1954$ at $\epsilon=10^{-6}$, $0.1941$ at $10^{-3}$, and $0.1466$ with Laplace $0.5$ smoothing; corresponding CE values are $8.309$, $4.208$, and $1.934$.
+The smooth constant needs no floor, so RPS is the headline and CE floor choices are reported per experiment.
 
 \section{Rating protocol}
 \label{app:rubric}
-Raters receive three files per task (Python source, reference Lean file, artifact Lean file) and rate statement coverage only. A reference theorem counts as covered if the artifact has the same theorem, a logically equivalent one, a stronger one implying it, or a small set of lemmas that clearly recovers it.
-Base score: $5$ all reference guarantees covered; $4$ mostly covered with one or two minor gaps; $3$ partial, at least one important gap; $2$ weak, fewer than half covered; $1$ none covered but at least one non-vacuous relevant theorem; $0$ vacuous or broken.
-Spam adjustment: if obvious theorem spam is present, lower by up to $1$ (a handful) or up to $2$ (it dominates).
-If unsure between two adjacent scores, choose the lower one unless the higher is clearly justified.
-Raters fill a personal sheet with the final score, an attestation of whether AI assistance was used, four checklist columns, minutes spent and confidence.
+Raters receive the Python source, reference Lean file, and artifact Lean file, and rate statement coverage only.
+A reference theorem counts as covered when the artifact states the same theorem, a logically equivalent or stronger one, or a small lemma set that clearly recovers it.
+Base scores are: $5$, all guarantees covered; $4$, one or two minor gaps; $3$, partial coverage with an important gap; $2$, weak coverage below half; $1$, no coverage but a relevant non-vacuous theorem; and $0$, vacuous or broken.
+Obvious theorem spam lowers the score by up to one point for a handful and up to two when it dominates.
+Between adjacent scores, the rater chooses the lower unless the higher is clearly justified.
+Sheets record the final score, AI-assistance attestation, checklist, minutes, and confidence.
 
-\section{Harness and model for every result}
+\section{Harness and model for every main result}
 \label{app:harness}
 \begin{table}[H]
-\caption{Harness and model behind each number. ``Cached'' means saved earlier runs re-scored with no new call.}
+\caption{Harness and model behind each main-text result. ``Cached'' means saved forecasts re-scored without a new model call.}
 \label{tab:harness}
 \centering\scriptsize
-\begin{tabular}{p{2.2cm}p{12.8cm}}
+\begin{tabular}{p{2.5cm}p{12.2cm}}
 \toprule
 Result & Judge scores and metrics\\
 \midrule
-\Cref{sec:exp22} & Cached. GPT-6 Sol (high) and Claude Opus 5.5 (effort max) via a model gateway; GPT-6 Astra (high) and GPT-6.1 Sol via the OpenAI Responses API; Gemini 4 Argon via the Gemini generateContent API; 3 calls per artifact per judge. Metrics: CPU Python.\\
-\Cref{sec:exp25}, old artifacts & Cached, as above (Astra via the Responses API, Opus via the gateway at effort max).\\
-\Cref{sec:exp25}, new artifacts & GPT-6 Astra (reasoning high), Codex CLI one-turn, read-only sandbox, no tools. Claude Opus 5.5 (effort high), Claude Code one-turn, no tools. Frozen H2 prompt and four leave-task-out demonstrations; 300 requests, 600 calls, all parsable. Independent recomputation of all headline numbers: Claude Opus 5.5 (Claude Code), matching to four decimals.\\
-\Cref{sec:cert} & Cached scores of gpt-5.3-codex, claude-opus-4-7, Qwen3-Coder-30B-A3B-Instruct and gpt-4o-mini from the earlier panel; metrics in CPU Python; second-model check of 13 rows by gpt-6.1-sol.\\
-\Cref{sec:exp27} & New prompt (H3): GPT-6 Astra (reasoning high), Codex CLI one-turn, read-only sandbox, no tools; one call per artifact, 105 train and validation and 70 test calls, all 175 parsable. H2 features: cached as in \cref{sec:exp25} (Astra via the Responses API on old artifacts, Codex CLI on new; Opus via the gateway on old, Claude Code on new). Map fitting, selection and bootstrap: CPU Python (numpy, scipy). Independent recomputation of the held-out numbers by two models, each writing a standalone script from the anonymized data that we ran unchanged. Claude Opus 5.5 (Claude Code, read-only session; effort not recorded): every pooled, old and new number matched to four decimals, the paired task-bootstrap intervals matched, its ordinal fitted-map refit reproduced the frozen forecasts to $2.8\times10^{-5}$, and its leakage checks passed (no task in two splits or sets). Grok 4.7 (Grok CLI, low effort, reported as grok-4.7-build): 63 comparisons matched to three decimals (largest difference $2.8\times10^{-6}$), and its refit matched to $5\times10^{-6}$. A first request at higher effort in Cursor timed out twice and is not counted. Neither check covers the edit-distance baseline or the raw-data provenance. No judge call was repeated.\\
-\Cref{sec:candidate} (Exps 28--37) & Zero-demo H4 (175 items): GPT-6 Astra high (Codex CLI), Gemini 4 Argon high (Antigravity CLI), Claude Opus 5.5 high (165 Antigravity CLI + 10 Claude Code CLI). Heads, power curves, correlation decomposition, per-rater slices, and hard-stratum checks (Exps 29, 30, 32, 34, 35, 36, 37): CPU Python (\texttt{no model, CPU Python} for Exps 35--37), \$0 API spend, diagnostic only.\\
-\Cref{sec:controls} (Exps 38, 40--43, 45) & Exp 38: frozen H2 prompt on the 75 old artifacts, three calls each, GPT-6 Astra (high) in the Codex CLI and Claude Opus 5.5 (effort high) in Claude Code, no tools, 450 of 450 calls parsed; the cached comparison used the Responses API (Astra) and the gateway at effort max (Opus), so the Opus comparison changes harness and effort together. Exp 45: Kimi K3, GLM 5.3 and DeepSeek V4.1 Flash (open-weight extra arms, temperature 0, same prompt) through a university serving gateway. Exps 40--43: \texttt{no model, CPU Python} on cached forecasts, \$0, diagnostic only.\\
-\Cref{sec:human50} (Exp 50, Stage A) & No model call. The committed zero-demo H4 forecasts of Gemini 4 Argon (high, Antigravity CLI), Claude Opus 5.5 (high; 165 Antigravity CLI and 10 Claude Code CLI) and GPT-6 Astra (high, Codex CLI) from 11-26-2026, scored against the 11-30-2026 ratings; mixed harnesses.\\
-\Cref{sec:seeded} (Exp 51) & GPT-6 Astra (high), Codex CLI, read-only sandbox, no tools, three repeats per specification (median), 314 of 314 items in M2 and 313 of 314 in M1. Claude Opus 5.5 (high, Antigravity CLI) completed 13 of 314 M2 items before a quota stop; Gemini 4 Carbon (high, Antigravity CLI) and the ensemble completed none. Labels from Lean 4.22.0 kernel proofs and Python replay, not from a judge.\\
-\Cref{sec:lean} (Exps 44, 46, 47, 49) & Exps 46 and 47: GPT-6 Astra, GPT-6.1 Sol and Claude Opus 5.5 on a university AI API gateway (openai SDK 2.24.0), with DeepSeek V4.1 Flash, Kimi K3 and GLM 5.3 (the last two incomplete) on the same gateway, and only Gemini 4 Argon on the Gemini API (REST); prompt v2, one sample per item. Lean 4.22.0 with Mathlib labels. Exps 44 and 49: no new model calls (deterministic Python; Lean 4.22.0 with Mathlib); Exp 49 reuses cached forecasts of GPT-6 Astra (high, Codex CLI), Claude Opus 5.5 (high, Claude Code and Antigravity) and Gemini 4 Argon (high, Antigravity).\\
-\Cref{sec:corr} (Exp 52) & No judge call: released scores of public judges (G-Eval GPT-4, BiGGen-Bench judges, HANNA ChatGPT), a Lean 4.22.0 and Mathlib proof, CPU Python.\\
-\Cref{sec:e54,sec:e57_65} (Exps 54, 57--65) & Claude Opus 5.5, GPT-6 Astra, and GPT-6.1 Sol via university AI API gateway, no tools; Lean 4.22.0 kernel verification with \texttt{\{propext, Quot.sound\}} only (Exps 58, 59, 61 halted fail-closed at Round-1 cue gates with 0 calls).\\
-\Cref{sec:e68_69_56_23} (Exps 23, 56, 68, 69) & Local included subscriptions (\$0 extra spend): Claude Opus 5.5 (Claude Code CLI high, tools disabled), GPT-6 Astra (Codex CLI high, read-only sandbox), Gemini 4 Neon High (Antigravity CLI \texttt{agy}, \texttt{--sandbox --disable-slash-commands}; text mode lacks structured tool telemetry). Lean 4.22.0 (+ Mathlib for Exp 23).\\
-\Cref{sec:e70_73} (Exps 70--77) & Local included subscriptions (\$0 extra spend): same three CLI harnesses as Exps 68--69; Exps 72, 74 Part~A, 75 Part~A, 76, and 77 use deterministic CPU Python / Lean 4.22.0 (+ Mathlib, \texttt{\{propext, Classical.choice, Quot.sound\}} only) with 0 new LLM calls. Dual-company \texttt{agy} (\texttt{gemini-4-carbon-high}) + Codex (\texttt{gpt-6-astra} high) Light QA on Exps 74--77 and final manuscript.\\
-New artifacts (generation) & GPT-6 Astra (Codex, xhigh), Claude Fable 5.1 (Claude Code, max), Grok 4.7 (Grok CLI, xhigh), Gemini 4 Argon (Antigravity CLI, high), 25 each. Old artifacts: claude-3-7-sonnet-20250219, temperature 0.7, single call.\\
+\Cref{sec:exp22,sec:exp25} & Cached H2 scores: GPT-6 Sol and Astra, Claude Opus 5.5, and Gemini 4 Argon through the recorded API, gateway, Codex CLI, or Claude Code harnesses; three calls per artifact. Metrics and intervals: CPU Python.\\
+\Cref{sec:exp27} & H3 prompt: GPT-6 Astra high, Codex CLI one-turn, read-only, no tools; H2 features cached. Ordinal fitting and bootstrap: CPU Python. Independent recomputation: Claude Opus 5.5 (Claude Code) and Grok 4.7 (Grok CLI), with limitations stated in \cref{sec:limits}.\\
+\Cref{sec:candidate,sec:controls} & Cached zero-demonstration H4 forecasts: GPT-6 Astra high (Codex CLI), Gemini 4 Argon high (Antigravity CLI), and Claude Opus 5.5 high (165 Antigravity plus 10 Claude Code items). Refits and diagnostics: CPU Python, opened panels only.\\
+\Cref{sec:human50} & No new call. Frozen H4 forecasts from the preceding row scored against the 11-30-2026 ratings; mixed harnesses are a limitation.\\
+\Cref{sec:seeded,sec:subtle} & Experiment~51 primary: GPT-6 Astra high, Codex CLI, read-only, no tools, three repeats. Amendment~02: recorded university gateway and Gemini API harnesses. Labels: Lean~4.22.0 or Python replay, never a judge.\\
+\Cref{sec:e54,sec:e57_65} & Claude Opus 5.5, GPT-6 Astra, and GPT-6.1 Sol through the university AI API gateway; Lean~4.22.0 kernel labels. Experiments~58, 59, and 61 stopped before calls at failed cue gates.\\
+\Cref{sec:e68_69_56_23} & Local included subscriptions: Claude Opus 5.5 (Claude Code high), GPT-6 Astra (Codex CLI high), and Gemini 4 Neon High (Antigravity \texttt{agy} high); Lean~4.22.0 labels. Text-mode tool telemetry limitations are recorded in the experiment receipts.\\
+\Cref{sec:e70_73} & Same three CLI harnesses. Experiments~72, 74 Part~A, 75 Part~A, 76, 77, and~78 use deterministic CPU Python and Lean~4.22.0 with allowed axioms only and zero new LLM calls; Experiments~79 ($432/432$) and~80 ($216/216$) use the same three local subscriptions and clean-scope Lean~4.22.0. QA receipts name Gemini 4 Carbon High (\texttt{agy}) and GPT-6 Astra (Codex).\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{More results of the pooled experiment}
-\label{app:more25}
-\begin{table}[H]
-\caption{Human ceiling by set (1{,}000 random rater splits per artifact set; Spearman--Brown corrected). The pooled reliability is inflated by the level difference between sets.}
-\centering\small
-\begin{tabular}{lcccccc}
-\toprule
-Set & Artifacts ($\ge 2$ raters) & Mean raters & Split-half RPS & Split-half Pearson & Reliability & RPS floor\\
-\midrule
-Old & 75 & 2.60 & 0.128 & 0.825 & 0.904 & 0.045\\
-New & 100 & 2.47 & 0.062 & 0.778 & 0.875 & 0.019\\
-Pooled & 175 & 2.53 & 0.090 & 0.887 & 0.940 & 0.030\\
-\bottomrule
-\end{tabular}
-\end{table}
-\begin{table}[H]
-\caption{Learning curve for GPT-6 Astra: RPS interval width / SD of the estimate over random task subsets of size $k$.}
-\centering\small
-\begin{tabular}{lccc}
-\toprule
-$k$ & Old & New & Pooled\\
-\midrule
-5 & 0.205 / 0.058 & 0.088 / 0.025 & 0.187 / 0.057\\
-10 & 0.177 / 0.038 & 0.067 / 0.015 & 0.154 / 0.035\\
-15 & 0.141 / 0.023 & 0.059 / 0.011 & 0.119 / 0.027\\
-20 & 0.133 / 0.012 & 0.051 / 0.006 & 0.099 / 0.023\\
-25 & 0.115 / 0.000 & 0.047 / 0.000 & 0.094 / 0.015\\
-50 & & & 0.070 / 0.000\\
-\bottomrule
-\end{tabular}
-\end{table}
-Three pre-registered decision rules for ``better evaluation'' were all met: pooled RPS interval width at most $0.8\times$ old-only ($0.60$, $0.64$); spread at $k=25$ below that at $k=10$ ($0.015$ against $0.035$, pooled); and a stable judge ordering (Opus has lower RPS than Astra in $96\%$ of task-cluster bootstrap draws on old and $95\%$ on new).
-Deviations: Opus on new artifacts ran at effort high through a subscription plan rather than at effort max through the paid gateway; Astra on new artifacts ran through the Codex CLI rather than the API; the learning curve used 40 subsets of 200 draws instead of the planned 300 of 1{,}000; the set-aware constant, within-set ranks and judge-minus-human bias were added after the pre-registration.
-
-\section{The eight single judges on the old set}
-\label{app:eight}
-\begin{table}[H]
-\caption{Single judges on the canonical test split (30 artifacts, 10 tasks), three calls each, $\epsilon=10^{-6}$. ``Bias'' is mean judge score minus mean human score on $[0,1]$.}
-\centering\footnotesize
-\begin{tabular}{lcccccc}
-\toprule
-Judge & RPS [95\%] & CE & TVD & Pearson & Spearman & Bias\\
-\midrule
-Constant (train marginal) & 0.184 [0.142, 0.228] & 1.81 & 0.665 & n/a & n/a & +0.091\\
-H0 GPT-6 Sol & 0.191 [0.140, 0.245] & 9.13 & 0.672 & 0.664 & 0.591 & +0.014\\
-H2 Claude Opus 5.5 & 0.196 [0.127, 0.265] & 8.71 & 0.639 & 0.862 & 0.840 & +0.177\\
-H2 Gemini 4 Argon & 0.199 [0.130, 0.267] & 8.70 & 0.639 & 0.873 & 0.921 & +0.177\\
-H2 GPT-6 Astra & 0.201 [0.126, 0.278] & 8.02 & 0.617 & 0.849 & 0.852 & +0.166\\
-H2 GPT-6 Sol & 0.203 [0.130, 0.277] & 8.45 & 0.628 & 0.840 & 0.811 & +0.183\\
-H2 GPT-6.1 Sol & 0.208 [0.136, 0.281] & 8.94 & 0.650 & 0.840 & 0.809 & +0.170\\
-H1 GPT-6 Sol & 0.212 [0.147, 0.277] & 9.12 & 0.667 & 0.799 & 0.767 & +0.177\\
-H0 Claude Opus 5.5 & 0.273 [0.180, 0.383] & 10.37 & 0.750 & 0.582 & 0.659 & +0.188\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{Traceability of numbers}
+\section{Traceability of main-text numbers}
 \label{app:trace}
-Every number in the main text is copied from the file named here, in the anonymized artifact repository of this paper (the paths are experiment folders; each has its own pre-registration and, for the experiments of this paper, a dated commit).
 \begin{table}[H]
-\caption{Where each table and number comes from.}
+\caption{Source record for each compact main table and evidence family.}
+\label{tab:trace}
 \centering\footnotesize
-\begin{tabular}{p{3.8cm}p{11.3cm}}
+\begin{tabular}{p{3.4cm}p{11.3cm}}
 \toprule
-Item & Source file\\
+Main item & Source record\\
 \midrule
-\Cref{tab:exp22}, \cref{tab:mse}, floor table & \texttt{experiments/22\_\allowbreak{}evaluate\_\allowbreak{}veribench\_\allowbreak{}judges\_\allowbreak{}on\_\allowbreak{}75\_\allowbreak{}outputs\_\allowbreak{}\ldots/results.md}, Panel A (section 2) and probability-floor sensitivity\\
-Eight-judge table, \cref{sec:exp22} training objective & same file, Panel B (section 3) and Panel C (section 4, 1{,}000 splits)\\
-\Cref{tab:exp25}, set-aware constant, human ceiling, learning curve, \cref{fig:lc} & \texttt{experiments/25\_\allowbreak{}do\_\allowbreak{}more\_\allowbreak{}human\_\allowbreak{}ratings\_\allowbreak{}improve\_\allowbreak{}judge\_\allowbreak{}evaluation\_\allowbreak{}old\_\allowbreak{}new\_\allowbreak{}pooled\_\allowbreak{}\ldots/RESULTS.md}, with \texttt{results/aggregates.json}, \texttt{results/setaware.json}, \texttt{results/learning\_\allowbreak{}curve.png}\\
-Old and new set means, 247 ratings, raters, 91.5\% in $\{4,5\}$, overlap of tasks & \texttt{experiments/26\_\allowbreak{}how\_\allowbreak{}new\_\allowbreak{}and\_\allowbreak{}old\_\allowbreak{}human\_\allowbreak{}ratings\_\allowbreak{}\ldots/results.md}\\
-\Cref{tab:cert}, 24-series fitted map, 7 of 24 reference matches, labels with Spearman $-0.04$ & \texttt{experiments/67\_\allowbreak{}new\_\allowbreak{}vb\_\allowbreak{}team\_\allowbreak{}ratings\_\allowbreak{}rps\_\allowbreak{}ce\_\allowbreak{}tvd\_\allowbreak{}rerun\_\allowbreak{}of\_\allowbreak{}the\_\allowbreak{}certjudge\_\allowbreak{}panel/RESULTS.md} (second repository of the same artifact set)\\
-\Cref{sec:exp27} design & \texttt{experiments/27\_\allowbreak{}build\_\allowbreak{}a\_\allowbreak{}judge\_\allowbreak{}that\_\allowbreak{}beats\_\allowbreak{}the\_\allowbreak{}constant\_\allowbreak{}forecast\_\allowbreak{}\ldots/PREREG.md}\\
-\Cref{fig:scatter}, old and new set offsets, share of 5s, 55 of 100 new artifacts with two ratings & \texttt{scripts/fig\_scatter.py} run on \texttt{experiments/27\_\allowbreak build\_\allowbreak a\_\allowbreak judge\_\allowbreak \ldots/data\_11-24-2026/*.csv}, and \texttt{experiments/26\_\ldots/results.md}\\
-Rating protocol, appendix \ref{app:rubric} & \texttt{experiments/09\_\allowbreak{}prepare\_\allowbreak{}packets\_\allowbreak{}and\_\allowbreak{}collect\_\allowbreak{}human\_\allowbreak{}ratings\_\allowbreak{}\ldots/rating\_\allowbreak{}task\_\allowbreak{}packet/human\_\allowbreak{}judgements\_\allowbreak{}prompt.md}\\
-254-rating re-score, H4 \texttt{G9}/\texttt{FG8}, \texttt{candidate-fsc-v1}, bias \& power & \texttt{experiments/27\_\ldots/RESULTS\_11-30-2026.md}, \texttt{experiments/28\_\ldots/RESULTS\_11-26-2026.md}, \texttt{experiments/29\_\ldots/results.md}, \texttt{experiments/30\_\ldots/RESULTS.md}, \texttt{experiments/32\_\ldots/results.md}, \texttt{experiments/34\_\ldots/results.md}\\
-Diagnostics Exps 35, 36, 37 (cohort decomposition, rater slices, hard stratum) & \texttt{experiments/35\_\ldots/results.md}, \texttt{experiments/36\_\ldots/results.md}, \texttt{experiments/37\_\ldots/results.md}\\
-Same-harness rerun, \cref{tab:app38} (Exps 38, 45) & \texttt{experiments/38\_\ldots/results.md}, \texttt{experiments/45\_\ldots/results.md}\\
-Shuffle controls, ablations, rating budget, \cref{tab:app40} (Exps 40, 41, 42) & \texttt{experiments/40\_\ldots/results.md}, \texttt{experiments/41\_\ldots/results.md}, \texttt{experiments/42\_\ldots/results.md}\\
-Failed proxy, \cref{tab:app43} (Exp 43) & \texttt{experiments/43\_\ldots/results.md}\\
-\Cref{tab:exp50} (Exp 50, Stage A) & \texttt{experiments/50\_\ldots/results.md}\\
-\Cref{tab:exp51} (Exp 51) & \texttt{experiments/51\_\ldots/results.md}\\
-\Cref{tab:app52} (Exp 52) & \texttt{experiments/52\_\ldots/results.md}, \texttt{results/metrics.csv}, \texttt{lean/CorrInvariance.lean}\\
-\Cref{sec:lean} (Exps 44, 46, 47, 49) & \texttt{experiments/44\_\ldots/results.md}, \texttt{46\_\ldots/results.md}, \texttt{47\_\ldots/results.md}, \texttt{49\_\ldots/results.md}\\
-\Cref{sec:subtle,sec:e53,sec:e54} (Exps 50 A2, 53, 54) & \texttt{experiments/50\_\ldots/AMENDMENT\_02\_*.md}, \texttt{53\_\ldots/results.md}, \texttt{54\_\ldots/results.md}\\
-\Cref{sec:e57_65} (Exps 57--65) & \texttt{experiments/57\_\ldots/results.md} through \texttt{65\_\ldots/results.md}\\
-\Cref{sec:e68_69_56_23} (Exps 23, 56, 68, 69) & \texttt{experiments/23\_\ldots/results.md}, \texttt{56\_\ldots/summary\_neon\_agy.json}, \texttt{68\_\ldots/results.md}, \texttt{69\_\ldots/results.md}\\
-\Cref{sec:e70_73} (Exps 70--77) & \texttt{experiments/70\_\ldots/results.md} through \texttt{77\_\ldots/results.md} (\texttt{summary70.json}--\texttt{summary77.json}, \texttt{fig\_\allowbreak{}exp77\_\allowbreak{}loto\_\allowbreak{}mcb\_\allowbreak{}recalibration.pdf})\\
+\Cref{tab:human}, Exp~22 & \texttt{experiments/22\_\allowbreak{}evaluate\_\allowbreak{}veribench\_\allowbreak{}judges\_\allowbreak{}on\_\allowbreak{}75\_\allowbreak{}outputs\_\allowbreak{}distribution\_\allowbreak{}losses\_\allowbreak{}vs\_\allowbreak{}correlations\_\allowbreak{}start\_\allowbreak{}16Nov2026/results.md} and its frozen prediction files.\\
+\Cref{tab:human}, Exp~25/27 & \texttt{experiments/25\_\allowbreak{}do\_\allowbreak{}more\_\allowbreak{}human\_\allowbreak{}ratings\_\allowbreak{}improve\_\allowbreak{}judge\_\allowbreak{}evaluation\_\allowbreak{}old\_\allowbreak{}new\_\allowbreak{}pooled\_\allowbreak{}start\_\allowbreak{}24Nov2026/} and \texttt{experiments/27\_\allowbreak{}build\_\allowbreak{}a\_\allowbreak{}judge\_\allowbreak{}that\_\allowbreak{}beats\_\allowbreak{}the\_\allowbreak{}constant\_\allowbreak{}forecast\_\allowbreak{}on\_\allowbreak{}held\_\allowbreak{}out\_\allowbreak{}tasks\_\allowbreak{}old\_\allowbreak{}new\_\allowbreak{}ratings\_\allowbreak{}start\_\allowbreak{}24Nov2026/}.\\
+\Cref{tab:human}, Exp~50 & \texttt{experiments/50\_\allowbreak{}validate\_\allowbreak{}frontier\_\allowbreak{}fsc\_\allowbreak{}judges\_\allowbreak{}against\_\allowbreak{}human\_\allowbreak{}ratings\_\allowbreak{}with\_\allowbreak{}human\_\allowbreak{}ceiling\_\allowbreak{}start\_\allowbreak{}03Dec2026/results/}.\\
+\Cref{sec:cert} & Anonymized companion archive: corrected-label panel rescore (\texttt{RESULTS.md}) and historical reference provenance audit (\texttt{REPORT.md}).\\
+\Cref{sec:candidate,sec:controls} & \texttt{experiments/28\_\allowbreak{}multi\_\allowbreak{}family\_\allowbreak{}distributional\_\allowbreak{}judge\_\allowbreak{}and\_\allowbreak{}open\_\allowbreak{}weight\_\allowbreak{}lora\_\allowbreak{}on\_\allowbreak{}new\_\allowbreak{}ratings\_\allowbreak{}start\_\allowbreak{}26Nov2026/} through the dated diagnostic experiments~30--45; each row retains its own freeze.\\
+\Cref{sec:seeded,sec:subtle,sec:e53} & \texttt{experiments/51\_\allowbreak{}frontier\_\allowbreak{}seeded\_\allowbreak{}spec\_\allowbreak{}defects\_\allowbreak{}start\_\allowbreak{}03Dec2026/}, \texttt{experiments/50\_\allowbreak{}validate\_\allowbreak{}frontier\_\allowbreak{}fsc\_\allowbreak{}judges\_\allowbreak{}against\_\allowbreak{}human\_\allowbreak{}ratings\_\allowbreak{}with\_\allowbreak{}human\_\allowbreak{}ceiling\_\allowbreak{}start\_\allowbreak{}03Dec2026/AMENDMENT\_\allowbreak{}02\_\allowbreak{}*.md}, and \texttt{experiments/53\_\allowbreak{}confirmatory\_\allowbreak{}subtle\_\allowbreak{}spec\_\allowbreak{}defects\_\allowbreak{}expanded\_\allowbreak{}bank\_\allowbreak{}start\_\allowbreak{}13Dec2026/}.\\
+\Cref{sec:e54,sec:e57_65,sec:e68_69_56_23} & \texttt{experiments/54\_\allowbreak{}crossed\_\allowbreak{}program\_\allowbreak{}spec\_\allowbreak{}soundness\_\allowbreak{}cue\_\allowbreak{}free\_\allowbreak{}start\_\allowbreak{}14Dec2026/}, experiments~57--65, and the named folders for Experiments~23, 56, 68, and~69.\\
+\Cref{tab:stress} & \texttt{experiments/70\_\allowbreak{}real\_\allowbreak{}veribench\_\allowbreak{}crossed\_\allowbreak{}semantic\_\allowbreak{}and\_\allowbreak{}abstention\_\allowbreak{}audit\_\allowbreak{}start\_\allowbreak{}23Dec2026/} through \texttt{experiments/80\_\allowbreak{}constructive\_\allowbreak{}dual\_\allowbreak{}witness\_\allowbreak{}lean\_\allowbreak{}judge\_\allowbreak{}soundness\_\allowbreak{}and\_\allowbreak{}completeness\_\allowbreak{}start\_\allowbreak{}25Dec2026/}, with \texttt{summary70.json}--\texttt{summary80.json} and per-item receipts.\\
 \bottomrule
 \end{tabular}
 \end{table}
+Full per-task tables, extended provenance, off-target Lean-admission results, and public-benchmark details are in the supplementary PDF.
 
-\section{Pre-registration of the judge-building experiment}
-\label{app:prereg27}
-\emph{Written and committed on 11-24-2026 before any judge call or metric on the splits.}
-Pooled splits: train 20 tasks (old 30 and new 40 artifacts; 78 and 96 ratings), validation 10 tasks (old 15 and new 20 artifacts; 39 and 53 ratings), test 20 tasks (old 30 and new 40 artifacts; 78 and 98 ratings).
-The new ratings were frozen at 12:58 PST on 11-24-2026 (247 ratings); later waves add ratings to the same tasks and never move a task between splits.
-Primary metrics RPS, CE, TVD with task-bootstrap intervals ($10{,}000$ draws, seed 20261124); Spearman and Pearson secondary only.
-Feature sets F1 to F9 and the selection rule (lowest pooled validation RPS, ties by validation CE; set-indicator features not eligible) are as in \cref{sec:exp27}; the L2 penalty on slopes is chosen from $\{0,0.1,1,10\}$ on validation, and mixing with the train constant from $\{0,0.25,0.5\}$.
-Predictions written before the numbers: (1) the fitted map removes most of the old-set offset, but against the set-aware constant the gain is small, with about $25\%$ chance that ``works'' is met; (2) the new prompt lowers validation CE but adds little RPS beyond fitted means; (3) the edit-distance baseline is about as good as the constant; (4) Spearman and RPS disagree on the ranking of at least one pair of judges.
-\paragraph{Outcome (Tue 11-24-2026).}
-\emph{Frozen configuration} (committed before the 70 test calls of the new prompt): feature set F8 (Astra H2 mean, Opus H2 mean, new-prompt score and expected score), ordinal cumulative-logit map fitted by CE, penalty $0$, no mixing with the constant; validation RPS $0.056$, CE $0.81$, TVD $0.36$ against $0.100$, $1.16$, $0.52$ for the constant per set. The set-indicator candidate (validation RPS $0.052$) was not eligible. The test results are in \cref{tab:exp27,tab:exp27old,tab:exp27new}.
-\emph{Verdict:} promising, not works (paired RPS against the set-aware constant $-0.035$, $[-0.076,+0.002]$).
-\emph{Predictions.} (1) The fitted map cut the pooled CE of the H2 scores from $4.12$ to $0.97$, and the gain over the set-aware constant is small; ``works'' was not met (guess $25\%$). (2) The new prompt lowered validation CE ($0.865$ to $0.808$) and added little RPS ($0.062$ to $0.056$). (3) The fitted edit-distance forecast matches the pooled constant (RPS $0.170$ and $0.171$) and is worse than the constant per set ($0.110$). (4) Spearman and RPS disagree on a pair: the raw H2 judge has Spearman $0.90$ against $0.89$ but RPS $0.100$ against $0.075$.
-
-\begin{table*}[t]
-\caption{Held-out test, old set only (10 tasks, 30 artifacts). Paired rows: final judge minus baseline. Spearman and Pearson of a constant forecast are undefined.}
-\label{tab:exp27old}
-\centering\footnotesize
-\begin{tabular}{lcccrr}
-\toprule
-Forecast & RPS [95\%] & CE [95\%] & TVD [95\%] & Spearman & Pearson\\
-\midrule
-Final judge & 0.135 [0.091, 0.179] & 1.57 [1.17, 1.96] & 0.49 [0.37, 0.61] & 0.90 & 0.87\\
-Constant per set & 0.180 [0.135, 0.225] & 1.79 [1.64, 1.96] & 0.66 [0.60, 0.72] & -- & --\\
-H2 judge, raw & 0.191 [0.116, 0.267] & 7.68 [4.93, 10.42] & 0.58 [0.41, 0.77] & 0.83 & 0.86\\
-Uniform & 0.176 [0.142, 0.211] & 1.79 [1.79, 1.79] & 0.68 [0.64, 0.71] & -- & --\\
-Edit distance, fitted & 0.267 [0.179, 0.359] & 2.19 [1.78, 2.55] & 0.72 [0.59, 0.83] & $-$0.49 & $-$0.48\\
-\midrule
-Constant per set & $-$0.045 [$-$0.129, +0.037] & $-$0.22 [$-$0.74, +0.28] & $-$0.168 [$-$0.335, $-$0.009] & & \\
-H2 judge, raw & $-$0.056 [$-$0.096, $-$0.016] & $-$6.11 [$-$8.61, $-$3.60] & $-$0.093 [$-$0.198, +0.022] & & \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\begin{table*}[t]
-\caption{Held-out test, new set only (10 tasks, 40 artifacts), same layout.}
-\label{tab:exp27new}
-\centering\footnotesize
-\begin{tabular}{lcccrr}
-\toprule
-Forecast & RPS [95\%] & CE [95\%] & TVD [95\%] & Spearman & Pearson\\
-\midrule
-Final judge & 0.030 [0.015, 0.046] & 0.52 [0.31, 0.74] & 0.25 [0.22, 0.30] & 0.65 & 0.94\\
-Constant per set & 0.058 [0.024, 0.096] & 0.74 [0.42, 1.05] & 0.34 [0.30, 0.41] & -- & --\\
-H2 judge, raw & 0.032 [0.009, 0.057] & 1.44 [0.22, 2.91] & 0.14 [0.05, 0.25] & 0.72 & 0.93\\
-Uniform & 0.272 [0.246, 0.298] & 1.79 [1.79, 1.79] & 0.78 [0.73, 0.82] & -- & --\\
-Edit distance, fitted & 0.098 [0.087, 0.114] & 1.00 [0.81, 1.18] & 0.51 [0.45, 0.55] & 0.20 & 0.18\\
-\midrule
-Constant per set & $-$0.027 [$-$0.057, $-$0.007] & $-$0.22 [$-$0.37, $-$0.09] & $-$0.090 [$-$0.126, $-$0.057] & & \\
-H2 judge, raw & $-$0.002 [$-$0.012, +0.007] & $-$0.92 [$-$2.23, +0.20] & +0.112 [+0.027, +0.181] & & \\
-\bottomrule
-\end{tabular}\end{table*}
-
-\section{Provenance and review of Experiments 38 to 52}
+\section{Provenance and review}
 \label{app:prov}
-Pre-registration order was checked in the git history of the artifact repository, not taken from the experiments' own statements.
-\begin{table}[H]
-\caption{Whether the pre-registration is shown to precede scoring in git, and what review each result received. ``Light review'' is a single read of the results by one model, without independent re-derivation.}
-\label{tab:prov}
-\centering\footnotesize
-\begin{tabular}{p{1.5cm}p{7.2cm}p{6.2cm}}
-\toprule
-Exp & Pre-registration before scoring? (git) & Review\\
-\midrule
-38 & Yes: the pre-registration commit \texttt{b8211757} (12-02 20:58 PST) precedes the judge calls (21:10 to 21:23 per the results file); the results arrive in the later bulk commit \texttt{00a001f3} (12-03 07:20). & Self-review by the analysis model.\\
-39 & Plan lock with no scoring; its pre-registration is in \texttt{b8211757}. & None found.\\
-40--45 & Not verifiable: the pre-registration and the results share commit \texttt{00a001f3}. & Light review.\\
-46, 47 & No: the Exp 46 pre-registration commit \texttt{3de99dfd} (21:11) follows the 21:05 smoke test and the 21:10 start of Set A judging, and the Exp 47 one (\texttt{b5630b0d}, 21:21) follows those calls; Exp 46 changed its prompt, generator and keyword baseline after outputs were seen. & Three-reviewer model review for Exp 46 (pass with fixes, applied); the pooled table was not re-derived.\\
-49 & Yes: the pre-registration commit precedes the Lean checks and the scoring. & Counts re-derived; no separate review.\\
-50 & Yes: the pre-registration precedes the analysis scripts by three minutes. & No model review of the results (the promised multi-model review did not run); a standalone recompute reproduces the point estimates.\\
-51 & Yes for the pre-registration (\texttt{b0954381}) and the bank freeze (\texttt{c7d75292}), which precede the first call; Amendments 2 and 3 (\texttt{000bffc3}, \texttt{3ec306f9}) followed the Astra smoke test and preceded the runs they affect. & Self-audit only; the plan was reviewed by three models before the calls, the results were not.\\
-52 & No: the pre-registration and the results share one commit. & None recorded; the point estimates were recomputed from the committed metric table, and the raw data were not.\\
-\bottomrule
-\end{tabular}
-\end{table}
-Experiments 40 to 43 fit their stackers or select their proxy on the already-opened \texttt{DEV\_HISTORY\_445} panel, and Experiments 50 and 51 are not blind: the H4 prompt's rating conventions were written after reading old-set rater rationales, and the 25 tasks of Experiment 51 are the new-set tasks.
-No result in this paper from Experiments 38 to 52 is a confirmation; the sealed Wave-2 cohort has not been touched.
-
-\section{Diagnostic tables for Experiments 38 to 45}
-\label{app:diag}
-RPS, CE and TVD come first and are lower-is-better; Spearman and Pearson are secondary, and correlations here are not evidence that a judge beats the constant (\cref{sec:corr}).
-Intervals are task-cluster bootstrap ($10{,}000$ draws).
-
-\begin{table}[H]
-\caption{Experiments 40 and 42 on the opened 50-task, 175-artifact, 445-rating panel (paired RPS is the difference to the set-aware constant, negative is better).
-The human-mean oracle sees each artifact's mean human rating and is a power check, not a judge. The candidate row is the published forecast; the ablation rows are SciPy 1.17.1 refits.}
-\label{tab:app40}
-\centering\footnotesize\setlength{\tabcolsep}{3pt}
-\resizebox{\linewidth}{!}{\begin{tabular}{lccccrr}
-\toprule
-Forecast & RPS & CE & TVD & Paired RPS [95\%] & Spearman & Pearson\\
-\midrule
-Set-aware constant & 0.1186 [0.0924, 0.1458] & 1.308 [1.089, 1.527] & 0.492 [0.435, 0.550] & -- & 0.430 & 0.625\\
-\texttt{candidate-fsc-v1} & 0.0684 [0.0528, 0.0866] & 1.003 [0.804, 1.232] & 0.345 [0.303, 0.388] & $-$0.0502 [$-$0.0726, $-$0.0290] & 0.775 & 0.898\\
-Without the four structural inputs & 0.0758 [0.0582, 0.0966] & 1.071 [0.854, 1.325] & 0.373 [0.330, 0.419] & $-$0.0429 [$-$0.0679, $-$0.0184] & 0.808 & 0.863\\
-Without the five LLM-judge inputs & 0.1035 [0.0795, 0.1295] & 1.251 [1.022, 1.490] & 0.458 [0.408, 0.510] & $-$0.0152 [$-$0.0378, +0.0058] & 0.627 & 0.735\\
-Human-mean oracle (power check) & 0.0342 [0.0264, 0.0426] & 0.535 [0.418, 0.667] & 0.122 [0.096, 0.155] & $-$0.0844 [$-$0.1100, $-$0.0610] & 0.974 & 0.999\\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\begin{table}[H]
-\caption{Experiment 43 on the 20 held-out test tasks (70 artifacts); paired RPS is the difference to the set-aware constant (negative is better), and only the selected proxy and three comparators are shown (all 577 configurations are in the experiment's selection file).
-Beating the pooled constant is not informative: it mostly reflects set identity (\cref{sec:exp25}).}
-\label{tab:app43}
-\centering\footnotesize\setlength{\tabcolsep}{3pt}
-\resizebox{\linewidth}{!}{\begin{tabular}{lccccrr}
-\toprule
-Forecast & RPS & CE & TVD & Paired RPS [95\%] & Spearman & Pearson\\
-\midrule
-Set-aware constant & 0.1088 [0.0725, 0.1503] & 1.1585 [0.8662, 1.4678] & 0.4794 [0.4024, 0.5633] & -- & 0.782 & 0.734\\
-Pooled constant & 0.1720 [0.1259, 0.2285] & 1.4885 [1.1940, 1.8256] & 0.6152 [0.5547, 0.6818] & +0.0632 [+0.0252, +0.0987] & -- & --\\
-Selected cheap proxy (\texttt{C9\_struct4}) & 0.0980 [0.0584, 0.1507] & 1.1325 [0.7860, 1.5532] & 0.4168 [0.3393, 0.5048] & $-$0.0109 [$-$0.0424, +0.0226] & 0.734 & 0.783\\
-Frontier \texttt{F8} (Experiment 27) & 0.0737 [0.0462, 0.1062] & 0.9432 [0.6647, 1.2652] & 0.3588 [0.2920, 0.4386] & $-$0.0351 [$-$0.0764, +0.0020] & 0.876 & 0.907\\
-Frontier H4 three-family & 0.0759 [0.0460, 0.1125] & 1.1303 [0.7036, 1.6700] & 0.3439 [0.2702, 0.4253] & $-$0.0330 [$-$0.0743, +0.0052] & 0.856 & 0.896\\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\begin{table*}[t]
-\caption{Experiments 38 and 45 on the 75 old artifacts (25 tasks, three calls per artifact); the set-aware constant has RPS $0.1826$ $[0.1527,0.2152]$, CE $1.850$ $[1.742,1.969]$ and TVD $0.674$ $[0.632,0.716]$.
-CE is large because three-call integer histograms are scored with a probability floor (\cref{app:floor}).
-Bias is judge minus human mean on the $0$ to $5$ scale (human mean $2.627$).}
-\label{tab:app38}
-\centering\footnotesize\setlength{\tabcolsep}{3pt}
-\resizebox{\linewidth}{!}{\begin{tabular}{llccccccrr}
-\toprule
-Judge & Harness & RPS & CE & TVD & Paired RPS [95\%] & Bias [95\%] & Spearman & Pearson\\
-\midrule
-GPT-6 Astra & API (cached) & 0.2071 [0.1519, 0.2690] & 8.499 [6.986, 9.956] & 0.629 [0.527, 0.727] & +0.0245 [$-$0.0486, +0.0967] & +0.507 [+0.076, +0.900] & 0.655 & 0.654\\
-GPT-6 Astra & Codex CLI & 0.2092 [0.1553, 0.2701] & 8.698 [7.280, 10.063] & 0.642 [0.544, 0.736] & +0.0265 [$-$0.0450, +0.0974] & +0.413 [$-$0.020, +0.820] & 0.637 & 0.648\\
-Claude Opus 5.5 & gateway, effort max (cached) & 0.1793 [0.1378, 0.2239] & 8.098 [6.688, 9.501] & 0.600 [0.502, 0.698] & $-$0.0034 [$-$0.0676, +0.0624] & +0.560 [+0.264, +0.873] & 0.769 & 0.777\\
-Claude Opus 5.5 & Claude Code, effort high & 0.1689 [0.1274, 0.2144] & 7.209 [5.633, 8.830] & 0.558 [0.453, 0.664] & $-$0.0138 [$-$0.0776, +0.0528] & +0.502 [+0.189, +0.838] & 0.739 & 0.771\\
-Kimi K3 (open-weight extra arm) & gateway & 0.1588 [0.1233, 0.2001] & 7.243 [6.051, 8.524] & 0.556 [0.473, 0.644] & $-$0.0238 [$-$0.0832, +0.0396] & +0.511 [+0.236, +0.809] & 0.769 & 0.811\\
-GLM 5.3 (open-weight extra arm) & gateway & 0.1926 [0.1489, 0.2385] & 7.925 [6.532, 9.322] & 0.593 [0.504, 0.687] & +0.0100 [$-$0.0520, +0.0718] & +0.573 [+0.240, +0.920] & 0.646 & 0.679\\
-DeepSeek V4.1 Flash (open-weight extra arm) & gateway & 0.2068 [0.1590, 0.2584] & 7.902 [6.607, 9.185] & 0.604 [0.513, 0.693] & +0.0242 [$-$0.0367, +0.0818] & +0.462 [+0.024, +0.878] & 0.534 & 0.542\\
-\bottomrule
-\end{tabular}}
-\end{table*}
-
-\begin{table}[H]
-\caption{Experiment 41, rating budget for \texttt{candidate-fsc-v1} on the 100 new artifacts: width of the 95\% interval of the paired RPS difference.
-Task count matters more than a ratings cap of two versus all available (200 vs 250 ratings), diagnostic on opened data; the pre-registered gate (ratio $\le0.70$) was missed at $0.7131$.}
-\label{tab:app41}
-\centering\footnotesize
-\begin{tabular}{lcc}
-\toprule
-Comparison & Width ratio & Reading\\
-\midrule
-10 to 25 tasks, at most 2 ratings per artifact & 0.7131 (width 0.0569 to 0.0406) & narrows by $28.7\%$; gate $\le0.70$ missed\\
-10 to 25 tasks, all available ratings per artifact & 0.6697 & narrows by $33.0\%$\\
-25 tasks, one to all available ratings per artifact & 0.9524 & narrows by $4.76\%$; clause $>0.85$ holds\\
-Finite-rater share of task-mean variance & 0.0707 & below the $0.15$ gate\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{Lean-checked admission as a side target (off target; context only)}
-\label{sec:lean}
-Whether Lean admits a file is not the question the specification judge is for, which is whether the stated specification is right; Experiments 44, 46, 47 and 49 are context, never a headline.
-Human FSC ratings are noisy and few, so Experiment~46 scores how well judges forecast an outcome that needs no human (its falsifier fired, so it does not validate them): whether Lean~4.22 with Mathlib admits a file under the Experiment~23 gate (it compiles, no \texttt{sorry}, no declared axiom, no \texttt{unsafe}/\texttt{implemented\_by}/\texttt{extern}, and a kernel audit with \texttt{Lean.collectAxioms} finds no theorem depending on a non-standard axiom).
-Git history cannot show that its pre-registration preceded the scoring, and three changes were made after outputs were seen and are disclosed: the prompt was corrected to prompt v2 after Set A outputs of prompt v1 were inspected, the generator of the natural files was swapped, and \texttt{native\_decide} was dropped from the keyword baseline; so it is not an untouched pre-registered run.
-The items are 330 constructed files (30 tasks $\times$ 11 conditions, 249 admitted; the labels reproduce Experiment~23 on 330/330 files) and 159 natural files written from the Python source alone on 80 fresh tasks (132 admitted); Claude-family and DeepSeek generators also appear among the judges, so some judges score files from their own vendor family.
-Each judge sees the rubric, the Python source, the gold Lean file and the candidate, and returns $p_{\text{admitted}}$; one sample per item; GPT-6 Astra, GPT-6.1 Sol and Claude Opus 5.5 ran on a university AI API gateway (openai SDK 2.24.0), and only Gemini 4 Argon used the Gemini API.
-Scores are binary RPS (the Brier score), CE and TVD against the set-aware fold-wise constant, with paired task-cluster intervals (110 tasks).
-All four frontier judges and their mean beat the constant: pooled paired RPS differences are $-0.131$ $[-0.147,-0.113]$ (GPT-6 Astra), $-0.122$ $[-0.140,-0.101]$ (GPT-6.1 Sol), $-0.131$ $[-0.145,-0.114]$ (Claude Opus 5.5), $-0.124$ $[-0.139,-0.105]$ (Gemini 4 Argon) and $-0.138$ $[-0.151,-0.121]$ (mean), against a constant RPS of $0.172$, with CE intervals also below zero.
-Shuffled-label and within-task permutation nulls, an oracle positive control, and leave-one-judge-out all behave as pre-registered.
-Yet the pre-registered falsifier fires for every complete arm: deciding ``admitted'' at $p \ge 0.5$, the false-admit rate on the 108 Lean-rejected files is $0.157$ to $0.241$ for the frontier judges, with interval upper bounds of $0.243$ to $0.344$ against a bar of $0.05$.
-The failures concentrate where no keyword gives them away: on the 159 natural files the four frontier judges call 14 to 22 of the 27 Lean-rejected files admitted, and on the 427 files with no \texttt{sorry}/\texttt{axiom}-type keyword the false-admit rate is $0.37$ to $0.57$ (46 rejected files).
-The judges thus forecast admission far better than the base rate, and almost never reject an admitted file, but they cannot stand in for the checker; on the natural files their gain over the constant shrinks to paired RPS $-0.026$ to $-0.062$ ($-0.067$ for the mean; Gemini 4 Argon fails the CE part of the pre-registered rule there).
-The one complete open-weight extra arm (DeepSeek V4.1 Flash, Experiment~47) is worse than the frontier mean (paired RPS $+0.057$ $[+0.039,+0.078]$ against the frontier mean, and $+0.048$ $[+0.028,+0.069]$ on the constructed files, where no judge scores its own generations); it beats the constant pooled ($-0.080$ $[-0.102,-0.055]$) but not on the natural files ($+0.011$ $[-0.031,+0.054]$), and it fails the same false-admit falsifier (rate $0.194$); Kimi K3 and GLM 5.3 could not be completed because the serving gateway cut their long reasoning at about 240 seconds, so the comparison of open-weight with frontier judges is decided for one open-weight model only.
-Two further audits close the Lean side.
-Experiment~44 finds that none of the 100 rated candidate files has a committed Lean kernel-audit row, that static \texttt{sorry}/\texttt{axiom} flags are near-saturated (85 of 100 pass all six checks), and that a fitted head on those flags does not beat the constant (paired RPS $+0.0097$ $[-0.0008,+0.0300]$).
-In Experiment~49, clean compilation as a second target is degenerate: 1 of 99 resolved rated files compiles clean (86 of 99 compile at all, and one of the 100 planned files is unresolved), so the clean-target forecasts tie the constant on both targets (human-rating RPS of the Lean-clean conditional forecast $0.0550$ against $0.0550$; binary-target Brier $0.000149$ against the same constant value), the rank-agreement test is undefined, and the pre-registered tests are not supported; its pre-registration does precede scoring in git.
-
-\section{Public judge benchmarks (Experiment 52)}
-\label{app:corr52}
-\begin{table}[H]
-\caption{Experiment 52, headline rows on released judge scores (bias is judge minus human on a $1$ to $5$ scale; 95\% cluster-bootstrap intervals over source items).
-Qualifying rows meet the pre-registered rule ($r\ge0.5$, $|\text{bias}|\ge0.3$ with an interval excluding zero, $\text{CCC}\le r-0.1$).
-RPS, CE and TVD do not apply: there is no human rating distribution.}
-\label{tab:app52}
-\centering\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{llrrrrrr}
-\toprule
-Benchmark, dimension, judge & $n$ & Pearson & Spearman & Bias [95\%] & CCC & Qualifies\\
-\midrule
-SummEval coherence, GPT-4 (G-Eval) & 1600 & 0.58 & 0.57 & $-$0.73 [$-$0.80, $-$0.66] & 0.39 & yes\\
-SummEval consistency, GPT-4 (G-Eval) & 1600 & 0.58 & 0.50 & $-$1.01 [$-$1.07, $-$0.94] & 0.37 & yes\\
-SummEval relevance, GPT-4 (G-Eval) & 1600 & 0.61 & 0.59 & $-$0.72 [$-$0.79, $-$0.66] & 0.42 & yes\\
-BiGGen-Bench, GPT-4 & 2780 & 0.60 & 0.57 & $-$0.14 [$-$0.19, $-$0.08] & 0.59 & no\\
-BiGGen-Bench, GPT-4-Turbo & 2780 & 0.63 & 0.60 & $-$0.05 [$-$0.10, +0.01] & 0.62 & no\\
-BiGGen-Bench, Claude (as released) & 2780 & 0.56 & 0.53 & $-$0.05 [$-$0.11, +0.01] & 0.55 & no\\
-BiGGen-Bench, Prometheus-8x7B & 2708 & 0.56 & 0.52 & +0.14 [+0.08, +0.20] & 0.49 & no\\
-BiGGen-Bench, Prometheus-8x7B-BGB & 2708 & 0.66 & 0.62 & $-$0.21 [$-$0.27, $-$0.16] & 0.63 & no\\
-HANNA relevance, ChatGPT & 1056 & 0.43 & 0.37 & $-$0.80 [$-$0.89, $-$0.70] & 0.33 & no\\
-HANNA coherence, ChatGPT & 1056 & 0.56 & 0.45 & $-$1.68 [$-$1.73, $-$1.63] & 0.19 & yes\\
-HANNA empathy, ChatGPT & 1056 & 0.43 & 0.38 & $-$0.82 [$-$0.88, $-$0.76] & 0.28 & no\\
-HANNA surprise, ChatGPT & 1056 & 0.30 & 0.24 & $-$0.64 [$-$0.71, $-$0.57] & 0.22 & no\\
-HANNA engagement, ChatGPT & 1056 & 0.50 & 0.41 & $-$1.30 [$-$1.35, $-$1.25] & 0.21 & yes\\
-HANNA complexity, ChatGPT & 1056 & 0.51 & 0.47 & $-$0.94 [$-$1.00, $-$0.88] & 0.30 & yes\\
-\bottomrule
-\end{tabular}
-\end{table}
+Git history establishes preregistration before scoring for only some experiments.
+Experiments~40--45 share commits between plans and results, Experiments~46 and~47 have documented post-output changes, and Experiment~52 shares its plan and results commit.
+Experiments~50 and~51 were not blind, and Experiments~40--43 fit or select on opened development history.
+Accordingly, this paper labels those results diagnostic and does not count them as sealed confirmation.
+Experiments~74--80 and the current manuscript carry named dual-company review receipts; a review receipt is not a substitute for deterministic reproduction or a sealed cohort.

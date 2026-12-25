@@ -1,0 +1,48 @@
+# ICML 2027 compact-main restructuring (12-25-2026)
+
+**Doc link (intended; unpublished until commit):** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/paper_latex/ICML_2027_Trustworthy_Judges/CHANGELOG_12-25-2026.md>
+
+**TLDR:** The draft moved from a 33-page single PDF to a 10-page main-plus-core-appendix PDF and a 36-page supplementary PDF, while preserving the full evidence and narrowing claims to their actual denominators and receipt status.
+
+**Date:** 12-25-2026  
+**Last updated:** 12-25-2026 11:18 CST
+
+## Layout and builds
+
+- Replaced the long main files `01_abstract.tex` through `08_statements.tex` with a compact argument and moved the full prior narrative into `11_supplementary_experiments.tex`, `12_supplementary_appendix.tex`, and `13_supplementary_limitations.tex`.
+- Kept derivations, the rating rubric, harnesses, and traceability in the two-page `10_appendix.tex` core appendix.
+- Added the `supplementary` switch in `00_main.tex` and the `00_main_supplementary.tex` wrapper. Supplementary-only labels use the `supp:` prefix; the main build has no supplementary-only references.
+- Updated `build.sh` to remove stale PDFs and fail closed on TeX errors, BibTeX warnings, undefined references, duplicate destinations, and overfull boxes.
+- Verified 33 main labels and 58 supplementary-only labels with no duplicates or missing references. Both builds compile without overfull boxes or undefined references.
+
+## Page map
+
+| PDF | Total pages | Main narrative and statements | References | Core appendix | Supplementary evidence |
+|---|---:|---|---|---|---|
+| `00_main.pdf` | 10 | pp. 1-7 | pp. 7-8 | pp. 9-10 | not included |
+| `00_main_supplementary.pdf` | 36 | pp. 1-7 | pp. 7-8 | pp. 9-10 | pp. 11-36 |
+
+The pre-restructure source backup is private scratch evidence, not a submission artifact. The earlier `CHANGELOG_12-07-2026.md` is unchanged.
+
+## Claim and provenance corrections
+
+- Made ranked probability score primary, with cross-entropy and total variation distance secondary and correlations secondary diagnostics.
+- Separated old, new, pooled, development, corrected-label, and later unreviewed rating freezes; later ratings are not retroactively inserted into frozen analyses.
+- Corrected Experiment 22's denominator to 10 test tasks, 30 artifacts, and 78 ratings; assigned the opened 449-rating panel to Experiment 50.
+- Named Experiment 35 as the source of the set-only Spearman ratio $0.6656/0.7746=85.93\%$, distinct from Experiment 40's different 85.9% within-task gain share.
+- Preserved negative verdicts, cue leaks, incomplete banks, ensemble failure, the unresolved shared Lean timeout, and opened-panel limitations.
+- Marked Experiment 73 Part B as withdrawn, Experiment 74 as the initial replay superseded by Experiment 76, and Experiment 76 as the final clean-scope sequential certification record.
+- Defined miscalibration (MCB) as the Murphy score gap from isotonic fitting, reported before/after values beside numerical claims, and named temperature or ordinal fitting as the actual operation. Literal paths and code identifiers remain unchanged.
+- Used the upper bounds $p\le0.0167$ and $p\le0.0473$ where the exact values are $0.0166015625$ and $0.0472412$.
+- Corrected the Experiment 22 provenance path and checked every literal core-appendix path against the repository.
+
+## Anonymity and disclosure
+
+- Scanned TeX source, comments, BibTeX, and rendered PDF text for absolute paths, institution and rater identifiers, private names, and placeholders.
+- Removed an identifying supplementary source comment and replaced it with the experiment number and source SHA-256.
+- Retained the public VeriBench citation in the third person under ICML's prior-public-work rule. Removed the unavailable anonymous concurrent-study citation and its framing.
+- The anonymous author email and anonymous submission archive/link remain submission-time open items. The identified working README, changelogs, and public Git history must not be represented as an anonymous archive.
+
+## Verification boundary
+
+These edits used deterministic local checks and read-only claim review. They did not collect human ratings, open sealed data, contact co-authors, submit the paper, or authorize paid APIs. Active Experiments 78-80 are not evidence for this manuscript unless their own final results are separately verified and integrated.

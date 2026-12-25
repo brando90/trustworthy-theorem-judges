@@ -1,11 +1,10 @@
 % TLDR: ICML 2027 submission draft (anonymous): do LLM judges of formal specification coverage beat a constant forecast of the human rating distribution?
-% Draft started 11-24-2026. Gaps for pending results are marked \TODO{...} (red) with a date.
+% Draft started 11-24-2026. Compact main and supplementary builds share this source.
 \documentclass{article}
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{subcaption}
 \usepackage{booktabs}
-\usepackage{xcolor}
 \usepackage{hyperref}
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
 \usepackage{icml2027}
@@ -21,11 +20,17 @@
 \theoremstyle{remark}
 \newtheorem{remark}{Remark}
 
-% Dated placeholder for a result that is not in yet (visible in red; remove before submission).
-\newcommand{\TODO}[1]{{\color{red}\textbf{[TODO #1]}}}
 \newcommand{\RPS}{\mathrm{RPS}}
 \newcommand{\CE}{\mathrm{CE}}
 \newcommand{\TVD}{\mathrm{TVD}}
+
+% The compact main is shared by both builds; only the supplementary build appends full evidence.
+\newif\ifsupplementary
+\ifdefined\withsupplementary
+  \supplementarytrue
+\else
+  \supplementaryfalse
+\fi
 
 \icmltitlerunning{Does the Judge Beat the Constant?}
 
@@ -64,4 +69,9 @@
 \crefalias{subsection}{appendix}
 \onecolumn
 \input{10_appendix}
+\ifsupplementary
+  \input{11_supplementary_experiments}
+  \input{12_supplementary_appendix}
+  \input{13_supplementary_limitations}
+\fi
 \end{document}

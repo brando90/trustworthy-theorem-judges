@@ -1,17 +1,20 @@
 % !TEX root = 00_main.tex
-% TLDR: Impact statement, AI disclosure statement and reproducibility, as the ICML 2027 call requires.
+% Impact, generative-AI disclosure, and reproducibility statement.
 \section*{Impact Statement}
-This paper presents work whose goal is to advance the field of machine learning, specifically the evaluation of LLM judges.
-The main societal consideration is misplaced trust: a judge reported only by its correlation with humans can be used to rank or accept formalizations it systematically mis-scores.
-Our recommendation, to report RPS, CE and TVD against a constant forecast with task-cluster bootstrap intervals, is meant to reduce that risk.
-Human raters provided the ratings under a stated protocol; we report only aggregates and no rater identities.
+This paper evaluates LLM judges whose outputs can influence whether formal code is trusted.
+The main societal risk is misplaced trust: a judge reported only by correlation can systematically mis-score formalizations while appearing to agree with people.
+Our recommendation is to report RPS-first proper-score evaluation with CE and TVD secondary, constant forecasts, and task-clustered uncertainty before using such a judge.
+Human raters participated under a stated protocol; this paper reports aggregates and no rater identities.
 
 \section*{AI Disclosure Statement}
-Generative AI tools were used substantially in this work.
-The experiments were run by an AI coding assistant under the authors' direction, using GPT-6 Astra, GPT-6 Sol, Gemini 4 Argon, Gemini 4 Carbon, Grok 4.7, Claude Opus 5.5 and Claude Fable 5.1 (as judges, or for independent recomputation checks), and the open-weight models Kimi K3, GLM 5.3 and DeepSeek V4.1 Flash as labelled extra judge arms, with the harnesses listed in \cref{app:harness}.
-The manuscript text, tables and analysis code were drafted by an AI assistant (Claude Sonnet 5.5 in the Claude Code harness) and checked against the results files and the bibliography by AI assistants (Claude, in the Claude Code harness), and a light wording pass was run with an AI writing assistant.
-LLM judges are also the objects of study.
-AI assistants executed the experiments and wrote the analysis code and the manuscript text under the authors' direction; the authors are responsible for all content.
+Generative AI tools were used substantially in this work under the authors' direction, and the authors are responsible for all content.
+AI coding assistants executed experiments and analysis code using GPT-6 Astra and Sol, Gemini 4 Argon, Carbon and Neon High, Grok 4.7, Claude Opus 5.5, Fable 5.1 and Sonnet 5.5, with Kimi K3, GLM 5.3 and DeepSeek V4.1 Flash as labelled extra judge arms.
+Manuscript text, tables, and analysis code were drafted and checked with Claude Code, Codex, Antigravity \texttt{agy}, and Mistral Vibe Desktop (Mistral 5 Flash).
+Quality-review receipts in \texttt{qa/} name the actual reviewer model and harness, including Gemini 4 Carbon High through \texttt{agy} and GPT-6 Astra through Codex.
+LLM judges are also the objects of study, and no model output is treated as independent evidence without the deterministic checks and receipts described in the paper.
 
 \section*{Reproducibility}
-Code, dated pre-registrations (whose order relative to scoring git can show for only some experiments; \cref{app:prov}), aggregate results and the anonymized rating copies are in an anonymous repository (link to be supplied as a frozen branch at submission, as the call requires). Raw individual ratings and rater identities are not released, and the public benchmark data of Experiment 52 are fetched by a script at pinned revisions rather than committed.
+Code, dated preregistrations, aggregate results, and anonymized rating copies are prepared for an anonymous submission archive whose link must be supplied at submission.
+The existing public repository history is not represented as anonymous.
+Raw individual ratings and rater identities are not released, and public benchmark data for Experiment~52 are fetched at pinned revisions rather than committed.
+The main PDF and the supplementary PDF are built from the same compact main source; the supplementary build appends the full experiment narrative, detailed appendix, and extended limitations.

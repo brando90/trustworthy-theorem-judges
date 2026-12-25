@@ -1,0 +1,35 @@
+%% title: Cue-matched, wrong-program-certified completeness and soundness benchmark on 24 real VB256 tasks (12-25-2026)
+%% result-date: 12-25-2026
+%% result-time: 11:40
+%% experiment: 79_vb256_cue_free_wrong_program_certified_completeness_start_25Dec2026
+%% headline: On N=24 kernel-clean VB256 tasks (168/168 Lean-4.22 theorems, 100\% wrong-program-certified non-redundant), M2 beats Constant, paired full\_lexical\_rf (0.1219), and paired sim\_only\_rf (0.1094) on 3/3 frontier companies (M2 RPS 0.0001--0.0275, Holm p <= 0.0073) and beats byte-matched reference-free M1\_equiv on 3/3 (joint m=9 Holm p <= 0.0015).
+
+\subsection*{Bottom line}
+Experiment~79 closes the two open confounders from Experiments~71, 75, and 76 (Experiment~75's full-lexical classifier reaching $\text{RPS}=0.0088$ and unresolved semantic redundancy) on $N=24$ kernel-clean VeriBench VB256 tasks across $6$ domains ($17$ MIT 6.858 \texttt{security}, $3$ \texttt{easy}, $1$ \texttt{finance}, $1$ \texttt{gov\_cert}, $1$ \texttt{rfc}, $1$ \texttt{crypto}; $16/24$ brand-new vs.\ Experiment~71; $432/432$ valid calls across $3$ frontier companies, $\$0.00$).
+Every task carries $7$ Lean~4.22.0 kernel-verified theorems ($168/168$ total, standard axioms $\{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$ only, zero \texttt{sorryAx}/\texttt{ofReduceBool}), including \texttt{exp79\_gold\_unique} (uniqueness-complete $\text{Post\_gold}$ for \texttt{fn\_def} under \texttt{Pre}) and a Lean-proved wrong-program witness $f_{\text{bug}}$ proving every \texttt{wrong\_prog\_incomplete} mutant strictly weaker ($100\%$ non-redundant).
+On the pre-declared 12-feature operator-count/length representation, gold-free Outer-LOTO is pure chance ($0.2244/0.2156$ vs.\ constant $0.2222$); with-gold Outer-LOTO reaches $0.1219$ (\texttt{full\_lexical\_rf}) and $0.1094$ (\texttt{sim\_only\_rf}).
+\textbf{H79a} and \textbf{H79b} are confirmed on \textbf{3/3} frontier companies (joint $m=9$ Holm $p\le 0.0015$; paired vs.\ \texttt{sim\_only\_rf} Holm $p\le 0.0073$), while \textbf{H79c} (detection asymmetry) is \textbf{not confirmed} ($0/3$ on detection at $24/24$ ceiling, Holm $p=1.0000$; $1/3$ on RPS, Opus only).
+
+\subsection*{Results ($N=24$ Tasks, 10,000-Draw Task Bootstrap, Holm $m=3$ / Joint $m=9$)}
+\FitWidth{\begin{tabular}{@{}l l r r r r r r@{}}
+\toprule
+Model & Mode & RPS [95\% CI] & CE ($\varepsilon{=}10^{-6}$) & AUROC & RW FA & H79a vs HardCueRF (m=9) & H79b $\text{M2}-\text{M1\_equiv}$ (m=9) \\ \midrule
+\texttt{claude-opus-5-5} & \texttt{M1\_equiv} & 0.1234 [0.0773, 0.1736] & 0.4260 & 0.9210 & 11/24 & --- & --- \\
+\texttt{claude-opus-5-5} & \texttt{M2} & \textbf{0.0062} [0.0018, 0.0144] & 0.0527 & 1.0000 & \textbf{0/24} & $-0.1157$ ($p{<}10^{-4}$) & $-0.1172$ ($p{<}10^{-4}$) \\
+\texttt{gpt-6-astra} & \texttt{M1\_equiv} & 0.2960 [0.2549, 0.3248] & 2.0570 & 0.8542 & 22/24 & --- & --- \\
+\texttt{gpt-6-astra} & \texttt{M2} & \textbf{0.0275} [0.0000, 0.0686] & 0.2571 & 0.9753 & 2/24 & $-0.0944$ ($p{=}0.0015$) & $-0.2685$ ($p{<}10^{-4}$) \\
+\texttt{gemini-4-neon-high} & \texttt{M1\_equiv} & 0.0809 [0.0278, 0.1356] & 0.5964 & 0.9488 & 6/24 & --- & --- \\
+\texttt{gemini-4-neon-high} & \texttt{M2} & \textbf{0.0001} [0.0000, 0.0002] & 0.0025 & 1.0000 & \textbf{0/24} & $-0.1218$ ($p{<}10^{-4}$) & $-0.0808$ ($p{<}10^{-4}$) \\
+\bottomrule
+\end{tabular}}
+
+\subsection*{Caveats}
+\begin{itemize}
+  \item Dual-company QA identified $4/24$ custom \texttt{build\_bank79.py} templates diverging from \texttt{source.py} (including \texttt{easy\_set\_\_32}'s rendered tautology; accounting for both $2/24$ Astra \texttt{M2} FAs). Excluding those $4$ tasks ($N=20$) yields $0/20$ \texttt{M2} FA on $3/3$ models and confirms \texttt{H79b} on $3/3$ ($-0.0872$, $-0.2885$, $-0.0314$; all Holm $p<10^{-4}$).
+  \item Post-hoc QA noted residual gold-free algebraic-identity rewrite tokens (\texttt{0 +}, \texttt{const = var}, 4-regex LOTO LogReg $\text{RPS}=0.1460$, which \texttt{M2} beats by $>0.118$ RPS). Gemini \texttt{agy --print} text mode lacks structured tool telemetry.
+\end{itemize}
+
+\subsection*{Appendix: methods, harness and model}
+\begin{itemize}
+  \item Local included subscriptions ($\$0.00$): \texttt{claude-opus-5-5}, \texttt{gpt-6-astra}, \texttt{gemini-4-neon-high}; Lean~4.22.0 kernel proofs. Audited by 1-pass \texttt{agy} Plan QA (\texttt{AMENDMENT\_01}) and dual-company (\texttt{agy} + Codex) Results QA. \href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/79_vb256_cue_free_wrong_program_certified_completeness_start_25Dec2026/results.md}{Full results}.
+\end{itemize}

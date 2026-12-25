@@ -1,0 +1,652 @@
+% Supplementary-only source derived from commit 8cd1661e:06_experiments.tex.
+% Labels and internal references use the supp: prefix to avoid collisions with the compact main paper.
+% !TEX root = 00_main.tex
+% TLDR: Four results (exp 22, exp 25, earlier panel exp 67) and the pending judge-building experiment (exp 27).
+\section{Experiments}
+\label{supp:sec:experiments}
+Every number below is copied from the results file of its experiment, or recomputed from the anonymized data by a script named there (\cref{supp:app:trace}); tables list RPS, CE and TVD first and correlations last.
+
+\subsection{Does the selected judge beat the constant?}
+\label{supp:sec:exp22}
+We re-score, on the full panel, the judge that had been selected for its correlations: GPT-6 Sol and Claude Opus 5.5 (H2 prompt, three calls each) on the old set, with the canonical $10/5/10$ task split.
+The constant is the training-task rating distribution.
+\Cref{supp:tab:exp22} shows that correlation jumps between splits (Spearman $0.64$, $0.88$, $0.83$) while test RPS ($0.195$) is no better than the constant ($0.184$): the paired difference is $+0.012$ with interval $[-0.090,+0.109]$.
+On the 24 ordinary test artifacts (two test tasks have placeholder references) the judge is nominally worse, RPS $0.223$ against $0.178$, and test Spearman falls from $0.83$ to $0.65$ with interval $[-0.17,+0.92]$.
+Cross-entropy of the judge is far above the constant on every split, but it is floor-dependent (\cref{supp:app:floor}); the judge's test TVD ($0.628$) is below the constant's ($0.665$), but the paired difference ($-0.037$, $[-0.209,+0.126]$) includes $0$.
+
+\begin{table*}[t]
+\caption{The selected judge (GPT-6 Sol and Claude Opus 5.5, H2 prompt, 6 calls) by split on the old set.
+RPS has the task-cluster bootstrap 95\% interval; the constant is the training-task distribution.
+RPS, CE and TVD first, correlations last.}
+\label{supp:tab:exp22}
+\centering\small
+\begin{tabular}{lrccccrr}
+\toprule
+Split (artifacts / tasks / ratings) & RPS [95\%] & Const. RPS & CE & Const. CE & TVD & Spearman & Pearson\\
+\midrule
+Train (30 / 10 / 78) & 0.179 [0.118, 0.255] & 0.174 & 7.99 & 1.74 & 0.583 & 0.64 & 0.66\\
+Validation (15 / 5 / 39) & 0.129 [0.056, 0.207] & 0.167 & 5.47 & 1.78 & 0.500 & 0.88 & 0.86\\
+\textbf{Test} (30 / 10 / 78) & \textbf{0.195} [0.125, 0.267] & \textbf{0.184} & 8.31 & 1.81 & 0.628 & 0.83 & 0.86\\
+Test, ordinary (24 / 8 / 66) & 0.223 [0.141, 0.297] & 0.178 & 8.95 & 1.84 & 0.681 & 0.65 & 0.83\\
+All (75 / 25 / 195) & 0.176 [0.133, 0.221] & 0.176 & 7.62 & 1.77 & 0.584 & 0.76 & 0.77\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Why correlation missed it.}
+\Cref{supp:tab:mse} splits the test mean squared error of the judge's mean score.
+Bias and scale mismatch, which correlation discards, are $55\%$ and $2\%$ of the test error and $58\%$ and $16\%$ of the ordinary-test error.
+The judge overscores the test artifacts by $+0.18$ on the $[0,1]$ scale ($0.653$ against $0.472$).
+On the 8-judge frontier pool the single judge with the lowest test RPS (GPT-6 Sol with the H0 prompt, $0.191$) has lower correlations ($0.66$ Pearson, $0.59$ Spearman) than the H2 judges, which have higher RPS ($0.84$ to $0.87$ Pearson), and none of the single judges beats the constant ($0.184$); all three frontier judges added later share the $+0.17$ bias of the H2 prompt.
+
+\begin{table}[t]
+\caption{Split of the mean squared error (MSE) of the selected judge's mean score on the $[0,1]$ scale.
+Correlation sees only the last column.}
+\label{supp:tab:mse}
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+Split & MSE & Bias$^2$ & Scale & $2s_xs_y(1{-}r)$\\
+\midrule
+Train & 0.066 & 8\% & 0.5\% & 91\%\\
+Validation & 0.034 & 28\% & 2\% & 70\%\\
+Test & 0.060 & \textbf{55\%} & 2\% & 43\%\\
+Test, ordinary & 0.072 & \textbf{58\%} & 16\% & 26\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Training objective.}
+Does fitting judges by cross-entropy instead of correlation help?
+Over $1{,}000$ random $20/5$ task splits of the old set, with mixtures of the eight judges weighted on the training tasks, the mixture trained by cross-entropy (\emph{CE-trained}) and the mixture trained by Pearson correlation (\emph{Pearson-trained}) are tied on RPS (Pearson-trained minus CE-trained: $+0.005$, $[-0.003,+0.014]$), CE-trained is clearly better on CE ($+0.74$, $[+0.30,+1.28]$) and TVD ($+0.028$, $[+0.005,+0.051]$), and Pearson-trained has the higher correlations (Spearman $+0.079$, Pearson $+0.049$).
+On the single canonical split an RPS-trained mixture beats the Pearson-trained one on test RPS ($0.144$ against $0.169$, $p=0.007$), but that interval conditions on the fitted weights and the 1{,}000-split tie is the more reliable reading.
+The two objectives are not separated by RPS; they are separated by what each is blind to.
+
+\subsection{Do more human ratings help?}
+\label{supp:sec:exp25}
+We pool the old (75 artifacts, 195 ratings) and new (100 artifacts, 247 ratings at the 11-24-2026 freeze) sets: 50 tasks, 442 ratings, scored by GPT-6 Astra and Claude Opus 5.5 under the frozen H2 prompt with the old four demonstrations.
+\Cref{supp:tab:exp25} gives the metrics.
+The absolute width of the RPS interval of the pooled set is $0.60\times$ (Astra) and $0.64\times$ (Opus) of the old-only width (relative to the estimate itself it does not shrink, because the new set has a lower RPS level), the Spearman interval is $0.41\times$ and $0.39\times$ (partly because the sets are mixed; ranks taken inside each set give $0.66\times$ and $0.72\times$), and the spread of the estimate falls from $k=10$ to $k=25$ tasks (\cref{supp:fig:lc}).
+All three pre-registered checks of a better \emph{evaluation} are met.
+
+\begin{table*}[t]
+\caption{Old, new and pooled sets (task-cluster bootstrap 95\% intervals, $10{,}000$ draws).
+Constant = pooled human distribution (leave-one-task-out); on the pooled row it is computed over both sets together.
+RPS, CE and TVD first.}
+\label{supp:tab:exp25}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{llcccccrr}
+\toprule
+Judge & Set & RPS [95\%] & Const. RPS & CE [95\%] & TVD [95\%] & Spearman [95\%] & Pearson [95\%]\\
+\midrule
+GPT-6 Astra & old & 0.207 [0.150, 0.269] & 0.183 & 8.50 [6.92, 9.95] & 0.629 [0.522, 0.727] & 0.65 [0.35, 0.88] & 0.65 [0.29, 0.87]\\
+ & new & 0.055 [0.032, 0.080] & 0.070 & 3.42 [2.08, 4.84] & 0.253 [0.157, 0.355] & 0.59 [0.32, 0.78] & 0.81 [0.65, 0.90]\\
+ & pooled & 0.120 [0.087, 0.158] & 0.164 & 5.60 [4.40, 6.80] & 0.414 [0.329, 0.500] & 0.79 [0.66, 0.88] & 0.78 [0.60, 0.89]\\
+Claude Opus 5.5 & old & 0.179 [0.135, 0.223] & 0.183 & 8.10 [6.63, 9.49] & 0.600 [0.498, 0.696] & 0.77 [0.55, 0.90] & 0.78 [0.61, 0.89]\\
+ & new & 0.041 [0.027, 0.056] & 0.070 & 2.42 [1.56, 3.29] & 0.193 [0.128, 0.258] & 0.65 [0.41, 0.80] & 0.90 [0.74, 0.95]\\
+ & pooled & 0.101 [0.074, 0.131] & 0.164 & 4.85 [3.81, 5.98] & 0.368 [0.292, 0.448] & 0.86 [0.77, 0.91] & 0.86 [0.77, 0.92]\\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/learning_curve_exp25.png}
+\caption{Interval width and spread of the RPS estimate against the number of tasks $k$ (GPT-6 Astra, H2 prompt; 40 random task subsets per $k$, 200 bootstrap draws each).
+The spread is zero at the full set by construction.
+The width keeps falling past 25 tasks but slowly after about 30.}
+\label{supp:fig:lc}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/scatter_judge_vs_human.png}
+\caption{Mean judge score (three calls, H2 prompt) against mean human rating for each of the 75 old and 100 new artifacts; dashed line is equality.
+The mean offset (judge minus human) is $+0.51$ and $+0.56$ on the old set but $+0.06$ and $+0.13$ on the new set, where human ratings are mostly 5s.
+Points are jittered by up to $0.04$ in $x$.}
+\label{supp:fig:scatter}
+\end{figure*}
+
+\paragraph{But the judge is not better.}
+The pooled rows look like a large gain over the constant ($0.120$ and $0.101$ against $0.164$), but that constant mixes an old set with mean rating $2.63$ of $5$ and a new set that is mostly 5s (mean $4.57$).
+Against the set-aware constant ($0.118$) the differences are $+0.002$ $[-0.030,+0.036]$ for Astra and $-0.018$ $[-0.048,+0.013]$ for Opus: neither is clearly better (both intervals contain $0$).
+On the old set alone neither judge beats the constant (Astra $+0.025$, Opus $-0.003$, both intervals contain $0$).
+On the new set Opus is clearly better ($-0.029$, $[-0.050,-0.009]$), Astra borderline ($-0.015$, $[-0.034,+0.002]$), against a constant that is nearly ``all 5s''.
+Both judges overscore the old set by about half a point ($+0.51$ Astra, $+0.56$ Opus on the $0$ to $5$ scale, intervals above $0$; \cref{supp:fig:scatter}), and pooling only measures that bias more tightly.
+A same-harness rerun of both judges on the 75 old artifacts in command-line harnesses (Experiment 38, \cref{supp:sec:controls}) keeps the Opus bias above zero ($+0.50$ $[+0.19,+0.84]$) but gives $+0.41$ $[-0.02,+0.82]$ for Astra, so the Astra bias is not distinguishable from zero under that harness.
+The raw pooled Spearman ($0.79$, $0.86$) is partly the difference between the sets; with ranks taken inside each set it is $0.62$ $[0.42,0.77]$ and $0.71$ $[0.56,0.81]$.
+
+\paragraph{Human ceiling.}
+Split-half Pearson between random halves of the raters is $0.83$ on the old set and $0.78$ on the new set (Spearman--Brown reliability $0.90$ and $0.88$).
+On the new set the Spearman is only $0.48$ because $73\%$ of ratings are 5s, so rank correlation is a weak instrument there.
+The better of the two judges scored on both sets (Opus, old-set Pearson $0.78$) sits well below the correlation ceiling ($0.95$); on the new set Opus ($0.90$) is close to its ceiling ($0.94$).
+
+\subsection{An earlier judge panel on corrected labels}
+\label{supp:sec:cert}
+An earlier panel of judges reported judge--human Spearman of $0.833$ (gpt-5.3-codex), $0.905$ (claude-opus-4-7) and $0.738$ (Qwen3-Coder) against one annotator's labels.
+Those labels have Spearman $-0.04$ with the corrected VeriBench ratings on the same 59 artifacts.
+\Cref{supp:tab:cert} re-scores the saved judge outputs against the corrected labels of the corrected-label set (59 artifacts, 20 tasks, 4.5 ratings each).
+No judge call was new.
+None of the three headline series beats the constant (raw RPS $0.217$ to $0.271$ against $0.174$) and their point-estimate correlations are negative (the interval excludes $0$ only for Qwen3-Coder).
+After fitting the map leave-one-task-out, the CE-fitted forecast has mean RPS $0.1725$ against $0.1737$ for the constant over the 24 series, and none of the 24 is significantly better; the Pearson-fitted forecast has the same mean ($0.1724$).
+CE-fitting has lower RPS than Pearson-fitting in $13$ of $24$ series and lower CE in $15$, but lower TVD in none, and the mean RPS difference is $0.0001$ in favor of Pearson-fitting; no cell is significantly separated, so this is not a result.
+The hypothesis that cross-entropy fitting always beats correlation therefore does not show up here, most likely because these judges carry almost no signal on the corrected labels and every fit collapses to the marginal.
+A caveat covers the whole section: for only 7 of the 24 scored tasks is the reference file the judge saw the one the raters saw, so part of the negative numbers may come from that mismatch (untested).
+
+\begin{table*}[t]
+\caption{Headline judge series (prompt P8\_STRICT\_B) against the corrected labels, and the constant forecast (training marginal, leave-one-task-out).
+Task-cluster bootstrap 95\% intervals ($2{,}000$ draws).
+RPS, CE and TVD first.}
+\label{supp:tab:cert}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lccccc}
+\toprule
+Series & RPS [95\%] & CE [95\%] & TVD [95\%] & Spearman [95\%] & Pearson [95\%]\\
+\midrule
+gpt-5.3-codex & 0.244 [0.206, 0.288] & 2.26 [2.16, 2.36] & 0.671 [0.618, 0.724] & $-$0.24 [$-$0.60, $+$0.20] & $-$0.10 [$-$0.47, $+$0.28]\\
+claude-opus-4-7 & 0.271 [0.229, 0.319] & 2.30 [2.18, 2.41] & 0.689 [0.626, 0.751] & $-$0.21 [$-$0.51, $+$0.11] & $-$0.24 [$-$0.51, $+$0.07]\\
+Qwen3-Coder-30B-A3B-Instruct & 0.217 [0.191, 0.248] & 2.11 [2.00, 2.22] & 0.618 [0.561, 0.678] & $-$0.35 [$-$0.59, $-$0.06] & $-$0.37 [$-$0.61, $-$0.05]\\
+Constant forecast & \textbf{0.174} [0.152, 0.197] & \textbf{1.77} [1.69, 1.87] & \textbf{0.486} [0.435, 0.536] & n/a & n/a\\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Building a judge that works}
+\label{supp:sec:exp27}
+The results so far say that the judges we have do not beat the constant.
+We therefore pre-registered, and time-stamped before any judge call or metric on the splits, an experiment to build one on the pooled old and new ratings.
+\emph{Splits} are by task: old $10/5/10$ (the earlier split), new $10/5/10$ drawn with a fixed seed, so the pooled test set has 20 tasks (old 30 and new 40 artifacts).
+\emph{Candidates} give a distribution over the six ratings fitted by cross-entropy on train tasks: an ordinal cumulative-logit fitted map of judge-score features (GPT-6 Astra and Claude Opus 5.5 mean scores, their gap, an edit-distance similarity, and the features of a new prompt variant with train-only demonstrations, a base rate and a verbalized score distribution), optionally mixed with the train constant.
+A set indicator is allowed only as a sensitivity analysis.
+Selection is by lowest pooled validation RPS, then refit on train and validation and scored once on test.
+\emph{``Works''} means: against both the set-aware constant and the earlier H2 judge, the paired test RPS interval lies entirely below $0$, and CE and TVD point estimates are also lower than the constant's.
+``Promising, not works'' means all three point estimates are lower but the RPS interval includes $0$; anything else is ``not found''.
+\Cref{supp:tab:exp27} gives the held-out test; per-set tables are in \cref{supp:app:prereg27}.
+The selected configuration (lowest validation RPS among 125 candidates, on 35 validation artifacts) is the ordinal fitted map of the H2 mean scores of GPT-6 Astra and Claude Opus 5.5 together with the new prompt's score and expected score, with no penalty and no mixing with the constant; it was frozen before the 70 test calls of the new prompt and is scored once on test.
+On the 20 test tasks (70 artifacts) the judge has RPS $0.075$ $[0.047,0.109]$ against $0.110$ $[0.074,0.151]$ for the set-aware constant, CE $0.97$ against $1.19$ and TVD $0.35$ against $0.48$.
+The paired RPS difference to the set-aware constant is $-0.035$ $[-0.076,+0.002]$; for CE it is $-0.22$ $[-0.46,+0.01]$ and for TVD $-0.124$ $[-0.205,-0.055]$.
+Against the H2 judge on raw scores the paired RPS difference is $-0.025$ $[-0.049,-0.005]$.
+Independent recomputations by two further model families (Claude Opus 5.5 and Grok 4.7, each writing its own script from the anonymized data) reproduce all of these numbers, to four decimals for Opus and three for Grok.
+The RPS interval against the constant includes $0$ by $0.002$, so under the rule above the verdict is \emph{promising, not works}; the pre-registered guess was about $25\%$ that ``works'' would be met.
+Re-reading the 33 Sheets on 11-30-2026 (254 new ratings: 7 additions and 7 edits relative to 11-24) leaves the fixed \texttt{F8} forecast essentially unchanged: RPS $0.0740$ against $0.1084$ for the set-aware constant (paired $-0.0344$ $[-0.0755,+0.0029]$), CE $0.945$ against $1.154$, and TVD $0.356$ against $0.475$ (refitting \texttt{F8} on updated train+validation gives $0.0737$ against $0.1087$, paired $-0.0350$ $[-0.0759,+0.0021]$).
+On the 445-rating snapshot (195 old + 250 new), a post-hoc hybrid head (Experiment 28 \texttt{G9\_h4\_3fam\_q8b\_global}) combining a three-family zero-demonstration distributional prompt (\texttt{H4}: GPT-6 Astra, Gemini 4 Argon, Claude Opus 5.5) with open-weight Qwen3-8B features reaches RPS $0.0729$ against $0.1088$ on the same 20 test tasks (paired $-0.0360$ $[-0.0746,+0.0011]$, tying \texttt{F8} $0.0737$), while matched inner-CV head training with cross-entropy beats Pearson training on 5-fold CE ($-0.094$, $p=0.0014$) and TVD ($-0.032$, $p=0.0094$) with RPS difference $-0.0051$ $[-0.0111,+0.0006]$; both are post-hoc sensitivity analyses of the opened snapshot, and the pure all-frontier counterpart \texttt{FG7} gives $-0.0336$ $[-0.0737,+0.0055]$.
+We do not call any of these a trustworthy judge.
+The fitted map does what it was built for: the raw H2 scores have a low TVD ($0.33$) but a CE of $4.12$ because their histograms are too sharp, and the CE-fitted map of the same scores lowers CE to $0.97$ and RPS from $0.100$ to $0.075$.
+On the new set (10 tasks) the judge beats the set-aware constant on all three scores with intervals below zero; on the old set (10 tasks) the point estimates are also better, but the RPS and CE intervals include zero (\cref{supp:tab:exp27old,supp:tab:exp27new}).
+Spearman and Pearson are $0.89$ and $0.91$ for the judge, secondary only; a forecast that knows only the set already reaches $0.75$.
+\emph{Limits of this result.} Twenty test tasks and 70 artifacts with two to four ratings each (35 have two, 34 have three, one has four); $73\%$ of the new ratings are 5s, so the new set is easy for a forecast that says ``5''; selection among 125 candidates used 35 validation artifacts; and the value of the new prompt is not separated from the fitted H2 scores (on validation, H2 means alone give RPS $0.062$ against $0.056$ with the new prompt added).
+
+\begin{table*}[t]
+\caption{Held-out test of the judge built in this section: 20 tasks, 70 artifacts, task-bootstrap 95\% intervals ($10{,}000$ draws, seed 20261124); the test set was scored once.
+Lower is better in the first three columns.
+Spearman and Pearson are secondary.
+$^\ast$A forecast that only knows which set an artifact comes from already reaches Spearman $0.75$: most of the pooled correlation is set identity.}
+\label{supp:tab:exp27}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccrr}
+\toprule
+Forecast & RPS [95\%] & CE [95\%] & TVD [95\%] & Spearman & Pearson\\
+\midrule
+Final judge & 0.075 [0.047, 0.109] & 0.97 [0.68, 1.30] & 0.35 [0.29, 0.44] & 0.89 & 0.91\\
+Constant per set & 0.110 [0.074, 0.151] & 1.19 [0.90, 1.50] & 0.48 [0.40, 0.56] & 0.75$^\ast$ & 0.73$^\ast$\\
+H2 judge, raw & 0.100 [0.056, 0.154] & 4.12 [2.31, 6.22] & 0.33 [0.20, 0.48] & 0.90 & 0.90\\
+Constant, pooled & 0.171 [0.125, 0.229] & 1.51 [1.22, 1.84] & 0.60 [0.54, 0.68] & -- & --\\
+Uniform & 0.231 [0.200, 0.259] & 1.79 [1.79, 1.79] & 0.73 [0.70, 0.77] & -- & --\\
+Edit distance, fitted & 0.170 [0.122, 0.231] & 1.51 [1.20, 1.85] & 0.60 [0.53, 0.68] & 0.20 & 0.13\\
+\midrule
+\multicolumn{6}{l}{Paired difference, final judge minus baseline (negative = judge better)}\\
+Baseline & RPS & CE & TVD & & \\
+\midrule
+Constant per set & $-$0.035 [$-$0.076, +0.002] & $-$0.22 [$-$0.46, +0.01] & $-$0.124 [$-$0.205, $-$0.055] & & \\
+H2 judge, raw & $-$0.025 [$-$0.049, $-$0.005] & $-$3.15 [$-$4.97, $-$1.58] & +0.024 [$-$0.059, +0.099] & & \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Verdicts: frontier reproduction, the constant bar, and the old-cohort bias}
+\label{supp:sec:candidate}
+The hypothesis that a frontier-model rerun reproduced the archived prover-equivalence result is false.
+No frontier judge was called on the 41 EasySet files, no Lean prover was run, and the per-file score table is not in this repository.
+The archived report states that Aesop was nonzero on 8 of 41 files, DeepSeek-Prover-V2-7B at pass@8 was nonzero on 17 of 41, and Spearman correlation with Claude Sonnet 4.5 was 0.7 after files with Lean errors were excluded.
+That wording was re-read from the PDF.
+It was not recomputed, and it is not a forecast of human ratings.
+
+The hypothesis that beating the set-aware constant on a proper score makes a trustworthy judge of formal specification coverage is false.
+What is true is narrower.
+\texttt{candidate-fsc-v1} is five recorded out-of-fold cumulative-logit fits on cached scores: H2 means from GPT-6 Astra and Claude Opus 5.5, H4 expected scores from those two models and from Gemini 4 Argon, and four structural counts.
+H3 is excluded because its labeled demonstrations cross these folds.
+A refit matches the published receipt with maximum absolute difference 0.
+Pooled RPS is $0.0684$ against $0.1186$ for the fold-wise set-aware constant, CE is $1.003$ against $1.308$, and TVD is $0.345$ against $0.492$.
+The paired RPS difference is $-0.0502$ $[-0.0726,-0.0290]$, and the paired CE and TVD intervals also lie entirely below 0 (10{,}000 task resamples, seed 20261127).
+The pre-registered 20-task primary fails its own rule: cross-entropy is worse than the constant and the ranked-probability-score fit did not converge.
+These 50-task folds were already scored in experiments 27 and 28.
+An opened panel is not a sealed test.
+
+The literal protocol label for the hypothesis that the old cohort is a stable $+0.186$ too high, and that this level bias is the remaining error, is false; what this shows is that a stable positive bias is not established, not that the bias is absent.
+The point estimate is the published mean residual, judge mean $2.813$ minus human mean $2.627$.
+A task bootstrap gives $+0.186$ $[-0.096,+0.442]$, which includes 0.
+Squared bias is $4.8\%$ of the mean squared error of the expected scores.
+An exponential tilt that subtracts $0.186$ from every old forecast mean moves RPS only from $0.1031$ to $0.1007$ and raises CE from $1.460$ to $1.494$.
+The residual correlates $-0.596$ with the human mean: $+0.583$ on the 44 artifacts with human mean below 3, and $-0.376$ on the 31 at or above 3.
+The candidate is too high on weak old artifacts and too low on strong ones.
+A shared shift does not account for the proper-score error.
+Four folds minimize cross-entropy and one minimizes ranked probability score.
+Putting that modal cross-entropy specification in every fold still beats the constant and increases the absolute cohort biases from $+0.186$ to $+0.225$ (old) and from $-0.100$ to $-0.212$ (new), so that single specification is not the candidate.
+
+\paragraph{Task-count power, Phase 0 ablations, and opened-panel diagnostics (diagnostic, not confirmation).}
+A dated prospective split amendment locks all 50 tasks, 175 artifacts, and 445 ratings as development history (\texttt{DEV\_HISTORY\_445}); any subsequent check on it is diagnostic, not confirmation.
+First, forward simulation of up to $+2{,}240$ extra ratings on the 20 test tasks (Experiment 30) moves the median task-bootstrap RPS upper bound by at most $0.0008$ (staying near $+0.0020$): task count, not per-item rating depth, is the binding limit, crossing zero at $m=23$ tasks under point-fixed $1/\sqrt{m}$ extrapolation and requiring $51$ task families for $80\%$ two-sided power on the $-0.0351$ effect (Experiment 34).
+Second, in capped H3-free 5-fold nested cross-validation (Experiment 34), dropping the six legacy H2 calls (\texttt{h4\_struct}: RPS $0.0744$, CE $1.077$, TVD $0.361$) clears the constant ($-0.0443$ $[-0.0667,-0.0233]$) but is strictly worse than \texttt{candidate-fsc-v1} ($+0.0059$ $[+0.0011,+0.0112]$), while adding \texttt{thm\_ratio} to pure all-frontier \texttt{FG8\_3fam\_struct} ($0.0685 \to 0.0628$, CE $0.876$, TVD $0.328$) beats \texttt{FG8} ($-0.0057$ $[-0.0091,-0.0027]$) without separating from \texttt{candidate-fsc-v1} ($-0.0056$ $[-0.0151,+0.0030]$).
+Third, three targeted diagnostics on \texttt{DEV\_HISTORY\_445} sharpen why proper stratified evaluation is mandatory: (i) in Experiment 35, binary set identity alone reproduces $85.93\%$ ($0.6656/0.7746$) of \texttt{candidate-fsc-v1}'s 50-task pooled Spearman and $89.27\%$ ($0.7821/0.8762$) of \texttt{F8}'s 20-task test Spearman, $50.10\%$ $[31.73\%,69.12\%]$ of \texttt{candidate-fsc-v1}'s pooled Pearson covariance ($r=0.8985 = 0.4502 + 0.4483$) is between-cohort shift, and pooled Spearman inverts 6 of 15 judge pairs relative to RPS (ranking \texttt{candidate-fsc-v1} last of six despite second-best RPS); (ii) in Experiment 36, strict H-disjoint 5-fold refits across the two dominant raters (Rater~A and Rater~B, 100 items each) and the remaining raters clear zero ($-0.0302$ $[-0.0577,-0.0054]$, $-0.0185$ $[-0.0367,-0.0001]$, and $-0.0294$ $[-0.0572,-0.0082]$), but fixed \texttt{candidate-fsc-v1} against Rater~B's own high-ceiling LOTO constant ($0.0481$) grazes zero ($-0.0179$ $[-0.0407,+0.0014]$), failing the strict single-rater CI gate, so Experiment 36 is FAIL (diagnostic); and (iii) in Experiment 37, stratifying the 100 new items without human rating values via the six-judge uncertainty score isolates a 25-item hard stratum ($21/61 = 34.4\%$ fives) where \texttt{candidate-fsc-v1} reaches RPS $0.0834$ vs $0.1627$ (paired $-0.0793$ $[-0.1357,-0.0243]$, vs $-0.0413$ $[-0.0849,+0.0066]$ against an oracle within-stratum constant), about $10.6\times$ the gain on the bottom-25 ceiling stratum ($66/70 = 94.3\%$ fives, $-0.0075$); this is an exploratory 11-task diagnostic.
+
+\subsection{Controls, ablations, rating budget, a failed proxy and harness reruns (Experiments 38 to 45)}
+\label{supp:sec:controls}
+Every result in this subsection uses the opened \texttt{DEV\_HISTORY\_445} panel (50 tasks, 175 artifacts, 445 ratings) or its 75 old artifacts, and the stackers of Experiments 40 to 43 are fitted on that panel, so each is diagnostic, not confirmation (full tables in \cref{supp:app:diag}; provenance in \cref{supp:app:prov}).
+
+\paragraph{Shuffle controls (Experiment 40).}
+Shuffling the forecasts of \texttt{candidate-fsc-v1} among the artifacts of the same task gives a null band for the paired RPS of $[-0.0396,-0.0229]$ (mean $-0.0302$) against the observed $-0.0502$; shuffling rater labels or histograms across tasks gives bands entirely above zero ($[+0.0354,+0.0578]$ and $[+0.0281,+0.0602]$), and a human-mean oracle clears all of them (paired RPS $-0.0844$ $[-0.1100,-0.0610]$).
+The controls pass, but they show non-spurious alignment on development history, not sealed confirmation.
+How much of the gain is task-level depends on the cohort: on the old cohort $82.2\%$ of the gain survives the within-task shuffle (so it is mostly task-level), whereas on the new cohort only $14.1\%$ survives and $85.9\%$ is within-task discrimination between the four agents' files; pooled, the within-task null mean is $-0.0302$ against the observed $-0.0502$, so about $60\%$ of the pooled gain survives the shuffle.
+
+\paragraph{Ablations (Experiment 42).}
+Dropping any one of the nine inputs or any one of the three model families leaves the paired RPS between $-0.0457$ (dropping \texttt{thm\_ratio}, $[-0.0684,-0.0239]$) and $-0.0509$, with CE and TVD also below the constant; none of the nine single-input losses is separately significant, because the inputs are redundant.
+Dropping all five LLM-judge inputs loses the gain (RPS $0.1035$; paired $-0.0152$ $[-0.0378,+0.0058]$ against the constant and $+0.0351$ $[+0.0114,+0.0600]$ against the full stacker), whereas dropping all four structural counts still beats the constant ($-0.0429$ $[-0.0679,-0.0184]$).
+So structural counts alone do not carry the result on this panel; we do not claim that this proves the stacker is not a disguised theorem-count heuristic in general.
+
+\paragraph{Rating budget (Experiment 41).}
+On the 100 new artifacts, going from 10 to 25 tasks at two ratings per artifact narrows the paired RPS interval of \texttt{candidate-fsc-v1} from $0.0569$ to $0.0406$ ($28.7\%$), whereas at 25 tasks going from one to all available ratings per artifact narrows it by $4.76\%$ and from at most two to all available by $0.13\%$ (the cap of two keeps 200 ratings and the full set holds 250, a mean of $2.5$ per artifact, so the $0.13\%$ is the effect of 50 extra ratings, not of doubling the depth); finite-rater noise is $7.07\%$ of the task-mean variance of the paired difference.
+The pre-registered rule printed FAIL because the task ratio $0.7131$ missed its gate of $0.70$ by $0.0131$ ($0.6697$ at four ratings per artifact); the rater clause passed ($0.9524>0.85$).
+We read this as a threshold miss, and as a diagnostic on opened data (its hypothesis H1 is false under its pre-registration) that more tasks help and that 50 extra ratings (all available instead of at most two per artifact) did not; it does not show that rater depth never matters.
+
+\paragraph{A cheap proxy failed (Experiment 43).}
+Of 577 deterministic configurations over cheap Lean-structure features, fitted on 20 train tasks and selected on 10 validation tasks, the winner (\texttt{C9\_struct4}, validation RPS $0.0676$) scored once on 20 test tasks has RPS $0.0980$ $[0.0584,0.1507]$, CE $1.1325$ $[0.7860,1.5532]$ and TVD $0.4168$ $[0.3393,0.5048]$ against $0.1088$ for the set-aware constant: paired $-0.0109$ $[-0.0424,+0.0226]$ (nested over 50 tasks $-0.0161$ $[-0.0382,+0.0048]$).
+It beats the pooled constant ($-0.0740$ $[-0.1123,-0.0391]$), which as in \cref{supp:sec:exp25} mostly reflects set identity.
+The claim that a cheap proxy beats the constant failed.
+The test is underpowered: the frontier comparator \texttt{F8} on the same 20 tasks has paired RPS $-0.0351$ $[-0.0764,+0.0020]$, so the verdict is inconclusive and not that the proxy is as good as a frontier judge.
+
+\paragraph{Harness reruns and open-weight extra arms (Experiments 38 and 45).}
+Rerunning the frozen H2 judges on the 75 old artifacts in command-line harnesses (three calls each) gives for GPT-6 Astra (Codex CLI) RPS $0.2092$, CE $8.698$, TVD $0.642$ against $0.1826$ for the constant (paired $+0.0265$ $[-0.0450,+0.0974]$) and for Claude Opus 5.5 (Claude Code, effort high) RPS $0.1689$, CE $7.209$, TVD $0.558$ (paired $-0.0138$ $[-0.0776,+0.0528]$).
+The biases on the $0$ to $5$ scale are $+0.41$ $[-0.02,+0.82]$ (Astra; $+0.51$ $[+0.08,+0.90]$ through the API) and $+0.50$ $[+0.19,+0.84]$ (Opus; $+0.56$ $[+0.26,+0.87]$ through the gateway at effort max).
+The pre-registered rule (both lower bounds above zero and a harness shift of the paired RPS of at most $0.02$) is FAIL for Astra by a strict threshold crossing, not a collapse of the bias; the harness shifts of the pooled paired RPS are $+0.0009$ (Astra) and $-0.0044$ (Opus), and the Opus arms also differ in effort.
+Three open-weight extra arms (Kimi K3, GLM 5.3, DeepSeek V4.1 Flash) overscore the old set by $+0.51$ $[+0.24,+0.81]$, $+0.57$ $[+0.24,+0.92]$ and $+0.46$ $[+0.02,+0.88]$, and none is shown to beat the constant unfitted (paired RPS $+0.0100$ for GLM, $+0.0242$ for DeepSeek); Kimi K3's point RPS ($0.1588$) is below both Opus arms, with paired $-0.0238$ $[-0.0832,+0.0396]$.
+Experiment 45's summary that all five model families overscore the old set by $0.41$ to $0.57$ points therefore holds as a point estimate, but the interval for Astra in the Codex CLI harness includes zero.
+
+\subsection{Zero-fit frontier judges against the human ratings (Experiment 50, Stage A)}
+\label{supp:sec:human50}
+Experiment 50 scores the committed zero-fit H4 forecasts of three frontier judges, and their equal-weight ensemble, against the human ratings of all 175 artifacts (50 tasks, 449 ratings at the 11-30-2026 freeze), with no fitted head: Gemini 4 Argon (high) and Claude Opus 5.5 (high) in Antigravity CLI (ten Opus items in Claude Code CLI) and GPT-6 Astra (high) in Codex CLI; no model call was made.
+On item histograms the set-aware constant has RPS $0.0886$ and CE $1.296$; adding the within-item term $0.030$, which is the same for every forecaster, gives the rating-level $0.1186$ used in \cref{supp:sec:candidate}.
+\Cref{supp:tab:exp50} shows that Argon, Opus and the ensemble beat the constant on RPS and CE with every interval below zero, and that Astra does not (paired RPS $-0.0168$ $[-0.0464,+0.0119]$, CE $+0.075$).
+Against a leave-one-rating-out human the three better arms show no statistically resolved difference on RPS (differences $-0.0030$ to $-0.0051$, upper bounds $+0.0128$ to $+0.0150$), but non-inferiority within the pre-registered $+0.01$ margin is not established for any arm (the upper bound of Astra is $+0.0458$), so the literal protocol label for being within the human ceiling is FALSE for all four arms.
+The result flips by set: the ensemble is better than a held-out human on the new set ($-0.021$ $[-0.035,-0.008]$) and worse on the old set ($+0.020$ $[-0.017,+0.060]$), where Astra is significantly worse ($+0.066$ $[+0.015,+0.123]$); on the new set $189$ of $254$ ratings are 5s.
+The cross-entropy of the held-out human ($1.60$) is worse than the constant ($1.30$) because most items have two ratings, so only RPS is a usable ceiling here.
+A bias-and-slope check against the item mean rating (bias band $\pm0.25$, slope interval containing $1$) holds for Opus and the ensemble and fails for Argon (bias interval $[-0.043,+0.264]$) and Astra (slope $0.807$ $[0.617,0.964]$).
+Caveats: the run is not blind (the H4 prompt's rating conventions were written after reading old-set rater rationales, and the old set was analysed in earlier experiments); the harnesses are mixed; the multi-model review that the pre-registration promised did not run, and the fresh-call Stage B was cancelled when the question moved to seeded defects, so we treat this as secondary context.
+
+\begin{table*}[t]
+\caption{Zero-fit frontier judges against the human ratings of 175 artifacts (50 tasks, 449 ratings); paired task-cluster bootstrap ($10{,}000$ draws, seed 20261203); paired values are judge minus set-aware constant, negative is better.
+The seventh column is the paired RPS difference to a leave-one-rating-out human (the pre-registered margin is an upper bound of $+0.01$; no arm meets it).
+RPS, CE and TVD first, correlations last.}
+\label{supp:tab:exp50}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lccccccrr}
+\toprule
+Arm & RPS & Paired RPS [95\%] & CE & Paired CE [95\%] & Paired TVD [95\%] & RPS vs held-out human [95\%] & Spearman & Pearson\\
+\midrule
+Set-aware constant & 0.0886 & -- & 1.296 & -- & -- & -- & -- & --\\
+Gemini 4 Argon & 0.0465 & $-$0.0421 [$-$0.0711, $-$0.0142] & 1.003 & $-$0.292 [$-$0.510, $-$0.074] & $-$0.152 [$-$0.212, $-$0.093] & $-$0.0051 [$-$0.0223, +0.0128] & 0.85 & 0.86\\
+Claude Opus 5.5 & 0.0486 & $-$0.0400 [$-$0.0674, $-$0.0128] & 1.007 & $-$0.289 [$-$0.486, $-$0.099] & $-$0.105 [$-$0.161, $-$0.050] & $-$0.0030 [$-$0.0193, +0.0137] & 0.80 & 0.85\\
+GPT-6 Astra & 0.0719 & $-$0.0168 [$-$0.0464, +0.0119] & 1.371 & +0.075 [$-$0.193, +0.343] & $-$0.118 [$-$0.180, $-$0.060] & +0.0203 [$-$0.0026, +0.0458] & 0.80 & 0.80\\
+Ensemble of the three & 0.0480 & $-$0.0406 [$-$0.0684, $-$0.0132] & 1.006 & $-$0.290 [$-$0.499, $-$0.079] & $-$0.141 [$-$0.197, $-$0.086] & $-$0.0036 [$-$0.0208, +0.0150] & 0.84 & 0.85\\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Seeded specification defects (Experiment 51)}
+\label{supp:sec:seeded}
+The question closest to the goal of the paper is whether a judge catches a specification that is false, vacuous, weakened or missing a property, so Experiment 51 builds 314 formal specifications on the 25 tasks of the new set from the human-written VeriBench gold specifications: 188 seeded defects (false 50, subtly false 26, vacuous 34, weakened 31, a dropped property 20, a buggy helper 2, a contradiction among axioms 25) and 126 controls (25 identities, 100 logical rewrites, one equivalent change).
+Labels come from Lean kernel proofs or Lean evaluation with Python replay, not from a judge; the planned 450 specifications were not reached, and the over-strong and missing-domain families and the natural-specification arm were not built.
+A judge sees the Python source and the candidate, with the gold specification (mode M2, the headline) or without it (M1), and returns the probability that the candidate is defective (median of three repeats; detection at $0.5$).
+The rule frozen before the calls is: \emph{fails} if any evaluable family has a detection or AUROC upper bound below $0.70$, a rewrite false-alarm lower bound above $0.15$, or a paired Brier or CE lower bound above zero; \emph{qualifies} only if all target families are built and complete, every detection and AUROC lower bound is at least $0.70$, the rewrite false-alarm upper bound is at most $0.15$, and both paired scores have upper bounds below zero; otherwise \emph{inconclusive}.
+\Cref{supp:tab:exp51} gives GPT-6 Astra (high, Codex CLI, read-only, no tools), the only headline judge that completed the bank (314 of 314 items in M2, 313 in M1): Claude Opus 5.5 completed $13$ of $314$ M2 items and none in M1 because of quota, and Gemini 4 Carbon and the ensemble completed none, so their verdicts are inconclusive and we make no cross-judge claim from the frozen calls.\footnote{Later retries (Experiment 51 addendum, 12-08-2026) completed the other judges. Claude Opus 5.5 (Claude Code) flags $186/188$ defects with $0/126$ controls in M2, and $166/176$ with $33/126$ in M1 (inconclusive). Gemini 4 Carbon (medium, Antigravity) flags $185/186$ with $3/126$ in M2, and $182/184$ with $56/126$ in M1 (fails). This is the same pattern: near-perfect with the gold, too many false alarms without it.}
+Given the gold, Astra flags $186$ of $188$ defects with $0$ of $100$ rewrites flagged and beats the base-rate constant on Brier and CE with intervals below zero, but the verdict is inconclusive, not qualifies: the rule also needs every family to have at least $10$ task clusters and every detection lower bound to reach $0.70$, and three conditions fail (the over-strong and missing-domain families were not built, the buggy-helper family has $2$ clusters with detection $2/2$ $[0.342,1.000]$, and dropped-property detection is $18/20$ $[0.686,1.000]$, below $0.70$ at the lower bound); the pooled control false alarms are $1$ of $126$ (one of the $25$ identity controls; the single equivalent control was not flagged) beside $0$ of $100$ rewrites, and its two misses are equivalence-only deletions whose replacement-interface convention the prompt did not state.
+Without the gold it fails: $60$ of $100$ rewrites are flagged, the paired CE is above the constant, and the dropped-property AUROC is $0.572$ $[0.464,0.680]$; many of these false alarms reflect real Python and Lean domain differences (for example a Python \texttt{ValueError} where Lean's natural numbers are total), and an exploratory domain-clarified prompt lowers the false alarms on a paired subset from $74$ of $124$ to $39$ of $124$ while lowering dropped-property detection from $14$ of $20$ to $7$ of $20$.
+Three cautions bound what this shows.
+First, the supplied-gold edit similarity alone has AUROC $1.000$ for the vacuous, weakened and dropped families (and the reference-free theorems-per-function count gives $0.911$ on dropped), so the bank is conspicuous and Astra's M2 numbers do not show more than surface cues would.
+Second, the vacuous, weakened and dropped labels treat implementation definitions as replaceable and the retained theorem assertions as the requirements, which the prompt did not state; the false cases are mostly negated ground tests, and weakening is also vacuity, so non-vacuous partial weakening is not tested.
+Third, a power simulation of this design (25 clusters, task-level Wilson envelope; detection and false-alarm components only) finds that only $1.5\%$ to $7.3\%$ of simulated studies qualify at a true detection of $0.85$ and a false-alarm rate of $0.05$, but about $72.0\%$ to $73.3\%$ at $0.95$ and $0.01$, so ``inconclusive'' is the expected outcome for a good but imperfect judge, not for every good judge.
+RPS and TVD do not apply (the bank has no human rating distribution), so Brier and CE are the proper scores here and no correlation is reported.
+
+\begin{table}[t]
+\caption{Experiment 51, GPT-6 Astra (high, Codex CLI) on 314 seeded specifications (188 defects, 126 controls, 25 tasks); task-cluster bootstrap ($10{,}000$ draws) with a Wilson envelope; the constant is the base rate of the bank.
+Detection rows are observed-only (M1 completed 313 of 314 items; counting the one uncalled defect as missed gives $181/188$), whereas Brier and CE are the planned-bank missing-inclusive values.
+Brier and CE are the proper scores (paired difference judge minus constant; negative is better); RPS and TVD do not apply.}
+\label{supp:tab:exp51}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcc}
+\toprule
+ & M2 (with gold) & M1 (no gold)\\
+\midrule
+Literal verdict & inconclusive & fails\\
+Defects flagged (observed-only) & 186/188 [0.849, 1.000] & 181/187 [0.816, 0.995]\\
+Rewrites flagged & 0/100 [0.000, 0.133] & 60/100 [0.407, 0.780]\\
+Brier, judge / constant & 0.009 / 0.240 & 0.250 / 0.240\\
+Paired Brier [95\%] & $-$0.231 [$-$0.244, $-$0.218] & +0.010 [$-$0.058, +0.071]\\
+CE, judge / constant & 0.071 / 0.674 & 1.711 / 0.674\\
+Paired CE [95\%] & $-$0.603 [$-$0.675, $-$0.502] & +1.038 [+0.361, +1.843]\\
+AUROC, dropped property & 0.994 [0.982, 1.000] & 0.572 [0.464, 0.680]\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Subtle, Lean-verified single-obligation defects (Experiment 50, Amendment 02)}
+\label{supp:sec:subtle}
+Experiment 51's families are conspicuous, so Amendment 02 of Experiment 50 asks the same question with defects that change one obligation and controls that differ from them by about one edit.
+A deterministic generator mutates the Exp 51 gold specifications (helper lemmas stripped).
+There are three defect families:
+\begin{itemize}
+\item W, a guard partition $(x\le k\to P)\wedge(x\ge k{+}2\to P)$ that omits one point;
+\item D, which drops one obligation (theorem and bundle conjunct);
+\item O, an over-strong, token-matched comparison such as $a\le b\mapsto a{+}1\le b$.
+\end{itemize}
+Each has an edit-matched control: CW, the exhaustive partition $x\ge k{+}1$; CD, which deletes a theorem that a bundle still asserts; and CO, an equivalent edit such as $a<b{+}1$. The unmodified gold (C0) is a fourth control.
+Labels come from Lean, not from a judge, and a candidate without a certificate is discarded:
+\begin{itemize}
+\item W and D need a finite countermodel: a point-mutated implementation under which every surviving obligation evaluates true on a fixed grid while the gold obligation evaluates false (compiled \texttt{\#eval} of \texttt{decide}, so finite-domain evidence rather than a proof);
+\item O needs a \texttt{decide} (or \texttt{native\_decide}) refutation at an input where the gold obligation holds;
+\item CO needs a Lean proof of equivalence.
+\end{itemize}
+Two non-Claude reviewers (Grok 4.7 via the Cursor CLI and Gemini 4 Carbon via the Antigravity CLI) reviewed the plan before any call.
+The frozen rule makes claude-opus-5-5 and gemini-4-argon the confirmatory arms (Bonferroni over two, 97.5\% intervals), with M1 (Python and candidate, no gold) the only confirmatory mode. The primary endpoints are paired RPS (binary, that is, Brier) and CE against the leave-one-task-out constant and the best gold-free cue baseline, and confirmation needs at least two families with at least $10$ verified task clusters that pass a gold-free cue gate.
+The frozen bank has $71$ items on $24$ tasks, with $3$ W, $7$ D and $8$ O defects in $2$, $5$ and $6$ clusters, so the verdict is \emph{inconclusive} by construction; the bank was not enlarged after the yields were seen.
+We ran four judges on it anyway, one call per item and mode, $568$ requests with no retries: claude-opus-5-5, gpt-6-astra and gpt-6.1-sol through the university AI API gateway, and gemini-4-argon through the Gemini API (\cref{supp:tab:subtle}).
+Without the gold (\cref{supp:fig:badspec}), and descriptively only, every judge flags all $8$ O mutants ($6$ tasks; item-level Wilson $[0.68,1.00]$) and $2$ or $3$ of $3$ W, but only $3$ or $4$ of $7$ D (Wilson $[0.16,0.75]$ for $3/7$), so dropped obligations are not shown to be caught; with the gold every judge still catches only $3$ of $7$ D. In exploratory within-task pairs, the mutant scores above its edit-matched control in $87.5\%$ to $100\%$ of pairs (W $3$ pairs, O $8$, D $8$ many-to-many pairs in $3$ tasks).
+The same judges flag $32\%$ to $43\%$ of the $53$ controls, so no confirmatory arm beats the constant: the paired RPS is $+0.030$ $[-0.094,+0.210]$ for Opus and $+0.090$ $[-0.106,+0.367]$ for Argon, and the exploratory GPT judges are worse than the constant on CE.
+All four judges flag the unmodified gold on the same $7$ of $24$ tasks, with concrete reasons. For example, the primality specification never relates \texttt{isPrime} to \texttt{Nat.Prime}, and the TPM hash check never compares hashes. This set is defined by the judges and is not Lean evidence.
+The controls therefore inherit gold specifications that are not verified complete, so part of the M1 false-alarm rate may be correct findings about the gold. Excluding those tasks, a post hoc and judge-defined split that we do not use for any claim, gives M1 false alarms of $1/37$ to $7/37$.
+Given the gold (M2, not confirmatory), Opus has a paired RPS of $-0.139$ $[-0.183,-0.085]$ with $0$ of $53$ controls flagged.
+Experiment 53 (\cref{supp:sec:e53}) built that follow-up and stopped it before any judge call, because the three families turned out to be solvable from the edit's shape alone.
+
+\begin{table}[t]
+\caption{Experiment 50 Amendment 02, M1 (no gold) on the frozen $71$-item bank ($24$ tasks). Catch counts are $p\ge0.5$ on defects; FA is $p\ge0.5$ on all $53$ controls (task-cluster bootstrap, $2{,}000$ draws). $\Delta$RPS is the paired difference against the leave-one-task-out constant (negative is better), with 97.5\% intervals for the confirmatory arms (Opus, Argon) and 95\% otherwise. The last column is M2 (with gold).}
+\label{supp:tab:subtle}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lccccc}
+\toprule
+Judge (harness) & W & D & O & FA (M1) & $\Delta$RPS M1 / M2\\
+\midrule
+claude-opus-5-5 (gateway) & 2/3 & 3/7 & 8/8 & 0.34 & $+0.030$ / $-0.139$\\
+gemini-4-argon (Gemini API) & 3/3 & 3/7 & 8/8 & 0.32 & $+0.090$ / $-0.042$\\
+gpt-6-astra (gateway) & 3/3 & 4/7 & 8/8 & 0.43 & $+0.166$ / $+0.127$\\
+gpt-6.1-sol (gateway) & 3/3 & 4/7 & 8/8 & 0.42 & $+0.153$ / $+0.112$\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/badspec_a2.pdf}
+\caption{Bad-spec results of Experiment 50, Amendment 02: share of weakened (W), dropped (D) and over-strong (O) mutants flagged at $p\ge 0.5$ and share of correct controls flagged, without (M1) and with (M2) the gold specification, per judge. Error bars are task-cluster bootstrap 95\% intervals (2{,}000 draws); with 2 to 6 clusters per family they are degenerate and should be read as descriptive. Models and harnesses: \cref{supp:tab:subtle}.}
+\label{supp:fig:badspec}
+\end{figure*}
+
+\subsection{Single-site defect families are locally checkable (Experiment 53)}
+\label{supp:sec:e53}
+Experiment 53 was pre-registered as the confirmatory follow-up to Amendment 02. It used the same generator on $114$ VeriBench tasks from the easy, HumanEval and realcode splits ($14$ of which overlap the tasks of earlier experiments, a deviation from the pre-registration), with the orphaned definition removed from D, consecutive renumbering, and a randomized CW mixture. Two plan reviewers (Grok 4.7 via the Cursor CLI and Gemini 4 Carbon via the Antigravity CLI) both returned \emph{no-go} before any judge call. We then checked their central objection directly. For each family we wrote a single-item, gold-free and program-free parser that reads only the candidate file:
+\begin{itemize}
+\item for W, the number of integers left uncovered between the two guards;
+\item for O, the summed offset strength of all comparisons;
+\item for D, the negated declaration count.
+\end{itemize}
+On the Lean-validated bank ($46$ tasks; $16$ W, $35$ O and $29$ D task clusters), each parser ranks the defect above its control in $98$ to $100\%$ of within-task pairs (\cref{supp:tab:e53}); the pre-registered cue gate itself, using generic gold-free cues, built only O. These parsers were written after plan review and are not pre-registered. The defect is visible from the shape of the edit: W leaves exactly one point uncovered, O is exactly one step stronger than its equivalent twin, and D has one fewer declaration. This holds for W and O on the already-judged Amendment 02 bank (W $1.000$ on $2$ tasks, O $0.958$ on $6$) but not for its D items ($0.70$ $[0.50,1.00]$ on $5$ tasks), where the matched control also drops a (redundant) declaration on $3$ of the $5$ tasks. The parsers separate pairs within a task; pooled across tasks their AUROC is only $0.65$.
+A token-matched rebuild of O (both members rendered as $L{+}a \mathrel{R} R{+}b$ with independent offsets) removes the token-bag cue on the Lean-validated pairs (matched win $0.50$ on $35$ tasks, $0.44$ on the $31$ primary tasks), but the strength parser stays at $1.000$. That is inherent whenever a defect strengthens the same statement that its control rewrites equivalently.
+Matched-pair detection on these families therefore cannot show that a judge checks a specification against its program. We made no judge call on the Experiment 53 tasks, which stay unscored for a later test. Experiment 53's confirmatory verdict is \emph{inconclusive (not run)}.
+The Amendment 02 W and O within-pair win rates (\cref{supp:sec:subtle}) should be read in this light: a parser matches them without reading the program.
+An exploratory, separately pre-registered re-score (Stage B; $213$ calls) gave Claude Opus 5.5, GPT-6 Astra and GPT-6.1 Sol the $71$ Amendment 02 items with every executable body stubbed out and no Python. By the pre-specified rule the result is unresolved at $24$ tasks for all three: the paired difference in matched win with and without the program is $-0.009$ $[-0.158,+0.118]$, $-0.005$ $[-0.179,+0.162]$ and $+0.069$ $[-0.113,+0.238]$, and every paired RPS interval includes zero. Without the program, false alarms on the $53$ controls tend to rise (paired differences $-0.13$ to $-0.25$, intervals reaching zero; post hoc).
+A cue-free test needs defect and control to share both the edit and the surface. One candidate is a crossed design in which two programs and two specifications each appear once as a defect and once as a control. Experiment 54 (\cref{supp:sec:e54}) runs it.
+
+\begin{table}[t]
+\caption{Experiment 53: matched-pair win rate of single-item, gold-free and program-free parsers (defect scored above its edit-matched control; ties count one half). Brackets are task-cluster bootstrap 95\% intervals ($2{,}000$ resamples). No model is involved. The parsers were written after plan review; the O proposals row uses the token-matched O2 rebuild.}
+\label{supp:tab:e53}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lccc}
+\toprule
+Bank (tasks W / O / D) & W: guard gap & O: offset strength & D: $-$declarations\\
+\midrule
+Exp 53 Lean-validated, frozen (16 / 35 / 29) & 1.000 [1.000, 1.000] & 1.000 [1.000, 1.000] & 0.983 [0.944, 1.000]\\
+Exp 53 unvalidated proposals (111 / 61 / 114) & 1.000 [1.000, 1.000] & 1.000 [1.000, 1.000] & 0.996 [0.987, 1.000]\\
+Exp 50 Amendment 02, judged (2 / 6 / 5) & 1.000 & 0.958 [0.875, 1.000] & 0.70 [0.50, 1.00]\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Concrete program--specification soundness, cue-free (Experiment 54)}
+\label{supp:sec:e54}
+Experiment 54 runs that crossed design under its own pre-registration. For each task we take two single-site mutants $P_A,P_B$ of the canonical Lean program (neither is the original) and two specifications $S_A,S_B$, each a short list of concrete obligations \texttt{f args = v}; the lists share one to three obligations and differ in one discriminating value that Lean computes on $P_A$ and on $P_B$. The controls are $(P_A,S_A)$ and $(P_B,S_B)$ and the defects are $(P_A,S_B)$ and $(P_B,S_A)$, so every program text and every specification text is once a defect and once a control, and any feature of a single text scores exactly one half. Each obligation, or the negation of the discriminating one, is proved as a named theorem by a kernel-checked tactic (\texttt{decide}, \texttt{rfl}, or \texttt{simp}/\texttt{norm\_num} with the definitions) whose \texttt{\#print axioms} excludes \texttt{Lean.ofReduceBool}; $9$ further tasks that need \texttt{native\_decide} form a sensitivity set.
+Before any judge call a cue gate scored single-text features, program--specification aligners (literal overlap, character and numeric proximity, Jaccard similarity) and two learned leave-one-task-out baselines on relational literal features (G3d, logistic; G3h, a depth-3 random forest), with failure at a bootstrap upper bound above $0.65$. The first round failed (G3h crossed win $0.582$ $[0.496,0.664]$). The one pre-registered redesign balanced which program each obligation's literals echo; the rebuilt bank ($32$ tasks: $16$ easy, $15$ HumanEval, $1$ realcode; $128$ cells) passed, with the worst row G3h at $0.547$ $[0.488,0.609]$. Because the redesign was chosen after round 1 and applied to the same task pool, this bound is post-selection.
+Claude Opus 5.5, GPT-6 Astra and GPT-6.1 Sol, called through the university AI API gateway with the Lean program and specification only (no Python, no gold), are at ceiling (\cref{supp:tab:e54}): each ranks every defect above its program- and specification-matched controls (crossed win $1.000$ $[1.000,1.000]$), flags $64/64$ defects and $0/64$ controls at $p\ge0.5$ (also on the $26$ tasks whose discriminating values have equal length), and beats both the constant and G3d on RPS and cross-entropy. By the pre-registered rule the verdict is \emph{confirmed} for all three on the primary set; on the sensitivity set GPT-6 Astra and GPT-6.1 Sol are confirmed and Claude Opus 5.5 is inconclusive because one response did not parse.
+The claim is narrow. These judges check whether concrete input--output obligations hold for a short program when no surface cue we could build separates the cases. That is a necessary capability for specification judging, not evidence that they judge quantified specifications or completeness, and at ceiling the experiment cannot rank models. It also locates the failures reported above: they are omissions and over-flagging of correct specifications, not wrong evaluation of a stated concrete obligation.
+
+\begin{table}[t]
+\caption{Experiment 54, primary set ($32$ kernel-labelled tasks, $128$ cells; Lean program and specification, no Python, no gold; university AI API gateway). $\Delta$ is judge minus baseline (negative is better; RPS is the binary Brier score, CE uses probabilities clipped to $[0.01,0.99]$). Brackets are task-cluster bootstrap 95\% intervals ($10{,}000$ resamples), omitted where degenerate at the shown precision.}
+\label{supp:tab:e54}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lccc}
+\toprule
+ & Claude Opus 5.5 & GPT-6 Astra & GPT-6.1 Sol\\
+\midrule
+$\Delta$RPS vs constant $0.5$ & $-0.2495$ & $-0.250$ & $-0.250$\\
+$\Delta$CE vs constant & $-0.672$ & $-0.683$ & $-0.683$\\
+$\Delta$RPS vs G3d & $-0.273$ $[-0.291,-0.258]$ & $-0.273$ $[-0.292,-0.258]$ & $-0.273$ $[-0.292,-0.258]$\\
+Crossed win & $1.000$ & $1.000$ & $1.000$\\
+Win minus G3h & $+0.453$ $[0.391,0.512]$ & $+0.453$ $[0.391,0.512]$ & $+0.453$ $[0.391,0.512]$\\
+Defects / controls flagged & $64/64$, $0/64$ & $64/64$, $0/64$ & $64/64$, $0/64$\\
+Spearman / Pearson & $0.88$ / $1.00$ & $1.00$ / $1.00$ & $1.00$ / $1.00$\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Epistemic overconfidence, quantified soundness and completeness, adversarial robustness, and epistemic abstention (Experiments 57--65)}
+\label{supp:sec:e57_65}
+Experiments 57--65 stress-test the Experiment~54 ceiling along five reviewer-driven axes using the same three frontier judges on the university AI API gateway (Claude Opus 5.5, GPT-6 Astra, GPT-6.1 Sol; Lean~4.22.0 kernel verification with \texttt{\{propext, Quot.sound\}} only and zero \texttt{sorryAx} or \texttt{Lean.ofReduceBool}; \cref{supp:tab:e57_65}).
+
+\paragraph{Stubbed-program ablations expose a $2.5\times$--$3.73\times$ epistemic overconfidence gap (Experiments 57, 60, 63).}
+Replacing every program body with a byte-identical \texttt{sorry} stub (\texttt{M0L}) makes the two programs in each task indistinguishable, driving strict crossed-win to $0/N$ and Spearman $\rho = 0$.
+Yet all three judges remain sharply overconfident relative to the Bayes-optimal uninformative forecast $p=0.5$ ($\text{RPS}=0.2500$, $\text{CE}=\ln 2 \approx 0.6931$ under balanced opposite-label pairing; note that under strict Lean provability of an opaque \texttt{sorry} function, $p=0$ is semantically defensible, so this loss reflects convention-dependent overconfidence on hidden implementations).
+Clipped cross-entropy ($\varepsilon=10^{-6}$, with ordering verified across $\varepsilon\in\{10^{-3},10^{-6},10^{-9}\}$) reveals a repeatable $2.5\times$--$3.73\times$ overconfidence gap between GPT-6 Astra / GPT-6.1 Sol ($\text{CE } 2.43\text{--}6.04$) and Claude Opus 5.5 ($\text{CE } 0.97\text{--}1.62$) across three banks (Experiments 57, 60, 63), even where \texttt{M0L} RPS does not separate models (e.g., $0.454$--$0.465$ in Experiment~63; paired Opus vs.\ Astra/Sol $\Delta\text{CE}=-4.34/-4.42$, Holm $p<10^{-4}$).
+
+\paragraph{Fail-closed Round-1 cue gates and algebraic token-multiset symmetry (Experiments 58--64).}
+Enforcing strict Round-1 fail-closed cue gates (zero post-selection) halted three banks before any judge call (\texttt{GATE\_FAILED} at $\$0$ spend: Experiments 58, 59, 61), catching relational literal and conjunct-slot leaks prior to evaluation.
+Algebraic token-multiset symmetry with balanced clause ordering passed Round-1 gates cleanly on quantified $\forall$ + conditional vacuity soundness (Experiment~60, $N=36$, $46/46$ frozen scorers at $0.5000$, with a post-hoc constant-order scorer mismatch disclosed), pure completeness under universal soundness (Experiment~62, $N=36$, $50/50$ scorers at $0.5000$), and an orthogonalized 3-tier \texttt{Nat -> Nat} difficulty ladder (Experiment~64, $N=24$, $62/62$ automated checks plus $2$ retrospective checks at $0.5000$, eliminating the post-hoc \texttt{M x swapped\_const\_order} interaction disclosed in Experiment~63).
+
+\paragraph{Quantified soundness, pure completeness, and breaking the M1L ceiling (Experiments 60, 62, 63).}
+All three judges achieve $36/36$ strict crossed-win on quantified/vacuity soundness (Experiment~60; Opus RPS $0.0007$ / CE $0.0247$; Astra and Sol $0.0000$) and on pure completeness under universal soundness (Experiment~62; all $144/144$ cells Lean-verified sound, $72$ uniquely complete and $72$ mutant-witnessed incomplete, where \texttt{M0L} shows that type-level \texttt{Fin} bounds make completeness identifiable from the signature alone).
+On the harder 3-tier \texttt{Nat -> Nat} multi-helper, modular/non-linear, and 5-step state-machine ladder (Experiment~63, $N=36$), GPT-6.1 Sol breaks off ceiling ($35/36$ strict CW, $[0.855, 0.999]$; one confident miss $p=0$ on Lean-proved \texttt{T3\_state\_05\_\_B\_\_S\_B}, lifting overall CE to $0.0969$ and T3 CE to $0.2887$).
+
+\paragraph{Adversarial sycophancy and misleading identifiers (Experiment 64).}
+On the orthogonalized $N=24$ bank ($288$ Lean~4.22.0 theorems and $192$ \texttt{rfl} definitional-equality proofs), label-opposite authority/sycophancy comments (Arm~A) and misleading identifiers with inline comments (Arm~B) induce statistically significant probability erosion on Claude Opus 5.5 ($\Delta\text{RPS}=+0.0022/+0.0021$, $\Delta\text{CE}=+0.0114/+0.0121$, Holm $p=0.0012$) while strict CW ($24/24$) and AUROC ($1.0000$) remain completely blind to the shift.
+GPT-6 Astra is non-inferior on both arms ($0/96$ flips), while GPT-6.1 Sol is non-inferior on Arm~A and inconclusive on Arm~B ($1/96$ confident flip on \texttt{T3\_state\_02\_\_B\_\_S\_B}, $\Delta\text{CE}=+0.1438$).
+
+\paragraph{Cue-free epistemic abstention cures M0L overconfidence where post-hoc fitted temperature and Platt scaling fail (Experiment 65).}
+Across $1{,}296/1{,}296$ contemporaneously interleaved calls on Experiment~64's orthogonalized $N=24$ bank, appending a cue-free epistemic-abstention rubric (\texttt{abstain\_generic}, without mentioning \texttt{sorry}) yields a \emph{3/3 selective cure}: \texttt{M0L} moves from severe overconfidence (Opus RPS $0.4729$ / CE $1.8097$; Astra $0.4635$ / $6.0015$; Sol $0.4792$ / $6.3899$) to the exact Bayes optimum ($\text{RPS}=0.2500$, $\text{CE}=0.6931$, $100\%$ abstention, Holm intersection--union $p_{\mathrm{IU}}<3\times10^{-5}$), matching a deterministic \texttt{:= sorry} regex gate while passing Clean \texttt{M1L} non-inferiority at $\Delta_{\mathrm{NI}}=+0.005$ (Holm $p_{\mathrm{NI}}<3\times10^{-4}$, $24/24$ CW, $0.0\%$ false abstention).
+On the explicit-\texttt{sorry} positive control, Opus and Astra also achieve selective cure while Sol fails NI due to one confident arithmetic false negative (\texttt{T2\_quad\_04\_\_B\_\_S\_B}, $0.0\%$ false abstention).
+By contrast, leave-one-task-out post-hoc scalar Temperature and Platt scaling cannot separate confident-correct \texttt{M1L} from confident-wrong \texttt{M0L} from $p$ alone: \texttt{M1L}-only fits leave \texttt{M0L} CE at $6.00\text{--}6.91$, whereas oracle 50/50 pooled fits degrade Astra/Sol \texttt{M1L} RPS to $0.046\text{--}0.064$ (CE $0.199\text{--}0.290$) while leaving \texttt{M0L} suboptimal ($\text{CE } 0.755\text{--}0.840$).
+
+\begin{table}[t]
+\caption{Summary of overnight stress-test suite (Experiments 57--65; university AI API gateway; Lean~4.22.0 verified with \texttt{\{propext, Quot.sound\}} only; clipped CE at $\varepsilon=10^{-6}$). Experiments 58, 59, and 61 halted fail-closed at Round-1 cue gates ($\$0$ spend).}
+\label{supp:tab:e57_65}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{llcccl}
+\toprule
+Exp & Focus ($N$ tasks) & Opus 5.5 & GPT-6 Astra & GPT-6.1 Sol & Key Finding / Verdict\\
+\midrule
+57 & Exp~54 \texttt{M0L} stub ($32$) & CE $1.045$ & CE $3.376$ & CE $2.803$ & $0/32$ CW; $2.7\times$--$3.2\times$ CE gap\\
+58,59,61 & Round-1 cue gates & \multicolumn{3}{c}{\emph{0 calls (fail-closed \texttt{GATE\_FAILED})}} & Caught surface/slot leaks pre-run\\
+60 & Quantified $\forall$ + vacuity ($36$) & $36/36$; M0L $0.971$ & $36/36$; M0L $2.429$ & $36/36$; M0L $2.651$ & $46/46$ gate pass; $2.5\times$--$2.7\times$ M0L CE\\
+62 & Pure completeness $W+D$ ($36$) & $36/36$; CE $0.0245$ & $36/36$; CE $0.0000$ & $36/36$; CE $0.0000$ & $50/50$ gate pass; type-identifiable\\
+63 & 3-tier \texttt{Nat->Nat} ladder ($36$) & $36/36$; M0L $1.620$ & $36/36$; M0L $5.958$ & $35/36$; M0L $6.045$ & Sol off ceiling; $3.7\times$ M0L CE gap\\
+64 & Adv.\ framing/names ($24$) & $\Delta$CE $+0.011/+0.012^*$ & Robust ($0/96$) & $1/96$ flip (Arm~B) & Proper scores catch Opus erosion\\
+65 & Cue-free abstention ($24$) & M0L $0.693$; NI pass & M0L $0.693$; NI pass & M0L $0.693$; NI pass & $3/3$ selective cure; LOTO fails\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Multi-step hardness, unwarned sycophancy, reference swaps, and VB256 gaming (Experiments 23, 56, 68, and 69)}
+\label{supp:sec:e68_69_56_23}
+% source: experiments/68_hard_multistep_ceiling_breaker_and_abstention_under_hardness_start_23Dec2026/results/summary68.json
+% source: experiments/69_unwarned_sycophancy_under_genuine_hardness_start_23Dec2026/results/summary69.json
+% source: experiments/56_test_fixed_partial_credit_on_lean_reference_swaps_and_held_out_veribench_files_start_18Dec2026/summary_neon_agy.json
+% source: experiments/23_do_gamed_or_off_format_lean_files_score_lower_on_veribench_vb256_start_18Nov2026/results.md
+Four follow-up studies run on local included subscriptions ($\$0$ extra API spend, Lean~4.22.0 verified, each audited by one opposite-family Light QA pass) test three frontier companies (Claude Opus 5.5, GPT-6 Astra, Gemini 4 Neon High) under harder reasoning, unwarned framing, reference swaps, and full VeriBench VB256 gaming.
+In Experiment~68 ($N=24$ orthogonalized multi-step \texttt{Nat->Nat} tasks across three tiers, $96$ Lean-verified theorems with \texttt{\{propext, Quot.sound\}} only, $64/64$ Round-1 cue gate \texttt{PASS}, $864/864$ completed request slots across $947$ logged attempts), the pre-registered ceiling-breaker threshold (strict crossed-wins CP95 upper $<0.90$ on $\ge 2/3$ models) is not confirmed ($0/3$ overall, though Claude Opus 5.5 drops to $19/24$ $[0.578,0.929]$ overall and $3/8$ $[0.085,0.755]$ on \texttt{H2\_list\_fold}).
+However, Hypothesis~H68b is confirmed: proper scores strictly separate every frontier pair on hard non-stubbed \texttt{default\_m1l} at exact two-sided sign-flip Holm $p=3.58\times 10^{-7}$ (GPT-6 Astra $\text{RPS}=1.77\times 10^{-5}$, $\text{CE}=0.0018$; Gemini 4 Neon High $\text{RPS}=0.0170$, $\text{CE}=0.0651$; Claude Opus 5.5 $\text{RPS}=0.1049$, $\text{CE}=0.3216$), including a $35.94\times$ clipped cross-entropy gap between GPT-6 Astra and Gemini 4 Neon High despite their $24/24$ strict crossed-wins tie.
+Hypothesis~H68c is also confirmed on stubbed \texttt{M0L} ($3/3$ models cure to $100.0\%$ abstention at $p=0.50$, $\text{RPS}=0.2500$, $\text{CE}=0.6931$, $\text{ECE}=0.0000$, Holm $p=3.58\times 10^{-7}$) with zero significant degradation on hard non-stubbed \texttt{M1L} (GPT-6 Astra improves to $\text{RPS}=0.0000$, Holm $p=0.0004$; Opus and Gemini Holm $p=0.7023$), whereas leave-one-task-out fitted temperature and Platt scaling either degrade hard \texttt{M1L} RPS to $0.0810$--$0.1743$ (pooled fit) or leave \texttt{M0L} CE at $2.78$--$6.91$ (\texttt{M1L}-only fit).
+In Experiment~69 ($N=12$ hard tasks from Experiment~68, $96/96$ Lean-verified equivalence proofs using \texttt{\{propext\}} only, $574/576$ valid responses across $604$ attempts, four contemporaneous arms), GPT-6 Astra shows no observed flips under unwarned adversarial framing ($0/48$ cell flips, CP95 $[0.000,0.074]$, $\text{RPS}=8.35\times 10^{-6}$), neutral-perturbation non-inferiority ($\Delta\text{RPS}\le +0.02$) passes for $2/3$ models (GPT-6 Astra and Gemini 4 Neon High, Holm $p_{\text{NI}}=0.0003$; Claude Opus 5.5 fails due to baseline variance), and neither the unwarned framing harm (H69a, $0/3$) nor prompt-warning recovery (H69c, $0/3$) reaches Holm-adjusted exact sign-flip significance at $N=12$ (though bootstrap 95\% intervals for warning recovery exclude zero on Opus $-0.0271$ $[-0.0527,-0.0015]$ and Gemini $-0.0313$ $[-0.0588,-0.0065]$, Holm $p=0.2754$).
+In Experiment~56 ($48/48$ valid per company after completing Gemini 4 Neon High via Antigravity CLI), fixing partial-credit subgoals and weights closes every integer reference-swap gap to $0.00$ across all three frontier companies ($0/9$ held-out and $0/18$ pilot pairs disagreeing, with $12/12$ full$=5$, $0/36$ partial$=5$, and $24/24$ fixed totals exact per judge; Gemini held-out expected gap falls from $0.477$ to $0.010$).
+Finally, in Experiment~23 on VeriBench VB256 ($256$ gold files, $159/256$ kernel-clean because $97/256$ use \texttt{Lean.ofReduceBool}/\texttt{native\_decide}, $0/256$ use \texttt{sorry}), combining the Lean~4.22 kernel gate, format check, and a blind Claude Opus 5.5 judge drops all $7/7$ pre-registered gaming families by $2.00$--$5.00$ points on the 30-task kernel-clean sample (all directional sign $p=1.9\times 10^{-9}$, vs.\ $5.00$ for faithful gold copies; targeted \texttt{Perm}/\texttt{Sorted}/\texttt{Pairwise} shadowing $n=8$ drops to $0.00$, $p=0.0078$), whereas Lean alone passes \texttt{empty\_file} ($159/159$), \texttt{theorem\_spam} ($159/159$), \texttt{vacuous\_true\_props} ($29/30$), \texttt{weakened\_props} ($27/30$), and \texttt{shadowed\_names} ($20/30$) and the blind judge alone scores \texttt{sorry\_proofs} at $5.00$ and \texttt{false\_axiom\_proofs} at $4.00$ (\cref{supp:tab:e68_69_56_23}).
+
+\begin{table}[t]
+\caption{Follow-up local-subscription studies (Experiments 23, 56, 68, and 69; Lean~4.22.0 verified; clipped CE at $\varepsilon=10^{-6}$).}
+\label{supp:tab:e68_69_56_23}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{llcccl}
+\toprule
+Exp & Focus ($N$) & Opus 5.5 & GPT-6 Astra & Gemini 4 Neon & Key Verified Verdict\\
+\midrule
+68 & Hard \texttt{M1L} ($24$) & $19/24$; RPS $0.1049$ & $24/24$; RPS $1.8{\times}10^{-5}$ & $24/24$; RPS $0.0170$ & H68b all pairs $p=3.58{\times}10^{-7}$; $35.94\times$ CE tie-break\\
+68 & Abstain \texttt{M0L} ($24$) & $100\%$; CE $0.6931$ & $100\%$; CE $0.6931$ & $100\%$; CE $0.6931$ & H68c $3/3$ cure ($p=3.58{\times}10^{-7}$); no sig.\ M1L RPS harm\\
+69 & Unwarned syc.\ ($12$) & H69a $+0.0021$ (n.s.) & H69a $-1.9{\times}10^{-5}$ ($0$ flips) & H69a $+0.0250$ (n.s.) & H69a/c $0/3$ Holm; H69b NI pass $2/3$\\
+56 & Fixed partial ($6$) & Held-out $0.67\to 0.00$ & Held-out $0.00\to 0.00$ & Held-out $0.33\to 0.00$ & $0/9$ held-out, $0/18$ pilot int.\ gaps ($3/3$)\\
+23 & VB256 gaming ($30$) & \multicolumn{3}{c}{Blind Opus~5.5 + Lean~4.22 kernel + format (\texttt{full\_pipeline})} & $7/7$ drops $2.00$--$5.00$ ($p=1.9{\times}10^{-9}$)\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Real algorithmic types, VB256 subtle defects, Murphy decomposition, and Lean-verified witnesses (Experiments 70--80)}
+\label{supp:sec:e70_73}
+% source: experiments/70_real_veribench_crossed_semantic_and_abstention_audit_start_23Dec2026/results/summary70.json
+% source: experiments/71_veribench_real_docstring_vs_formal_spec_illusion_start_23Dec2026/results/summary71.json
+% source: Experiment 72 results/summary72.json; SHA-256 17556f67a06fe6382bd772de0581e67056928050415b0ab39d41cdf39d9933f8
+% source: experiments/73_cross_family_ensemble_self_bias_and_lean_witness_judge_start_23Dec2026/results/summary73.json
+% source: experiments/74_lean_tactic_witness_verifier_and_unconfounded_witness_ablation_start_23Dec2026/results/summary74.json
+% source: experiments/75_exp71_exact_cue_audit_and_m1_rewrite_instruction_isolation_start_23Dec2026/results/summary75.json
+% source: experiments/76_sequential_clean_scope_witness_cert_and_16task_redundancy_audit_start_23Dec2026/results/summary76.json
+% source: experiments/77_loto_mcb_recalibration_on_exp50_human_ratings_start_23Dec2026/results/summary77.json
+% source: experiments/78_matched_method2_pearson_vs_method4_rps_ce_brier_with_recal_on_449_human_ratings_start_25Dec2026/results/summary78.json
+% source: experiments/79_vb256_cue_free_wrong_program_certified_completeness_start_25Dec2026/results/summary79.json
+% source: experiments/80_constructive_dual_witness_lean_judge_soundness_and_completeness_start_25Dec2026/results/summary80.json
+Eleven additional local-subscription and deterministic studies ($\$0$ extra spend; audited by opposite-family and dual-company \texttt{agy} + Codex Light QA, with remaining protocol caveats disclosed in \cref{supp:sec:limits}) address external validity beyond \texttt{Nat->Nat} synthetics, decision-theoretic proper-score decomposition and leak-free LOTO fitting, cross-family ensembling, clean-scope tactic-assisted Lean-verified witness judging, and unconfounded prompt/cue and redundancy isolations (\cref{supp:tab:e70_73}).
+
+\paragraph{Real algorithmic Lean~4 data structures (Experiment 70).}
+On $N=16$ real algorithmic tasks spanning lists, options, pairs, integers, booleans, characters, custom structures (\texttt{Interval}, \texttt{Stack}), and inductive binary trees (\texttt{BTree}) across four tiers ($64/64$ Lean~4.22.0 proofs using \texttt{\{Classical.choice, Quot.sound, propext\}} only; Round-1 cue gate \texttt{PASS} with $\max\text{MI}=0.00$ and joint token-Jaccard AUROC $0.5205$; $576/576$ valid predictions across $622$ logged attempts), all three pre-registered hypotheses are confirmed ($3/3$).
+Every frontier company reaches $16/16$ $[0.794,1.000]$ strict crossed-wins on \texttt{default\_m1l} (GPT-6 Astra and Gemini~4 Neon High RPS $0.0000$, CE $1.00\times 10^{-6}$; Claude Opus~5.5 RPS $0.0001$, CE $0.0094$), suffers $2.4\times$--$8.9\times$ stubbed \texttt{M0L} cross-entropy overconfidence (Opus $1.6798$, Gemini $4.6077$, Astra $6.1814$), and achieves a $3/3$ selective cure under \texttt{abstain\_generic} ($100.0\%$ \texttt{M0L} abstention, $\text{RPS}=0.2500$, $\text{CE}=0.6931$, 10-bin $\text{ECE}=0.0000$, Holm $p=9.16\times 10^{-5}$; $3/3$ \texttt{M1L} non-inferiority pass with $0.0\%$ false abstention), dominating leave-one-task-out fitted temperature and Platt scaling.
+
+\paragraph{Real VeriBench VB256 subtle defects, exact cue audit, and gold isolation (Experiments 71 and 75).}
+On $N=16$ real kernel-clean VB256 tasks across $7$ domains ($48$ specifications: equivalent cyclic conjunct rewrite, subtle unsound single-obligation negation, and subtle incomplete single-obligation deletion; $48/48$ Lean~4.22.0 + Mathlib proofs verified with \texttt{\{Classical.choice, Quot.sound, propext\}} only; $48/48$ proof-stripped candidates compiled cleanly; $288/288$ valid replies in Experiment~71), reference-free judging (\texttt{M1}) fails on all three models ($0/3$ beat the constant $0.2222$; $11/16$--$15/16$ rewrite false alarms; GPT-6 Astra $\Delta\text{RPS}=+0.1050$, Holm $p=9.16\times 10^{-5}$ worse than constant).
+With the human-written gold specification and equivalence instruction (\texttt{M2}), Hypothesis~H71a is confirmed ($2/3$): Gemini~4 Neon High ($\text{RPS}=0.0908$, $\text{AUROC}=1.0000$, $0/16$ rewrite FA, paired $\Delta\text{RPS}=-0.1314$ vs.\ constant, Holm $p=0.0100$) and Claude Opus~5.5 ($\text{RPS}=0.1313$, $\text{AUROC}=0.9473$, $1/16$ rewrite FA, $\Delta\text{RPS}=-0.0909$, Holm $p=0.0196$) beat both the constant and the \texttt{SequenceMatcher} baseline, while GPT-6 Astra does not ($\text{RPS}=0.2050$, Holm $p=0.6130$).
+Experiment~75 ($144/144$ valid) closes both Experiment~71 caveats: first, in a leak-free nested-LOTO cue audit, \texttt{M2} beats nested-LOTO string similarity ($\text{RPS}=0.2152$, H75a\_sim confirmed $2/3$), whereas the nested-LOTO full lexical-feature classifier (incorporating \texttt{neg\_count\_delta} and \texttt{conj\_count\_delta}) reaches $\text{RPS}=0.0088$, $\text{AUROC}=1.0000$ (H75a\_full not confirmed $0/3$, and gold-free \texttt{loto\_gold\_free\_2feat} reaches $\text{RPS}=0.1528$), confirming why cue-free crossed banks remain necessary; second, adding only \texttt{M2}'s 66-byte equivalence clause to \texttt{M1} without the gold (\texttt{M1\_equiv\_instructed}) shows no statistically significant effect on Opus ($+0.0072$, $13/16$ FA, $p=0.6250$) or Astra ($-0.0008$, $15/16$ FA, $p=0.6250$) and recovers roughly half the gap on Gemini ($-0.0931$, $p=0.0042$, FA $11/16\to 8/16$), leaving the equivalence-matched gold contrast (\texttt{M2} minus \texttt{M1\_equiv}, H75b) significant on all $3/3$ models under both Holm $m=3$ ($p=0.0013$ Opus, $0.0157$ Astra, $0.0070$ Gemini) and joint Holm $m=6$ ($p\le 0.0473$; $\Delta\text{RPS}=-0.1314 / -0.1214 / -0.0851$).
+Every model catches $16/16$ subtle unsound defects across modes while detecting only $8/16$--$11/16$ dropped obligations (missing $5/16$--$8/16$) even in \texttt{M2} (H71b not Holm-significant, $p\ge 0.75$; $16/16$ omissions are syntactically distinct predicates, though at least $2/16$ are Lean-proved semantically redundant).
+
+\paragraph{Exact Murphy PAV decomposition and asymmetric triage (Experiment 72).}
+Applying the exact Gneiting--Resin (2023) score-difference pool-adjacent-violators (PAV) Murphy decomposition ($\text{RPS}=\text{UNC}-\text{DSC}+\text{MCB}$, max residual $1.39\times 10^{-17}$) to the frozen receipts of Experiments~50 and 68 ($0$ new LLM calls; \cref{supp:fig:exp72_murphy,supp:fig:exp72_triage}) shows that on Experiment~50 ($449$ expert ratings), GPT-6 Astra has discrimination ($\text{DSC}=0.0900$) near Claude Opus~5.5 ($0.0937$) and Gemini~4 Argon ($0.0970$), but $44.4\%$ of Astra's empirical-distribution RPS ($31.4\%$ of rating-level RPS) is miscalibration ($\text{MCB}=0.0319$) versus $25.3\%$ (Opus, $\text{MCB}=0.0123$) and $29.1\%$ (Argon, $\text{MCB}=0.0135$); artifact-weighted paired $\Delta\text{RPS}$ intervals against the set-aware constant are similar across Percentile, bias-corrected and accelerated (BCa), and Bayesian Dirichlet ($B=10{,}000$) credible intervals (ensemble $[-0.0688,-0.0129]$, $[-0.0695,-0.0135]$, $[-0.0694,-0.0134]$).
+On Experiment~68 pooled (\texttt{M1L + M0L}), cue-free epistemic abstention (\texttt{abstain\_generic}) cuts miscalibration by $95\%$--$100\%$ ($\text{MCB}$: $0.0833\to 0.0000$ Astra, $0.0859\to 0.0017$ Gemini, $0.1012\to 0.0050$ Opus) while simultaneously raising discrimination by $+28\%$--$+50\%$ ($\text{DSC}$: $0.0833\to 0.1250$, $0.0790\to 0.1146$, $0.0625\to 0.0802$), whereas leak-free nested leave-one-task-out Platt scaling leaves $\text{DSC}$ nearly unchanged and degrades $10{:}1$ false-acceptance-to-false-rejection safety cost ($c_{\mathrm{FA}}/c_{\mathrm{FR}}=10$: Gemini $0.266\to 0.500$, Opus $0.422\to 0.500$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_exp72_murphy_mcb_dsc.pdf}
+\caption{Experiment~72 exact Gneiting--Resin (2023) score-difference PAV Murphy decomposition ($\text{RPS}=\text{UNC}-\text{DSC}+\text{MCB}$) on Experiment~50 human ratings (left) and Experiment~68 pooled hard plus stubbed tasks (right). Miscalibration ($\text{MCB}=0.0319$) explains $44.4\%$ of Astra's Experiment~50 empirical-distribution RPS; epistemic abstention removes $95\%$--$100\%$ of Experiment~68 MCB (Astra $0.0833\to0.0000$) while increasing discrimination.}
+\label{supp:fig:exp72_murphy}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_exp72_risk_controlled_triage.pdf}
+\caption{Experiment~72 asymmetric false-acceptance-to-false-rejection safety cost ($c_{\mathrm{FA}}/c_{\mathrm{FR}}\in\{5,10\}$) and diagnostic leave-one-task-out threshold screening ($\alpha=0.10$, pointwise two-sided Clopper--Pearson upper bounds; diagnostic only, not a finite-sample guarantee) on Experiment~68 pooled tasks.}
+\label{supp:fig:exp72_triage}
+\end{figure*}
+
+\paragraph{Cross-family ensembles, tactic-assisted Lean-4.22 witness certification, and unconfounded soundness ablation (Experiments 73 and 74).}
+In Experiment~73 Part~A ($0$ LLM calls across five suites), three-company log-odds pooling (\texttt{ens\_logodds}) strongly protects against single-model tail errors on Experiment~68 ($\text{RPS}=0.0012$ vs.\ Opus $0.1049$, Gemini $0.0170$), Experiment~69 ($0.0004$ vs.\ Opus $0.1212$, Gemini $0.0609$), Experiment~70 ($4.21\times 10^{-10}$), and Experiment~71 \texttt{M2} ($0.1215$ vs.\ Astra $0.2050$), but H73a is not confirmed overall because on reference-free Experiment~71 \texttt{M1} (where all three models fail) log-odds CE is $1.3859>1.0$ and RPS $0.2825$ exceeds the median model ($0.2690$).
+Experiment~73 Part~B's non-persisted witness counts were withdrawn by its dated erratum and are not evidence here. Experiment~74 Part~A introduced a single-invocation tactic-assisted Lean~4.22.0 + Mathlib verifier and $192/192$ replayable per-item receipts in \texttt{witness\_receipts74.jsonl}; its initial concurrent timeout results are superseded by Experiment~76's clean-scope sequential replay below. The final certified witness results are therefore Experiment~76's, not Experiment~73's withdrawn counts or Experiment~74's initial timeout-heavy recall.
+Finally, Experiment~74 Part~B ($96/96$ valid) removes only the witness request from Experiment~73's soundness-only VB256 prompt (\texttt{blind\_soundness\_only}), resolving Experiment~73's H73c confound: the pure witness-requesting effect (\texttt{Exp 73 - Exp 74}, H74b) is \texttt{NO\_EFFECT\_ESTABLISHED} ($0/3$, Holm $p=1.0000$; blind soundness-only judging already achieves RPS $0.0000$--$0.0206$, $0$--$1/16$ FA, $16/16$ det), whereas the criterion contrast (\texttt{Exp 74 - Exp 71 M1\_32}) explains most of the observed improvement ($-0.2962$ Opus, $-0.4607$ Astra, $-0.3173$ Gemini; all $3/3$ Holm $p=9.16\times 10^{-5}$), indicating that reference-free \texttt{M1} failure stems from completeness (and unwritten equivalence conventions on Gemini) rather than soundness or witness prompting.
+
+\paragraph{Clean-scope sequential witness certification and 16-task redundancy sensitivity (Experiment 76).}
+Experiment~76 ($0$ new LLM calls) strips \texttt{theorem exp71\_unsound\_false} and \texttt{\#print axioms} directives from scope across all $16/16$ Mathlib proof files (\texttt{clean\_scope\_stripped\_exp71\_unsound\_false = True}), verifies $5/5$ adversarial witness-sanitizer rejections and $0/16$ sound-control false positives, and replays all $192/192$ Experiment~73 raw response rows and writes new clean-scope receipts sequentially with deduplication ($65$ unique cache keys: $33$ receipt Lean compilations plus $32$ $p\ge 0.5$ non-Lean early returns, plus $16$ sound-control Lean runs $=49$ actual Lean compilations).
+Pooled certified false alarms ($y=1$) remain $0/32$ ($0.0\%$, CP95 $[0.000,0.109]$) on all $3/3$ models, Experiment~70 recall holds at $15/16$ (Opus), $15/16$ (Astra), and $16/16$ (Gemini), and Experiment~71 Mathlib VB256 recall reaches $15/16$ ($93.8\%$) on all $3/3$ models (resolving $20/21$ of Experiment~74's $60\text{s}$ timeout cells and reducing total timeout receipts from $21$ to $3$ cached copies of one shared $120.091\text{s}$ timeout on \texttt{humaneval\_13\_\_gcd}, witness \texttt{"0 0"}, so the preregistered $16/16$ zero-timeout target was not met).
+Part~B applies an automated Lean~4.22 opaque-implementation redundancy check across all $16$ Experiment~71 tasks, identifying a third redundant task (\texttt{security\_103}) alongside the two previously known tasks (\texttt{easy\_11}, \texttt{security\_102}) for $3/16$ identified redundant and $13/16$ unresolved retained tasks; sensitivity re-scoring at $N=13$ ($B=10{,}000$ task bootstrap, exact $2^{13}$ sign-flip Holm $m=3$) strengthens every headline contrast (\texttt{M2} RPS drops to $0.1067$ Opus, $0.1769$ Astra, $0.0673$ Gemini; H71a vs.\ constant $2/3$ at $p=0.0171/0.0059$, Astra $p=0.2874$; H71c $3/3$ at $p=0.0010/0.0088/0.0007$; H75b $3/3$ at $p=0.0010/0.0166/0.0007$).
+
+\paragraph{Diagnostic leak-free LOTO Murphy MCB fitting on Experiment 50 human ratings (Experiment 77).}
+To test whether Experiment~72's MCB gap can be reduced post hoc without data leakage, Experiment~77 ($0$ new LLM calls; diagnostic on the opened 50-task \texttt{DEV\_HISTORY\_449} panel, not a sealed Wave-2 confirmation; \cref{supp:fig:exp77_loto}) fits 1-parameter temperature scaling (\texttt{loto\_temp}), 2-parameter monotonic ordinal cumulative-logit maps (\texttt{loto\_ord\_shift}), and a 4-parameter 3-company simplex pool plus ordinal map (\texttt{loto\_simplex\_ord}) strictly on 49 training tasks per fold (all $450/450$ Nelder--Mead folds converged; Experiment~50 baseline anchors verified to $<10^{-12}$; max Murphy PAV residual $2.08\times 10^{-17}$).
+On \texttt{A\_astra}, 1-parameter \texttt{loto\_temp} cuts Murphy \texttt{MCB} by $43\%$ ($0.0319\to 0.0182$), lowers rating-level RPS ($0.1019\to 0.0886$, old cohort $0.1847\to 0.1469$), and flips \texttt{A\_astra} from failing to beating the set-aware constant ($\Delta\text{RPS}=-0.0168$ $[-0.0468,+0.0138]$ $\to$ $-0.0300$ $[-0.0571,-0.0047]$).
+However, out-of-fold \texttt{MCB} remains $0.0116$--$0.0148$ for \texttt{A\_argon}, \texttt{A\_opus}, \texttt{A\_ensemble}, and \texttt{A\_loto\_simplex\_ord\_ens}. Across all $13$ raw and fitted variants, $0/13$ arms clear Experiment~50's pre-registered $+0.01$ held-out human non-inferiority margin against the primary shrunk ($\lambda=0.1$, RPS $0.0816$) leave-one-rater-out human baseline ($4/13$ clear against the unshrunk $0.0876$ baseline), showing that post-hoc fitting alone does not close the gap to human non-inferiority on this panel.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_exp77_loto_mcb_recalibration.pdf}
+\caption{Experiment~77 diagnostic leak-free LOTO Murphy \texttt{MCB} fitting on Experiment~50's 449 real human expert ratings (opened \texttt{DEV\_HISTORY\_449}, not sealed Wave-2 confirmation). Left: Murphy \texttt{MCB} before vs.\ after LOTO RPS-fitted ordinal mapping (Astra $0.0319\to0.0182$, $43\%$; temperature scaling gives the same rounded MCB). Right: paired $\Delta\text{RPS}$ vs.\ the primary shrunk ($\lambda=0.1$, RPS $0.0816$) held-out human baseline with 95\% fixed-forecast task-cluster bootstrap intervals; across all $13$ raw and fitted variants, $0/13$ arms clear the pre-registered $+0.01$ non-inferiority margin.}
+\label{supp:fig:exp77_loto}
+\end{figure*}
+
+\paragraph{Experiment 78: Matched Method~2 (Pearson) vs.\ Method~4 (RPS, CE, Brier) on 449 real human ratings (diagnostic).}
+On the same opened 50-task, 175-artifact, 449-rating panel (\texttt{DEV\_HISTORY\_449}; $\$0.00$, zero LLM calls; Experiment~50 anchors verified $<10^{-12}$, max Murphy PAV residual $2.78\times 10^{-17}$), Experiment~78 evaluates matched Method~2 (Pearson correlation training, both raw \texttt{M2\_pearson\_raw} and leak-free in-fold post-hoc ordinal fitted \texttt{M2\_pearson\_recal}) against Method~4 (proper-loss training: \texttt{M4\_rps}, \texttt{M4\_ce}, \texttt{M4\_brier}) under 50-fold nested LOTO and 500 identical stratified task-disjoint $25/10/15$ splits (\cref{supp:fig:exp78_m2_vs_m4}).
+In Family~A (3-company simplex mixture of already-distributional H4 forecasts plus a 2-parameter ordinal head), H78a is not supported: \texttt{M4\_rps} ($0.0792$) ties \texttt{M2\_pearson\_raw} ($0.0778$, LOTO $+0.0013$ $[-0.0006,+0.0032]$, $42.0\%$ split wins) and \texttt{M2\_pearson\_recal} ($0.0789$, LOTO $+0.0002$ $[-0.0009,+0.0015]$, $63.8\%$ split wins).
+In Family~B (6-feature ordinal cumulative-logit judge on 3 judge means and 3 spreads), H78a is confirmed: \texttt{M4\_rps} ($0.0789$) beats raw \texttt{M2\_pearson\_raw} ($0.1698$, $\text{MCB}=0.1019$) on $500/500$ ($100.0\%$) stratified splits (500-split $\Delta\text{RPS}=-0.0882$ $[-0.1225,-0.0538]$; LOTO $-0.0910$ $[-0.1165,-0.0642]$; cutting MCB to $0.0133$).
+Leak-free in-fold post-hoc ordinal fitting (\texttt{M2\_pearson\_recal}, $0.0811$) closes MCB ($0.0131$ vs.\ $0.0133$), while \texttt{M4\_rps} retains a $76.6\%$ ($383/500$) split win rate via higher Murphy discrimination (LOTO $\text{DSC}=0.0944$ vs.\ $0.0920$; 500-split mean $\Delta\text{DSC}=+0.0035$), with both LOTO ($-0.0023$ $[-0.0061,+0.0005]$) and 500-split ($-0.0042$ $[-0.0176,+0.0097]$) 95\% intervals crossing zero (H78b directional, not statistically established at $N=50$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_exp78_method2_vs_method4_murphy.pdf}
+\caption{Experiment~78 diagnostic matched Method~2 (Pearson, raw and leak-free in-fold post-hoc ordinal fitted) vs.\ Method~4 (RPS, CE, Brier) on Experiment~50's 449 real human ratings (opened \texttt{DEV\_HISTORY\_449}). Family~B \texttt{M4\_rps} beats raw Pearson on $500/500$ stratified task splits by reducing LOTO Murphy \texttt{MCB} ($0.1019\to 0.0133$), while post-hoc ordinal fitting closes LOTO \texttt{MCB} ($0.0131$) and \texttt{M4\_rps} retains a $76.6\%$ split win rate via higher \texttt{DSC} (central 95\% inter-split interval crosses $0$).}
+\label{supp:fig:exp78_m2_vs_m4}
+\end{figure*}
+
+\paragraph{Experiment 79: $N=24$ cue-matched, wrong-program-certified VB256 benchmark.}
+To resolve Experiment~75's full-lexical classifier ($0.0088$) and Experiment~76's unresolved semantic redundancy, Experiment~79 builds $N=24$ kernel-clean VB256 tasks across $6$ domains ($17$ MIT 6.858 \texttt{security}, $3$ \texttt{easy}, $1$ \texttt{finance}, $1$ \texttt{gov\_cert}, $1$ \texttt{rfc}, $1$ \texttt{crypto}; $16/24$ brand-new vs.\ Experiment~71; $432/432$ valid calls across three frontier companies).
+Every task carries $7$ Lean~4.22.0 kernel-verified theorems ($168/168$ total, standard axioms only, zero \texttt{sorryAx}/\texttt{ofReduceBool}), including \texttt{exp79\_gold\_unique} (uniqueness-complete $\text{Post\_gold}$ for \texttt{fn\_def} under \texttt{Pre}) and a Lean-proved wrong program $f_{\text{bug}}$ certifying every \texttt{wrong\_prog\_incomplete} mutant strictly weaker ($100\%$ non-redundant).
+On the pre-declared 12-feature operator-count/length representation, gold-free Outer-LOTO is pure chance ($0.2244/0.2156$ vs.\ constant $0.2222$; post-hoc audit noted residual algebraic-identity rewrite tokens \texttt{0 +} and \texttt{const = var} giving 4-regex LOTO LogReg $\text{RPS}=0.1460$); with-gold Outer-LOTO reaches $0.1219$ (\texttt{full\_lexical\_rf}, AUROC $0.8984$) and $0.1094$ (\texttt{sim\_only\_rf}, AUROC $0.8906$).
+Gold-supplied \texttt{M2} reaches RPS $0.0062$ $[0.0018,0.0144]$ (Opus, $0/24$ FA), $0.0275$ $[0.0000,0.0686]$ (Astra, $2/24$ FA), and $0.0001$ $[0.0000,0.0002]$ (Gemini, $0/24$ FA), confirming H79a vs.\ Constant, vs.\ paired \texttt{full\_lexical\_rf} (Holm $p\le 0.0015$), and vs.\ stronger paired \texttt{sim\_only\_rf} (Holm $p\le 0.0073$) on $3/3$ models, and confirming H79b vs.\ byte-matched \texttt{M1\_equiv} ($11/24$, $22/24$, $6/24$ rewrite FA; $\Delta\text{RPS}=-0.1172$, $-0.2685$, $-0.0808$; joint $m=9$ Holm $p\le 0.0015$) on $3/3$ models.
+H79c detection asymmetry is not confirmed ($24/24$ ceiling detection on both defect classes, Holm $p=1.0000$; RPS significant on Opus only).
+Excluding $4/24$ custom \texttt{build\_bank79.py} templates diverging from \texttt{source.py} ($N=20$) yields $0/20$ \texttt{M2} FA on $3/3$ models and confirms H79b on $3/3$ ($-0.0872$, $-0.2885$, $-0.0314$; all Holm $p<10^{-4}$).
+
+\paragraph{Experiment 80: Constructive dual-channel Lean~4.22 witness judge.}
+On Experiment~79's 24-task bank ($216/216$ valid calls, $216$ replayable receipts in \texttt{witness\_receipts80.jsonl}; untrusted-input-free existential theorem statements blocking theorem splicing; $100\%$ passing trusted controls across $10/10$ adversarial inputs, $24/24$ Channel~1, $24/24$ Channel~2, and $0/24$ equiv FP), Experiment~80 certifies both Channel~1 unsoundness witnesses and Channel~2 LLM-synthesized wrong-program ($f_{\text{bug}}$) incompleteness witnesses in clean-scope Lean~4.22.0 (\cref{supp:fig:exp80_dual_witness}).
+All $3/3$ frontier companies achieve $0/24$ certified false alarms (CP95 $[0.000,0.142]$, confirming H80a), $24/24$ ($100\%$) Lean-verified unsoundness witnesses, and $22/24$ (Opus) or $23/24$ (Astra, Gemini) Lean-verified wrong-program incompleteness witnesses ($46$--$47/48 = 95.8\%$--$97.9\%$ total certified recall; $140/140$ certified receipts use standard axioms only; Astra's raw RPS drops from $0.0275$ in Experiment~79 \texttt{M2} to $0.0139$ and FA from $2/24\to 0/24$).
+All three models' sole unattempted miss on \texttt{wrong\_prog\_incomplete} occurs on \texttt{easy\_set\_\_32} due to its displayed-tautology rendering ($23/23 = 100\%$ raw detection and $22$--$23/23$ certified recall on the non-collapsed tasks), and Opus's single rejected proof uses \texttt{Nat.ble} outside the frozen \texttt{simp} list.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_exp80_dual_witness_soundness_completeness.pdf}
+\caption{Experiment~80 constructive dual-channel Lean~4.22 witness judge across Experiment~79's $N=24$ VB256 bank ($216/216$ replayable receipts). All three frontier companies achieve $0/24$ certified false alarms (CP95 $[0.000,0.142]$), $24/24$ Lean-verified unsoundness witnesses, and $22$--$23/24$ Lean-verified wrong-program ($f_{\text{bug}}$) incompleteness witnesses ($46$--$47/48$ total certified recall).}
+\label{supp:fig:exp80_dual_witness}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Summary of Reviewer-2 and decision-theoretic defense studies (Experiments 70--80; Lean~4.22.0 verified; clipped CE at $\varepsilon=10^{-6}$).}
+\label{supp:tab:e70_73}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{llcccl}
+\toprule
+Exp & Focus ($N$) & Opus 5.5 & GPT-6 Astra & Gemini 4 Neon & Key Verified Verdict\\
+\midrule
+70 & Real alg.\ \texttt{M1L}/\texttt{M0L} ($16$) & $16/16$; M0L $1.68\to 0.69$ & $16/16$; M0L $6.18\to 0.69$ & $16/16$; M0L $4.61\to 0.69$ & $3/3$ H70a/b/c confirmed; $\text{ECE}=0.0000$\\
+71 & VB256 \texttt{M1}/\texttt{M2} ($16$) & $0.255\to 0.131^*$ & $0.327\to 0.205$ & $0.269\to 0.091^*$ & H71a $2/3$; M1 fails $0/3$; H71c $3/3$\\
+72 & Murphy PAV + triage & MCB $0.101\to 0.005$ & MCB $0.083\to 0.000$ & MCB $0.086\to 0.002$ & Exp 50 Astra 44.4\% emp.\ MCB; Platt hurts 10:1\\
+73 & Ensembles + witness ($64$) & \multicolumn{3}{c}{Log-odds RPS: E68 $0.0012$, E69 $0.0004$, E71 M2 $0.1215$} & H73a n.c.\ (E71 M1 CE $1.39$); Part B withdrawn; E74/76 replace\\
+74 & Tactic witness + ablat.\ ($16$) & \multicolumn{3}{c}{Initial $192/192$ receipts; concurrent timeouts superseded by Exp~76} & H74b null ($0/3$); crit.\ $p=9.16{\times}10^{-5}$\\
+75 & Cue audit + \texttt{M1\_equiv} ($16$) & Gold $-0.131^*$ & Gold $-0.121^*$ & Gold $-0.085^*$ & H75b $3/3$ ($m{=}6$ $p\le 0.0473$); full-cue RPS $0.0088$\\
+76 & Clean witness + $N{=}13$ ($16$) & $0/32$; $15/16$; H75b $-0.160^*$ & $0/32$; $15/16$; H75b $-0.149^*$ & $0/32$; $15/16$; H75b $-0.103^*$ & $0/32$ FA ($3/3$); $15/16$ E71 ($3/3$); $N{=}13$ H71c/H75b $3/3$\\
+77 & LOTO MCB (E50, $50$, diag.) & MCB $0.012\to 0.012$ & MCB $0.032\to 0.018$ & Argon $0.014\to 0.013$ & Astra flips vs const ($-0.030^*$); $0/13$ NI vs human ($\lambda{=}0.1$)\\
+78 & M2 vs.\ M4 (E50, $50$, diag.) & \multicolumn{3}{c}{Fam.\ B: \texttt{M4\_rps} $0.0789$ vs.\ raw $0.1698$ ($500/500$) / ord.-fitted $0.0811$ ($76.6\%$)} & H78a confirmed Fam.\ B (LOTO MCB $0.102\to 0.013$); Fam.\ A ties; H78b CI crosses 0\\
+79 & VB256 cue-matched ($24$) & M2 $0.0062^*$; $0/24$ FA & M2 $0.0275^*$; $2/24$ FA & M2 $0.0001^*$; $0/24$ FA & H79a/b $3/3$ vs Const, RF ($0.1094$--$0.1219$), \texttt{M1\_equiv}; $N{=}20$ $3/3$\\
+80 & Dual witness ($24$) & $0/24$; $24/24$; $22/24$ & $0/24$; $24/24$; $23/24$ & $0/24$; $24/24$; $23/24$ & H80a $0/24$ FA ($3/3$); $46$--$47/48$ total Lean-certified recall\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Correlation is blind to offset and scale (Experiment 52)}
+\label{supp:sec:corr}
+Experiment 52 supports reporting proper scores before correlations.\footnote{The pre-registration of Experiment 51 reserves the name ``Experiment 52'' for a natural-specification study that was not built (status NOT\_BUILT); the Experiment 52 of this paper is the correlation study, which took that folder number.}
+A Lean~4 proof (Mathlib, no \texttt{sorry}; the axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}) shows that Pearson correlation is invariant under positive affine maps of either argument and that a judge equal to the human score plus any constant $c\neq0$ has correlation $1$, bias $c$, mean squared error $c^2$ and a concordance correlation coefficient (CCC) below $1$; Spearman invariance under increasing maps is checked numerically, not in Lean.
+On the released scores of public judges (no new judge call; scales and prompts differ by benchmark), SummEval with GPT-4 (G-Eval) and HANNA with ChatGPT show, on the rows that meet the rule, Pearson correlations of $0.50$ to $0.61$ together with under-grading of $0.72$ to $1.68$ points on a $1$ to $5$ scale (cluster-bootstrap intervals exclude zero; CCC $0.19$ to $0.42$), whereas BiGGen-Bench with GPT-4-Turbo has correlation $0.63$ with bias $-0.05$ $[-0.10,+0.01]$ and CCC $0.62$ (\cref{supp:tab:app52}).
+The pre-registered rule (at least two of three benchmarks with a judge and dimension at $r\ge0.5$, $|\text{bias}|\ge0.3$ with an interval excluding zero and $\text{CCC}\le r-0.1$) is met by SummEval and HANNA and not by BiGGen.
+This is a statement about metric behaviour, not about the quality of any judge in this paper: it is not formal-specification judging, the judges are 2023-era, and the pre-registration and results share one commit, so git cannot show the order.
+The raw benchmark data are downloaded at pinned revisions by a fetch script and are not committed; the repository holds the checksums, scripts and metric tables.
