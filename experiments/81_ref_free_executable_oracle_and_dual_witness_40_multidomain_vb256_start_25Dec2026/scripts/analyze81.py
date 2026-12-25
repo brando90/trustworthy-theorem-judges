@@ -253,27 +253,36 @@ def main():
     )
     (RES / "summary81.json").write_text(json.dumps(summary, indent=2) + "\n")
 
+    def fmt_rps(v: float, signed: bool = False) -> str:
+        if abs(v) == 0.0:
+            return "+0.0000" if signed else "0.0000"
+        if abs(v) < 1e-4:
+            return f"{v:+.2e}" if signed else f"{v:.2e}"
+        return f"{v:+.4f}" if signed else f"{v:.4f}"
+
     # Write results.md
     md = [
         "# Experiment 81 Results — Breaking the Reference-Free (`M1`) Barrier via Executable-Oracle + Dual-Channel Lean 4.22.0 Witness Verification (`N = 40`, 14 Domains)",
         "",
-        f"- **Date:** 12-25-2026 | **Spend:** `$0.00` (local included subscriptions; `720/720` valid calls across 3 frontier companies; **ZERO human gold Lean specification** provided to either arm).",
+        f"- **Date:** 12-25-2026 | **Spend:** `$0.00` (local included subscriptions; `720/720` valid calls across 3 frontier companies; **ZERO human gold Lean specification** provided to either arm; note `gemini-4-neon-high` via `agy --print` runs in an empty `--sandbox` temp dir without structured tool-event telemetry).",
         f"- **Bank & Controls:** `40` real VB256 tasks across `14` safety-critical domains (max `3/40 = 7.5%` per domain), `4,400/4,400` Python-Lean differential-oracle fidelity checks (`0` `source.py` divergences), `280/280` Lean 4.22.0 theorems (standard axioms only), 16-feature gold-free Outer-LOTO (`LogReg RPS = {cue['outer_loto_gold_free_16f_logreg']['rps']:.4f}`, `AUROC = {cue['outer_loto_gold_free_16f_logreg']['auroc']:.4f}`; `RF RPS = {cue['outer_loto_gold_free_16f_rf']['rps']:.4f}`, `AUROC = {cue['outer_loto_gold_free_16f_rf']['auroc']:.4f}` vs Constant `{const_rps:.4f}`; note `AMENDMENT_01` also discloses residual `const + var` / `5` literal cues that cannot yield Lean-verified witnesses), `100%` trusted controls (`10/10` adversarial rejected, `splice_exploit_blocked = True`, `40/40` Ch1, `40/40` Ch2, `0/40` equiv FP).",
         f"- **Verdicts:** `H81a`={'CONFIRMED' if summary['h81a_confirmed'] else 'NOT_CONFIRMED'}, `H81b`={'CONFIRMED' if summary['h81b_confirmed'] else 'NOT_CONFIRMED'}, `H81c`={'CONFIRMED' if summary['h81c_confirmed'] else 'NOT_CONFIRMED'}.",
+        f"- **Transparency notes (Results QA):** (1) Because `M1_equiv` received cleanly aligned `fn_def` + `Pre` matching `source.py`, `M1_equiv` already reached `0/40` rewrite FA, `40/40` unsoundness detection, `40/40` incompleteness detection (`80/80` recall), and `AUROC = 1.0000` on all `3/3` models; hence `H81a` is `NOT_CONFIRMED` at ceiling and `H81c`'s Holm `p < 0.0001` reduction reflects hard `{{0, 1}}` kernel-certificate snapping over `M1_equiv` probability hedging (`0.90–0.99` / `0.001–0.03`) rather than correcting binary misclassifications. (2) Arm 2 preregistered raw `p_sound` RPS is reported alongside `Cert RPS`: because `run_exp81.py:64` left `\"p_sound\"` unglossed, models output `p_sound ≈ 1.0` on sound-but-incomplete items (`raw_rps` `0.2929`–`0.3333`, `raw_det` `40–43/80`), demonstrating why deterministic Lean witness certification is essential.",
         "",
-        "| Model | `M1_equiv` RPS [95% CI] | `M1_equiv` RW FA | `RefFree-DualWitness` Cert RPS [95% CI] | Cert FA [CP95] | Cert Unsound (`/40`) | Cert Incomplete `f_bug` (`/40`) | Total Cert Recall (`/80`) | `ΔRPS` (`Cert - M1_equiv`, Holm m=3 / m=6) |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Model | `M1_equiv` RPS [95% CI] | `M1_equiv` RW FA / Recall | `RefFree` Raw `p_sound` RPS (`raw_det`) | `RefFree` Cert RPS [95% CI] | Cert FA [CP95] | Cert Unsound (`/40`) | Cert Incomplete `f_bug` (`/40`) | Total Cert Recall (`/80`) | `ΔRPS` (`Cert - M1_equiv`, Holm m=3 / m=6) |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for m in MODELS:
         r = by_model[m]
         m1, dw = r["m1_equiv"], r["reffree_dual_witness"]
         dr = r["h81c_cert_minus_m1_drps"]
         md.append(
-            f"| `{m}` | {m1['rps'][0]:.4f} [{m1['rps'][1]:.4f}, {m1['rps'][2]:.4f}] | {m1['rw_fa']} | "
-            f"{dw['cert_rps'][0]:.4f} [{dw['cert_rps'][1]:.4f}, {dw['cert_rps'][2]:.4f}] | "
+            f"| `{m}` | {fmt_rps(m1['rps'][0])} [{fmt_rps(m1['rps'][1])}, {fmt_rps(m1['rps'][2])}] | {m1['rw_fa']} / {m1['uns_det']}+{m1['inc_det']} | "
+            f"{dw['raw_rps'][0]:.4f} ({dw['raw_det']}) | "
+            f"{fmt_rps(dw['cert_rps'][0])} [{fmt_rps(dw['cert_rps'][1])}, {fmt_rps(dw['cert_rps'][2])}] | "
             f"{dw['cert_fa']} [{dw['cert_fa_cp95'][0]:.3f}, {dw['cert_fa_cp95'][1]:.3f}] | "
             f"{dw['cert_uns']} | {dw['cert_inc']} | {dw['cert_total_recall']} ({dw['cert_total_pct']:.1f}%) | "
-            f"{dr[0]:+.4f} [{dr[1]:+.4f}, {dr[2]:+.4f}] ({fmt_p(r['holm_h81c_rps'])} / {fmt_p(r['holm_joint6_rps'])}) |"
+            f"{fmt_rps(dr[0], True)} [{fmt_rps(dr[1], True)}, {fmt_rps(dr[2], True)}] ({fmt_p(r['holm_h81c_rps'])} / {fmt_p(r['holm_joint6_rps'])}) |"
         )
     (E81 / "results.md").write_text("\n".join(md) + "\n")
 
