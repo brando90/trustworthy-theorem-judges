@@ -1,0 +1,40 @@
+{
+  "generated_at_utc": "2026-12-25T22:47:50Z",
+  "payload": {
+    "all_equal": true,
+    "cell": "REPRO deterministic reproduction check",
+    "checks": [
+      {
+        "equal": true,
+        "file": "revalidate82_structural_full.json",
+        "recomputed_payload_sha256": "e40633b252bf83a9664e46e1049995339841261dfe78a31f7a3d5038e62e11e2",
+        "stored_payload_sha256": "e40633b252bf83a9664e46e1049995339841261dfe78a31f7a3d5038e62e11e2"
+      },
+      {
+        "equal": true,
+        "file": "revalidate82_witnesses.json",
+        "recomputed_payload_sha256": "8f3a10270577fc4170e3a8a198c1cda1554bed4f57cbc894e6c2f3e86cdbee32",
+        "stored_payload_sha256": "8f3a10270577fc4170e3a8a198c1cda1554bed4f57cbc894e6c2f3e86cdbee32"
+      },
+      {
+        "equal": true,
+        "file": "revalidate82_sensitivity.json",
+        "recomputed_payload_sha256": "0b6160453203bdf2023e6f80955efbb06bab2f687157336bcad6d64c3bfa3e15",
+        "stored_payload_sha256": "0b6160453203bdf2023e6f80955efbb06bab2f687157336bcad6d64c3bfa3e15"
+      }
+    ],
+    "method": "second independent run of scripts/revalidate82.py; per-receipt payload_sha256 compared (generated_at/timing excluded from payload)",
+    "reproduction_command": "python3 scripts/revalidate82.py && python3 scripts/revalidate82.py --check-reproduction",
+    "script_sha256": "00fe4793d1b64e30efe5b10d00b93b32dba61e1907b15f498e4d3da62627b1c1"
+  },
+  "payload_sha256": "61a65cf2e82dd7a6dca364a0eeb4f174b3320550909cd25fbdf038444ee43611",
+  "timing": {
+    "live_ledger": {
+      "actual_sha256_at_computation": "b8531f0ec381cefc2e96f547ac4fbcbc28788e1724b8d487aa9d41b612d26a21",
+      "note": "live ledger; expected to differ from the landed hash after runbook-mandated updates",
+      "recorded_sha256": "234447644fa1b32be657c666e2152d7ce974b0ef251cdbc20e643a2386ba8bb6"
+    },
+    "n_oracle_jobs": 18,
+    "total_seconds": 20.25
+  }
+}

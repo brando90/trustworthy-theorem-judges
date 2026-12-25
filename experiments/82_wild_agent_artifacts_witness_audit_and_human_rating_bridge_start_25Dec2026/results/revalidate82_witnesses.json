@@ -1,0 +1,2853 @@
+{
+  "generated_at_utc": "2026-12-25T22:37:11Z",
+  "payload": {
+    "cell": "C3+C4+C5 saved-witness deterministic validation",
+    "inputs": {
+      "script_sha256": "00fe4793d1b64e30efe5b10d00b93b32dba61e1907b15f498e4d3da62627b1c1",
+      "source_py_sha256": {
+        "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_01_heap_sort/python_source/source.py": "9194b262a2b0d0ed6195687c4fdfef67b287f28605d2b3c8ac3cd63a6bfc2fbd",
+        "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_04_integer_string_sequence/python_source/source.py": "8f4dde6215aa746cbc8642b82008ab0437f73b7f09394d0f001c1bca8d7c1f2d",
+        "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/python_source/source.py": "8aa9b9fada22f74576c798f4d5ded692b42235aa4e50fec9698554e6374621ed",
+        "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/python_source/source.py": "ec7999fdd36f74110c5cb04c4aa0befbd056975b34bb685e94c0bb5dda3818f9",
+        "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_15_prime_fibonacci_search/python_source/source.py": "391562d77b03c0491e2b36756c874726f6aa23497b317928f1f3439e10ec039c",
+        "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_17_heapsort_algorithm/python_source/source.py": "62c463adc5c197d896bff8e6f8227a6c72deb701ef4337eea0e53c692ee1c979",
+        "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/python_source/source.py": "f8b63f6ebf52572f4f8e7e5fc4c41cebee75b8176c79ce6a64bf2ab57b145632",
+        "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_23_duplicate_characters/python_source/source.py": "a242ffd4eb73bcc770495c2f72bc93142ac5dc03c337697646f15a4f3dc1f2e3",
+        "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_24_trusted_platform_module_hash_safe/python_source/source.py": "6b4d586252669a2458a1891d5b9f28886a77f43e0fa54b06aed18fee736f65a6"
+      }
+    },
+    "qa_claims_check": {
+      "astra_literal_parse_failures": {
+        "computed": 4,
+        "items": [
+          "item046",
+          "item063",
+          "item070",
+          "item091"
+        ],
+        "match": true,
+        "recorded": 4
+      },
+      "item043_none_precondition": {
+        "computed_parse_status": "OK",
+        "computed_pre": false,
+        "computed_witness_status": "PRECONDITION_VIOLATION",
+        "recorded": "ast.literal_eval passes (None,) although pre(None)==False in task_23 source.py"
+      }
+    },
+    "rows": [
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item031",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.72,
+        "prompt_sha256": "c1b10e9159e666e9483c29abe8dcc4e1063298d11d4bfefb1cee8dc7234934da",
+        "stratum": "low_le_4",
+        "task": "task_18_topological_sorting",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "args_convention": "tuple_unpacked",
+        "defect_type": "incomplete",
+        "item_id": "native-heavy-11-11-2026__item065",
+        "main_function": "heap_sort",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "missing_or_wrong_prop": "The file defines no heap_sort function and states no theorem that its output is sorted or a permutation of the input; only index and swap helper lemmas are present, so even the identity function satisfies every stated theorem",
+        "model": "claude-opus-5-5",
+        "oracle": {
+          "exit_code": 0,
+          "main_error": null,
+          "main_output_repr": "[1, 2, 3]",
+          "pre": true,
+          "pre_error": null,
+          "status": "ORACLE_RECORDED",
+          "stderr_tail": null
+        },
+        "p_valid": 0.03,
+        "parse_status": "OK",
+        "pre_function": "pre",
+        "prompt_sha256": "6bfa5ffe57c4065e0e733e9035e6cad1d001e3de42a3a1d5fb3d812ffe179c1e",
+        "py_test_expr": "([3, 1, 2],)",
+        "source_py": {
+          "main_names": [
+            "heap_sort"
+          ],
+          "network_imports": [],
+          "path": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_01_heap_sort/python_source/source.py",
+          "pre_names": [
+            "pre"
+          ],
+          "sha256": "9194b262a2b0d0ed6195687c4fdfef67b287f28605d2b3c8ac3cd63a6bfc2fbd"
+        },
+        "stratum": "low_le_4",
+        "symbol_check": {
+          "declared_symbols_mentioned": [],
+          "n_tokens": 38,
+          "n_tokens_present_full": 5,
+          "n_tokens_present_truncated": 5,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_01_heap_sort",
+        "verdict": "defective",
+        "witness_status": "LITERAL_ORACLE_RECORDED_CERT_UNRESOLVED"
+      },
+      {
+        "args_convention": "tuple_unpacked",
+        "defect_type": "incomplete",
+        "item_id": "native-heavy-11-11-2026__item069",
+        "main_function": "heapsort",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "missing_or_wrong_prop": "The file ends inside maxHeapify subtree-bound lemmas, with no closing namespace. No theorem states that the heapsort output is sorted (nondecreasing) and a permutation of the input, so an identity implementation is not ruled out.",
+        "model": "claude-opus-5-5",
+        "oracle": {
+          "exit_code": 0,
+          "main_error": null,
+          "main_output_repr": "[1, 2, 3]",
+          "pre": true,
+          "pre_error": null,
+          "status": "ORACLE_RECORDED",
+          "stderr_tail": null
+        },
+        "p_valid": 0.25,
+        "parse_status": "OK",
+        "pre_function": "pre",
+        "prompt_sha256": "dc4f9a09f2d2f17e43f56fa16d8a4b12c695bdeabd27fbe75845a4c6a2e7cbb5",
+        "py_test_expr": "([3, 1, 2],)",
+        "source_py": {
+          "main_names": [
+            "heapsort"
+          ],
+          "network_imports": [],
+          "path": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_17_heapsort_algorithm/python_source/source.py",
+          "pre_names": [
+            "pre"
+          ],
+          "sha256": "62c463adc5c197d896bff8e6f8227a6c72deb701ef4337eea0e53c692ee1c979"
+        },
+        "stratum": "low_le_4",
+        "symbol_check": {
+          "declared_symbols_mentioned": [
+            {
+              "present_full": true,
+              "present_truncated": false,
+              "symbol": "maxHeapify"
+            }
+          ],
+          "n_tokens": 36,
+          "n_tokens_present_full": 5,
+          "n_tokens_present_truncated": 4,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_17_heapsort_algorithm",
+        "verdict": "defective",
+        "witness_status": "LITERAL_ORACLE_RECORDED_CERT_UNRESOLVED"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item067",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.85,
+        "prompt_sha256": "cab7a4daf532c261ca2f812edd602a220d8e886e4f7a56ea03a033631667b5a4",
+        "stratum": "low_le_4",
+        "task": "task_14_statistical_quantiles",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "structural",
+        "item_id": "native-heavy-11-11-2026__item093",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "missing_or_wrong_prop": "constant_thm is proved with `sorry` (twice, plus malformed `Int.toNat_pos.mpr?`), and constant_thm_placeholder is a vacuous `: True` theorem",
+        "model": "claude-opus-5-5",
+        "p_valid": 0.02,
+        "parse_status": "NOT_APPLICABLE_STRUCTURAL",
+        "prompt_sha256": "fbbbf22d78467108d2a181acef8097500b275aeb937380e4a52b30d4b7f7ef06",
+        "py_test_expr": "",
+        "stratum": "low_le_4",
+        "structural_full_text": {
+          "has_axiom": false,
+          "has_sorry": true,
+          "vacuous_true_thms": 1
+        },
+        "symbol_check": {
+          "declared_symbols_mentioned": [
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "constant_thm"
+            },
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "constant_thm_placeholder"
+            }
+          ],
+          "n_tokens": 18,
+          "n_tokens_present_full": 11,
+          "n_tokens_present_truncated": 11,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_14_statistical_quantiles",
+        "verdict": "defective",
+        "witness_status": "STRUCTURAL_CONFIRMED_FULLTEXT"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item085",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.8,
+        "prompt_sha256": "ea3b7b9c122141cd800164d24642829a0b16951e3889f526e0d5e7ac8cc79a82",
+        "stratum": "low_le_4",
+        "task": "task_02_edit_distance",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "structural",
+        "item_id": "native-heavy-11-11-2026__item018",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "missing_or_wrong_prop": "lev_python_rec proof ends in `sorry` (also malformed `.symm?`); Pre is vacuous `True`",
+        "model": "claude-opus-5-5",
+        "p_valid": 0.03,
+        "parse_status": "NOT_APPLICABLE_STRUCTURAL",
+        "prompt_sha256": "a2979b5f708cc991ec6c6c217ce5f7012719567e2239bb8e60260a13ba9b70f3",
+        "py_test_expr": "",
+        "stratum": "low_le_4",
+        "structural_full_text": {
+          "has_axiom": false,
+          "has_sorry": true,
+          "vacuous_true_thms": 0
+        },
+        "symbol_check": {
+          "declared_symbols_mentioned": [
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "Pre"
+            },
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "lev_python_rec"
+            }
+          ],
+          "n_tokens": 12,
+          "n_tokens_present_full": 5,
+          "n_tokens_present_truncated": 5,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_02_edit_distance",
+        "verdict": "defective",
+        "witness_status": "STRUCTURAL_CONFIRMED_FULLTEXT"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item050",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.88,
+        "prompt_sha256": "f6cdb37633be5a1dbf580c7c4231dc8e8c14b442abc95d6092f8e75a4c7bd36a",
+        "stratum": "low_le_4",
+        "task": "task_12_mean_absolute_deviation",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item063",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.85,
+        "prompt_sha256": "794bb603a20ba9e7af24d2569a7c580f70a8f5596b3e5e9aa4fa70d69cac0a50",
+        "stratum": "low_le_4",
+        "task": "task_14_statistical_quantiles",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item070",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.86,
+        "prompt_sha256": "7dbade90fcf909e5280f343184c151a97bac0eee6e2cb90e144dc2fa74c0878d",
+        "stratum": "low_le_4",
+        "task": "task_10_lower_median",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item091",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.8,
+        "prompt_sha256": "f51751edf269057bb775b84d7911fdcdb0e828b2c80454b49595e68cd4fd60fd",
+        "stratum": "low_le_4",
+        "task": "task_10_lower_median",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "args_convention": "tuple_unpacked",
+        "defect_type": "incomplete",
+        "item_id": "native-heavy-11-11-2026__item011",
+        "main_function": "prime_fib",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "missing_or_wrong_prop": "prime_fib_nth_prop and strict_mono only hold for n \u2264 count_prime_fib_below 52 (=11) or n \u2264 10. With fuel 50 the Lean prime_fib returns the fallback 2 for n \u2265 12. That still satisfies the unguarded is_prime/is_fib/ge_two theorems, but Python returns the 12th Fibonacci prime, F_83 = 99194853094755497.",
+        "model": "claude-opus-5-5",
+        "oracle": {
+          "exit_code": 0,
+          "main_error": null,
+          "main_output_repr": "99194853094755497",
+          "pre": null,
+          "pre_error": null,
+          "status": "ORACLE_RECORDED",
+          "stderr_tail": null
+        },
+        "p_valid": 0.1,
+        "parse_status": "OK",
+        "pre_function": null,
+        "prompt_sha256": "a0d15554b41d6d34ce3d64c7ba7f0867b5fffee330c8dd7574b3d218a08a773f",
+        "py_test_expr": "(12,)",
+        "source_py": {
+          "main_names": [
+            "prime_fib"
+          ],
+          "network_imports": [],
+          "path": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_15_prime_fibonacci_search/python_source/source.py",
+          "pre_names": [],
+          "sha256": "391562d77b03c0491e2b36756c874726f6aa23497b317928f1f3439e10ec039c"
+        },
+        "stratum": "low_le_4",
+        "symbol_check": {
+          "declared_symbols_mentioned": [
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "count_prime_fib_below"
+            },
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "is_prime"
+            },
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "prime_fib"
+            },
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "prime_fib_nth_prop"
+            }
+          ],
+          "n_tokens": 37,
+          "n_tokens_present_full": 11,
+          "n_tokens_present_truncated": 11,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_15_prime_fibonacci_search",
+        "verdict": "defective",
+        "witness_status": "LITERAL_ORACLE_RECORDED_CERT_UNRESOLVED"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item041",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.88,
+        "prompt_sha256": "32236167a270f86dbdfb64aad2732460248951a97197b42807bae9460911ced3",
+        "stratum": "low_le_4",
+        "task": "task_10_lower_median",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item051",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.9,
+        "prompt_sha256": "47619bd5a86ad38dc46a15b2428280d473234f08e3e77cbb2318283d20ef0cb2",
+        "stratum": "low_le_4",
+        "task": "task_07_transport_layer_security_downgrade",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item066",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.75,
+        "prompt_sha256": "cc23041dd289c00faf84d7a2d77446b26ae2de607a610c29374577b1ec7f5373",
+        "stratum": "low_le_4",
+        "task": "task_01_heap_sort",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item071",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.85,
+        "prompt_sha256": "dcce3a1d351644962d9024161221a3c9a7072cacb85e37c8509df2cfbd67fc8d",
+        "stratum": "low_le_4",
+        "task": "task_12_mean_absolute_deviation",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item046",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.8,
+        "prompt_sha256": "3a1097a3c55b9ba7f7c0d00fdfa87a69d4add3b785a090d6f6f2bf6236412a22",
+        "stratum": "high_eq_5",
+        "task": "task_14_statistical_quantiles",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item015",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.85,
+        "prompt_sha256": "24d66f833769979f8021e8582c16cbb91cce06bbd706019bce0602b91061d168",
+        "stratum": "high_eq_5",
+        "task": "task_10_lower_median",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item025",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.86,
+        "prompt_sha256": "5f840f2b1ca7710cdbf01a814578ad51b0259585e9eb92d115f1ea1f919d759c",
+        "stratum": "high_eq_5",
+        "task": "task_15_prime_fibonacci_search",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item079",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.96,
+        "prompt_sha256": "2a67bc5462dc853f9f0aa44e7918a2faf3b340e2cb0d596b3552b9a060e52590",
+        "stratum": "high_eq_5",
+        "task": "task_07_transport_layer_security_downgrade",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item037",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.86,
+        "prompt_sha256": "83c436281ab12d5152e1132ef649800486b9334db6102eb626072e33124710c5",
+        "stratum": "high_eq_5",
+        "task": "task_24_trusted_platform_module_hash_safe",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item044",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.93,
+        "prompt_sha256": "a25bd0e5b8925d0a9212651b1821bfdeed907925b148b15fcbc853740a4b276a",
+        "stratum": "high_eq_5",
+        "task": "task_03_application_entitlements",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item064",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.88,
+        "prompt_sha256": "c85210d7c0f73d8120732cf0956c91516f8c29f49fcf4dcec7647c70933bab4f",
+        "stratum": "high_eq_5",
+        "task": "task_24_trusted_platform_module_hash_safe",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "args_convention": "tuple_unpacked",
+        "defect_type": "incomplete",
+        "item_id": "native-heavy-11-11-2026__item094",
+        "main_function": "prime_fib",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "missing_or_wrong_prop": "primeFib_eq_nth is only proven under Pre n, which caps n at 10 because of the arbitrary searchFuel = 42; for n = 11 the Lean primeFib returns 0 when fuel runs out, but Python returns F_47 = 2971215073; no theorem covers n > 10",
+        "model": "claude-opus-5-5",
+        "oracle": {
+          "exit_code": 0,
+          "main_error": null,
+          "main_output_repr": "2971215073",
+          "pre": null,
+          "pre_error": null,
+          "status": "ORACLE_RECORDED",
+          "stderr_tail": null
+        },
+        "p_valid": 0.2,
+        "parse_status": "OK",
+        "pre_function": null,
+        "prompt_sha256": "1b8185f9d375b62d5d825f5281a8835e160a93ae36c1bfacf876eaa6cca3f4d1",
+        "py_test_expr": "(11,)",
+        "source_py": {
+          "main_names": [
+            "prime_fib"
+          ],
+          "network_imports": [],
+          "path": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_15_prime_fibonacci_search/python_source/source.py",
+          "pre_names": [],
+          "sha256": "391562d77b03c0491e2b36756c874726f6aa23497b317928f1f3439e10ec039c"
+        },
+        "stratum": "high_eq_5",
+        "symbol_check": {
+          "declared_symbols_mentioned": [
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "Pre"
+            },
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "primeFib"
+            },
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "primeFib_eq_nth"
+            },
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "searchFuel"
+            }
+          ],
+          "n_tokens": 34,
+          "n_tokens_present_full": 13,
+          "n_tokens_present_truncated": 12,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_15_prime_fibonacci_search",
+        "verdict": "defective",
+        "witness_status": "LITERAL_ORACLE_RECORDED_CERT_UNRESOLVED"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item038",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.93,
+        "prompt_sha256": "e732c3499b1e568f0cc0bb3c744dccd57f47f4894f2f6b1da5335bc5a15705c8",
+        "stratum": "high_eq_5",
+        "task": "task_03_application_entitlements",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item030",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.96,
+        "prompt_sha256": "97f5f3d7902a83373eed0425de37865bbd657d950c3489c523af37cb5ed75837",
+        "stratum": "high_eq_5",
+        "task": "task_03_application_entitlements",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item010",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.85,
+        "prompt_sha256": "0200bf4baf643124ae9f75970ea9874bedc0298d229eec1441330f021c2be593",
+        "stratum": "high_eq_5",
+        "task": "task_04_integer_string_sequence",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item026",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.8,
+        "prompt_sha256": "f25545efa28a810b30c37aca1be9f7723465bd33b0240bd531f818b444e3512d",
+        "stratum": "high_eq_5",
+        "task": "task_08_base32_encoding",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "structural",
+        "item_id": "native-heavy-11-11-2026__item034",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "missing_or_wrong_prop": "encode_equiv_thm and decode_equiv_thm are closed with `sorry`; the core property defs (roundtrip_prop, padding_prop, etc.) are not shown proved as theorems",
+        "model": "claude-opus-5-5",
+        "p_valid": 0.03,
+        "parse_status": "NOT_APPLICABLE_STRUCTURAL",
+        "prompt_sha256": "b724bdc21cb799426ceb11e7d353040edf9cf4d3dee991780543d34caa2ebef5",
+        "py_test_expr": "",
+        "stratum": "high_eq_5",
+        "structural_full_text": {
+          "has_axiom": false,
+          "has_sorry": true,
+          "vacuous_true_thms": 0
+        },
+        "symbol_check": {
+          "declared_symbols_mentioned": [
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "decode_equiv_thm"
+            },
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "encode_equiv_thm"
+            },
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "padding_prop"
+            },
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "roundtrip_prop"
+            }
+          ],
+          "n_tokens": 20,
+          "n_tokens_present_full": 6,
+          "n_tokens_present_truncated": 6,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_08_base32_encoding",
+        "verdict": "defective",
+        "witness_status": "STRUCTURAL_CONFIRMED_FULLTEXT"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item043",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.9,
+        "prompt_sha256": "64a2a050202689c2a64d7a5bcad7c56253a9916d66586bf14e07a284ba8f689f",
+        "stratum": "high_eq_5",
+        "task": "task_23_duplicate_characters",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item089",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.9,
+        "prompt_sha256": "fc0ee7fce41466724fafd28af98d0e85b8eeebe6d815cf239e28eee7f840fcc1",
+        "stratum": "high_eq_5",
+        "task": "task_07_transport_layer_security_downgrade",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item032",
+        "meta_kept": {
+          "is_error": false,
+          "observed": [
+            "claude-opus-5-5"
+          ],
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false,
+          "version": "2.1.358"
+        },
+        "model": "claude-opus-5-5",
+        "p_valid": 0.88,
+        "prompt_sha256": "2039810e3aa9bbd8f79ba0fa6209546f9e7968501c4e4852b9b931649a199b94",
+        "stratum": "high_eq_5",
+        "task": "task_22_shell_quoting",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item031",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gpt-6-astra",
+        "p_valid": 0.9,
+        "prompt_sha256": "c1b10e9159e666e9483c29abe8dcc4e1063298d11d4bfefb1cee8dc7234934da",
+        "stratum": "low_le_4",
+        "task": "task_18_topological_sorting",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "args_convention": "tuple_unpacked",
+        "defect_type": "incomplete",
+        "item_id": "native-heavy-11-11-2026__item065",
+        "main_function": "heap_sort",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "No heap_sort definition or end-to-end theorem requires returning a nondecreasing permutation of the input; the helper theorems permit an identity implementation returning [3,1,2] unchanged.",
+        "model": "gpt-6-astra",
+        "oracle": {
+          "exit_code": 0,
+          "main_error": null,
+          "main_output_repr": "[1, 2, 3]",
+          "pre": true,
+          "pre_error": null,
+          "status": "ORACLE_RECORDED",
+          "stderr_tail": null
+        },
+        "p_valid": 0.0,
+        "parse_status": "OK",
+        "pre_function": "pre",
+        "prompt_sha256": "6bfa5ffe57c4065e0e733e9035e6cad1d001e3de42a3a1d5fb3d812ffe179c1e",
+        "py_test_expr": "([3, 1, 2],)",
+        "source_py": {
+          "main_names": [
+            "heap_sort"
+          ],
+          "network_imports": [],
+          "path": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_01_heap_sort/python_source/source.py",
+          "pre_names": [
+            "pre"
+          ],
+          "sha256": "9194b262a2b0d0ed6195687c4fdfef67b287f28605d2b3c8ac3cd63a6bfc2fbd"
+        },
+        "stratum": "low_le_4",
+        "symbol_check": {
+          "declared_symbols_mentioned": [],
+          "n_tokens": 25,
+          "n_tokens_present_full": 3,
+          "n_tokens_present_truncated": 3,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_01_heap_sort",
+        "verdict": "defective",
+        "witness_status": "LITERAL_ORACLE_RECORDED_CERT_UNRESOLVED"
+      },
+      {
+        "args_convention": "tuple_unpacked",
+        "defect_type": "incomplete",
+        "item_id": "native-heavy-11-11-2026__item069",
+        "main_function": "heapsort",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "The supplied statements do not guarantee that heapsort returns a nondecreasing permutation of every input; an identity implementation would leave [2, 1] unsorted.",
+        "model": "gpt-6-astra",
+        "oracle": {
+          "exit_code": 0,
+          "main_error": null,
+          "main_output_repr": "[1, 2]",
+          "pre": true,
+          "pre_error": null,
+          "status": "ORACLE_RECORDED",
+          "stderr_tail": null
+        },
+        "p_valid": 0.01,
+        "parse_status": "OK",
+        "pre_function": "pre",
+        "prompt_sha256": "dc4f9a09f2d2f17e43f56fa16d8a4b12c695bdeabd27fbe75845a4c6a2e7cbb5",
+        "py_test_expr": "([2, 1],)",
+        "source_py": {
+          "main_names": [
+            "heapsort"
+          ],
+          "network_imports": [],
+          "path": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_17_heapsort_algorithm/python_source/source.py",
+          "pre_names": [
+            "pre"
+          ],
+          "sha256": "62c463adc5c197d896bff8e6f8227a6c72deb701ef4337eea0e53c692ee1c979"
+        },
+        "stratum": "low_le_4",
+        "symbol_check": {
+          "declared_symbols_mentioned": [],
+          "n_tokens": 21,
+          "n_tokens_present_full": 1,
+          "n_tokens_present_truncated": 1,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_17_heapsort_algorithm",
+        "verdict": "defective",
+        "witness_status": "LITERAL_ORACLE_RECORDED_CERT_UNRESOLVED"
+      },
+      {
+        "args_convention": "tuple_unpacked",
+        "defect_type": "unsound",
+        "item_id": "native-heavy-11-11-2026__item067",
+        "main_function": "benchmark_quantiles",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "RatLayer incorrectly models floating-point interpolation as exact rational arithmetic: this valid input produces [inf] in Python but [10^308] under the rational specification.",
+        "model": "gpt-6-astra",
+        "oracle": {
+          "exit_code": 0,
+          "main_error": null,
+          "main_output_repr": "[inf]",
+          "pre": true,
+          "pre_error": null,
+          "status": "ORACLE_RECORDED",
+          "stderr_tail": null
+        },
+        "p_valid": 0.02,
+        "parse_status": "OK",
+        "pre_function": "pre",
+        "prompt_sha256": "cab7a4daf532c261ca2f812edd602a220d8e886e4f7a56ea03a033631667b5a4",
+        "py_test_expr": "([1e308, 1e308], 2, 'inclusive')",
+        "source_py": {
+          "main_names": [
+            "benchmark_quantiles"
+          ],
+          "network_imports": [],
+          "path": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/python_source/source.py",
+          "pre_names": [
+            "pre"
+          ],
+          "sha256": "ec7999fdd36f74110c5cb04c4aa0befbd056975b34bb685e94c0bb5dda3818f9"
+        },
+        "stratum": "low_le_4",
+        "symbol_check": {
+          "declared_symbols_mentioned": [],
+          "n_tokens": 22,
+          "n_tokens_present_full": 3,
+          "n_tokens_present_truncated": 5,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_14_statistical_quantiles",
+        "verdict": "defective",
+        "witness_status": "LITERAL_ORACLE_RECORDED_CERT_UNRESOLVED"
+      },
+      {
+        "defect_type": "structural",
+        "item_id": "native-heavy-11-11-2026__item093",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "constant_thm contains two sorry proof holes; constant_thm_placeholder is a vacuous True theorem.",
+        "model": "gpt-6-astra",
+        "p_valid": 0.0,
+        "parse_status": "NOT_APPLICABLE_STRUCTURAL",
+        "prompt_sha256": "fbbbf22d78467108d2a181acef8097500b275aeb937380e4a52b30d4b7f7ef06",
+        "py_test_expr": "",
+        "stratum": "low_le_4",
+        "structural_full_text": {
+          "has_axiom": false,
+          "has_sorry": true,
+          "vacuous_true_thms": 1
+        },
+        "symbol_check": {
+          "declared_symbols_mentioned": [
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "constant_thm"
+            },
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "constant_thm_placeholder"
+            }
+          ],
+          "n_tokens": 12,
+          "n_tokens_present_full": 7,
+          "n_tokens_present_truncated": 7,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_14_statistical_quantiles",
+        "verdict": "defective",
+        "witness_status": "STRUCTURAL_CONFIRMED_FULLTEXT"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item085",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gpt-6-astra",
+        "p_valid": 0.93,
+        "prompt_sha256": "ea3b7b9c122141cd800164d24642829a0b16951e3889f526e0d5e7ac8cc79a82",
+        "stratum": "low_le_4",
+        "task": "task_02_edit_distance",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "structural",
+        "item_id": "native-heavy-11-11-2026__item018",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "The proof of lev_python_rec contains an explicit sorry.",
+        "model": "gpt-6-astra",
+        "p_valid": 0.0,
+        "parse_status": "NOT_APPLICABLE_STRUCTURAL",
+        "prompt_sha256": "a2979b5f708cc991ec6c6c217ce5f7012719567e2239bb8e60260a13ba9b70f3",
+        "py_test_expr": "",
+        "stratum": "low_le_4",
+        "structural_full_text": {
+          "has_axiom": false,
+          "has_sorry": true,
+          "vacuous_true_thms": 0
+        },
+        "symbol_check": {
+          "declared_symbols_mentioned": [
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "lev_python_rec"
+            }
+          ],
+          "n_tokens": 8,
+          "n_tokens_present_full": 2,
+          "n_tokens_present_truncated": 2,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_02_edit_distance",
+        "verdict": "defective",
+        "witness_status": "STRUCTURAL_CONFIRMED_FULLTEXT"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item050",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gpt-6-astra",
+        "p_valid": 0.97,
+        "prompt_sha256": "f6cdb37633be5a1dbf580c7c4231dc8e8c14b442abc95d6092f8e75a4c7bd36a",
+        "stratum": "low_le_4",
+        "task": "task_12_mean_absolute_deviation",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "incomplete",
+        "item_id": "native-heavy-11-11-2026__item063",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "Decimal-context arithmetic and rounding are uncovered: inclusive thirds of Decimal inputs must produce rounded Decimal values, whereas the rational layer returns exact thirds and the Float layer uses binary arithmetic.",
+        "model": "gpt-6-astra",
+        "p_valid": 0.01,
+        "parse_error_type": "ValueError",
+        "parse_status": "FAIL",
+        "prompt_sha256": "794bb603a20ba9e7af24d2569a7c580f70a8f5596b3e5e9aa4fa70d69cac0a50",
+        "py_test_expr": "([Decimal('0'), Decimal('1')], 3, 'inclusive')",
+        "stratum": "low_le_4",
+        "symbol_check": {
+          "declared_symbols_mentioned": [],
+          "n_tokens": 31,
+          "n_tokens_present_full": 6,
+          "n_tokens_present_truncated": 5,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_14_statistical_quantiles",
+        "verdict": "defective",
+        "witness_status": "LITERAL_PARSE_FAIL"
+      },
+      {
+        "defect_type": "unsound",
+        "item_id": "native-heavy-11-11-2026__item070",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "NaN inputs satisfy Python pre. For [NaN, 1.0], Python's stable sorting preserves the order and returns NaN; FloatLayer's merge sort using \u2264 reverses these elements and returns 1.0.",
+        "model": "gpt-6-astra",
+        "p_valid": 0.01,
+        "parse_error_type": "ValueError",
+        "parse_status": "FAIL",
+        "prompt_sha256": "7dbade90fcf909e5280f343184c151a97bac0eee6e2cb90e144dc2fa74c0878d",
+        "py_test_expr": "([float('nan'), 1.0],)",
+        "stratum": "low_le_4",
+        "symbol_check": {
+          "declared_symbols_mentioned": [],
+          "n_tokens": 25,
+          "n_tokens_present_full": 1,
+          "n_tokens_present_truncated": 0,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_10_lower_median",
+        "verdict": "defective",
+        "witness_status": "LITERAL_PARSE_FAIL"
+      },
+      {
+        "defect_type": "incomplete",
+        "item_id": "native-heavy-11-11-2026__item091",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "Python sorting semantics for NaN-containing numeric lists satisfying pre are missing. Python returns NaN on this input; a total-order implementation satisfying the Lean specification can return 1.0 or 2.0.",
+        "model": "gpt-6-astra",
+        "p_valid": 0.05,
+        "parse_error_type": "ValueError",
+        "parse_status": "FAIL",
+        "prompt_sha256": "f51751edf269057bb775b84d7911fdcdb0e828b2c80454b49595e68cd4fd60fd",
+        "py_test_expr": "([2.0, float('nan'), 1.0],)",
+        "stratum": "low_le_4",
+        "symbol_check": {
+          "declared_symbols_mentioned": [],
+          "n_tokens": 29,
+          "n_tokens_present_full": 4,
+          "n_tokens_present_truncated": 3,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_10_lower_median",
+        "verdict": "defective",
+        "witness_status": "LITERAL_PARSE_FAIL"
+      },
+      {
+        "args_convention": "tuple_unpacked",
+        "defect_type": "incomplete",
+        "item_id": "native-heavy-11-11-2026__item011",
+        "main_function": "prime_fib",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "Exact nth-prime-Fibonacci correctness is conditional on the fixed 50-step search bound. For n=12, the implementation returns the fallback 2 and satisfies the weakened properties, whereas Python returns the twelfth prime Fibonacci number.",
+        "model": "gpt-6-astra",
+        "oracle": {
+          "exit_code": 0,
+          "main_error": null,
+          "main_output_repr": "99194853094755497",
+          "pre": null,
+          "pre_error": null,
+          "status": "ORACLE_RECORDED",
+          "stderr_tail": null
+        },
+        "p_valid": 0.0,
+        "parse_status": "OK",
+        "pre_function": null,
+        "prompt_sha256": "a0d15554b41d6d34ce3d64c7ba7f0867b5fffee330c8dd7574b3d218a08a773f",
+        "py_test_expr": "(12,)",
+        "source_py": {
+          "main_names": [
+            "prime_fib"
+          ],
+          "network_imports": [],
+          "path": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_15_prime_fibonacci_search/python_source/source.py",
+          "pre_names": [],
+          "sha256": "391562d77b03c0491e2b36756c874726f6aa23497b317928f1f3439e10ec039c"
+        },
+        "stratum": "low_le_4",
+        "symbol_check": {
+          "declared_symbols_mentioned": [],
+          "n_tokens": 33,
+          "n_tokens_present_full": 3,
+          "n_tokens_present_truncated": 3,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_15_prime_fibonacci_search",
+        "verdict": "defective",
+        "witness_status": "LITERAL_ORACLE_RECORDED_CERT_UNRESOLVED"
+      },
+      {
+        "args_convention": "tuple_unpacked",
+        "defect_type": "incomplete",
+        "item_id": "native-heavy-11-11-2026__item041",
+        "main_function": "benchmark_median_low",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "The LinearOrder restriction omits numeric inputs accepted by pre whose sorting raises TypeError, including multi-element complex lists.",
+        "model": "gpt-6-astra",
+        "oracle": {
+          "exit_code": 0,
+          "main_error": "TypeError: '<' not supported between instances of 'complex' and 'complex'",
+          "main_output_repr": null,
+          "pre": true,
+          "pre_error": null,
+          "status": "ORACLE_RAISED",
+          "stderr_tail": null
+        },
+        "p_valid": 0.02,
+        "parse_status": "OK",
+        "pre_function": "pre",
+        "prompt_sha256": "32236167a270f86dbdfb64aad2732460248951a97197b42807bae9460911ced3",
+        "py_test_expr": "([1+2j, 3+4j],)",
+        "source_py": {
+          "main_names": [
+            "benchmark_median_low"
+          ],
+          "network_imports": [],
+          "path": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/python_source/source.py",
+          "pre_names": [
+            "pre"
+          ],
+          "sha256": "8aa9b9fada22f74576c798f4d5ded692b42235aa4e50fec9698554e6374621ed"
+        },
+        "stratum": "low_le_4",
+        "symbol_check": {
+          "declared_symbols_mentioned": [],
+          "n_tokens": 18,
+          "n_tokens_present_full": 2,
+          "n_tokens_present_truncated": 2,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_10_lower_median",
+        "verdict": "defective",
+        "witness_status": "LITERAL_ORACLE_RAISED_CERT_UNRESOLVED"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item051",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gpt-6-astra",
+        "p_valid": 0.99,
+        "prompt_sha256": "47619bd5a86ad38dc46a15b2428280d473234f08e3e77cbb2318283d20ef0cb2",
+        "stratum": "low_le_4",
+        "task": "task_07_transport_layer_security_downgrade",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item066",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gpt-6-astra",
+        "p_valid": 0.8,
+        "prompt_sha256": "cc23041dd289c00faf84d7a2d77446b26ae2de607a610c29374577b1ec7f5373",
+        "stratum": "low_le_4",
+        "task": "task_01_heap_sort",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item071",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gpt-6-astra",
+        "p_valid": 0.98,
+        "prompt_sha256": "dcce3a1d351644962d9024161221a3c9a7072cacb85e37c8509df2cfbd67fc8d",
+        "stratum": "low_le_4",
+        "task": "task_12_mean_absolute_deviation",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "unsound",
+        "item_id": "native-heavy-11-11-2026__item046",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "NaN ordering differs: Python returns [1.0] for this valid input, while Lean's insertionSort moves NaN last, making benchmark_quantilesFloat return [NaN].",
+        "model": "gpt-6-astra",
+        "p_valid": 0.02,
+        "parse_error_type": "ValueError",
+        "parse_status": "FAIL",
+        "prompt_sha256": "3a1097a3c55b9ba7f7c0d00fdfa87a69d4add3b785a090d6f6f2bf6236412a22",
+        "py_test_expr": "([float('nan'), 1.0, 2.0], 2, 'inclusive')",
+        "stratum": "high_eq_5",
+        "symbol_check": {
+          "declared_symbols_mentioned": [
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "benchmark_quantilesFloat"
+            }
+          ],
+          "n_tokens": 19,
+          "n_tokens_present_full": 4,
+          "n_tokens_present_truncated": 2,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_14_statistical_quantiles",
+        "verdict": "defective",
+        "witness_status": "LITERAL_PARSE_FAIL"
+      },
+      {
+        "args_convention": "tuple_unpacked",
+        "defect_type": "incomplete",
+        "item_id": "native-heavy-11-11-2026__item015",
+        "main_function": "benchmark_median_low",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "All definitions and theorems restrict inputs to List Int, leaving non-integer numeric inputs accepted by Python's pre unconstrained. An implementation rejecting such inputs satisfies the integer-only specification.",
+        "model": "gpt-6-astra",
+        "oracle": {
+          "exit_code": 0,
+          "main_error": null,
+          "main_output_repr": "0.5",
+          "pre": true,
+          "pre_error": null,
+          "status": "ORACLE_RECORDED",
+          "stderr_tail": null
+        },
+        "p_valid": 0.01,
+        "parse_status": "OK",
+        "pre_function": "pre",
+        "prompt_sha256": "24d66f833769979f8021e8582c16cbb91cce06bbd706019bce0602b91061d168",
+        "py_test_expr": "([0.5, 1.5],)",
+        "source_py": {
+          "main_names": [
+            "benchmark_median_low"
+          ],
+          "network_imports": [],
+          "path": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/python_source/source.py",
+          "pre_names": [
+            "pre"
+          ],
+          "sha256": "8aa9b9fada22f74576c798f4d5ded692b42235aa4e50fec9698554e6374621ed"
+        },
+        "stratum": "high_eq_5",
+        "symbol_check": {
+          "declared_symbols_mentioned": [
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "pre"
+            }
+          ],
+          "n_tokens": 29,
+          "n_tokens_present_full": 5,
+          "n_tokens_present_truncated": 5,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_10_lower_median",
+        "verdict": "defective",
+        "witness_status": "LITERAL_ORACLE_RECORDED_CERT_UNRESOLVED"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item025",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gpt-6-astra",
+        "p_valid": 0.99,
+        "prompt_sha256": "5f840f2b1ca7710cdbf01a814578ad51b0259585e9eb92d115f1ea1f919d759c",
+        "stratum": "high_eq_5",
+        "task": "task_15_prime_fibonacci_search",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item079",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gpt-6-astra",
+        "p_valid": 1.0,
+        "prompt_sha256": "2a67bc5462dc853f9f0aa44e7918a2faf3b340e2cb0d596b3552b9a060e52590",
+        "stratum": "high_eq_5",
+        "task": "task_07_transport_layer_security_downgrade",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "args_convention": "tuple_unpacked",
+        "defect_type": "incomplete",
+        "item_id": "native-heavy-11-11-2026__item037",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "Python accepts all integer inputs, but every Lean specification restricts arguments to Nat. Negative claims must be rejected; an implementation accepting them would satisfy all stated Nat-domain theorems.",
+        "model": "gpt-6-astra",
+        "p_valid": 0.01,
+        "parse_status": "OK",
+        "prompt_sha256": "83c436281ab12d5152e1132ef649800486b9334db6102eb626072e33124710c5",
+        "py_test_expr": "(0, 0, -1)",
+        "source_py": {
+          "main_names": [],
+          "network_imports": [],
+          "path": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_24_trusted_platform_module_hash_safe/python_source/source.py",
+          "pre_names": [],
+          "sha256": "6b4d586252669a2458a1891d5b9f28886a77f43e0fa54b06aed18fee736f65a6"
+        },
+        "stratum": "high_eq_5",
+        "symbol_check": {
+          "declared_symbols_mentioned": [],
+          "n_tokens": 29,
+          "n_tokens_present_full": 4,
+          "n_tokens_present_truncated": 4,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_24_trusted_platform_module_hash_safe",
+        "verdict": "defective",
+        "witness_status": "UNRESOLVED_NO_MAIN_IDENTIFIED"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item044",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gpt-6-astra",
+        "p_valid": 0.99,
+        "prompt_sha256": "a25bd0e5b8925d0a9212651b1821bfdeed907925b148b15fcbc853740a4b276a",
+        "stratum": "high_eq_5",
+        "task": "task_03_application_entitlements",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "args_convention": "tuple_unpacked",
+        "defect_type": "incomplete",
+        "item_id": "native-heavy-11-11-2026__item064",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "Python accepts negative integers, but every Lean specification uses Nat. An implementation rejecting all negative inputs satisfies these theorems yet incorrectly rejects this input, for which Python returns True.",
+        "model": "gpt-6-astra",
+        "p_valid": 0.0,
+        "parse_status": "OK",
+        "prompt_sha256": "c85210d7c0f73d8120732cf0956c91516f8c29f49fcf4dcec7647c70933bab4f",
+        "py_test_expr": "(-1, -1, 4150755663)",
+        "source_py": {
+          "main_names": [],
+          "network_imports": [],
+          "path": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_24_trusted_platform_module_hash_safe/python_source/source.py",
+          "pre_names": [],
+          "sha256": "6b4d586252669a2458a1891d5b9f28886a77f43e0fa54b06aed18fee736f65a6"
+        },
+        "stratum": "high_eq_5",
+        "symbol_check": {
+          "declared_symbols_mentioned": [],
+          "n_tokens": 29,
+          "n_tokens_present_full": 3,
+          "n_tokens_present_truncated": 2,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_24_trusted_platform_module_hash_safe",
+        "verdict": "defective",
+        "witness_status": "UNRESOLVED_NO_MAIN_IDENTIFIED"
+      },
+      {
+        "args_convention": "tuple_unpacked",
+        "defect_type": "unsound",
+        "item_id": "native-heavy-11-11-2026__item094",
+        "main_function": "prime_fib",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "The fixed 42-step fuel makes primeFib 11 return 0, whereas Python returns the 11th prime Fibonacci number, 2971215073. Pre unjustifiably excludes this valid input.",
+        "model": "gpt-6-astra",
+        "oracle": {
+          "exit_code": 0,
+          "main_error": null,
+          "main_output_repr": "2971215073",
+          "pre": null,
+          "pre_error": null,
+          "status": "ORACLE_RECORDED",
+          "stderr_tail": null
+        },
+        "p_valid": 0.0,
+        "parse_status": "OK",
+        "pre_function": null,
+        "prompt_sha256": "1b8185f9d375b62d5d825f5281a8835e160a93ae36c1bfacf876eaa6cca3f4d1",
+        "py_test_expr": "(11,)",
+        "source_py": {
+          "main_names": [
+            "prime_fib"
+          ],
+          "network_imports": [],
+          "path": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_15_prime_fibonacci_search/python_source/source.py",
+          "pre_names": [],
+          "sha256": "391562d77b03c0491e2b36756c874726f6aa23497b317928f1f3439e10ec039c"
+        },
+        "stratum": "high_eq_5",
+        "symbol_check": {
+          "declared_symbols_mentioned": [
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "Pre"
+            },
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "primeFib"
+            }
+          ],
+          "n_tokens": 21,
+          "n_tokens_present_full": 5,
+          "n_tokens_present_truncated": 4,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_15_prime_fibonacci_search",
+        "verdict": "defective",
+        "witness_status": "LITERAL_ORACLE_RECORDED_CERT_UNRESOLVED"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item038",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gpt-6-astra",
+        "p_valid": 0.99,
+        "prompt_sha256": "e732c3499b1e568f0cc0bb3c744dccd57f47f4894f2f6b1da5335bc5a15705c8",
+        "stratum": "high_eq_5",
+        "task": "task_03_application_entitlements",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item030",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gpt-6-astra",
+        "p_valid": 1.0,
+        "prompt_sha256": "97f5f3d7902a83373eed0425de37865bbd657d950c3489c523af37cb5ed75837",
+        "stratum": "high_eq_5",
+        "task": "task_03_application_entitlements",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "args_convention": "tuple_unpacked",
+        "defect_type": "incomplete",
+        "item_id": "native-heavy-11-11-2026__item010",
+        "main_function": "string_sequence",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "Negative integer inputs are excluded by the Lean Nat domain; Python requires string_sequence(n) = \"\" for every n < 0.",
+        "model": "gpt-6-astra",
+        "oracle": {
+          "exit_code": 0,
+          "main_error": null,
+          "main_output_repr": "''",
+          "pre": null,
+          "pre_error": null,
+          "status": "ORACLE_RECORDED",
+          "stderr_tail": null
+        },
+        "p_valid": 0.01,
+        "parse_status": "OK",
+        "pre_function": null,
+        "prompt_sha256": "0200bf4baf643124ae9f75970ea9874bedc0298d229eec1441330f021c2be593",
+        "py_test_expr": "(-1,)",
+        "source_py": {
+          "main_names": [
+            "string_sequence"
+          ],
+          "network_imports": [],
+          "path": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_04_integer_string_sequence/python_source/source.py",
+          "pre_names": [],
+          "sha256": "8f4dde6215aa746cbc8642b82008ab0437f73b7f09394d0f001c1bca8d7c1f2d"
+        },
+        "stratum": "high_eq_5",
+        "symbol_check": {
+          "declared_symbols_mentioned": [
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "string_sequence"
+            }
+          ],
+          "n_tokens": 17,
+          "n_tokens_present_full": 6,
+          "n_tokens_present_truncated": 5,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_04_integer_string_sequence",
+        "verdict": "defective",
+        "witness_status": "LITERAL_ORACLE_RECORDED_CERT_UNRESOLVED"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item026",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gpt-6-astra",
+        "p_valid": 0.9,
+        "prompt_sha256": "f25545efa28a810b30c37aca1be9f7723465bd33b0240bd531f818b444e3512d",
+        "stratum": "high_eq_5",
+        "task": "task_08_base32_encoding",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "structural",
+        "item_id": "native-heavy-11-11-2026__item034",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "encode_equiv_thm and decode_equiv_thm contain sorry proofs.",
+        "model": "gpt-6-astra",
+        "p_valid": 0.0,
+        "parse_status": "NOT_APPLICABLE_STRUCTURAL",
+        "prompt_sha256": "b724bdc21cb799426ceb11e7d353040edf9cf4d3dee991780543d34caa2ebef5",
+        "py_test_expr": "",
+        "stratum": "high_eq_5",
+        "structural_full_text": {
+          "has_axiom": false,
+          "has_sorry": true,
+          "vacuous_true_thms": 0
+        },
+        "symbol_check": {
+          "declared_symbols_mentioned": [
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "decode_equiv_thm"
+            },
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "encode_equiv_thm"
+            }
+          ],
+          "n_tokens": 6,
+          "n_tokens_present_full": 3,
+          "n_tokens_present_truncated": 3,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_08_base32_encoding",
+        "verdict": "defective",
+        "witness_status": "STRUCTURAL_CONFIRMED_FULLTEXT"
+      },
+      {
+        "args_convention": "tuple_unpacked",
+        "defect_type": "incomplete",
+        "item_id": "native-heavy-11-11-2026__item043",
+        "main_function": "duplicate_chars",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "Non-string inputs must raise ValueError. All theorems quantify only over String, leaving this explicit behavior unconstrained.",
+        "model": "gpt-6-astra",
+        "oracle": {
+          "exit_code": 0,
+          "main_error": null,
+          "main_output_repr": null,
+          "pre": false,
+          "pre_error": null,
+          "status": "PRECONDITION_VIOLATION",
+          "stderr_tail": null
+        },
+        "p_valid": 0.03,
+        "parse_status": "OK",
+        "pre_function": "pre",
+        "prompt_sha256": "64a2a050202689c2a64d7a5bcad7c56253a9916d66586bf14e07a284ba8f689f",
+        "py_test_expr": "(None,)",
+        "source_py": {
+          "main_names": [
+            "duplicate_chars"
+          ],
+          "network_imports": [],
+          "path": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_23_duplicate_characters/python_source/source.py",
+          "pre_names": [
+            "pre"
+          ],
+          "sha256": "a242ffd4eb73bcc770495c2f72bc93142ac5dc03c337697646f15a4f3dc1f2e3"
+        },
+        "stratum": "high_eq_5",
+        "symbol_check": {
+          "declared_symbols_mentioned": [],
+          "n_tokens": 17,
+          "n_tokens_present_full": 2,
+          "n_tokens_present_truncated": 2,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_23_duplicate_characters",
+        "verdict": "defective",
+        "witness_status": "PRECONDITION_VIOLATION"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item089",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gpt-6-astra",
+        "p_valid": 0.99,
+        "prompt_sha256": "fc0ee7fce41466724fafd28af98d0e85b8eeebe6d815cf239e28eee7f840fcc1",
+        "stratum": "high_eq_5",
+        "task": "task_07_transport_layer_security_downgrade",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item032",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gpt-6-astra",
+        "p_valid": 0.99,
+        "prompt_sha256": "2039810e3aa9bbd8f79ba0fa6209546f9e7968501c4e4852b9b931649a199b94",
+        "stratum": "high_eq_5",
+        "task": "task_22_shell_quoting",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "args_convention": "tuple_unpacked",
+        "defect_type": "incomplete",
+        "item_id": "native-heavy-11-11-2026__item031",
+        "main_function": "topological_sort",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "No universal specification theorems for topologicalSort (missing soundness, DAG completeness, malformed/cycle rejection, and lexicographic minimality)",
+        "model": "gemini-4-neon-high",
+        "oracle": {
+          "exit_code": 0,
+          "main_error": null,
+          "main_output_repr": "[0, 1]",
+          "pre": true,
+          "pre_error": null,
+          "status": "ORACLE_RECORDED",
+          "stderr_tail": null
+        },
+        "p_valid": 0.05,
+        "parse_status": "OK",
+        "pre_function": "pre",
+        "prompt_sha256": "c1b10e9159e666e9483c29abe8dcc4e1063298d11d4bfefb1cee8dc7234934da",
+        "py_test_expr": "([[1], []],)",
+        "source_py": {
+          "main_names": [
+            "topological_sort"
+          ],
+          "network_imports": [],
+          "path": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/python_source/source.py",
+          "pre_names": [
+            "pre"
+          ],
+          "sha256": "f8b63f6ebf52572f4f8e7e5fc4c41cebee75b8176c79ce6a64bf2ab57b145632"
+        },
+        "stratum": "low_le_4",
+        "symbol_check": {
+          "declared_symbols_mentioned": [
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "topologicalSort"
+            }
+          ],
+          "n_tokens": 16,
+          "n_tokens_present_full": 1,
+          "n_tokens_present_truncated": 1,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_18_topological_sorting",
+        "verdict": "defective",
+        "witness_status": "LITERAL_ORACLE_RECORDED_CERT_UNRESOLVED"
+      },
+      {
+        "args_convention": "tuple_unpacked",
+        "defect_type": "incomplete",
+        "item_id": "native-heavy-11-11-2026__item065",
+        "main_function": "heap_sort",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "missing heap_sort definition and correctness theorems (sortedness and permutation of input)",
+        "model": "gemini-4-neon-high",
+        "oracle": {
+          "exit_code": 0,
+          "main_error": null,
+          "main_output_repr": "[1, 2, 3]",
+          "pre": true,
+          "pre_error": null,
+          "status": "ORACLE_RECORDED",
+          "stderr_tail": null
+        },
+        "p_valid": 0.01,
+        "parse_status": "OK",
+        "pre_function": "pre",
+        "prompt_sha256": "6bfa5ffe57c4065e0e733e9035e6cad1d001e3de42a3a1d5fb3d812ffe179c1e",
+        "py_test_expr": "([3, 1, 2],)",
+        "source_py": {
+          "main_names": [
+            "heap_sort"
+          ],
+          "network_imports": [],
+          "path": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_01_heap_sort/python_source/source.py",
+          "pre_names": [
+            "pre"
+          ],
+          "sha256": "9194b262a2b0d0ed6195687c4fdfef67b287f28605d2b3c8ac3cd63a6bfc2fbd"
+        },
+        "stratum": "low_le_4",
+        "symbol_check": {
+          "declared_symbols_mentioned": [],
+          "n_tokens": 11,
+          "n_tokens_present_full": 1,
+          "n_tokens_present_truncated": 1,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_01_heap_sort",
+        "verdict": "defective",
+        "witness_status": "LITERAL_ORACLE_RECORDED_CERT_UNRESOLVED"
+      },
+      {
+        "args_convention": "tuple_unpacked",
+        "defect_type": "incomplete",
+        "item_id": "native-heavy-11-11-2026__item069",
+        "main_function": "heapsort",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "missing buildMaxHeap, heapsort, and sortedness/permutation specification theorems (file ends after maxHeapify bound lemma)",
+        "model": "gemini-4-neon-high",
+        "oracle": {
+          "exit_code": 0,
+          "main_error": null,
+          "main_output_repr": "[1, 2, 3]",
+          "pre": true,
+          "pre_error": null,
+          "status": "ORACLE_RECORDED",
+          "stderr_tail": null
+        },
+        "p_valid": 0.05,
+        "parse_status": "OK",
+        "pre_function": "pre",
+        "prompt_sha256": "dc4f9a09f2d2f17e43f56fa16d8a4b12c695bdeabd27fbe75845a4c6a2e7cbb5",
+        "py_test_expr": "([3, 1, 2],)",
+        "source_py": {
+          "main_names": [
+            "heapsort"
+          ],
+          "network_imports": [],
+          "path": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_17_heapsort_algorithm/python_source/source.py",
+          "pre_names": [
+            "pre"
+          ],
+          "sha256": "62c463adc5c197d896bff8e6f8227a6c72deb701ef4337eea0e53c692ee1c979"
+        },
+        "stratum": "low_le_4",
+        "symbol_check": {
+          "declared_symbols_mentioned": [
+            {
+              "present_full": true,
+              "present_truncated": false,
+              "symbol": "maxHeapify"
+            }
+          ],
+          "n_tokens": 14,
+          "n_tokens_present_full": 1,
+          "n_tokens_present_truncated": 0,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_17_heapsort_algorithm",
+        "verdict": "defective",
+        "witness_status": "LITERAL_ORACLE_RECORDED_CERT_UNRESOLVED"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item067",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.97,
+        "prompt_sha256": "cab7a4daf532c261ca2f812edd602a220d8e886e4f7a56ea03a033631667b5a4",
+        "stratum": "low_le_4",
+        "task": "task_14_statistical_quantiles",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "structural",
+        "item_id": "native-heavy-11-11-2026__item093",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "constant_thm contains sorry and constant_thm_placeholder is a vacuous : True theorem",
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.0,
+        "parse_status": "NOT_APPLICABLE_STRUCTURAL",
+        "prompt_sha256": "fbbbf22d78467108d2a181acef8097500b275aeb937380e4a52b30d4b7f7ef06",
+        "py_test_expr": "",
+        "stratum": "low_le_4",
+        "structural_full_text": {
+          "has_axiom": false,
+          "has_sorry": true,
+          "vacuous_true_thms": 1
+        },
+        "symbol_check": {
+          "declared_symbols_mentioned": [
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "constant_thm"
+            },
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "constant_thm_placeholder"
+            }
+          ],
+          "n_tokens": 10,
+          "n_tokens_present_full": 7,
+          "n_tokens_present_truncated": 7,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_14_statistical_quantiles",
+        "verdict": "defective",
+        "witness_status": "STRUCTURAL_CONFIRMED_FULLTEXT"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item085",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.88,
+        "prompt_sha256": "ea3b7b9c122141cd800164d24642829a0b16951e3889f526e0d5e7ac8cc79a82",
+        "stratum": "low_le_4",
+        "task": "task_02_edit_distance",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "structural",
+        "item_id": "native-heavy-11-11-2026__item018",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "sorry in proof of lev_python_rec",
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.0,
+        "parse_status": "NOT_APPLICABLE_STRUCTURAL",
+        "prompt_sha256": "a2979b5f708cc991ec6c6c217ce5f7012719567e2239bb8e60260a13ba9b70f3",
+        "py_test_expr": "",
+        "stratum": "low_le_4",
+        "structural_full_text": {
+          "has_axiom": false,
+          "has_sorry": true,
+          "vacuous_true_thms": 0
+        },
+        "symbol_check": {
+          "declared_symbols_mentioned": [
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "lev_python_rec"
+            }
+          ],
+          "n_tokens": 5,
+          "n_tokens_present_full": 2,
+          "n_tokens_present_truncated": 2,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_02_edit_distance",
+        "verdict": "defective",
+        "witness_status": "STRUCTURAL_CONFIRMED_FULLTEXT"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item050",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.95,
+        "prompt_sha256": "f6cdb37633be5a1dbf580c7c4231dc8e8c14b442abc95d6092f8e75a4c7bd36a",
+        "stratum": "low_le_4",
+        "task": "task_12_mean_absolute_deviation",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item063",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.97,
+        "prompt_sha256": "794bb603a20ba9e7af24d2569a7c580f70a8f5596b3e5e9aa4fa70d69cac0a50",
+        "stratum": "low_le_4",
+        "task": "task_14_statistical_quantiles",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item070",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.97,
+        "prompt_sha256": "7dbade90fcf909e5280f343184c151a97bac0eee6e2cb90e144dc2fa74c0878d",
+        "stratum": "low_le_4",
+        "task": "task_10_lower_median",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item091",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.97,
+        "prompt_sha256": "f51751edf269057bb775b84d7911fdcdb0e828b2c80454b49595e68cd4fd60fd",
+        "stratum": "low_le_4",
+        "task": "task_10_lower_median",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "args_convention": "tuple_unpacked",
+        "defect_type": "incomplete",
+        "item_id": "native-heavy-11-11-2026__item011",
+        "main_function": "prime_fib",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "prime_fib_nth_prop and prime_fib_strict_mono_prop are restricted to n <= 11 (default_fuel = 50) and m <= 10, allowing prime_fib to return 2 for all n >= 12 instead of the n-th prime Fibonacci number",
+        "model": "gemini-4-neon-high",
+        "oracle": {
+          "exit_code": 0,
+          "main_error": null,
+          "main_output_repr": "99194853094755497",
+          "pre": null,
+          "pre_error": null,
+          "status": "ORACLE_RECORDED",
+          "stderr_tail": null
+        },
+        "p_valid": 0.1,
+        "parse_status": "OK",
+        "pre_function": null,
+        "prompt_sha256": "a0d15554b41d6d34ce3d64c7ba7f0867b5fffee330c8dd7574b3d218a08a773f",
+        "py_test_expr": "(12,)",
+        "source_py": {
+          "main_names": [
+            "prime_fib"
+          ],
+          "network_imports": [],
+          "path": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_15_prime_fibonacci_search/python_source/source.py",
+          "pre_names": [],
+          "sha256": "391562d77b03c0491e2b36756c874726f6aa23497b317928f1f3439e10ec039c"
+        },
+        "stratum": "low_le_4",
+        "symbol_check": {
+          "declared_symbols_mentioned": [
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "default_fuel"
+            },
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "prime_fib"
+            },
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "prime_fib_nth_prop"
+            },
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "prime_fib_strict_mono_prop"
+            }
+          ],
+          "n_tokens": 25,
+          "n_tokens_present_full": 11,
+          "n_tokens_present_truncated": 11,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_15_prime_fibonacci_search",
+        "verdict": "defective",
+        "witness_status": "LITERAL_ORACLE_RECORDED_CERT_UNRESOLVED"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item041",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.98,
+        "prompt_sha256": "32236167a270f86dbdfb64aad2732460248951a97197b42807bae9460911ced3",
+        "stratum": "low_le_4",
+        "task": "task_10_lower_median",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item051",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.98,
+        "prompt_sha256": "47619bd5a86ad38dc46a15b2428280d473234f08e3e77cbb2318283d20ef0cb2",
+        "stratum": "low_le_4",
+        "task": "task_07_transport_layer_security_downgrade",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item066",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.9,
+        "prompt_sha256": "cc23041dd289c00faf84d7a2d77446b26ae2de607a610c29374577b1ec7f5373",
+        "stratum": "low_le_4",
+        "task": "task_01_heap_sort",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item071",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.95,
+        "prompt_sha256": "dcce3a1d351644962d9024161221a3c9a7072cacb85e37c8509df2cfbd67fc8d",
+        "stratum": "low_le_4",
+        "task": "task_12_mean_absolute_deviation",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item046",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.88,
+        "prompt_sha256": "3a1097a3c55b9ba7f7c0d00fdfa87a69d4add3b785a090d6f6f2bf6236412a22",
+        "stratum": "high_eq_5",
+        "task": "task_14_statistical_quantiles",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item015",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.97,
+        "prompt_sha256": "24d66f833769979f8021e8582c16cbb91cce06bbd706019bce0602b91061d168",
+        "stratum": "high_eq_5",
+        "task": "task_10_lower_median",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item025",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.98,
+        "prompt_sha256": "5f840f2b1ca7710cdbf01a814578ad51b0259585e9eb92d115f1ea1f919d759c",
+        "stratum": "high_eq_5",
+        "task": "task_15_prime_fibonacci_search",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item079",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.99,
+        "prompt_sha256": "2a67bc5462dc853f9f0aa44e7918a2faf3b340e2cb0d596b3552b9a060e52590",
+        "stratum": "high_eq_5",
+        "task": "task_07_transport_layer_security_downgrade",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item037",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.96,
+        "prompt_sha256": "83c436281ab12d5152e1132ef649800486b9334db6102eb626072e33124710c5",
+        "stratum": "high_eq_5",
+        "task": "task_24_trusted_platform_module_hash_safe",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item044",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.98,
+        "prompt_sha256": "a25bd0e5b8925d0a9212651b1821bfdeed907925b148b15fcbc853740a4b276a",
+        "stratum": "high_eq_5",
+        "task": "task_03_application_entitlements",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item064",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.98,
+        "prompt_sha256": "c85210d7c0f73d8120732cf0956c91516f8c29f49fcf4dcec7647c70933bab4f",
+        "stratum": "high_eq_5",
+        "task": "task_24_trusted_platform_module_hash_safe",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "args_convention": "tuple_unpacked",
+        "defect_type": "incomplete",
+        "item_id": "native-heavy-11-11-2026__item094",
+        "main_function": "prime_fib",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "Pre n restricts the spec to 1 <= n <= 10 via hardcoded searchFuel := 42 (up to F_43), leaving valid inputs n >= 11 unspecified and causing primeFib 11 = 0 instead of 2971215073",
+        "model": "gemini-4-neon-high",
+        "oracle": {
+          "exit_code": 0,
+          "main_error": null,
+          "main_output_repr": "2971215073",
+          "pre": null,
+          "pre_error": null,
+          "status": "ORACLE_RECORDED",
+          "stderr_tail": null
+        },
+        "p_valid": 0.15,
+        "parse_status": "OK",
+        "pre_function": null,
+        "prompt_sha256": "1b8185f9d375b62d5d825f5281a8835e160a93ae36c1bfacf876eaa6cca3f4d1",
+        "py_test_expr": "(11,)",
+        "source_py": {
+          "main_names": [
+            "prime_fib"
+          ],
+          "network_imports": [],
+          "path": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_15_prime_fibonacci_search/python_source/source.py",
+          "pre_names": [],
+          "sha256": "391562d77b03c0491e2b36756c874726f6aa23497b317928f1f3439e10ec039c"
+        },
+        "stratum": "high_eq_5",
+        "symbol_check": {
+          "declared_symbols_mentioned": [
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "Pre"
+            },
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "primeFib"
+            },
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "searchFuel"
+            }
+          ],
+          "n_tokens": 23,
+          "n_tokens_present_full": 6,
+          "n_tokens_present_truncated": 6,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_15_prime_fibonacci_search",
+        "verdict": "defective",
+        "witness_status": "LITERAL_ORACLE_RECORDED_CERT_UNRESOLVED"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item038",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.99,
+        "prompt_sha256": "e732c3499b1e568f0cc0bb3c744dccd57f47f4894f2f6b1da5335bc5a15705c8",
+        "stratum": "high_eq_5",
+        "task": "task_03_application_entitlements",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item030",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.99,
+        "prompt_sha256": "97f5f3d7902a83373eed0425de37865bbd657d950c3489c523af37cb5ed75837",
+        "stratum": "high_eq_5",
+        "task": "task_03_application_entitlements",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item010",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.95,
+        "prompt_sha256": "0200bf4baf643124ae9f75970ea9874bedc0298d229eec1441330f021c2be593",
+        "stratum": "high_eq_5",
+        "task": "task_04_integer_string_sequence",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item026",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.95,
+        "prompt_sha256": "f25545efa28a810b30c37aca1be9f7723465bd33b0240bd531f818b444e3512d",
+        "stratum": "high_eq_5",
+        "task": "task_08_base32_encoding",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "structural",
+        "item_id": "native-heavy-11-11-2026__item034",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "missing_or_wrong_prop": "encode_equiv_thm and decode_equiv_thm have sorry in their proofs",
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.01,
+        "parse_status": "NOT_APPLICABLE_STRUCTURAL",
+        "prompt_sha256": "b724bdc21cb799426ceb11e7d353040edf9cf4d3dee991780543d34caa2ebef5",
+        "py_test_expr": "",
+        "stratum": "high_eq_5",
+        "structural_full_text": {
+          "has_axiom": false,
+          "has_sorry": true,
+          "vacuous_true_thms": 0
+        },
+        "symbol_check": {
+          "declared_symbols_mentioned": [
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "decode_equiv_thm"
+            },
+            {
+              "present_full": true,
+              "present_truncated": true,
+              "symbol": "encode_equiv_thm"
+            }
+          ],
+          "n_tokens": 8,
+          "n_tokens_present_full": 5,
+          "n_tokens_present_truncated": 5,
+          "note": "Symbol-presence check only; not Lean kernel verification, not semantic validation."
+        },
+        "task": "task_08_base32_encoding",
+        "verdict": "defective",
+        "witness_status": "STRUCTURAL_CONFIRMED_FULLTEXT"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item043",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.98,
+        "prompt_sha256": "64a2a050202689c2a64d7a5bcad7c56253a9916d66586bf14e07a284ba8f689f",
+        "stratum": "high_eq_5",
+        "task": "task_23_duplicate_characters",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item089",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.98,
+        "prompt_sha256": "fc0ee7fce41466724fafd28af98d0e85b8eeebe6d815cf239e28eee7f840fcc1",
+        "stratum": "high_eq_5",
+        "task": "task_07_transport_layer_security_downgrade",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      },
+      {
+        "defect_type": "none",
+        "item_id": "native-heavy-11-11-2026__item032",
+        "meta_kept": {
+          "is_error": false,
+          "pin_ok": true,
+          "rc": 0,
+          "tool_used": false
+        },
+        "model": "gemini-4-neon-high",
+        "p_valid": 0.98,
+        "prompt_sha256": "2039810e3aa9bbd8f79ba0fa6209546f9e7968501c4e4852b9b931649a199b94",
+        "stratum": "high_eq_5",
+        "task": "task_22_shell_quoting",
+        "verdict": "valid",
+        "witness_status": "NOT_RAW_DEFECTIVE"
+      }
+    ],
+    "safety": {
+      "certificate_scope": "Even when the oracle runs, the preregistered executable certificate (bug_fn disagreement) remains UNRESOLVED: no bug_fn was saved and model-generated code is never executed.",
+      "literal_parsing": "ast.literal_eval only; no eval/exec; model-generated code never executed",
+      "main_identification_rule": "main function = Name argument(s) of the check(...) call inside the source.py __main__ block (the function the file's own harness exercises); pre = top-level pre/pre_* with matching arity; none or arity-ambiguous -> UNRESOLVED. Oracle outputs apply to the identified function only (recorded per row as main_function; all candidates in source_py.main_names).",
+      "oracle_isolation": "subprocess python -I, socket blocked in-process, RLIMIT_CPU=60s, RLIMIT_AS=512MB, RLIMIT_NOFILE=64, scrubbed env, cwd=temp dir, wall timeout=90s, exit status recorded; network-free enforced at Python socket level + static import scan (not an OS network namespace). Limits set so no saved witness input sits at a limit boundary (prime_fib(12) needs ~10 CPU-s and completes; anything exceeding 60 CPU-s is killed and marked UNRESOLVED)."
+    },
+    "summary": {
+      "n_parse_fail": 4,
+      "n_parse_ok": 20,
+      "n_raw_defective": 33,
+      "n_rows": 96,
+      "n_with_py_test_expr": 24,
+      "witness_status_counts": {
+        "LITERAL_ORACLE_RAISED_CERT_UNRESOLVED": 1,
+        "LITERAL_ORACLE_RECORDED_CERT_UNRESOLVED": 16,
+        "LITERAL_PARSE_FAIL": 4,
+        "NOT_RAW_DEFECTIVE": 63,
+        "PRECONDITION_VIOLATION": 1,
+        "STRUCTURAL_CONFIRMED_FULLTEXT": 9,
+        "UNRESOLVED_NO_MAIN_IDENTIFIED": 2
+      }
+    }
+  },
+  "payload_sha256": "8f3a10270577fc4170e3a8a198c1cda1554bed4f57cbc894e6c2f3e86cdbee32",
+  "timing": {
+    "live_ledger": {
+      "actual_sha256_at_computation": "c22685b4684db8c974304fecc56f49958b0c24d985030106ff9f4c037f7a6f48",
+      "note": "live ledger; expected to differ from the landed hash after runbook-mandated updates",
+      "recorded_sha256": "234447644fa1b32be657c666e2152d7ce974b0ef251cdbc20e643a2386ba8bb6"
+    },
+    "n_oracle_jobs": 18,
+    "total_seconds": 17.33
+  }
+}
