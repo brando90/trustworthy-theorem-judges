@@ -3,8 +3,8 @@
 **Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/83_finite_sample_task_clustered_selective_risk_control_lean_and_empirical_start_25Dec2026/CKPT_exp83_risk.md>
 
 **Created:** 12-25-2026 15:44 CST
-**Last updated:** 12-25-2026 16:48 CST
-**Status:** AMENDMENT 03 DETERMINISTIC VERIFICATION AND INDEPENDENT RE-REVIEW COMPLETE; LANDING AND `agy` QA PENDING; ORIGINAL PROTOCOL AND PROBABILITY PROOF NOT CLOSED
+**Last updated:** 12-25-2026 16:52 CST
+**Status:** LANDED AS `dfa9e426`; DETERMINISTIC VERIFICATION AND INDEPENDENT RE-REVIEW COMPLETE; `agy` QA PENDING; ORIGINAL PROTOCOL AND PROBABILITY PROOF NOT CLOSED
 
 ## Goal
 Restore the preregistered Experiment 83 probability claim and four-benchmark, 1,000-task-disjoint-split protocol, or explicitly narrow every claim and document any prospective replacement. Keep population-risk miscoverage distinct from finite held-out exceedance and report selection, unconditional acceptance, and conditional acceptance separately.
@@ -88,3 +88,9 @@ Restore the preregistered Experiment 83 probability claim and four-benchmark, 1,
 - Frozen Amendment 03 section 4 originally instructed the epsilon shift. Section 9 now records a post-run erratum superseding only that implementation detail; the frozen text was not rewritten. The 16:42 CST run preserved all panels, H83a pairs, H83b panel records, completion flags, and splits exactly. Current summary SHA-256 is `bb54966293e730b3ef023dd21f396a851d260156f5ab710e83a274458c0440a6`; generated report SHA-256 is `46f5daa1f806c7b8af4091c2931c7c08a419200422a02d2f0234fac643b06815`; splits remain `dd37f0b857699b104a544dff9cbd5d0989ba5ca27b0d1d8c71b05f8aad4f0501`.
 - Current verification passes `14/14` tests, `36/36` cells and `36,000` evaluations plus 12 H83b pair and four panel records, four-file byte-identical reproduction, and `84/84` coordinator checks. Independent re-review later resolved the blockers with no new concrete blocker; landing and `agy` light QA remain pending. No original-protocol, independence, population-risk, or probability-proof closure is claimed.
 - Final review follow-up at 16:48 CST: independent re-review resolved both prior blockers and the literal-ceiling caveat with no new concrete blocker. Its non-blocking metadata note found the binary worst-excess maximum was clamped at `0.0`; initializing at negative infinity now reports the observed `-0.001022635770835903` at `n=29`, `alpha=0.15`, `delta=0.01`, rejection probability `0.008977364229164097`. Tests `14/14`, audit, and reproduction pass again; summary, generated report, panels, verdicts, and splits are unchanged. Landing and `agy` light QA remain pending.
+
+## Landing addendum (12-25-2026 16:52 CST)
+
+- [dfa9e4261b2d35985a58fe1b950dc3e34b36672b](https://github.com/brando90/trustworthy-theorem-judges/commit/dfa9e4261b2d35985a58fe1b950dc3e34b36672b) was pushed with `git push origin HEAD:main`; fetch then showed `HEAD == origin/main == dfa9e4261b2d35985a58fe1b950dc3e34b36672b` and `git status --porcelain` empty.
+- Post-commit tests passed `14/14`, independent audit passed `36/36` cells and `36,000` evaluations plus 12 H83b pair and four panel records, and reproduction was four-file byte-identical. Direct Lean compilation output exactly matched `results/lean_build83.txt`; all four Lean receipt hashes passed. The coordinator validator passed `84/84`, and every committed blob matched the pre-commit scanned candidate.
+- Independent re-review found no concrete blocker. Original-protocol, independence, population-risk, and probability-proof closure remain unclaimed; `agy` light QA (`1 model, 1 stage`) remains pending.

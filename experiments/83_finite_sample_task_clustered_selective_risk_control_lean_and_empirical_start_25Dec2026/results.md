@@ -2,8 +2,8 @@
 
 **Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/83_finite_sample_task_clustered_selective_risk_control_lean_and_empirical_start_25Dec2026/results.md>
 
-**Status:** POST-RUN AMENDMENT 03 SENSITIVITY COMPLETE WITH 16:44 POST-REVIEW ERRATA; AMENDMENT 02 FLOOR INVALID; ORIGINAL PROTOCOL AND PROBABILITY PROOF NOT CLOSED; INDEPENDENT RE-REVIEW COMPLETE; INTEGRATION AND `agy` QA PENDING
-**Last updated:** 12-25-2026 16:48 CST
+**Status:** LANDED AS `dfa9e426`; POST-RUN AMENDMENT 03 SENSITIVITY WITH POST-REVIEW ERRATA; ORIGINAL PROTOCOL AND PROBABILITY PROOF NOT CLOSED; `agy` QA PENDING
+**Last updated:** 12-25-2026 16:52 CST
 **Experiment:** `experiments/83_finite_sample_task_clustered_selective_risk_control_lean_and_empirical_start_25Dec2026/`
 
 ## Live phase ledger
@@ -21,7 +21,7 @@
 | Independent correction re-review | DONE; NO CONCRETE BLOCKERS | Independent review resolved both reporting blockers and the ceiling caveat; the final binary worst-excess metadata clamp was corrected and retested; this is not `agy` light QA |
 | Independent `agy` light QA | PENDING | `1 model, 1 stage` remains required after deterministic integration |
 | Final public-scope checks | DONE | Coordinator validator passed 84/84 checks: receipt and source hashes, JSON, relative links, sensitive-pattern scan, canonical-panel equality, execution-disabled historical sources, and direct/staged whitespace checks |
-| Landing | PENDING | Independent re-review is complete; coordinator has not committed or pushed the corrected Experiment 83 artifacts |
+| Landing | DONE | [dfa9e426](https://github.com/brando90/trustworthy-theorem-judges/commit/dfa9e4261b2d35985a58fe1b950dc3e34b36672b) pushed to `main`; `HEAD == origin/main`, clean tree, and all post-commit checks passed |
 
 ## Bottom line
 
@@ -158,4 +158,8 @@ elan run leanprover/lean4:v4.22.0 lean lean/ClusteredRiskControl.lean
 
 Numerical outputs are `results/summary83.json`, `results/splits83.json`, this generated report, and `results/run83_receipt.json`. The live root `results.md` and `CKPT_exp83_risk.md` carry phase and verification updates. Reproduction establishes determinism, not mathematical validity or the cause of the disclosed Exp81 transient.
 
-**TLDR-end:** [trustworthy-theorem-judges: Experiment 83 Amendment 03] Post-run ceiling-correction sensitivity is reported with conditional and unconditional denominators; Amendment 02 floor is invalid for general fractional losses, and original-protocol, independence, and probability-proof closure are not claimed.
+## Landing verification (12-25-2026 16:52 CST)
+
+[dfa9e4261b2d35985a58fe1b950dc3e34b36672b](https://github.com/brando90/trustworthy-theorem-judges/commit/dfa9e4261b2d35985a58fe1b950dc3e34b36672b) is on `origin/main`. The committed tree was clean and `HEAD == origin/main` after fetch. Post-commit verification passed `14/14` tests, `36/36` cells and `36,000` evaluations plus H83b records, four-file byte-identical reproduction, direct Lean compilation with output exactly matching all five saved axiom lines, `84/84` coordinator checks, and blob-for-blob equality with the 35-file scanned candidate. Independent re-review found no concrete blocker. Original-protocol, independence, population-risk, and probability-proof closure remain unclaimed; `agy` light QA is still pending.
+
+**TLDR-end:** [trustworthy-theorem-judges: Experiment 83 Amendment 03] Post-run ceiling-correction sensitivity is reported with conditional and unconditional denominators; Amendment 02 floor is invalid for general fractional losses, and original-protocol, independence, and probability-proof closure are not claimed. Landed as `dfa9e426`; `agy` QA remains pending.
