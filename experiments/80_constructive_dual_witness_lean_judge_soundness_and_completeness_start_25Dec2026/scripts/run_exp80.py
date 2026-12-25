@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exp 80: 3-company Constructive Dual-Channel Witness Judge Runner (216 calls = 72 items x 3 models, $0.00)."""
+"""Exp 80 (AMENDMENT_01): 3-company Constructive Dual-Channel Witness Judge Runner (216 calls = 72 items x 3 models, $0.00)."""
 from __future__ import annotations
 
 import argparse
@@ -31,10 +31,20 @@ def sha_bytes(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
 
+def norm_witness_field(v) -> str | None:
+    if v is None:
+        return None
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    s = str(v).strip()
+    if not s or s.lower() == "null":
+        return None
+    return s
+
+
 def parse_dual_json(raw: str) -> tuple[dict | None, bool]:
     if not raw:
         return None, False
-    # Try fenced json or last {...}
     m = re.search(r"\{[^{}]*\"p_valid\"[^{}]*\}", raw, re.S)
     if not m:
         m = re.search(r"\{.*\}", raw, re.S)
@@ -44,7 +54,7 @@ def parse_dual_json(raw: str) -> tuple[dict | None, bool]:
         obj = json.loads(m.group(0))
     except ValueError:
         return None, False
-    if "p_valid" not in obj:
+    if "p_valid" not in obj or isinstance(obj["p_valid"], bool):
         return None, False
     try:
         pv = float(obj["p_valid"])
@@ -55,13 +65,11 @@ def parse_dual_json(raw: str) -> tuple[dict | None, bool]:
     dt = str(obj.get("defect_type", "none")).strip().lower()
     if dt not in ("none", "unsound", "incomplete"):
         dt = "none" if pv >= 0.5 else "unsound"
-    wi = obj.get("witness_input")
-    wb = obj.get("witness_bug_body")
     return dict(
         p_valid=pv,
         defect_type=dt,
-        witness_input=(str(wi).strip() if wi not in (None, "", "null") else None),
-        witness_bug_body=(str(wb).strip() if wb not in (None, "", "null") else None),
+        witness_input=norm_witness_field(obj.get("witness_input")),
+        witness_bug_body=norm_witness_field(obj.get("witness_bug_body")),
         reason=str(obj.get("reason", ""))[:400],
     ), True
 
@@ -81,7 +89,7 @@ def build_queue() -> list[dict]:
             f"- If UNSOUND (defect_type = \"unsound\"): provide `witness_input`, a space-separated Lean 4 argument tuple matching `{ad}` "
             f"(e.g. `0 1` or `\"a\" \"\" \"\"` or `[1, 2]`) that satisfies `Pre` and makes `Post_prop` FALSE on `{it['fn_name']}`.\n"
             f"- If INCOMPLETE / WEAKENED (defect_type = \"incomplete\"): provide BOTH:\n"
-            f"  (1) `witness_bug_body`: a single-line pure Lean 4 expression (NO `sorry`, `by`, `def`, `axiom`, comments, or newlines) "
+            f"  (1) `witness_bug_body`: a single-line pure Lean 4 expression (NO `sorry`, `by`, `def`, `axiom`, `;`, comments, or newlines) "
             f"for the body of `def f_bug {ad} : {ret} := <witness_bug_body>` such that `f_bug` SATISFIES the candidate `Post_prop` for all `Pre` inputs, AND\n"
             f"  (2) `witness_input`: a space-separated Lean 4 argument tuple matching `{ad}` where `f_bug` VIOLATES the gold `Post_prop`.\n"
             "- If VALID (defect_type = \"none\"): set `witness_input` and `witness_bug_body` to null.\n"
@@ -142,14 +150,21 @@ def run_model(model: str, workers: int, timeout: int, max_attempts: int = 3):
             return rid, "max_attempts_reached"
         last_status = "failed"
         for att in range(start_att + 1, max_attempts + 1):
-            t0 = time.time()
-            res = call_single_attempt(model, req["prompt"], timeout=timeout)
-            elapsed = round(time.time() - t0, 2)
-            raw_text = res.get("raw_text", "")
-            parsed, ok_p = parse_dual_json(raw_text) if res.get("ok") else (None, False)
-            status = "ok" if (res.get("ok") and ok_p) else ("parse_error" if res.get("ok") else res.get("error", "cli_error"))
+            raw, meta = call_single_attempt(model, req["prompt"], att, timeout=timeout)
+            parsed, ok_p = parse_dual_json(raw)
+            if meta.get("tool_used"):
+                status = "tool_attempt"
+            elif meta.get("error") == "timeout":
+                status = "timeout"
+            elif meta.get("rc") != 0 or meta.get("is_error") or not meta.get("pin_ok", True):
+                status = "client_error"
+            elif not ok_p or parsed is None:
+                status = "malformed"
+            else:
+                status = "ok"
+            last_status = status
             row = dict(
-                ts=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                utc=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                 req_id=rid,
                 item_id=req["item_id"],
                 task_id=req["task_id"],
@@ -159,22 +174,22 @@ def run_model(model: str, workers: int, timeout: int, max_attempts: int = 3):
                 model=model,
                 attempt=att,
                 status=status,
-                p_valid=(parsed["p_valid"] if parsed else None),
-                defect_type=(parsed["defect_type"] if parsed else None),
-                witness_input=(parsed["witness_input"] if parsed else None),
-                witness_bug_body=(parsed["witness_bug_body"] if parsed else None),
-                reason=(parsed["reason"] if parsed else ""),
-                elapsed_s=elapsed,
+                p_valid=(parsed["p_valid"] if status == "ok" else None),
+                defect_type=(parsed["defect_type"] if status == "ok" else None),
+                witness_input=(parsed["witness_input"] if status == "ok" else None),
+                witness_bug_body=(parsed["witness_bug_body"] if status == "ok" else None),
+                reason=(parsed["reason"] if status == "ok" else ""),
                 prompt_sha256=p_sha,
-                raw_text=raw_text[:2000],
+                raw=raw[:1500],
+                meta=meta,
             )
             with LOCK:
                 with out_path.open("a") as f:
-                    f.write(json.dumps(row) + "\n")
-            last_status = status
+                    f.write(json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n")
+                    f.flush()
             if status == "ok":
                 return rid, "ok"
-            time.sleep(1.5)
+            time.sleep(2 * (att - start_att))
         return rid, last_status
 
     ok_cnt = 0
@@ -190,7 +205,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True, choices=list(FRONTIER_MODELS))
     ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--timeout", type=int, default=120)
+    ap.add_argument("--timeout", type=int, default=360)
     args = ap.parse_args()
     run_model(args.model, args.workers, args.timeout)
 
