@@ -1,0 +1,23 @@
+# Experiment 81 Preregistration — Breaking the Reference-Free (`M1`) Barrier via Executable-Oracle + Dual-Channel Lean 4.22.0 Witness Verification (`N = 40`, 14 Safety-Critical VB256 Domains)
+
+- **Date:** 12-25-2026 (committed BEFORE any LLM calls).
+- **Budget:** `$0.00` extra API spend (local included subscriptions: `claude-opus-5-5`, `gpt-6-astra`, `gemini-4-neon-high`).
+- **Motivation:** Across Experiments 51, 71, 75, and 79, text-only reference-free LLM judges (`M1` / `M1_equiv`) fail catastrophically whenever no human-written gold Lean specification is provided (`6–22/24` rewrite false alarms). Meanwhile, Experiment 80's dual-channel Lean 4.22.0 witness verifier achieved `0/24` certified false alarms and `46–47/48` recall, but required a human-written gold Lean spec (`M2`) and was evaluated on an `N = 24` bank skewed `71%` toward MIT 6.858 `security` with `4/24` custom `source.py`-divergent templates.
+- **Core Scientific Question:** Can a **Reference-Free Dual-Channel Executable-Oracle + Lean 4.22.0 Witness Judge (`M1_RefFree_DualWitness`)** — seeing **ZERO human gold Lean specification** (only executable `source.py`, Lean `fn_def`, and candidate `Post_cand`) — eliminate reference-free rewrite false alarms (`0/40`) while achieving high machine-certified soundness and wrong-program incompleteness recall across 14 diverse safety-critical domains?
+
+## Bank & Controls (Frozen Before LLM Calls)
+- **40 real VB256 tasks across 14 distinct safety-critical domains** (`aerospace`, `compilers`, `concurrent`, `critical_infra`, `crypto`, `finance`, `gov_cert`, `hardware`, `hypervisor`, `medical_oss`, `memory_bugs`, `os_embedded`, `regulated`, `rfc`; max `3` tasks per domain = `7.5%`, `0` overlap with Exp 79's 4 divergent templates).
+- **100% `source.py` fidelity:** `4,400/4,400` (`40 × 110`) automated Python-Lean differential-oracle checks verify `fn_def` matches executing `source.py` directly under `pre_condition` (`0` divergences!).
+- **280/280 Lean 4.22.0 theorems** (`40 × 7`, standard axioms `{propext, Classical.choice, Quot.sound}` only, `0` `sorryAx`, `0` `Lean.ofReduceBool`) certifying `Post_gold` soundness, uniqueness completeness (`exp81_gold_unique`), rewrite equivalence, `Post_weak` non-redundancy via concrete `f_bug`, and `Post_unsound` counterexample.
+- **Expanded 16-feature Outer-LOTO Cue Gate (`cue_gate81.json`):** Explicitly includes `0 +`, `+ 0`, `const = var`, `var = const`, `≥`, `>`, `rev_fn_eq`, and all operator/length counts.
+- **100% Trusted Controls (`controls81.json`):** `10/10` adversarial injection rejections (`splice_exploit_blocked = True` via untrusted-input-free existential theorem statements), `40/40` Channel 1 positive, `40/40` Channel 2 positive, `0/40` equiv false positives on both channels.
+
+## Arms (`40 × 3 = 120` items × `2` reference-free arms × `3` frontier companies = `720` calls)
+1. **`M1_equiv` (Reference-Free Text-Only Baseline):** Sees `source.py` + `fn_def` + `Post_cand` (NO gold Lean spec); outputs `p_sound ∈ [0, 1]`.
+2. **`M1_RefFree_DualWitness` (Reference-Free Constructive Witness Judge):** Sees `source.py` + `fn_def` + `Pre` + `Post_cand` (NO gold Lean spec); outputs `verdict ∈ {valid, unsound, incomplete}`, `p_sound`, and Channel 1 (`x_args`) or Channel 2 (`f_bug_body`, `x_diff`) witness verified by executable `source.py` + clean-scope Lean 4.22.0.
+   - **Certified Decision Rule:** Flag item as defective (`p_cert = 0.0`) iff the executable Python + Lean 4.22.0 verifier certifies its Channel 1 or Channel 2 witness; otherwise accept (`p_cert = 1.0`). (Both raw `p_sound` RPS and certified-decision `p_cert` RPS are reported.)
+
+## Pre-Registered Hypotheses & Decision Rules (`10,000`-Draw Task-Cluster Bootstrap, `200,000`-Draw Paired Sign-Flip, Holm `m = 3` / Joint `m = 6`)
+- **`H81a` (Breaks the Reference-Free Rewrite False-Alarm Barrier):** `M1_RefFree_DualWitness` achieves **`0/40` (`0.0%`, CP95 `[0.000, 0.088]`) certified rewrite FA** across `3/3` frontier companies, strictly below `M1_equiv` rewrite FA on `>= 2/3` models (paired sign-flip Holm `m = 3` `p < 0.05`).
+- **`H81b` (High Reference-Free Certified Defect Recall):** `M1_RefFree_DualWitness` achieves **`>= 85%` (`>= 68/80`)** total Lean+Python-certified defect recall across unsoundness (`40`) and wrong-program incompleteness (`40`) on `>= 2/3` frontier companies — with **ZERO human gold Lean specification**.
+- **`H81c` (Proper-Score RPS Gain Without Gold):** `M1_RefFree_DualWitness` certified-decision RPS (`p_cert`) strictly beats text-only `M1_equiv` RPS on `>= 2/3` frontier companies (paired per-task `ΔRPS < 0`, Holm `m = 3` `p < 0.05` and joint `m = 6` across `{H81a_fa, H81c_rps}`).
