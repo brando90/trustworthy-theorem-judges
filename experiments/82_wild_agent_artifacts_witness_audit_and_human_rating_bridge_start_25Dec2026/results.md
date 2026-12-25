@@ -14,8 +14,8 @@
 
 ## Revalidation ledger — AMENDMENT_02 full-artifact post-run sensitivity analysis (12-25-2026)
 
-**Status:** COMPLETE (started 2026-12-25T21:54Z UTC; worker reproduction verified 2026-12-25T22:05Z UTC; independent coordinator verification passed 44/44 assertions at 2026-12-25T22:46Z UTC; changes remain uncommitted for coordinator landing)
-**Last updated:** 2026-12-25T22:46Z UTC
+**Status:** LANDED AS `e544a92e` (worker reproduction and independent 44/44 verification complete; post-rebase verification passed; original executable-certificate hypotheses remain open)
+**Last updated:** 2026-12-25T22:54Z UTC
 
 This ledger tracks the deterministic revalidation only. The landed original and AMENDMENT_01 amended-proxy results above are preserved unchanged; nothing here rewrites them. Zero new model calls, paid API, account creation, or credit purchase. The original PREREG executable-certificate hypotheses remain **open**; this is a post-run sensitivity analysis of saved artifacts and saved predictions. Runtime: Vibe Desktop attached worker, model `mistral-5-0-flash`, effort `max`, Auto Approve; local deterministic Python 3.11.6 + numpy 2.2.6 + scipy 1.16.3 only.
 
@@ -76,4 +76,8 @@ python3 scripts/revalidate82.py --check-reproduction # recomputes and compares p
 
 Outcome: consecutive full runs produced byte-identical receipt payload SHA-256 values, and the formal `--check-reproduction` run reports `all_equal: true` for all three receipts (oracle subprocess outcomes included). Input integrity: **15/15 frozen landed inputs match** `INPUT_HASHES_exp82.sha256`; `results.md` is a live ledger (runbook-mandated updates) whose hash is recorded outside the payload so reproduction stays stable across ledger edits — launch verification of all 16 landed inputs (16/16 OK at HEAD `1726e128`) is in `CKPT_exp82_revalidation.md`. An earlier 10 s CPU rlimit sat exactly at the `prime_fib(12)` cost (~9.7 CPU-s) and flipped its outcome between runs; bounds were raised to 60 s CPU / 90 s wall (documented in the receipt and AMENDMENT_02) and stability re-verified. An independent coordinator rerun at 2026-12-25T22:36Z–22:37Z passed 44/44 direct assertions and reproduced the same payload hashes; only `generated_at_utc` and `timing.total_seconds` metadata changed in the four receipt files. Receipt payload hashes: structural `e40633b2…`, witnesses `8f3a1027…`, sensitivity `0b616045…` (full values in `results/revalidate82_reproduction.json`).
 
-**TLDR-end:** [trustworthy-theorem-judges: Experiment 82 revalidation] Independent verification passed 44/44 assertions and payload reproduction; H82a/H82b remain NOT_CONFIRMED and all executable certificates remain UNRESOLVED.
+## Landing verification (2026-12-25T22:54Z)
+
+[e544a92e8eb8c3c653cee4f98fff9473bf3230e4](https://github.com/brando90/trustworthy-theorem-judges/commit/e544a92e8eb8c3c653cee4f98fff9473bf3230e4) is on `origin/main` after a clean rebase and push. The rebased commit passed full revalidation, formal `--check-reproduction` with `all_equal: true`, 15/15 frozen-input hashes, and 44/44 independent assertions. The only manifest exception is the intentionally edited live `results.md`; its hash is outside the reproduction payload. All eight committed blobs match the scanned candidate, receipt metadata generated during verification was preserved privately and restored, and the final tree was clean with `HEAD == origin/main`.
+
+**TLDR-end:** [trustworthy-theorem-judges: Experiment 82 revalidation] Independent verification passed 44/44 assertions and payload reproduction; H82a/H82b remain NOT_CONFIRMED and all executable certificates remain UNRESOLVED. Landed as `e544a92e`.

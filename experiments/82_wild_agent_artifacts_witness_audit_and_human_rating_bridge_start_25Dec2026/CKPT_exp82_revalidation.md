@@ -1,8 +1,8 @@
 # CKPT — Experiment 82 deterministic full-artifact revalidation
 
-**Status:** COMPLETE (worker reproduction verified 2026-12-25T22:05Z UTC; independent coordinator verification passed 44/44 assertions at 2026-12-25T22:46Z UTC; uncommitted for coordinator landing)
+**Status:** LANDED AS `e544a92e` (worker and independent verification complete; post-rebase checks passed; original executable-certificate hypotheses remain open)
 **Started:** 2026-12-25T21:54Z (UTC)
-**Last updated:** 2026-12-25T22:46Z (UTC)
+**Last updated:** 2026-12-25T22:54Z (UTC)
 
 ## Launch acknowledgement (recorded before meaningful execution)
 
@@ -70,3 +70,9 @@ All cells defined prospectively in `AMENDMENT_02_FULL_ARTIFACT_REVALIDATION_12-2
 - The C4 wording now distinguishes recorded outcome classes from wrapper exit codes: all 18 wrapper subprocesses exited `0` after outcome capture; 16 outcomes were ORACLE_RECORDED, with the other outcome classes listed separately.
 - New and changed revalidation files passed independent hygiene scans. Pre-existing frozen QA, prediction-metadata, and slice files contain separate local-link/metadata and identity-removed rating-array concerns. Those frozen files were not edited and their hashes were not changed; they require separate owner/privacy review rather than silent modification in this revalidation.
 - Verification-created temporary directories were left intact for forensic review. No commit, push, model call, paid API, sealed-data access, or outward contact occurred.
+
+## Landing addendum (2026-12-25T22:54Z)
+
+- [e544a92e8eb8c3c653cee4f98fff9473bf3230e4](https://github.com/brando90/trustworthy-theorem-judges/commit/e544a92e8eb8c3c653cee4f98fff9473bf3230e4) was rebased cleanly onto the latest `main` and pushed with `git push origin HEAD:main`; fetch then showed `HEAD == origin/main == e544a92e8eb8c3c653cee4f98fff9473bf3230e4` and an empty status.
+- Post-rebase verification passed full revalidation, `--check-reproduction` with `all_equal: true`, 15/15 frozen-input hashes, and 44/44 independent assertions. The only full-manifest exception was the intentionally edited live `results.md`, whose hash is outside the reproduction payload. All eight committed blobs matched the scanned candidate.
+- Receipt metadata produced during verification was copied to private evidence and restored to the reviewed commit bytes, leaving a clean tree. Verification-created temporary directories remain intact for forensic review. Pre-existing frozen hygiene concerns remain separately owned and unchanged. No new model call, paid API, sealed-data access, or outward contact occurred.
