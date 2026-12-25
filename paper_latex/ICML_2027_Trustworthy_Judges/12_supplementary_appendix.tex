@@ -2,32 +2,12 @@
 % Labels and internal references use the supp: prefix to avoid collisions with the compact main paper.
 % !TEX root = 00_main.tex
 % TLDR: Derivations, floor sensitivity, rubric, harness table, full tables, traceability, pre-registration of the judge-building experiment.
-\section{Derivations}
-\label{supp:app:derivations}
-\paragraph{RPS decomposition.}
-Let $P_c=\Pr(R\le c)$ under $p^*$, so $\mathbb E\,\mathbf 1\{R\le c\}=P_c$. For each threshold $c$,
-\[
-\mathbb E\,(Q_c-\mathbf 1\{R\le c\})^2=(Q_c-P_c)^2+P_c(1-P_c).
-\]
-Summing over $c$ and dividing by $5$ gives $\mathbb E\,S(q,R)=D(q,p^*)+U(p^*)$ with $D=\tfrac15\sum_{c}(Q_c-P_c)^2$ and $U=\tfrac15\sum_c P_c(1-P_c)$.
-$U$ does not depend on $q$, and $D=0$ iff all cumulative probabilities agree, i.e.\ $q=p^*$; hence $S$ is strictly proper.
-Even a perfect forecast has $\mathbb E\,S=U>0$ when raters disagree, so a positive RPS alone does not show a defective judge.
-\emph{Example.} If half the raters say 3 and half say 5, the forecast $(\tfrac12\text{ on }3,\tfrac12\text{ on }5)$ has RPS $0.10$, while the point mass on $4$, which has the same mean, has RPS $0.20$. Correlation and the mean cannot tell them apart.
-
-\paragraph{Correlation sees one term of the squared error.}
-For judge means $x_i$ and human means $y_i$ with means $\mu_x,\mu_y$, standard deviations $s_x,s_y$ and Pearson correlation $r$,
-\[
-\tfrac1n\textstyle\sum_i (x_i-y_i)^2=(\mu_x-\mu_y)^2+(s_x-s_y)^2+2s_xs_y(1-r).
-\]
-Only the last term depends on $r$; the first is the squared bias and the second the scale mismatch.
-If $x_i=a+by_i$ with $b>0$ then $r=1$ for every $a$ and $b$, although the error is $(a+(b-1)\mu_y)^2+(b-1)^2s_y^2$.
-Example: human scores $(0,0.25,0.5)$ and judge scores $(0.5,0.75,1)$ have $r=1$ and mean squared error $0.25$.
-
-\section{Probability-floor sensitivity}
+\section{Extended Probability-Floor and Per-Study Harness Tables}
 \label{supp:app:floor}
-The judge forecast is a histogram of three sampled scores per model, so most bins are empty and CE depends on the floor.
-\Cref{supp:tab:floor} shows the selected judge of \cref{supp:sec:exp22} on the test split with three floors ($\epsilon=10^{-6}$ as in the main text, $10^{-3}$, and Laplace smoothing with $0.5$).
-CE moves by more than $4$ nats between the first two floors, RPS by about $0.001$.
+\label{supp:app:harness}
+\label{supp:app:rubric}
+Derivations (\cref{app:derivations}) and the human rating protocol (\cref{app:rubric}) appear in the core appendix.
+\Cref{supp:tab:floor} reports the full three-floor sensitivity table for the canonical test split, and \cref{supp:tab:harness} lists the exact per-study model and harness provenance for every experiment in the supplementary narrative.
 \begin{table}[H]
 \caption{Test split, selected judge of \cref{supp:sec:exp22}, three floors.}
 \label{supp:tab:floor}
@@ -42,20 +22,9 @@ Laplace 0.5 & 0.1466 & 1.934 & 0.5852\\
 \bottomrule
 \end{tabular}
 \end{table}
-The constant forecast is a smooth distribution and does not need a floor; a comparison of CE between a floored sampled histogram and a smooth constant is therefore uneven, which is another reason RPS is the headline.
 
-\section{Rating protocol}
-\label{supp:app:rubric}
-Raters receive three files per task (Python source, reference Lean file, artifact Lean file) and rate statement coverage only. A reference theorem counts as covered if the artifact has the same theorem, a logically equivalent one, a stronger one implying it, or a small set of lemmas that clearly recovers it.
-Base score: $5$ all reference guarantees covered; $4$ mostly covered with one or two minor gaps; $3$ partial, at least one important gap; $2$ weak, fewer than half covered; $1$ none covered but at least one non-vacuous relevant theorem; $0$ vacuous or broken.
-Spam adjustment: if obvious theorem spam is present, lower by up to $1$ (a handful) or up to $2$ (it dominates).
-If unsure between two adjacent scores, choose the lower one unless the higher is clearly justified.
-Raters fill a personal sheet with the final score, an attestation of whether AI assistance was used, four checklist columns, minutes spent and confidence.
-
-\section{Harness and model for every result}
-\label{supp:app:harness}
 \begin{table}[H]
-\caption{Harness and model behind each number. ``Cached'' means saved earlier runs re-scored with no new call.}
+\caption{Per-study harness and model provenance. ``Cached'' means saved earlier runs re-scored with no new call.}
 \label{supp:tab:harness}
 \centering\scriptsize
 \begin{tabular}{p{2.2cm}p{12.8cm}}
@@ -75,7 +44,7 @@ Result & Judge scores and metrics\\
 \Cref{supp:sec:corr} (Exp 52) & No judge call: released scores of public judges (G-Eval GPT-4, BiGGen-Bench judges, HANNA ChatGPT), a Lean 4.22.0 and Mathlib proof, CPU Python.\\
 \Cref{supp:sec:e54,supp:sec:e57_65} (Exps 54, 57--65) & Claude Opus 5.5, GPT-6 Astra, and GPT-6.1 Sol via university AI API gateway, no tools; Lean 4.22.0 kernel verification with \texttt{\{propext, Quot.sound\}} only (Exps 58, 59, 61 halted fail-closed at Round-1 cue gates with 0 calls).\\
 \Cref{supp:sec:e68_69_56_23} (Exps 23, 56, 68, 69) & Local included subscriptions (\$0 extra spend): Claude Opus 5.5 (Claude Code CLI high, tools disabled), GPT-6 Astra (Codex CLI high, read-only sandbox), Gemini 4 Neon High (Antigravity CLI \texttt{agy}, \texttt{--sandbox --disable-slash-commands}; text mode lacks structured tool telemetry). Lean 4.22.0 (+ Mathlib for Exp 23).\\
-\Cref{supp:sec:e70_73} (Exps 70--80) & Local included subscriptions (\$0 extra spend): same three CLI harnesses as Exps 68--69; Exps 72, 74 Part~A, 75 Part~A, 76, 77, and~78 use deterministic CPU Python / Lean 4.22.0 (+ Mathlib, \texttt{\{propext, Classical.choice, Quot.sound\}} only) with 0 new LLM calls; Exps 79 ($432/432$) and~80 ($216/216$) use the same three local CLI harnesses and clean-scope Lean~4.22.0. Dual-company \texttt{agy} (\texttt{gemini-4-carbon-high}) + Codex (\texttt{gpt-6-astra} high) Light QA on Exps 74--80 and final manuscript.\\
+\Cref{supp:sec:e70_73} (Exps 70--83) & Local included subscriptions (\$0 extra spend): same three CLI harnesses as Exps 68--69; Exps 72, 74 Part~A, 75 Part~A, 76, 77, 78, and~83 use deterministic CPU Python / Lean 4.22.0 (+ Mathlib, \texttt{\{propext, Classical.choice, Quot.sound\}} only) with 0 new LLM calls; Exps 79 ($432/432$), 80 ($216/216$), 81 ($720/720$), and~82 ($96/96$) use the same three local CLI harnesses and clean-scope Lean~4.22.0.\\
 New artifacts (generation) & GPT-6 Astra (Codex, xhigh), Claude Fable 5.1 (Claude Code, max), Grok 4.7 (Grok CLI, xhigh), Gemini 4 Argon (Antigravity CLI, high), 25 each. Old artifacts: claude-3-7-sonnet-20250219, temperature 0.7, single call.\\
 \bottomrule
 \end{tabular}
@@ -147,27 +116,27 @@ Every number in the main text is copied from the file named here, in the anonymi
 \toprule
 Item & Source file\\
 \midrule
-\Cref{supp:tab:exp22}, \cref{supp:tab:mse}, floor table & \texttt{experiments/22\_\allowbreak{}evaluate\_\allowbreak{}veribench\_\allowbreak{}judges\_\allowbreak{}on\_\allowbreak{}75\_\allowbreak{}outputs\_\allowbreak{}\ldots/results.md}, Panel A (section 2) and probability-floor sensitivity\\
-Eight-judge table, \cref{supp:sec:exp22} training objective & same file, Panel B (section 3) and Panel C (section 4, 1{,}000 splits)\\
-\Cref{supp:tab:exp25}, set-aware constant, human ceiling, learning curve, \cref{supp:fig:lc} & \texttt{experiments/25\_\allowbreak{}do\_\allowbreak{}more\_\allowbreak{}human\_\allowbreak{}ratings\_\allowbreak{}improve\_\allowbreak{}judge\_\allowbreak{}evaluation\_\allowbreak{}old\_\allowbreak{}new\_\allowbreak{}pooled\_\allowbreak{}\ldots/RESULTS.md}, with \texttt{results/aggregates.json}, \texttt{results/setaware.json}, \texttt{results/learning\_\allowbreak{}curve.png}\\
-Old and new set means, 247 ratings, raters, 91.5\% in $\{4,5\}$, overlap of tasks & \texttt{experiments/26\_\allowbreak{}how\_\allowbreak{}new\_\allowbreak{}and\_\allowbreak{}old\_\allowbreak{}human\_\allowbreak{}ratings\_\allowbreak{}\ldots/results.md}\\
-\Cref{supp:tab:cert}, 24-series fitted map, 7 of 24 non-missing reference matches, labels with Spearman $-0.04$ & Anonymized companion archive: corrected-label panel rescore (\texttt{RESULTS.md}) and historical reference provenance audit (\texttt{REPORT.md})\\
-\Cref{supp:sec:exp27} design & \texttt{experiments/27\_\allowbreak{}build\_\allowbreak{}a\_\allowbreak{}judge\_\allowbreak{}that\_\allowbreak{}beats\_\allowbreak{}the\_\allowbreak{}constant\_\allowbreak{}forecast\_\allowbreak{}\ldots/PREREG.md}\\
-\Cref{supp:fig:scatter}, old and new set offsets, share of 5s, 55 of 100 new artifacts with two ratings & \texttt{scripts/fig\_scatter.py} run on \texttt{experiments/27\_\allowbreak build\_\allowbreak a\_\allowbreak judge\_\allowbreak \ldots/data\_11-24-2026/*.csv}, and \texttt{experiments/26\_\ldots/results.md}\\
-Rating protocol, appendix \ref{supp:app:rubric} & \texttt{experiments/09\_\allowbreak{}prepare\_\allowbreak{}packets\_\allowbreak{}and\_\allowbreak{}collect\_\allowbreak{}human\_\allowbreak{}ratings\_\allowbreak{}\ldots/rating\_\allowbreak{}task\_\allowbreak{}packet/human\_\allowbreak{}judgements\_\allowbreak{}prompt.md}\\
-254-rating re-score, H4 \texttt{G9}/\texttt{FG8}, \texttt{candidate-fsc-v1}, bias \& power & \texttt{experiments/27\_\ldots/RESULTS\_11-30-2026.md}, \texttt{experiments/28\_\ldots/RESULTS\_11-26-2026.md}, \texttt{experiments/29\_\ldots/results.md}, \texttt{experiments/30\_\ldots/RESULTS.md}, \texttt{experiments/32\_\ldots/results.md}, \texttt{experiments/34\_\ldots/results.md}\\
-Diagnostics Exps 35, 36, 37 (cohort decomposition, rater slices, hard stratum) & \texttt{experiments/35\_\ldots/results.md}, \texttt{experiments/36\_\ldots/results.md}, \texttt{experiments/37\_\ldots/results.md}\\
-Same-harness rerun, \cref{supp:tab:app38} (Exps 38, 45) & \texttt{experiments/38\_\ldots/results.md}, \texttt{experiments/45\_\ldots/results.md}\\
-Shuffle controls, ablations, rating budget, \cref{supp:tab:app40} (Exps 40, 41, 42) & \texttt{experiments/40\_\ldots/results.md}, \texttt{experiments/41\_\ldots/results.md}, \texttt{experiments/42\_\ldots/results.md}\\
-Failed proxy, \cref{supp:tab:app43} (Exp 43) & \texttt{experiments/43\_\ldots/results.md}\\
-\Cref{supp:tab:exp50} (Exp 50, Stage A) & \texttt{experiments/50\_\ldots/results.md}\\
-\Cref{supp:tab:exp51} (Exp 51) & \texttt{experiments/51\_\ldots/results.md}\\
-\Cref{supp:tab:app52} (Exp 52) & \texttt{experiments/52\_\ldots/results.md}, \texttt{results/metrics.csv}, \texttt{lean/CorrInvariance.lean}\\
-\Cref{supp:sec:lean} (Exps 44, 46, 47, 49) & \texttt{experiments/44\_\ldots/results.md}, \texttt{46\_\ldots/results.md}, \texttt{47\_\ldots/results.md}, \texttt{49\_\ldots/results.md}\\
-\Cref{supp:sec:subtle,supp:sec:e53,supp:sec:e54} (Exps 50 A2, 53, 54) & \texttt{experiments/50\_\ldots/AMENDMENT\_02\_*.md}, \texttt{53\_\ldots/results.md}, \texttt{54\_\ldots/results.md}\\
-\Cref{supp:sec:e57_65} (Exps 57--65) & \texttt{experiments/57\_\ldots/results.md} through \texttt{65\_\ldots/results.md}\\
-\Cref{supp:sec:e68_69_56_23} (Exps 23, 56, 68, 69) & \texttt{experiments/23\_\ldots/results.md}, \texttt{56\_\ldots/summary\_neon\_agy.json}, \texttt{68\_\ldots/results.md}, \texttt{69\_\ldots/results.md}\\
-\Cref{supp:sec:e70_73} (Exps 70--80) & \texttt{experiments/70\_\ldots/results.md} through \texttt{80\_\ldots/results.md} (\texttt{summary70.json}--\texttt{summary80.json}, \texttt{fig\_\allowbreak{}exp77\_\allowbreak{}loto\_\allowbreak{}mcb\_\allowbreak{}recalibration.pdf}, \texttt{fig\_\allowbreak{}exp78\_\allowbreak{}method2\_\allowbreak{}vs\_\allowbreak{}method4\_\allowbreak{}murphy.pdf}, \texttt{fig\_\allowbreak{}exp80\_\allowbreak{}dual\_\allowbreak{}witness\_\allowbreak{}soundness\_\allowbreak{}completeness.pdf})\\
+\Cref{supp:tab:exp22}, \cref{supp:tab:mse}, floor table & Anonymized archive Study~22 results (Panel~A and probability-floor sensitivity)\\
+Eight-judge table, \cref{supp:sec:exp22} training objective & Same archive record, Panel~B and Panel~C ($1{,}000$ splits)\\
+\Cref{supp:tab:exp25}, set-aware constant, human ceiling, learning curve, \cref{supp:fig:lc} & Anonymized archive Study~25 results (\texttt{aggregates.json}, \texttt{setaware.json})\\
+Old and new set means, 247 ratings, raters, 91.5\% in $\{4,5\}$, overlap of tasks & Anonymized archive Study~26 results\\
+\Cref{supp:tab:cert}, 24-series fitted map, 7 of 24 non-missing reference matches, labels with Spearman $-0.04$ & Anonymized companion archive: corrected-label panel rescore and historical reference provenance audit\\
+\Cref{supp:sec:exp27} design & Anonymized archive Study~27 preregistration\\
+\Cref{supp:fig:scatter}, old and new set offsets, share of 5s, 55 of 100 new artifacts with two ratings & Anonymized archive Study~27 frozen data (11-24-2026) and Study~26 summary\\
+Rating protocol, appendix \ref{supp:app:rubric} & Anonymized archive Study~09 human rating packet rubric\\
+254-rating re-score, H4 \texttt{G9}/\texttt{FG8}, nested candidate, bias \& power & Anonymized archive Studies~27--30, 32, and~34\\
+Diagnostics Exps 35, 36, 37 (cohort decomposition, rater slices, hard stratum) & Anonymized archive Studies~35--37\\
+Same-harness rerun, \cref{supp:tab:app38} (Exps 38, 45) & Anonymized archive Studies~38 and~45\\
+Shuffle controls, ablations, rating budget, \cref{supp:tab:app40} (Exps 40, 41, 42) & Anonymized archive Studies~40--42\\
+Failed proxy, \cref{supp:tab:app43} (Exp 43) & Anonymized archive Study~43\\
+\Cref{supp:tab:exp50} (Exp 50, Stage A) & Anonymized archive Study~50\\
+\Cref{supp:tab:exp51} (Exp 51) & Anonymized archive Study~51\\
+\Cref{supp:tab:app52} (Exp 52) & Anonymized archive Study~52 (metrics table and Lean invariance proof)\\
+\Cref{supp:sec:lean} (Exps 44, 46, 47, 49) & Anonymized archive Studies~44, 46, 47, and~49\\
+\Cref{supp:sec:subtle,supp:sec:e53,supp:sec:e54} (Exps 50 A2, 53, 54) & Anonymized archive Studies~50 (Amendment~02), 53, and~54\\
+\Cref{supp:sec:e57_65} (Exps 57--65) & Anonymized archive Studies~57--65\\
+\Cref{supp:sec:e68_69_56_23} (Exps 23, 56, 68, 69) & Anonymized archive Studies~23, 56, 68, and~69\\
+\Cref{supp:sec:e70_73} (Exps 70--83) & Anonymized archive Studies~70--83 (JSON summaries, Lean~4.22.0 witness receipts, and vector figures)\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -235,13 +204,13 @@ Pre-registration order was checked in the git history of the artifact repository
 \toprule
 Exp & Pre-registration before scoring? (git) & Review\\
 \midrule
-38 & Yes: the pre-registration commit \texttt{b8211757} (12-02 20:58 PST) precedes the judge calls (21:10 to 21:23 per the results file); the results arrive in the later bulk commit \texttt{00a001f3} (12-03 07:20). & Self-review by the analysis model.\\
-39 & Plan lock with no scoring; its pre-registration is in \texttt{b8211757}. & None found.\\
-40--45 & Not verifiable: the pre-registration and the results share commit \texttt{00a001f3}. & Light review.\\
-46, 47 & No: the Exp 46 pre-registration commit \texttt{3de99dfd} (21:11) follows the 21:05 smoke test and the 21:10 start of Set A judging, and the Exp 47 one (\texttt{b5630b0d}, 21:21) follows those calls; Exp 46 changed its prompt, generator and keyword baseline after outputs were seen. & Three-reviewer model review for Exp 46 (pass with fixes, applied); the pooled table was not re-derived.\\
-49 & Yes: the pre-registration commit precedes the Lean checks and the scoring. & Counts re-derived; no separate review.\\
+38 & Yes: the pre-registration timestamp (12-02 20:58 PST) precedes the judge calls (21:10 to 21:23 per the results file); the results arrive in a later commit (12-03 07:20). & Self-review by the analysis model.\\
+39 & Plan lock with no scoring; pre-registered at the same 12-02 20:58 timestamp. & None found.\\
+40--45 & Not verifiable: the pre-registration and the results share one commit. & Light review.\\
+46, 47 & No: the Exp 46 pre-registration (21:11) follows the 21:05 smoke test and the 21:10 start of Set A judging, and the Exp 47 one (21:21) follows those calls; Exp 46 changed its prompt, generator and keyword baseline after outputs were seen. & Three-reviewer model review for Exp 46 (pass with fixes, applied); the pooled table was not re-derived.\\
+49 & Yes: the pre-registration precedes the Lean checks and the scoring. & Counts re-derived; no separate review.\\
 50 & Yes: the pre-registration precedes the analysis scripts by three minutes. & No model review of the results (the promised multi-model review did not run); a standalone recompute reproduces the point estimates.\\
-51 & Yes for the pre-registration (\texttt{b0954381}) and the bank freeze (\texttt{c7d75292}), which precede the first call; Amendments 2 and 3 (\texttt{000bffc3}, \texttt{3ec306f9}) followed the Astra smoke test and preceded the runs they affect. & Self-audit only; the plan was reviewed by three models before the calls, the results were not.\\
+51 & Yes for the pre-registration and the bank freeze, which precede the first call; Amendments 2 and 3 followed the Astra smoke test and preceded the runs they affect. & Self-audit only; the plan was reviewed by three models before the calls, the results were not.\\
 52 & No: the pre-registration and the results share one commit. & None recorded; the point estimates were recomputed from the committed metric table, and the raw data were not.\\
 \bottomrule
 \end{tabular}

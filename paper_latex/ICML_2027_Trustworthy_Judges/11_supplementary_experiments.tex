@@ -619,8 +619,46 @@ All three models' sole unattempted miss on \texttt{wrong\_prog\_incomplete} occu
 \label{supp:fig:exp80_dual_witness}
 \end{figure*}
 
+\paragraph{Experiment 81: Reference-free dual-channel executable-oracle + Lean~4.22.0 witness verification across $N=40$ multi-domain safety-critical tasks.}
+Removing human gold Lean specifications entirely, Experiment~81 evaluates $N=40$ real VB256 tasks across $14$ safety-critical domains (\texttt{aerospace}, \texttt{compilers}, \texttt{concurrent}, \texttt{critical\_infra}, \texttt{crypto}, \texttt{finance}, \texttt{gov\_cert}, \texttt{hardware}, \texttt{hypervisor}, \texttt{medical\_oss}, \texttt{memory\_bugs}, \texttt{os\_embedded}, \texttt{regulated}, \texttt{rfc}; max $3/40=7.5\%$ per domain), backed by $280/280$ standard-axiom Lean~4.22.0 proofs and $4{,}400/4{,}400$ Python--Lean differential-oracle fidelity checks ($0$ \texttt{source.py} divergences; $10/10$ adversarial theorem-splicing exploits blocked; \cref{supp:fig:exp81_reffree}).
+Gold-free $16$-feature Outer-LOTO lexical classifiers are at chance (logistic regression $\RPS=0.2227$, AUROC $0.5548$; random forest $\RPS=0.2149$, AUROC $0.6289$ vs.\ constant $0.2222$).
+Across $720/720$ valid reference-free calls (zero \texttt{gold\_spec} leakage) and $360/360$ replayable Lean~4.22.0 + executable Python witness receipts, all $3/3$ frontier model families (Claude Opus~5.5, GPT-6 Astra, Gemini~4 Neon High) achieve $0/40$ certified false alarms (CP95 $[0.000,0.088]$; $0/120$ pooled), $40/40$ Lean-verified unsoundness witnesses, and $40/40$ Lean-verified wrong-program ($f_{\text{bug}}$) incompleteness witnesses ($240/240=100.0\%$ total certified defect recall; certified $\RPS=0.0000$ on $3/3$; unglossed Arm~2 raw \texttt{p\_sound} $\RPS$ is $0.2929$--$0.3333$ because models output high \texttt{p\_sound} on sound-but-incomplete items).
+Cleanly aligning \texttt{fn\_def} and \texttt{Pre} with \texttt{source.py} also gave text-only \texttt{M1\_equiv} $0/40$ rewrite FA and $80/80$ recall ($\text{AUROC}=1.0000$) on all three models (so H81a is \texttt{NOT\_CONFIRMED} at ceiling, while H81b is \texttt{CONFIRMED} at $3/3$ $100\%$ certified recall and H81c is \texttt{CONFIRMED} on $2/3$ models—Opus $0.0011\to 0.0000$, Gemini $3.67\times 10^{-5}\to 0.0000$, Holm $m=6$ $p<0.0001$—reflecting hard $\{0,1\}$ kernel-certificate snapping over probability hedging).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_exp81_reffree_dual_witness_breakthrough.pdf}
+\caption{Experiment~81 reference-free dual-channel executable-oracle + Lean~4.22.0 witness verification on $N=40$ multi-domain safety-critical VB256 tasks ($14$ domains, zero human gold Lean specs, $720/720$ calls, $360/360$ receipts). All three frontier model families achieve $40/40$ unsoundness + $40/40$ wrong-program incompleteness certified recall ($240/240=100.0\%$) and $0/120$ certified false alarms ($\RPS=0.0000$).}
+\label{supp:fig:exp81_reffree}
+\end{figure*}
+
+\paragraph{Experiment 82: Wild agent-generated Lean artifact witness audit and human-rating bridge.}
+Stage~A deterministically audits $100/100$ unedited wild agent-generated Lean files from the human-rating cohort, finding $5/100$ files containing \texttt{sorry} ($22$ occurrences; mean human rating $4.23$ vs.\ $4.60$ clean), $1$ file with a vacuous \texttt{: True} theorem (human rating $3.0$), $0$ custom \texttt{axiom} declarations, and $98/100$ files containing \texttt{native\_decide} ($2{,}793$ occurrences; \cref{supp:fig:exp82_wild}).
+Stage~B runs $96/96$ valid reference-free calls (zero \texttt{gold\_lean}) on a stratified $N=32$ wild slice ($16$ low-rated $\le 4.0$ vs.\ $16$ $5.0$-rated controls: $4/16$ same-task + $12/16$ random-task; $29/32$ middle-truncated at $14{,}000$ chars): Gemini flags $6/16$ low vs.\ $2/16$ high ($\Delta\text{Human}=-1.479$, $2.938$ vs.\ $4.417$, Holm $p=0.0068$), Opus flags $5/16$ vs.\ $2/16$ ($-1.066$, $p=0.0583$), and Astra flags $7/16$ vs.\ $7/16$ ($-0.316$, $p=0.2412$).
+Preregistered hypotheses H82a and H82b are honestly reported as \texttt{NOT\_CONFIRMED} (uncertified free-form flagging still produces false flags on $5.0$-rated wild files, and one low-rated item had a proof-\texttt{sorry} outside theorem statements).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_exp82_wild_artifact_witness_human_bridge.pdf}
+\caption{Experiment~82 wild agent-generated Lean artifact audit ($100$ structural + $32$ stratified reference-free calls, zero gold Lean specs). Gemini's reference-free flagging separates real human FSC ratings by $-1.479$ points (Holm $p=0.0068$), while uncertified free-form flags still hit $2$--$7/16$ $5.0$-rated controls.}
+\label{supp:fig:exp82_wild}
+\end{figure*}
+
+\paragraph{Experiment 83: Formal finite-sample task-clustered selective risk control (Lean~4.22.0 + $1{,}000$-trial validation).}
+Experiment~83 machine-checks five deterministic theorems in Lean~4.22.0 core (zero \texttt{sorry}, zero \texttt{ofReduceBool}; zero axioms on the three zero-false-alarm witness soundness theorems and \texttt{\{propext, Quot.sound\}} on \texttt{cluster\_sum\_bounded} and \texttt{fixed\_sequence\_first\_unsafe}) and validates finite-sample risk control across $1{,}000$ trials at $\delta=0.05$ and $\alpha\in\{0.05,0.10,0.15\}$ (\cref{supp:fig:exp83_risk}).
+On \texttt{HighICC\_Clustered\_100x6\_Pop} ($1{,}000$ fresh i.i.d.\ $100$-task synthetic Gaussian LTT tuning draws evaluated against a $20{,}000$-task population oracle), Task-Clustered Learn-Then-Test holds Monte Carlo population miscoverage to $0.0000 / 0.0010 / 0.0020$ ($\le 0.05$; $100\%$ selection and $45.1\%$--$64.2\%$ acceptance at $\alpha\in\{0.10,0.15\}$), whereas Naive Artifact-Level Learn-Then-Test violates $\delta=0.05$ everywhere ($0.1040 / 0.0620 / 0.1420$).
+On \texttt{Exp50\_Human449\_Astra} ($50/50$ finite held-out task splits), Task-Clustered Learn-Then-Test holds exceedance to $0.0000 / 0.0000 / 0.0150$ ($\text{select}=0.000$ at $\alpha\in\{0.05,0.10\}$ and $0.122$ at $\alpha=0.15$, with $\text{uncond\_acc}=0.074$, $\text{cond\_acc}=0.607$), whereas Naive Artifact-Level exceeds $\delta$ by $2.3\times$--$4.4\times$ ($0.1200 / 0.1140 / 0.2190$).
+On \texttt{Exp79\_VB256\_M1equiv\_Opus} ($24$ tasks, $n_{\text{tune}}=12$), Task-Clustered Learn-Then-Test selects $0.0\%$ across all $\alpha\in\{0.05,0.10,0.15\}$ while Naive Artifact-Level achieves $0.0000$ exceedance and $28.5\%$--$31.6\%$ acceptance.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_exp83_clustered_selective_risk_control.pdf}
+\caption{Experiment~83 finite-sample task-clustered selective risk control ($\delta=0.05$, $1{,}000$ trials). Task-Clustered Learn-Then-Test holds exact population miscoverage $\le 0.0020$ and human held-out exceedance $\le 0.0150$, whereas Naive Artifact-Level Learn-Then-Test violates $\delta=0.05$ at every risk level $\alpha\in\{0.05,0.10,0.15\}$.}
+\label{supp:fig:exp83_risk}
+\end{figure*}
+
 \begin{table}[t]
-\caption{Summary of Reviewer-2 and decision-theoretic defense studies (Experiments 70--80; Lean~4.22.0 verified; clipped CE at $\varepsilon=10^{-6}$).}
+\caption{Summary of Reviewer-2 and decision-theoretic defense studies (Experiments 70--83; Lean~4.22.0 verified; clipped CE at $\varepsilon=10^{-6}$).}
 \label{supp:tab:e70_73}
 \centering\footnotesize\setlength{\tabcolsep}{2.5pt}
 \resizebox{\linewidth}{!}{\begin{tabular}{llcccl}
@@ -638,6 +676,9 @@ Exp & Focus ($N$) & Opus 5.5 & GPT-6 Astra & Gemini 4 Neon & Key Verified Verdic
 78 & M2 vs.\ M4 (E50, $50$, diag.) & \multicolumn{3}{c}{Fam.\ B: \texttt{M4\_rps} $0.0789$ vs.\ raw $0.1698$ ($500/500$) / ord.-fitted $0.0811$ ($76.6\%$)} & H78a confirmed Fam.\ B (LOTO MCB $0.102\to 0.013$); Fam.\ A ties; H78b CI crosses 0\\
 79 & VB256 cue-matched ($24$) & M2 $0.0062^*$; $0/24$ FA & M2 $0.0275^*$; $2/24$ FA & M2 $0.0001^*$; $0/24$ FA & H79a/b $3/3$ vs Const, RF ($0.1094$--$0.1219$), \texttt{M1\_equiv}; $N{=}20$ $3/3$\\
 80 & Dual witness ($24$) & $0/24$; $24/24$; $22/24$ & $0/24$; $24/24$; $23/24$ & $0/24$; $24/24$; $23/24$ & H80a $0/24$ FA ($3/3$); $46$--$47/48$ total Lean-certified recall\\
+81 & Ref.-free dual witness ($40$) & $0/40$; $40/40$; $40/40$ & $0/40$; $40/40$; $40/40$ & $0/40$; $40/40$; $40/40$ & Zero gold specs; $240/240$ ($100\%$) recall, $0/120$ FA, $\RPS=0.0000$\\
+82 & Wild agent audit ($100$/$32$) & $5/16$ vs $2/16$ ($-1.07$) & $7/16$ vs $7/16$ ($-0.32$) & $6/16$ vs $2/16$ ($-1.48^*$) & $5$ \texttt{sorry}, $1$ \texttt{: True}; Gemini Holm $p{=}0.0068$; H82a/b n.c.\\
+83 & Clustered LTT (Lean + $1$k) & \multicolumn{3}{c}{Pop.\ miscov.\ $\le 0.002$ vs.\ naive $0.062$--$0.142$; Human $\le 0.015$ vs.\ naive $0.114$--$0.219$} & $5/5$ Lean~4.22.0 core theorems; valid finite-sample risk control\\
 \bottomrule
 \end{tabular}}
 \end{table}

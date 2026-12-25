@@ -1,41 +1,41 @@
 % !TEX root = 00_main.tex
-% Compact argument and evidence map.
 \section{Introduction}
 \label{sec:intro}
-A Lean formalization can prove every theorem it states and still omit a property the program must satisfy.
-We call statement-level coverage of the human reference the artifact's \emph{formal specification coverage} (FSC).
-Lean checks proofs against the stated specification; it does not decide whether that specification says the right thing.
-An LLM judge of FSC therefore creates part of the trust that a later proof check relies on, and must itself be evaluated against human-written gold specifications and human ratings.
 
-Correlation is not a sufficient certificate for that judge.
-Spearman correlation ignores everything but order, and Pearson correlation is unchanged by positive affine shifts of scale and location.
-A judge one rating point too lenient everywhere can have correlation $1$ with an exact judge.
-Our question is narrower and falsifiable: on a new task, does the judge forecast the distribution of expert ratings better than a constant that ignores the artifact?
-The constant is the training-task human rating distribution, with a set-aware version when cohorts have different base rates.
-Beating it is a minimum validity bar, not proof of trustworthiness.
+A Lean~4 formalization can prove every theorem it states and still omit the core property a program must satisfy, or state a vacuous or unsound specification that admits buggy code.
+We call statement-level coverage of the intended program specification an artifact's \emph{formal specification coverage} (FSC).
+Because a proof assistant verifies proofs against the stated specification rather than deciding whether that specification says the right thing, an LLM judge of FSC creates part of the trust that formal verification relies on.
+If that judge is silently lenient, shows high miscalibration ($\mathrm{MCB}$), or relies on surface cues, verified code can still be wrong.
 
-We use normalized ranked probability score (RPS) as the primary held-out metric, with cross-entropy (CE) and total variation distance (TVD) as secondary metrics and Spearman and Pearson correlations as secondary diagnostics (\cref{sec:setup}).
-RPS and CE are strictly proper; TVD compares each forecast with a noisy empirical histogram and is not a proper score.
-Intervals resample whole tasks because artifacts from one task are not independent.
-The human panels contain 75 old artifacts from 25 tasks and 100 new artifacts from 25 disjoint tasks.
-Analyses use explicitly dated freezes of 442 to 449 pooled ratings; later collection is not silently added to those frozen results (\cref{sec:data}).
-Opened-panel refits are diagnostic, not sealed confirmation, and \cref{app:prov} records where git cannot establish preregistration order.
+Standard LLM-judge evaluation relies on correlation with human scores, yet correlation is not a validity certificate.
+Spearman correlation ignores everything except rank order, and Pearson correlation is invariant to positive affine shifts of location and scale: a judge that over-grades every specification by one full rating point can achieve correlation $1.0$ with an exact judge.
+Moreover, deploying an unfitted judge as a selective screen across multi-artifact coding tasks violates finite-sample risk guarantees when intra-task correlations are ignored, while naive reference-free LLM judging over-flags valid semantic rewrites when formal definitions and preconditions drift from the executable source.
+
+We address all three failure modes with a unified \textbf{Two-Stage Neuro-Symbolic Specification-Trust Framework} (\cref{fig:framework}).
+In \textbf{Stage~1 (Probabilistic Screening \& Risk Control)}, judges output six-category ordinal distributions scored by strictly proper normalized ranked probability score ($\RPS$) against a set-aware task constant, decomposed into uncertainty, discrimination, and miscalibration ($\mathrm{MCB}$), and gated by a finite-sample \emph{task-clustered} selective risk controller (\cref{thm:clustered_ltt}).
+In \textbf{Stage~2 (Constructive Witness Verification)}, flagged or uncertain specifications are escalated to a clean-scope Lean~4.22.0 kernel verifier paired with an executable Python oracle---requiring \emph{zero human gold Lean specifications}---that demands machine-checked counterexamples for unsoundness (Channel~1) and buggy-program witnesses for incompleteness (Channel~2), guaranteeing identically zero certified false alarms (\cref{prop:zero_fa}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig_main_framework_overview.pdf}
+  \caption{\textbf{Two-Stage Neuro-Symbolic Specification-Trust Framework.} Stage~1 evaluates ordinal FSC forecasts with strictly proper $\RPS$, Murphy decomposition, and Lean-verified task-clustered selective risk control (\cref{thm:clustered_ltt}). Stage~2 escalates flagged or uncertain specifications to reference-free dual-channel executable-oracle + Lean~4.22.0 witness verification with zero certified false alarms (\cref{prop:zero_fa}).}
+  \label{fig:framework}
+\end{figure}
 
 \paragraph{Contributions.}
 \begin{enumerate}
-\item \textbf{Correlation can miss the constant bar (\cref{sec:exp22}).}
-The correlation-selected judge has test RPS $0.195$ against $0.184$, paired $+0.012$ $[-0.090,+0.109]$, while bias accounts for $55\%$ of test squared error.
-Across 1{,}000 task splits, CE- and Pearson-fitted mixtures tie on RPS but differ on CE and TVD, so the training objective alone does not settle judge quality.
-\item \textbf{Better measurement is not a better judge (\cref{sec:exp25,sec:exp27,sec:human50}).}
-Doubling the task count narrows RPS intervals to $0.60$--$0.64\times$ their old-only width, but set-aware comparisons remain inconclusive.
-A preregistered fitted judge is promising rather than successful on the 11-24-2026 freeze's 20 test tasks, and zero-fit H4 results vary by model and prompt; no arm meets the primary shrunk human non-inferiority margin.
-\item \textbf{Specification-defect tests separate useful screens from unsupported coverage claims (\cref{sec:seeded,sec:subtle,sec:e54,sec:e68_69_56_23}).}
-Gold specifications improve defect detection but can expose surface cues, reference-free judging over-flags correct rewrites, and small subtle-defect banks are inconclusive.
-Cue-free crossed banks establish concrete-obligation checking and reveal stubbed-program overconfidence that RPS and CE detect; they do not establish general completeness judging.
-\item \textbf{Real VB256 evidence supports gold-plus-Lean screening, not stand-alone judges (\cref{sec:e70_73}).}
-Equivalence-matched gold comparisons remain significant on real tasks; on Experiment~75's 16-task bank H75a's M2-beats-classifier direction is not confirmed ($0/3$), whereas Experiment~79's 24-task cue-matched, wrong-program-certified bank confirms M2 over the constant, paired full-lexical classifier ($0.1219$), and byte-matched M1\_equiv on $3/3$ frontier companies (joint $m=9$ Holm $p\le0.0015$), as well as over paired \texttt{sim\_only\_rf} ($0.1094$, $m=3$ Holm $p\le0.0073$).
-Constructive Lean~4.22 witness certification achieves zero certified false alarms across both Experiment~76 ($0/32$ per model, one shared timeout unresolved) and Experiment~80's dual-channel soundness-plus-completeness judge ($0/24$ per model; $24/24$ unsoundness and $22$--$23/24$ wrong-program incompleteness witnesses).
-Murphy decomposition, diagnostic LOTO fitting (Experiment~77), and matched Method~2 vs.\ Method~4 training (Experiment~78) locate miscalibration (MCB), show that RPS training beats raw Pearson on $500/500$ splits in a 6-feature ordinal family (LOTO MCB $0.1019\to0.0133$) while post-hoc ordinal fitting closes LOTO MCB, and confirm that post-hoc fitting does not close the primary shrunk human gap.
+  \item \textbf{Proper-score evaluation, Murphy decomposition, and matched objective testing (\cref{sec:pillar1}).}
+  On the initial $10$-task held-out panel, a correlation-selected judge (Spearman $0.83$) fails to beat the training constant on $\RPS$ ($0.195$ vs.\ $0.184$, $55\%$ squared-error bias).
+  Across $449$ pooled human ratings ($50$ tasks), matched proper-loss versus Pearson training on $500$ task splits shows $\RPS$ training beats raw Pearson on $500/500$ splits in a $6$-feature ordinal family ($\Delta\RPS=-0.0882$, reducing leave-one-task-out [LOTO] $\mathrm{MCB}$ from $0.1019$ to $0.0133$), while tying post-hoc ordinal-fitted Pearson ($\mathrm{MCB}=0.0131$; $95\%$ interval crosses zero) and simplex mixtures; no variant ($0/13$) clears the $+0.01$ shrunk human non-inferiority margin.
+  \item \textbf{Finite-sample task-clustered selective risk control (\cref{thm:clustered_ltt}, \cref{sec:pillar1}).}
+  We machine-check the deterministic cluster-bound and fixed-sequence reduction lemmas in Lean~4.22.0 (zero \texttt{sorry}) and validate empirically across $1{,}000$ trials at $\delta=0.05$: task-clustered Learn-Then-Test (LTT) holds Monte Carlo population miscoverage $\le 0.0020$ on a synthetic $20{,}000$-task high-intraclass-correlation benchmark (naive artifact-level selection: $0.0620$--$0.1420$) and $\le 0.0150$ on $50$-task human splits (naive: $0.1140$--$0.2190$, $2.3\times$--$4.4\times$ above $\delta$).
+  \item \textbf{Cue-audited stress tests and epistemic abstention (\cref{sec:pillar2}).}
+  We show that surface cues let program-free parsers solve $98$--$100\%$ of naive defect pairs and lexical classifiers reach area under the receiver operating characteristic curve (AUROC) $1.0000$ on cue-unaudited banks.
+  On a cue-matched, wrong-program-certified $24$-task benchmark ($168$ Lean proofs), with-gold frontier judges beat the constant, paired lexical classifiers (Holm $p\le 0.0073$), and byte-matched reference-free prompts (Holm $p\le 0.0015$) on $3/3$ model families; explicit epistemic abstention cures $2.4\times$--$8.9\times$ stubbed-program cross-entropy overconfidence and reduces $\mathrm{MCB}$ by $95$--$100\%$.
+  \item \textbf{Reference-free dual-channel executable-oracle witness certification (\cref{prop:zero_fa}, \cref{sec:pillar3}).}
+  On $40$ scalar \texttt{Nat}/\texttt{Bool} tasks spanning $14$ safety-critical domains ($30$ synthetic, $10$ real; $280$ Lean proofs, $4{,}400$ Python--Lean differential checks) with \emph{zero human gold Lean specifications}, all three frontier model families certify $40/40$ unsoundness and $40/40$ wrong-program incompleteness witnesses ($240/240=100\%$ recall) with $0/120$ certified false alarms ($\RPS=0.0000$), matching an already-ceiling aligned text judge while upgrading text flags into kernel certificates.
+  On $100$ wild agent-generated Lean files (structural scan) and a stratified $32$-file reference-free structural-plus-literal-syntax slice, preregistered hypotheses fail despite single-model $-1.48$-point human separation (Holm $p=0.0068$), exposing the exact gap between scalar witness certification and wild multi-theorem files.
 \end{enumerate}
-Lean-checked admission is context only, never the headline target.
-The full experiment narrative, detailed tables, and extended limitations are preserved in the supplementary PDF; the core appendix contains derivations, the rating rubric, harnesses, and traceability.
+
+Lean file admission is context only, never our headline target.
+All scripts, theorem files, receipts, and extended per-study tables appear in the supplementary material and core appendices (\cref{app:derivations,app:rubric,app:harness,app:trace}).

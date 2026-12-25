@@ -1,39 +1,34 @@
 % !TEX root = 00_main.tex
-% Compact data freezes and judge summary; full harness inventory is in the core appendix.
-\section{Human Ratings, Data and Judges}
+\section{Benchmarks, Human Panels, and Models}
 \label{sec:data}
-\paragraph{Rating protocol.}
-Raters compare the artifact's theorem statements with the human reference on a 0-to-5 coverage rubric, with an adjustment for theorem spam and a lower-score rule for unresolved adjacent ratings (\cref{app:rubric}).
-Sheets record AI-assistance attestation, time, and confidence; only aggregates appear here.
-Most artifacts have two or three ratings, so their empirical distributions are noisy.
 
-\paragraph{Data sets and freezes.}
-\Cref{tab:data} separates the analysis freezes instead of treating later ratings as if they had always been available.
-The old set has 75 artifacts from 25 tasks and 195 ratings from a three-expert subset.
-The new set has 100 artifacts from 25 disjoint tasks, four frontier coding agents per task, and dated new-set freezes of 247, 250, 251, and 254 ratings.
-The pooled 449-rating freeze combines 195 old and 254 new ratings; the 445-rating development panel combines 195 old and 250 new ratings.
-A later local snapshot on 12-14-2026 contains 318 new-main numeric ratings across 100 items and seven raters, but it is not eligibility-reviewed, sealed, or retroactively inserted into these frozen analyses.
-The corrected-label panel has 59 artifacts from 20 tasks and averages 4.5 ratings per artifact.
+\paragraph{Human-rated formalization panels.}
+Our human-rating studies use VeriBench~\citep{veribench2026} tasks paired with expert 0--5 formal specification coverage ratings (\cref{app:rubric}).
+\Cref{tab:data} keeps dated freezes strictly separate rather than retroactively inserting later ratings: an \emph{old cohort} of 25 tasks (75 artifacts, 195 ratings from three experts; mean rating $2.63$), a disjoint \emph{new cohort} of 25 tasks (100 wild artifacts from four frontier coding agents, dated freezes of 247--254 ratings; $73$--$74\%$ of ratings equal $5$, mean $4.57$), their pooled 50-task / 175-artifact / 449-rating freeze (used diagnostically for opened-panel decomposition and objective comparisons), and a 20-task / 59-artifact historical corrected-label panel.
+A later 12-14-2026 local snapshot (318 new-cohort ratings across seven raters) is not eligibility-reviewed or sealed and is excluded from all frozen analyses.
+
+\paragraph{Controlled and multi-domain specification-defect banks.}
+To isolate semantic reasoning from lexical shortcuts, we evaluate four progressively stricter Lean~4.22.0 kernel-verified banks: (i) concrete and multi-step crossed program--specification banks (32 concrete and 24 multi-step tasks plus 16 real algorithmic data-structure tasks spanning lists, options, intervals, stacks, and binary trees); (ii) 16-task and 24-task real VeriBench specification banks comparing reference-free against gold-supplied judging; (iii) a \textbf{40-task, 14-domain safety-critical scalar bank} (120 items over scalar \texttt{Nat}/\texttt{Bool} signatures---30 synthetic and 10 real-code VeriBench tasks spanning aerospace, compilers, concurrency, critical infrastructure, cryptography, finance, government certification, hardware, hypervisors, medical software, memory safety, embedded operating systems, regulated control, and internet protocols; $\le 3$ tasks per domain, 280 Lean~4.22.0 proofs, and 4{,}400 Python--Lean differential-oracle checks confirming zero divergence from executable Python); and (iv) all 100 real wild multi-theorem agent artifacts from the new human-rated cohort (plus a stratified 32-artifact reference-free structural and literal-syntax audit slice).
 
 \begin{table*}[t]
-\caption{Analysis panels and their actual denominators. Later collection is reported separately and is not used to rewrite a frozen result.}
+\caption{Datasets, human-rating freezes, and controlled Lean~4.22.0 specification banks evaluated in this paper.}
 \label{tab:data}
-\centering\small
-\begin{tabular}{lrrrl}
+\centering\footnotesize
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrrrl@{}}
 \toprule
-Panel & Tasks & Artifacts & Ratings & Main use\\
+Dataset / Bank & Tasks & Items & Ground Truth & Primary Role\\
 \midrule
-Old & 25 & 75 & 195 & \cref{sec:exp22,sec:exp25}\\
-New (dated freezes) & 25 & 100 & 247 / 250 / 251 / 254 & \cref{sec:exp25,sec:exp27,sec:candidate}\\
-Pooled (11-30 freeze) & 50 & 175 & 449 & \cref{sec:human50,sec:e70_73}\\
-Development (11-26 freeze) & 50 & 175 & 445 & \cref{sec:candidate,sec:controls}\\
-Corrected labels & 20 & 59 & 4.5 / artifact & \cref{sec:cert}\\
+Old human cohort & 25 & 75 & 195 expert ratings & Held-out proper-score vs.\ correlation test (\cref{sec:pillar1})\\
+New human cohort (frozen) & 25 & 100 & 247--254 ratings & Held-out fitted-judge test \& wild-artifact audit\\
+Pooled human panel (opened) & 50 & 175 & 449 ratings & Diagnostic Murphy MCB, objective tests, \& clustered LTT\\
+Algorithmic \& crossed banks & 16--32 & 64--128 & Lean~4.22 proofs & Cue-free soundness, stubbed overconfidence, \& abstention (\cref{sec:pillar2})\\
+Multi-domain scalar bank & 40 & 120 & 280 Lean proofs + Python & Reference-free dual-channel witness certification (\cref{sec:pillar3})\\
+Wild agent artifacts (slice) & 25 (15) & 100 (32) & Structural + human ratings & Real multi-theorem wild-artifact audit bridge (\cref{sec:pillar3})\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table*}
 
-\paragraph{Judges and harnesses.}
-The H2 prompt supplies rating instructions and four demonstrations and returns integer scores; H4 returns an explicit six-category distribution without demonstrations.
-Headline frontier judges include GPT-6 Astra, Claude Opus 5.5, and Gemini 4 Argon or Neon High, with model and harness recorded for every result in \cref{app:harness}.
-Open-weight models appear only as labelled extra arms, and deterministic re-scoring is distinguished from new model calls.
-Lean~4.22.0 is used to label specification defects and verify witnesses, not as a substitute for the FSC target.
+\paragraph{Frontier judge families.}
+We evaluate three independent frontier model families---GPT-6 Astra (and Sol), Claude Opus 5.5, and Gemini 4 Argon / Neon High---under zero-tool sandboxed harnesses recorded per study in \cref{app:harness}.
+Four-demonstration integer prompts produce three-call empirical histograms; zero-demonstration distributional prompts output explicit six-bin vectors.
+Lean~4.22.0 is used strictly to establish defect labels and verify constructive witnesses with standard axioms only, never as a substitute for human coverage ratings.

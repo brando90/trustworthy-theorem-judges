@@ -1,0 +1,94 @@
+**TLDR-start:** [trustworthy-theorem-judges: ICML 2027 Area Chair + numerical QA audit] You asked for a brutal one-pass audit of `paper_latex/ICML_2027_Trustworthy_Judges/`: numbers checked against summaries 78–83, ICML compliance, and an Area Chair rating against the earlier 2.5/6 baseline.
+
+## Verdict: REJECT in its current form; text-only fixes would make it ACCEPT-WITH-FIXES
+
+Nearly every digit traces correctly to summaries 78–83. The problem is what the numbers are made to claim. The abstract, introduction and conclusion all lead with one result that failed its own preregistration. They also lead with two results that hold by construction or on a saturated benchmark. A reviewer who opens the supplement will find this, and that is a credibility-ending catch.
+
+## 1. Numerical accuracy
+
+**Correct against source (spot-checked):**
+- **Experiment 78:**
+  - The 6-feature ordinal family wins 500/500 splits, ΔRPS (change in ranked probability score) −0.0882 [−0.1225, −0.0538].
+  - Miscalibration (MCB) falls from 0.1019 to 0.0133; the post-hoc fitted variant reaches 0.0131.
+  - The fitted variant wins 76.6% of splits, with ΔDSC (change in discrimination) +0.0035.
+  - In the simplex family, the two objectives tie: +0.0013 and +0.0002.
+  - The ensemble scores 0.0480, Δ −0.0406.
+- **Experiment 79:** RPS is 0.0001, 0.0062 and 0.0275; rewrite false alarms are 6–22/24; Holm p ≤ 0.0073; 168 proofs; 432 calls; N=20 has 0/20 false alarms.
+- **Experiment 80:** 0/24 certified false alarms, Clopper–Pearson bound [0, 0.142]; 46–47/48 recall; Astra improves 0.0275 → 0.0139.
+- **Experiment 81:** 240/240 recall and 0/120 false alarms; bound [0, 0.088]; 720 calls, 280 proofs, 4,400 differential checks; lexical baselines 0.2227/0.2149.
+- **Experiment 82:** Gemini −1.479, Holm p 0.0068; Opus −1.066, p 0.058; Astra −0.316, p 0.24.
+- **Experiment 83:** naive selection 0.104/0.062/0.142; clustered 0/0.001/0.002; on human ratings, naive 0.12/0.114/0.219 and clustered ≤ 0.015; 2.3×–4.4×.
+
+**Discrepancies and overclaims (ranked):**
+
+| # | Where | Problem | Source |
+|---|---|---|---|
+| B1 | `01_abstract.tex:7`, `02_introduction.tex:37`, `07_limits_conclusion.tex:21` | "On 100 wild agent Lean files … separates human ratings by −1.48 (Holm p=0.0068)" is wrong on four counts:<br>• It was computed on N=32, not 100.<br>• Only 1 of 3 models is significant.<br>• **Both preregistered hypotheses H82a and H82b are NOT_CONFIRMED.**<br>• The flags are not Lean witnesses: 20 of 29 are Python `ast.literal_eval` syntax checks and 9 are structural.<br>Also undisclosed in the main text: 313 of 830 theorems were dropped by truncation; 12 of 16 controls come from random tasks; the slice was stratified on the human rating itself. | `82_*/results.md:3-5`; summary82 `h82a/b_confirmed=false` |
+| B2 | `01_abstract.tex:7`, `02_introduction.tex:36` | 240/240 and 0/120 are presented as a breakthrough, but the text-only reference-free judge also scored 80/80, 0/40 and AUROC (area under the ROC curve) 1.0 on all three models. H81a is NOT_CONFIRMED "at ceiling". The bank is saturated and cannot separate Stage 2 from the plain text judge. Zero false alarms holds by construction (Proposition 1), so it is not empirical evidence. Leftover cue tokens noted in the amendment are not mentioned. `06_experiments.tex:94` admits this; the abstract and introduction do not. | summary81 `m1_equiv` AUROC 1.0; `81_*/results.md:4,6` |
+| B3 | `01_abstract.tex:6`, `02_introduction.tex:29` | "RPS beats raw Pearson 500/500" holds by construction: a Pearson objective cannot see location or scale, which is your own argument at `02_introduction.tex:11`. Against post-hoc fitted Pearson the interval crosses 0 (−0.0042 [−0.0176, +0.0097]). In the simplex family, raw Pearson has the *lower* RPS (0.0778 vs 0.0792), and RPS training wins only 42% of splits. H78b is not established. This is the project's first-priority question (method 2 vs method 4), and the honest answer is "tie after post-hoc fitting". | summary78 `nested_loto`, `splits_500` |
+| B4 | `01_abstract.tex:6` | The sentence opens "Across 449 human ratings (50 tasks)" and then gives "miscoverage ≤ 0.002 … naive 0.062–0.142". Those are the **synthetic** 100-task high-intraclass-correlation numbers. On human ratings the figures are ≤ 0.015 vs 0.114–0.219. | summary83 `HighICC_*` vs `Exp50_Human449_Astra` |
+| B5 | `01_abstract.tex:4`, `02_introduction.tex:28` | The lead claim (Spearman 0.83, fails to beat the constant) comes from a 10-task, 78-rating split with Δ +0.012 [−0.090, +0.109]. That interval is uninformative, and the result is not in summaries 78–83. Table 1 (`06_experiments.tex:31`) shows a judge with Spearman 0.84 that *does* beat the constant on the 449-rating panel, which contradicts the abstract's opening. | summary78 `A_ensemble_raw` |
+| M1 | `06_experiments.tex:56`, `:111` | Clustered control "holds 0.000" on human ratings at α=0.05 and 0.10 only because it never selects a threshold there (selection rate 0.0). This is vacuous, and only the α=0.15 selection rate is disclosed. "Exact population miscoverage" is a Monte Carlo frequency: 0.002 is 2 of 1,000 trials, standard error about 0.0014. | summary83 `clustered_select_rate` |
+| M2 | `04_setup.tex:25` | Theorem 1 says the guarantee holds "whenever a threshold is selected", which is a conditional guarantee. Learn-Then-Test does not give that. Also, only the deterministic lemmas are checked in Lean (`10_appendix.tex:22`). Calling it "Lean-verified … risk control" (`01_abstract.tex:5`, `02_introduction.tex:30`) overclaims. | — |
+| M3 | `06_experiments.tex:86`, `:116` | The paper calls the wild-slice flags "uncertified", but summary82 labels them `low_cert`/`high_cert`. Neither label matches what they actually are (syntax plus structural checks). | `82_*/results.md:4` |
+| m1 | `06_experiments.tex:31` | The ensemble interval [−0.0684, −0.0132] matches neither summary78's percentile interval [−0.0688, −0.0129] nor its BCa interval [−0.0695, −0.0135]. Rows for Gemini, Opus and Astra are not in the six summaries, so I could not verify them. | summary78 |
+| m2 | `06_experiments.tex:72` | The "24-task, 6-domain" benchmark has 17 of 24 tasks from one security course. | `79_*/results.md:4` |
+
+## 2. ICML 2027 compliance
+
+- **Page limit:** passes. The Conclusion ends on page 8, with the Impact Statement in the right column. Note that `\newpage` before `08_statements` only breaks a column in two-column mode.
+- **Abstract length:** passes, but tight. A math-inclusive count gives 177 words (limit 180).
+- **Anonymity:** no leaks found. PDF Author is "Anonymous Authors", and the tex and PDF text contain no names, URLs or institutions. The `veribench2026` self-citation is in third person, which ICML allows.
+- **Internal IDs in the main PDF:** fails.
+  - Bare H-codes "(H2)" and "(H4)" at `05_data.tex:33`.
+  - Undefined "M2 vs. M4" at `05_data.tex:23` and `06_experiments.tex:110`.
+  - Code identifiers `p_sound` (`06_experiments.tex:93`) and `fn_def`/`source.py` (`:113`, `:115`).
+  - In the appendix: "H2 … H3/H4" (`10_appendix.tex:48`), plus "S07–S14" and "Wave-2" (`:62`).
+  - There are no "Exp NN" strings in the main text. The supplement still has about 188 Experiment/H codes (e.g. `11_supplementary_experiments.tex:172` "Experiment 28", `:626` "H81a NOT_CONFIRMED").
+- **Terminology:** "calibrat-" appears only as miscalibration with MCB values beside it, or in literature headings. That passes. Other problems:
+  - "Lexical classifiers reach AUROC 1.0 on *uncued* banks" (`02_introduction.tex:33`) is self-contradictory.
+  - Acronyms are used before being defined: LOTO (leave-one-task-out) at `02:29` (defined `06:38`), LTT (Learn-Then-Test) at `04:20`. AUROC is never expanded.
+  - Hype language: "breakthrough" (`05:25`), "slashing" (`06:41`), "proving" (`06:64`), "decisively" (`06:74`), "mathematically zero-false-alarm" (`06:94`), "Breaking the … Barrier" (`02:35`, `06:76`), "honestly" (`06:56`).
+- **Bibliography:** 40 entries, all cited, builds cleanly apart from one empty-anchor warning. Problems:
+  - 7 entries truncate authors with "and others": `lee2025correctly`, `jain2025beyond`, `tian2025overconfidence`, `radharapu2025calibrating`, `dadkhahi2025distribution`, `bursuc2025vericoding`, `veribench2026`.
+  - Holm 1979 is cited for *fixed-sequence* testing (`03_related_work.tex:14`), which is the wrong citation.
+  - `veribench2026` has no venue or URL.
+
+## 3. Area Chair rating
+
+| | Pre-overhaul | As submitted now | After B1–B5 + compliance fixes |
+|---|---|---|---|
+| Score (1–6) | 2.5 | **3.0** (weak reject) | 3.5–4.0 (borderline / weak accept) |
+| Accept probability | ~15% | **~20%** | ~35–45% |
+| Award probability | <1% | **<1%** | ~1–2% |
+
+- **What improved:**
+  - Clean traceability.
+  - Honest limitations section.
+  - Preregistration.
+  - The cue-audit results are a real contribution.
+  - The witness design that blocks theorem splicing is solid engineering.
+  - A proper-scoring framing.
+- **What still sinks it:**
+  - About 15 studies crammed into 8 pages, each with a different denominator.
+  - No sealed human confirmation: 0/13 variants clear human non-inferiority, and 73–74% of new-cohort ratings sit at the ceiling of 5.
+  - Stage 2 is shown only on seeded defects, where the text judge is already perfect.
+  - The theorem is a direct corollary of applying Learn-Then-Test to cluster means.
+  - Headlines that the paper's own data contradicts (B1–B5).
+
+## Blockers to fix before submission (ranked)
+
+1. **[p 10/10]** Rewrite the abstract, introduction and conclusion around B1–B5:
+   - Report experiment 82 as a preregistered null (1/3 models, N=32, syntax and structural flags).
+   - Report experiment 81 as "witness certification matches an already-perfect aligned text judge".
+   - Report the objective comparison as "tie after post-hoc fitting".
+   - Attach the human-rating risk-control numbers, not the synthetic ones, to the "449 ratings" sentence.
+2. **[p 8/10]** Restate Theorem 1 as an unconditional guarantee, and say that only the deterministic lemmas are Lean-checked.
+3. **[p 7/10]** Remove the H-codes, M-codes, code identifiers and hype words. Define LOTO, LTT and AUROC on first use. Fix "uncued".
+4. **[p 6/10]** Cut the scope to two pillars and move the rest to the appendix.
+5. **[p 5/10]** Give the 7 "and others" entries full author lists, add a proper fixed-sequence testing citation, and source the interval in Table 1.
+6. **[p 4/10]** Before claiming human validity, run the sealed, disjoint cohort and a bank where the text judge is *not* already at ceiling.
+
+This was a single Claude pass (1 model, 1 stage), not the opposite-family light QA your rules call for. I made no edits and no commits.
+
+**TLDR-end:** [trustworthy-theorem-judges: ICML 2027 Area Chair + numerical QA audit] REJECT as written; text-only fixes would make it ACCEPT-WITH-FIXES. The digits trace correctly, but the abstract leads with a wild-artifact result that failed its preregistration, a 240/240 result on a benchmark the text judge already saturates, and a 500/500 win that holds by construction. Page limit, abstract length and anonymity pass; H-codes, M-codes and code identifiers remain in the main text. Rating: 3.0/6 (~20% accept, <1% award) as is; 3.5–4.0/6 (~35–45% accept) after the ranked fixes.

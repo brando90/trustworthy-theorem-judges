@@ -1,39 +1,43 @@
 % !TEX root = 00_main.tex
-% Compact target, metrics, constant, and uncertainty definitions.
-\section{Problem Setup and Metrics}
+\section{Framework: Proper Scores, Clustered Risk Control, and Constructive Witnesses}
 \label{sec:setup}
-\paragraph{Target.}
-For a task $t$, an \emph{artifact} $a$ is a candidate Lean formalization of the task's Python program.
-A rater sees the Python source, reference Lean file, and artifact, then rates statement coverage on $r\in\{0,\dots,5\}$; proofs are not rated (\cref{app:rubric}).
-The target $p_i^*$ is the distribution of ratings a qualified expert would give artifact $i$, and a judge outputs a six-bin forecast $q_i$.
-Integer prompts produce histograms of repeated calls, while the H4 prompt returns an explicit probability vector.
-Forecasts are floored once and renormalized; the exact floor and any smoothing are stated per experiment because CE is floor-sensitive (\cref{app:floor}).
 
-\paragraph{Primary and secondary metrics.}
-With $Q_c=\sum_{r\le c}q_r$, normalized RPS against one rating $r$ is
+\paragraph{Formal specification coverage (FSC) and proper ordinal scoring.}
+For a programming task $t$ with executable Python source $P_t$, an \emph{artifact} $a$ is a candidate Lean~4 formalization.
+Human experts rate statement-level coverage of the intended specification on $r\in\{0,\dots,5\}$ (proofs are not rated; \cref{app:rubric}).
+A judge outputs a six-category forecast $q_i\in\Delta^5$, evaluated by normalized ranked probability score (RPS, primary):
 \begin{equation}
-  S(q,r)=\tfrac15\sum_{c=0}^{4}\bigl(Q_c-\mathbf 1\{r\le c\}\bigr)^2\in[0,1].
+  S(q,r)=\tfrac15\sum_{c=0}^{4}(Q_c-\mathbf 1\{r\le c\})^2,\quad Q_c=\sum_{j\le c}q_j.
 \end{equation}
-RPS averages $S(q_i,r)$ over an artifact's ratings and then gives artifacts equal weight.
-CE is the mean of $-\log q_i(r)$, and TVD is $\tfrac12\sum_r|q_i(r)-\hat p_i(r)|$ against the empirical histogram $\hat p_i$.
-RPS is primary; CE and TVD are secondary, and Spearman and Pearson correlations are secondary diagnostics.
-RPS and CE are strictly proper, while TVD is a distance to a noisy histogram.
-\Cref{app:derivations} shows $\mathbb E\,S(q,R)=D(q,p^*)+U(p^*)$, where $D$ is distribution error and $U$ is irreducible rater disagreement.
+averaged within each artifact and then equally across artifacts.
+Cross-entropy ($\CE$) and total variation distance ($\TVD$) are secondary metrics; Spearman and Pearson correlations are secondary diagnostics because squared error decomposes into bias, scale mismatch, and $2s_xs_y(1-r)$, making correlation blind to positive-affine shifts (\cref{app:derivations}).
+Using isotonic pool-adjacent-violators (PAV) regression~\citep{gneiting2023regression}, $\RPS=\mathrm{UNC}-\mathrm{DSC}+\mathrm{MCB}$, where $\mathrm{MCB}=S(f_p,f_h)-S(f_{\mathrm{iso}},f_h)\ge 0$ isolates miscalibration.
+Every judge is compared against the training-task \emph{set-aware constant} (computed separately per cohort before pooling) using $10{,}000$-draw task-cluster bootstrap $95\%$ intervals~\citep{field2007bootstrapping}; opened-panel refits are strictly diagnostic.
 
-\paragraph{Murphy miscalibration diagnostic.}
-Miscalibration (MCB) is the nonnegative score gap between a forecast $f_p$ and its isotonic pool-adjacent-violators fit $f_{\mathrm{iso}}$: $\mathrm{MCB}=S(f_p,f_h)-S(f_{\mathrm{iso}},f_h)\ge0$.
-With uncertainty (UNC) and discrimination (DSC), $\mathrm{RPS}=\mathrm{UNC}-\mathrm{DSC}+\mathrm{MCB}$.
+\paragraph{Stage 1: Finite-sample task-clustered selective risk control.}
+Suppose each task $t\in\{1,\dots,T\}$ yields $m_t$ candidate artifacts with bounded selective acceptance loss $\ell_{t,j}(\lambda)=\mathbf 1\{s_{t,j}\ge\lambda \land d_{t,j}=1\}\in[0,1]$ at threshold $\lambda\in\Lambda=\{\lambda_1>\dots>\lambda_K\}$, where $s_{t,j}$ is the judge's validity score and $d_{t,j}\in\{0,1\}$ indicates a specification defect.
+Define the task-cluster average loss $L_t(\lambda)=\frac{1}{m_t}\sum_{j=1}^{m_t}\ell_{t,j}(\lambda)\in[0,1]$ and population task-level selective risk $R(\lambda)=\mathbb E[L_t(\lambda)]$.
+Given $n$ i.i.d.\ Learn-Then-Test (LTT) tuning tasks, let $p_{\mathrm{HB}}(\hat R_n(\lambda),n,\alpha)\in[0,1]$ be the valid Hoeffding--Bentkus $p$-value for $H_0(\lambda):R(\lambda)>\alpha$~\citep{bates2021distribution}.
+Fixed-sequence LTT~\citep{angelopoulos2025learn} scans $\lambda_1,\dots,\lambda_K$ from strictest to most permissive and selects the last threshold $\hat\lambda$ before the first index where $p_{\mathrm{HB}}>\delta$ (returning the empty set $\emptyset$, with convention $R(\emptyset)=0$, if $p_{\mathrm{HB}}>\delta$ at $\lambda_1$).
 
-\paragraph{Why correlation is secondary.}
-For judge and human means $x_i,y_i$, squared error decomposes into squared bias, scale mismatch, and $2s_xs_y(1-r)$.
-Pearson correlation sees only the last term; Spearman discards even more information.
-A high correlation can therefore coexist with systematic leniency and a worse proper score.
+\begin{theorem}[Task-Clustered Selective Risk Control]
+\label{thm:clustered_ltt}
+Under i.i.d.\ LTT tuning tasks $t=1,\dots,n$ with bounded artifact losses $\ell_{t,j}(\lambda)\in[0,1]$, (i) every task-cluster average satisfies $L_t(\lambda)\in[0,1]$, and (ii) fixed-sequence testing over $\Lambda$ guarantees the unconditional bound $\Pr\!\bigl(R(\hat\lambda)>\alpha\bigr)\le\delta$ for every finite $n$, $\alpha\in(0,1)$, and $\delta\in(0,1)$ (with $R(\emptyset)=0$).
+\end{theorem}
+The deterministic cluster-bound and first-unsafe-index reduction lemmas are machine-checked in Lean~4.22.0 with zero \texttt{sorry} (\cref{app:derivations}); combining them with the published Hoeffding--Bentkus tail inequality yields \cref{thm:clustered_ltt}.
+Treating intra-task artifacts as independent violates i.i.d.\ sampling and inflates miscoverage above $\delta$ (\cref{sec:pillar1}).
 
-\paragraph{Constant forecasts.}
-The \emph{constant} assigns every held-out artifact the pooled human rating distribution of the training tasks, using leave-one-task-out estimation when no split is fixed.
-The \emph{set-aware constant} computes that distribution separately within each cohort before pooling, preventing base-rate differences from manufacturing a gain (\cref{sec:exp25}).
+\paragraph{Stage 2: Reference-free dual-channel constructive witness verification.}
+When a candidate specification $\mathrm{Post}_{\mathrm{cand}}(f,x)$ is flagged or uncertain and \emph{no human gold Lean specification exists}, we pair an executable Python oracle $P_t$ (with Lean definition $\mathrm{fn}_{\mathrm{gold}}$ differential-tested against $P_t$) with clean-scope Lean~4.22.0 kernel verification of two untrusted-input-free existential obligations:
+\begin{align}
+  \text{Ch.\ 1:}\ &\exists x,\ \mathrm{Pre}(x)\land \neg\mathrm{Post}_{\mathrm{cand}}(\mathrm{fn}_{\mathrm{gold}},x),\\
+  \text{Ch.\ 2:}\ &\exists f_{\mathrm{bug}},\ \bigl(\forall x,\ \mathrm{Pre}(x)\to \mathrm{Post}_{\mathrm{cand}}(f_{\mathrm{bug}},x)\bigr)\nonumber\\
+  &\quad\land \bigl(\exists x,\ \mathrm{Pre}(x)\land f_{\mathrm{bug}}(x)\neq \mathrm{fn}_{\mathrm{gold}}(x)\bigr).
+\end{align}
+Untrusted LLM outputs ($x$ or $f_{\mathrm{bug}}$) appear \emph{only} inside the proof tactic block (\texttt{refine}), never in the theorem statement, blocking theorem-splicing attacks; witnesses are accepted iff Lean~4.22.0 checks the proof using standard axioms $\{\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}\}$ only and $P_t(x)$ confirms the input satisfies $\mathrm{Pre}(x)$ and matches $\mathrm{fn}_{\mathrm{gold}}(x)$.
 
-\paragraph{Uncertainty and decisions.}
-Unless stated otherwise, intervals are $95\%$ task-cluster bootstrap intervals from $10{,}000$ whole-task resamples, with paired differences computed on the same draws.
-A judge beats a baseline only when the preregistered paired RPS interval lies entirely below zero.
-Opened-panel refits and post-hoc intervals are labelled diagnostic and do not change a frozen confirmatory verdict.
+\begin{proposition}[Zero-False-Alarm Witness Soundness]
+\label{prop:zero_fa}
+If $\mathrm{Post}_{\mathrm{cand}}$ is sound for $\mathrm{fn}_{\mathrm{gold}}$ under $\mathrm{Pre}$ and uniquely characterizes $\mathrm{fn}_{\mathrm{gold}}$ on all $\mathrm{Pre}$ inputs, then neither Channel~1 nor Channel~2 admits a valid proof; hence the certified false-alarm rate is identically $0$.
+\end{proposition}
+\Cref{prop:zero_fa} is formally proved in Lean~4.22.0 with zero axioms (\cref{app:derivations}).

@@ -1,5 +1,5 @@
-% TLDR: ICML 2027 submission draft (anonymous): do LLM judges of formal specification coverage beat a constant forecast of the human rating distribution?
-% Draft started 11-24-2026. Compact main and supplementary builds share this source.
+% TLDR: ICML 2027 submission draft (anonymous): proper scores, clustered risk control, and constructive Lean witnesses for formal-specification judges.
+% Compact main (8 pages strictly) + non-duplicated appendix; supplementary build appends extended tables only.
 \documentclass{article}
 \usepackage{microtype}
 \usepackage{graphicx}
@@ -16,6 +16,7 @@
 \usepackage[capitalize,noabbrev]{cleveref}
 
 \theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
 \theoremstyle{remark}
 \newtheorem{remark}{Remark}
@@ -24,7 +25,6 @@
 \newcommand{\CE}{\mathrm{CE}}
 \newcommand{\TVD}{\mathrm{TVD}}
 
-% The compact main is shared by both builds; only the supplementary build appends full evidence.
 \newif\ifsupplementary
 \ifdefined\withsupplementary
   \supplementarytrue
@@ -37,16 +37,15 @@
 \begin{document}
 
 \twocolumn[
-  \icmltitle{Does the Judge Beat the Constant?\\
-  Evaluating LLM Judges of Formal Specification Coverage with Proper Scores}
+  \icmltitle{Does the Judge Beat the Constant?\texorpdfstring{\\}{ }Proper-Score Evaluation, Clustered Risk Control, and Constructive Witness Verification for Formal-Specification Judges}
 
   \begin{icmlauthorlist}
     \icmlauthor{Anonymous Authors}{anon}
   \end{icmlauthorlist}
   \icmlaffiliation{anon}{Anonymous Institution}
   \icmlcorrespondingauthor{Anonymous Authors}{anonymous@example.com}
-  \icmlkeywords{LLM judges, proper scoring rules, evaluation, formal verification, Lean}
-  \vskip 0.3in
+  \icmlkeywords{LLM judges, proper scoring rules, risk control, formal verification, Lean 4}
+  \vskip 0.25in
 ]
 
 \printAffiliationsAndNotice{}
@@ -58,8 +57,9 @@
 \input{05_data}
 \input{06_experiments}
 \input{07_limits_conclusion}
-\input{08_statements}
 
+\clearpage
+\input{08_statements}
 \bibliography{references}
 \bibliographystyle{icml2027}
 
@@ -70,6 +70,7 @@
 \onecolumn
 \input{10_appendix}
 \ifsupplementary
+  \clearpage
   \input{11_supplementary_experiments}
   \input{12_supplementary_appendix}
   \input{13_supplementary_limitations}

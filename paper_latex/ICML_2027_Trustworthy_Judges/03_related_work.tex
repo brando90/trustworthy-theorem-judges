@@ -1,28 +1,20 @@
 % !TEX root = 00_main.tex
-% Compact related work; the anonymous concurrent-study citation was removed because its required anonymized supplement was unavailable.
 \section{Related Work}
 \label{sec:related}
-\paragraph{LLM judges.}
-\citet{zheng2023judging} document position, verbosity, and self-enhancement biases in LLM judges; \citet{wang2023fair} study position bias, and \citet{gu2024survey} survey the area.
-G-Eval and Prometheus score outputs with rubrics and report correlation with human ratings~\citep{liu2023geval,kim2024prometheus}.
-We study a different target, formal statements checked against a reference, and a different standard: held-out proper-score performance against a constant forecast rather than agreement alone.
 
-\paragraph{Proper scores for ordinal forecasts.}
-Strictly proper scoring rules reward reporting the true predictive distribution~\citep{gneiting2007strictly,gneiting2014probabilistic}.
-The ranked probability score extends the Brier score~\citep{brier1950verification} to ordered categories~\citep{epstein1969scoring,murphy1971note}.
-We use RPS as the primary metric, CE as a second strictly proper metric, and TVD as a secondary distance to the empirical histogram.
-The contribution is the evaluation design around FSC: a constant forecast, task-clustered uncertainty, human rating distributions, and explicit negative verdicts.
+\paragraph{LLM judges, bias, and calibration.}
+\citet{zheng2023judging} document position, verbosity, and self-enhancement biases in LLM-as-a-judge benchmarks; \citet{wang2023fair} analyze positional instability, and \citet{gu2024survey} survey the field.
+Rubric-based evaluators such as G-Eval and Prometheus~\citep{liu2023geval,kim2024prometheus} are typically validated by Pearson or Spearman correlation with human averages.
+Recent 2025--2026 studies highlight agreeableness bias~\citep{jain2025beyond}, sensitivity/specificity correction~\citep{lee2025correctly}, verbalized overconfidence~\citep{tian2025overconfidence}, hidden-state Brier probes~\citep{radharapu2025calibrating}, and distribution-calibrated inference-time aggregation~\citep{dadkhahi2025distribution}.
+We complement these works on formal specifications by enforcing held-out strictly proper ordinal scores against set-aware constants, task-clustered uncertainty, and constructive Lean kernel witnesses.
 
-\paragraph{Fitting judges: correlation versus likelihood.}
-Prior judge-fitting work commonly selects by agreement with humans.
-Our own old-panel comparison asks whether CE or Pearson fitting improves held-out forecasts and finds an RPS tie over 1{,}000 task splits but different CE and TVD behavior (\cref{sec:exp22}).
-The corrected-label panel in \cref{sec:cert} further warns that the direction of a fitting-objective comparison can disappear when the underlying judges carry little signal.
+\paragraph{Proper scoring rules, calibration, and finite-sample risk control.}
+Strictly proper scoring rules uniquely incentivize reporting the true predictive distribution~\citep{brier1950verification,gneiting2007strictly,gneiting2014probabilistic}, with ranked probability score (RPS) extending Brier loss to ordered categories~\citep{epstein1969scoring,murphy1971note}.
+We use the pool-adjacent-violators (PAV) CORP Murphy decomposition of \citet{gneiting2023regression} to separate miscalibration ($\mathrm{MCB}$) from discrimination ($\mathrm{DSC}$), contrasting ordinal cumulative-logit fitting~\citep{mccullagh1980regression} and scalar post-hoc recalibration~\citep{platt1999probabilistic,zadrozny2002transforming,guo2017calibration} against epistemic abstention~\citep{geifman2017selective}.
+For deployment triage, we extend distribution-free risk control~\citep{bates2021distribution,angelopoulos2024conformal,angelopoulos2025learn} to task-clustered bounded losses via fixed-sequence testing~\citep{bauer1991multiple} (using Holm step-down adjustments~\citep{holm1979simple} for hypothesis families) and task-cluster resampling~\citep{field2007bootstrapping,cawley2010overfitting}, contrasting concordance~\citep{lin1989concordance} and Clopper--Pearson bounds~\citep{clopper1934use}.
 
-\paragraph{Autoformalization and specification coverage.}
-Autoformalization benchmarks translate informal mathematics into formal statements and face the same question of whether a statement covers the intended meaning~\citep{wu2022autoformalization,azerbayev2023proofnet,zheng2022minif2f}.
-Lean~4~\citep{moura2021lean4} checks proofs but not coverage.
-We take the public VeriBench benchmark and its human-rating study~\citep{veribench2026} as the source of tasks and gold references.
-
-\paragraph{Selection bias and dependent data.}
-Repeated model selection biases subsequent performance estimates~\citep{cawley2010overfitting}; we select on validation tasks and score once on held-out tasks (\cref{sec:exp27}).
-Artifacts of one task share inputs, so we resample tasks in the spirit of the cluster bootstrap~\citep{field2007bootstrapping}.
+\paragraph{Autoformalization and formal-specification benchmarks.}
+Proof assistants such as Lean~4~\citep{moura2021lean4} verify proofs against stated theorems but cannot validate specification fidelity.
+Autoformalization benchmarks---\textsc{miniF2F}~\citep{zheng2022minif2f}, ProofNet~\citep{azerbayev2023proofnet}, Lean Workbook~\citep{ying2024leanworkbook}, and Herald~\citep{gao2025herald}---translate informal math into formal statements~\citep{wu2022autoformalization}, with bidirectional definitional equivalence (BEq)~\citep{liu2025rethinking} emerging to check semantic equivalence against gold statements.
+Program-verification benchmarks including DafnyBench~\citep{loughridge2024dafnybench}, FVAPPS~\citep{dougherty2025fvapps}, Vericoding~\citep{bursuc2025vericoding}, and VeriBench~\citep{veribench2026} evaluate end-to-end verified software synthesis.
+Our dual-channel witness verifier bridges this gap by certifying both unsoundness and wrong-program incompleteness without requiring a human-written gold Lean specification.

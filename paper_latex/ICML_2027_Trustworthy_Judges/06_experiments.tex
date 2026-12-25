@@ -1,128 +1,120 @@
 % !TEX root = 00_main.tex
-% Compact main evidence chapter. Full narrative and tables are in 11_supplementary_experiments.tex.
 \section{Experiments}
 \label{sec:experiments}
-Every number below traces to the named experiment record in \cref{app:trace}.
-Panels, rating freezes, and RPS denominators differ, so comparisons are valid within a row, not across rows.
 
-\subsection{Human-rating forecasts against constants}
-\label{sec:exp22}
-On the old-set canonical test split (10 tasks, 30 artifacts, 78 ratings), the judge selected for correlation has Spearman $0.83$ but RPS $0.195$ against $0.184$ for the constant, paired $+0.012$ $[-0.090,+0.109]$.
-Bias accounts for $55\%$ of its test squared error, and no single judge in the eight-judge pool beats the constant.
-Over 1{,}000 task splits, CE-fitted and Pearson-fitted mixtures tie on RPS ($+0.005$ $[-0.003,+0.014]$ for Pearson minus CE), while CE fitting improves CE and TVD; the objective changes what is measured, not a universal RPS ranking.
+We organize our empirical evaluation into three pillars corresponding to Stage~1 probabilistic screening and risk control (\cref{sec:pillar1}), cue-audited stress testing and epistemic abstention (\cref{sec:pillar2}), and Stage~2 constructive witness verification across gold-assisted, reference-free, and wild agent-generated Lean artifacts (\cref{sec:pillar3}).
+Because human freezes and benchmark denominators differ across studies, comparisons are always strictly within a row; full per-study traceability appears in \cref{app:trace} and the supplementary material.
 
-\paragraph{More ratings improve the evaluation, not necessarily the judge.}\label{sec:exp25}
-Pooling old and new tasks narrows the absolute RPS interval width to $0.60\times$ (Astra) and $0.64\times$ (Opus) of old-only width.
-Against the set-aware constant, however, Astra is $+0.002$ $[-0.030,+0.036]$ and Opus is $-0.018$ $[-0.048,+0.013]$: both intervals include zero.
-The apparent pooled gain largely reflects different cohort base rates.
+\subsection{Proper Scores, Murphy Decomposition, and Task-Clustered Risk Control}
+\label{sec:pillar1}
 
-\paragraph{An earlier corrected-label panel is also negative.}\label{sec:cert}
-None of the three headline series beats the constant (raw RPS $0.217$--$0.271$ against $0.174$).
-A separate reference audit found 7 matches among 24 non-missing historical tasks (17 mismatches; one additional task lacked a reference), limiting interpretation of the 20-task corrected-label panel.
-This panel is context for judge--human agreement, not evidence of FSC coverage.
-
-\paragraph{A preregistered fitted judge remains promising, not successful.}\label{sec:exp27}
-On the 11-24-2026 freeze's 20 held-out tasks and 70 artifacts, the selected ordinal map has RPS $0.075$ against $0.110$ for the set-aware constant, CE $0.97$ against $1.19$, and TVD $0.35$ against $0.48$.
-The paired RPS difference is $-0.035$ $[-0.076,+0.002]$, so the written verdict is \emph{promising, not works}.
-Selection used 125 candidates on 35 validation artifacts, the old test tasks were previously exposed, and the new prompt's value is not isolated from the fitted H2 scores.
-
-\paragraph{Opened-panel candidates and controls are diagnostic.}\label{sec:candidate}
-On the opened 445-rating panel, \texttt{candidate-fsc-v1} reaches RPS $0.0684$ against $0.1186$, paired $-0.0502$ $[-0.0726,-0.0290]$, but those folds were already opened and Experiment~35's set-only indicator reproduces $85.9\%$ of its pooled Spearman ($0.6656/0.7746$).\label{sec:controls}
-Single-input ablations retain the gain, structural counts alone and a validation-selected cheap proxy do not beat the constant, and more tasks tighten intervals more than additional ratings per artifact.
-These controls reject some simple explanations; they do not turn development history into a sealed test.
-
-\paragraph{Zero-fit H4 forecasts depend on model and prompt.}\label{sec:human50}
-On the 449-rating panel, Argon, Opus, and their ensemble beat the item-histogram constant on RPS and CE, while Astra does not ($-0.0168$ $[-0.0464,+0.0119]$ paired RPS).
-No arm establishes the preregistered $+0.01$ non-inferiority margin against the primary shrunk ($\lambda=0.1$) leave-one-rater-out human baseline, and the prompt, harness, and prior exposure limit a stand-alone trust claim.
+\paragraph{Correlation misses the constant bar; more ratings sharpen measurement without fixing the judge.}
+On the canonical held-out split of the initial human cohort ($10$ tasks, $30$ artifacts, $78$ ratings), the judge selected for highest rank correlation achieves Spearman $0.83$ yet scores $\RPS=0.195$ against $0.184$ for the training constant (paired $\Delta\RPS=+0.012$ $[-0.090,+0.109]$), with systematic bias accounting for $55\%$ of its test squared error; no judge in the eight-judge pool beats the constant (\cref{tab:human}).
+An independent Lean proof confirms positive-affine invariance of Pearson correlation, and released public judge scores confirm $0.5$--$0.6$ correlations coexisting with systematic under-grading.
+Doubling the task count by pooling the initial and second cohorts ($50$ tasks, $175$ artifacts) narrows absolute $\RPS$ interval widths to $0.60\times$ (GPT-6 Astra) and $0.64\times$ (Claude Opus~5.5) of single-cohort width, yet against the set-aware constant both paired intervals still include zero (Astra $+0.002$ $[-0.030,+0.036]$; Opus $-0.018$ $[-0.048,+0.013]$), showing that apparent pooled gains largely reflect cohort base-rate differences.
+Similarly, a preregistered fitted ordinal map on the $20$-task held-out split ($70$ artifacts) achieves $\RPS=0.075$ vs.\ $0.110$ ($\CE=0.97$ vs.\ $1.19$, $\TVD=0.35$ vs.\ $0.48$), but its paired interval includes zero ($-0.035$ $[-0.076,+0.002]$), yielding a \emph{promising, not confirmed} verdict.
+Zero-fit frontier six-category forecasts on the $449$-rating item-histogram panel (\cref{tab:human}) beat the constant for Gemini~4 Argon ($0.0465$), Claude Opus~5.5 ($0.0486$), and their three-model ensemble ($0.0480$ vs.\ $0.0886$), while GPT-6 Astra does not ($0.0719$, paired $-0.0168$ $[-0.0464,+0.0119]$); critically, \emph{no} arm clears the preregistered $+0.01$ non-inferiority margin against the primary shrunk ($\lambda=0.1$) leave-one-rater-out human baseline.
 
 \begin{table*}[t]
-\caption{Human-rating forecasts against their own panel's constant. Exp~50 uses item-histogram RPS; the other rows use their stated rating-level panels. Compare only within a row. Intervals are paired task-cluster 95\% intervals.}
+\caption{\textbf{Human-rating forecasts against each panel's own constant.} Paired $95\%$ intervals use $10{,}000$-draw task-cluster bootstraps. Compare strictly within a row; NI denotes the preregistered $+0.01$ non-inferiority margin against the shrunk ($\lambda=0.1$) leave-one-rater-out human baseline.}
 \label{tab:human}
 \centering\footnotesize
-\begin{tabular}{@{}llccccl@{}}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}llccccl@{}}
 \toprule
-Panel & Forecast & RPS & Constant & $\Delta$RPS [95\%] & Reading\\
+Human Panel & Forecast & $\RPS$ & Constant & $\Delta\RPS$ [$95\%$ CI] & Reading\\
 \midrule
-Exp~22 old test & Correlation-selected & 0.195 & 0.184 & $+0.012$ [$-0.090,+0.109$] & Does not beat\\
-Exp~27 (11-24), 20 tasks & Fitted ordinal map & 0.075 & 0.110 & $-0.035$ [$-0.076,+0.002$] & Promising, not works\\
-Exp~50 item hist. & Gemini 4 Argon & 0.0465 & 0.0886 & $-0.0421$ [$-0.0711,-0.0142$] & Beats; human NI no\\
-Exp~50 item hist. & Claude Opus 5.5 & 0.0486 & 0.0886 & $-0.0400$ [$-0.0674,-0.0128$] & Beats; human NI no\\
-Exp~50 item hist. & GPT-6 Astra & 0.0719 & 0.0886 & $-0.0168$ [$-0.0464,+0.0119$] & Not established\\
-Exp~50 item hist. & Three-model ensemble & 0.0480 & 0.0886 & $-0.0406$ [$-0.0684,-0.0132$] & Beats; human NI no\\
+Initial test ($10$ tasks, $78$ ratings) & Correlation-selected & 0.195 & 0.184 & $+0.012$ [$-0.090,+0.109$] & Fails constant ($55\%$ bias)\\
+Preregistered split ($20$ tasks, $70$ art.) & Fitted ordinal map & 0.075 & 0.110 & $-0.035$ [$-0.076,+0.002$] & Promising, CI crosses $0$\\
+Pooled item hist.\ ($50$ tasks, $449$ rat.) & Gemini 4 Argon & 0.0465 & 0.0886 & $-0.0421$ [$-0.0711,-0.0142$] & Beats const.; human NI no\\
+Pooled item hist.\ ($50$ tasks, $449$ rat.) & Claude Opus 5.5 & 0.0486 & 0.0886 & $-0.0400$ [$-0.0674,-0.0128$] & Beats const.; human NI no\\
+Pooled item hist.\ ($50$ tasks, $449$ rat.) & GPT-6 Astra & 0.0719 & 0.0886 & $-0.0168$ [$-0.0464,+0.0119$] & Fails constant ($44.4\%$ $\mathrm{MCB}$)\\
+Pooled item hist.\ ($50$ tasks, $449$ rat.) & Three-model ensemble & 0.0480 & 0.0886 & $-0.0406$ [$-0.0684,-0.0132$] & Beats const.; human NI no\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table*}
 
-\subsection{Specification defects and cue-free crossed tests}
-\label{sec:seeded}
-Experiment~51 builds 314 specifications on 25 new-set tasks, with labels from Lean or Python replay rather than judges.
-In the primary complete arm, Astra with the gold flags $186/188$ defects and $1/126$ controls ($0/100$ rewrites), but the verdict is inconclusive: planned families are missing, some clusters are small, and edit similarity to the gold separates three defect classes with AUROC $1.000$.
-Without the gold it flags $60/100$ rewrites and fails.
-Later retries completed other judges with the same broad pattern, but they are an addendum, not a preregistered cross-judge comparison.
+\paragraph{Murphy decomposition and matched objective comparison.}
+Isotonic Murphy decomposition on the opened $449$-rating panel attributes $44.4\%$ of Astra's empirical-distribution $\RPS$ to miscalibration ($\mathrm{MCB}=0.0319$).
+Diagnostic leave-one-task-out (LOTO) temperature scaling cuts Astra's $\mathrm{MCB}$ by $43\%$ ($0.0319\to 0.0182$) and flips its constant contrast to $-0.0300$ $[-0.0571,-0.0047]$, yet across all $13$ raw and post-hoc fitted variants, $0/13$ clear the shrunk human non-inferiority bar ($4/13$ clear an unshrunk sensitivity baseline).
+In a matched comparison of correlation training (Pearson, raw and leak-free in-fold post-hoc ordinal fitted) versus proper-loss training ($\RPS$, $\CE$, Brier) across $50$-fold nested LOTO and $500$ stratified $25/10/15$ task splits (\cref{fig:murphy_risk}, left):
+(i)~within a simplex mixture of already-distributional forecasts, objectives tie ($\Delta\RPS=+0.0013$ and $+0.0002$);
+(ii)~within a $6$-feature ordinal judge over judge means and spreads, $\RPS$ training beats raw Pearson on $500/500$ splits ($\Delta\RPS=-0.0882$ $[-0.1225,-0.0538]$, reducing LOTO $\mathrm{MCB}$ from $0.1019$ to $0.0133$), while post-hoc ordinal fitting closes LOTO $\mathrm{MCB}$ ($0.0131$ vs.\ $0.0133$) and $\RPS$ training retains a $76.6\%$ split win rate via higher discrimination ($\Delta\mathrm{DSC}=+0.0035$; $95\%$ intervals cross zero at $N=50$, so objectives tie after post-hoc fitting).
+These opened-panel studies are explicitly diagnostic rather than sealed confirmation.
 
-\paragraph{Subtle single-obligation banks are underpowered and cue-visible.}\label{sec:subtle}
-Experiment~50 Amendment~02 has 71 items on 24 tasks but only 2 to 6 verified clusters per family, so its confirmatory verdict is inconclusive by construction.
-Reference-free judges catch over-strong mutants more reliably than dropped obligations, and no confirmatory arm beats the constant.\label{sec:e53}
-Experiment~53 was stopped before any judge call because single-item, program-free parsers rank defects above matched controls in $98$--$100\%$ of within-task pairs; matched-pair detection on these edits cannot show program--specification reasoning.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_main_murphy_and_risk_control.pdf}
+  \caption{\textbf{Stage~1 Empirical Validation.} \emph{Left:} Matched objective comparison ($500$ stratified splits, $6$-feature ordinal family): proper-loss ($\RPS$) training reduces raw Pearson miscalibration ($\mathrm{MCB}$ $0.1019\to 0.0133$, winning $500/500$ splits), while post-hoc ordinal fitting closes $\mathrm{MCB}$ ($0.0131$). \emph{Right:} Finite-sample selective risk control at $\delta=0.05$: naive artifact-level threshold selection violates $\delta$ across every target risk $\alpha\in\{0.05,0.10,0.15\}$ on both the exact $20{,}000$-task population oracle ($0.062$--$0.142$) and $50$-task human ratings ($0.114$--$0.219$), whereas task-clustered Learn-Then-Test (\cref{thm:clustered_ltt}) holds $\le 0.002$ (population) and $\le 0.015$ (human held-out).}
+  \label{fig:murphy_risk}
+\end{figure*}
 
-\paragraph{Cue-free crossed banks establish a narrower capability.}\label{sec:e54}
-On Experiment~54's 32 kernel-labelled tasks and 128 cells, each of three judges flags $64/64$ concrete defects and $0/64$ controls and ranks every crossed pair correctly.
-This establishes concrete input--output obligation checking under the tested cue gates, not quantified-specification or completeness judging.\label{sec:e57_65}
-Experiments~57--65 extend the stress tests to quantified soundness, type-identifiable completeness, misleading names, and stubbed programs; three banks halt before judging when cue gates fail, and stubbed programs expose a $2.5\times$--$3.73\times$ CE overconfidence gap.
+\paragraph{Finite-sample task-clustered selective risk control (\cref{thm:clustered_ltt}).}
+Deploying a judge as a selective gate requires controlling false-acceptance risk when tasks contain correlated artifacts.
+We validate \cref{thm:clustered_ltt} across $1{,}000$ independent trials at $\delta=0.05$ and $\alpha\in\{0.05,0.10,0.15\}$ (\cref{fig:murphy_risk}, right).
+On a synthetic Gaussian high-intraclass-correlation benchmark ($n=100$ fresh i.i.d.\ LTT tuning tasks of $6$ artifacts each, evaluated against a $20{,}000$-task population oracle), naive artifact-level LTT violates $\delta=0.05$ at every target risk, with Monte Carlo miscoverage $0.1040$, $0.0620$, and $0.1420$.
+Task-clustered LTT holds Monte Carlo population miscoverage to $0.0000$, $0.0010$, and $0.0020$ ($\le 0.05$ everywhere) while achieving $100\%$ threshold selection and $45.1\%$--$64.2\%$ acceptance at $\alpha\in\{0.10,0.15\}$.
+On real human ratings ($50$ tasks, $50/50$ task splits, Astra scores), naive artifact-level exceedance reaches $0.1200$, $0.1140$, and $0.2190$ ($2.3\times$--$4.4\times$ above $\delta$), whereas task-clustered control holds $0.0000$, $0.0000$, and $0.0150$ (selecting a threshold on $0.0\%$ of splits at $\alpha\in\{0.05,0.10\}$ and $12.2\%$ at $\alpha=0.15$ with $60.7\%$ conditional / $7.4\%$ unconditional acceptance, reflecting the small $n=25$ task-split budget; on the $24$-task specification split [$n=12$], clustered LTT likewise abstains on $100\%$ of splits).
 
-\paragraph{Harder follow-ups retain both positive and negative verdicts.}\label{sec:e68_69_56_23}
-Experiment~68 does not confirm its ceiling-breaker hypothesis ($0/3$), but proper scores separate every frontier pair at Holm $p=3.58\times10^{-7}$, including a $35.94\times$ CE gap despite a $24/24$ crossed-win tie, and cue-free abstention cures stubbed overconfidence on $3/3$ models without a significant hard-task RPS degradation.
-Experiment~69 establishes neither unwarned framing harm nor warning recovery ($0/3$ each) at $N=12$.
-Fixed partial-credit rubrics close the tested integer reference-swap gaps (Experiment~56), and Lean plus a blind judge penalizes all $7/7$ gaming families on the 30-task kernel-clean sample where either alone misses attacks (Experiment~23); these are bounded screens, not general FSC certification.
+\subsection{Cue-Audited Stress Tests and Epistemic Abstention}
+\label{sec:pillar2}
 
-\subsection{Real VB256 evidence, Lean witnesses, and score decomposition}
-\label{sec:e70_73}
-Experiment~70 covers 16 real algorithmic tasks and $576/576$ valid responses: all models reach $16/16$ crossed-wins, stubbed CE overconfidence is $2.4\times$--$8.9\times$, and abstention selectively cures it on $3/3$.
-The amended cue gate and branch-literal overlap in both M1L arms remain explicit limitations.
+\paragraph{Surface cues invalidate naive defect benchmarks.}
+Across $314$ seeded specifications on $25$ tasks, a with-gold judge flags $186/188$ defects and $1/126$ controls, yet edit similarity to the gold alone separates three defect classes with AUROC $1.000$, and removing the gold causes $60/100$ rewrite false alarms.
+On subtle single-obligation edits, program-free parsers rank defects above matched controls in $98$--$100\%$ of pairs, halting judging before any LLM call.
+Even on $16$ real benchmark tasks with equivalence-matched instructions, a gold-aware lexical classifier achieves $\RPS=0.0088$ and AUROC $1.0000$, outperforming with-gold frontier judges in $3/3$ point estimates ($2/3$ Holm-significant, $p\le 0.0068$), showing that lexical-cue gates are mandatory before claiming semantic reasoning.
 
-On 16 real VB256 tasks, Experiment~71 reference-free M1 fails on all three models with $11$--$15/16$ rewrite false alarms, while M2 beats the constant and edit-similarity baseline on $2/3$.
-Experiment~75 matches the equivalence instruction and retains a significant gold contrast on $3/3$ (joint Holm $p\le0.0473$), but its full lexical classifier reaches RPS $0.0088$ and AUROC $1.0000$, with lower RPS than M2 in all three point estimates and a two-sided Holm-significant advantage for Opus and Astra ($p=0.00671$ and $0.00586$; Gemini $p=0.06247$).
-The preregistered H75a direction (M2 beats the classifier on at least $2/3$) is therefore not confirmed ($0/3$).
-Experiment~76 identifies $3/16$ tasks as redundant and retains significant H71c and H75b contrasts at $N=13$ (H75b Holm $p\le0.0167$); four additional tasks found redundant in independent review and the bounded non-provability of the other checks prevent a claim that semantic redundancy is resolved.
+\paragraph{Cue-free crossed banks, epistemic abstention, and cue-matched real tasks.}
+When lexical cues are gated out on $32$ concrete crossed tasks ($128$ cells), all three frontier judges flag $64/64$ defects and $0/64$ controls and rank every crossed pair correctly.
+Extending cue-free crossed tests to hard synthetic tasks ($N=24$) and real algorithmic tasks ($N=16$, $576/576$ calls) shows proper scores separate frontier models even when binary accuracy ties (including a $35.94\times$ $\CE$ gap on tied $24/24$ crossed-wins, Holm $p=3.58\times 10^{-7}$), and reveals $2.4\times$--$8.9\times$ cross-entropy overconfidence on stubbed programs.
+Adding an explicit epistemic-abstention instruction cures stubbed overconfidence on $3/3$ frontier models---cutting miscalibration by $95$--$100\%$ (Astra $0.0833\to 0.0000$) where nested Platt scaling degrades $10{:}1$ safety cost---without degrading hard-task $\RPS$.
+By contrast, log-odds ensembling across models is unsafe under unaligned reference-free prompts ($\CE=1.3859>1$).
 
-Experiments~74 and~76 supersede Experiment~73's withdrawn witness counts with $192/192$ replayable receipts.
-In Experiment~76's clean-scope sequential record, certified false alarms are $0/32$ per model, real-algorithmic recall is $15/16$, $15/16$, and $16/16$, and Mathlib recall is $15/16$ on every model.
-One shared $120.091$~s timeout on \texttt{humaneval\_13\_\_gcd} remains unresolved across three cached receipts in that record, so the preregistered zero-timeout target was missed.
-The $96/96$ unconfounded ablation establishes no pure witness-requesting effect ($0/3$), while the soundness-plus-completeness criterion contrast is $-0.296$ to $-0.461$ (Holm $p=9.16\times10^{-5}$).
+To eliminate lexical and redundancy confounders on real tasks, we constructed a $24$-task, $6$-domain real benchmark ($17/24$ from a security curriculum; $168$ Lean~4.22.0 proofs establishing uniqueness completeness and wrong-program-certified non-redundancy; $432/432$ calls; \cref{tab:stress}).
+Gold-free outer-LOTO lexical baselines perform at pure chance ($\RPS=0.2156$--$0.2244$ vs.\ constant $0.2222$), and with-gold lexical classifiers reach $0.1094$--$0.1219$.
+With-gold frontier judges ($\RPS=0.0001$ Gemini, $0.0062$ Opus, $0.0275$ Astra) beat the constant, both paired lexical classifiers (Holm $p\le 0.0073$), and byte-matched reference-free judges ($6$--$22/24$ rewrite false alarms; joint $m=9$ Holm $p\le 0.0015$) on $3/3$ frontier families, including on the $N=20$ Python-aligned subset ($0/20$ false alarms on $3/3$, Holm $p<10^{-4}$).
 
-Experiment~73 Part~A finds no uniform ensemble dominance: log-odds pooling has catastrophic CE $1.3859>1$ on reference-free Experiment~71 M1 and RPS $0.2825$ against the median model's $0.2690$.
-Experiment~72 attributes $44.4\%$ of Astra's empirical-distribution RPS to miscalibration (MCB $=0.0319$) and shows abstention reducing MCB by $95$--$100\%$ (Astra $0.0833\to0.0000$) where nested Platt scaling degrades $10{:}1$ safety cost.
-Experiment~77's diagnostic leave-one-task-out temperature fit cuts Astra's MCB by $43\%$ ($0.0319\to0.0182$) and flips its constant comparison to $-0.0300$ $[-0.0571,-0.0047]$; across all $13$ raw and fitted variants, $0/13$ clear the $+0.01$ margin against the primary shrunk ($\lambda=0.1$) leave-one-rater-out human baseline ($4/13$ clear the unshrunk sensitivity baseline).
-Experiment~78 runs a matched Method~2 (Pearson, raw and leak-free in-fold post-hoc ordinal fitted) versus Method~4 (RPS, CE, Brier) comparison on the same opened 449-rating panel ($50$-fold nested LOTO and $500$ stratified $25/10/15$ task splits): in Family~A (simplex mixture of already-distributional H4 forecasts), \texttt{M4\_rps} ties raw and fitted Pearson (LOTO $+0.0013$ and $+0.0002$); in Family~B (6-feature ordinal judge on judge means and spreads), \texttt{M4\_rps} beats raw \texttt{M2\_pearson\_raw} on $500/500$ splits ($\Delta\text{RPS}=-0.0882$ $[-0.1225,-0.0538]$; LOTO MCB $0.1019\to0.0133$), while post-hoc ordinal fitting (\texttt{M2\_pearson\_recal}) closes LOTO MCB ($0.0131$ vs.\ $0.0133$) and \texttt{M4\_rps} retains a $76.6\%$ split win rate via higher Murphy discrimination ($\Delta\text{DSC}=+0.0035$; 95\% intervals cross zero).
-These opened-panel studies are diagnostic, not sealed confirmation.
+\subsection{Reference-Free Dual-Channel Witness Verification and Wild Artifacts}
+\label{sec:pillar3}
 
-Experiment~79 directly addresses Experiment~75's lexical-classifier and redundancy confounders on $24$ kernel-clean VB256 tasks ($6$ domains; $16/24$ new vs.\ Experiment~71; $168/168$ Lean~4.22 theorems including uniqueness completeness for \texttt{fn\_def} under \texttt{Pre} and $100\%$ wrong-program-certified non-redundancy; $432/432$ valid calls).
-On the pre-declared 12-feature representation, gold-free Outer-LOTO is pure chance ($0.2244/0.2156$ vs.\ constant $0.2222$), while with-gold Outer-LOTO reaches $0.1219$ (\texttt{full\_lexical\_rf}) and $0.1094$ (\texttt{sim\_only\_rf}); M2 (RPS $0.0062$ Opus, $0.0275$ Astra, $0.0001$ Gemini) beats the constant, both paired lexical classifiers (Holm $p\le0.0073$), and byte-matched \texttt{M1\_equiv} ($11/24$, $22/24$, $6/24$ rewrite FA; joint $m=9$ Holm $p\le0.0015$) on $3/3$ models, including on the $N=20$ subset excluding $4/24$ custom \texttt{source.py}-divergent tasks ($0/20$ M2 FA on $3/3$, Holm $p<10^{-4}$); H79c detection asymmetry is not confirmed ($24/24$ ceiling).
-Experiment~80 extends clean-scope Lean~4.22 witness certification to both channels on Experiment~79's bank ($216/216$ receipts; untrusted-input-free existential theorem statements blocking theorem splicing; $100\%$ trusted controls): every frontier model achieves $0/24$ certified false alarms (CP95 $[0.000,0.142]$), $24/24$ Lean-verified unsoundness witnesses, and $22$--$23/24$ Lean-verified wrong-program ($f_{\text{bug}}$) incompleteness witnesses ($46$--$47/48$ total certified recall; cutting Astra's Experiment~79 M2 FA from $2/24$ to $0/24$ and raw RPS from $0.0275$ to $0.0139$).
+\paragraph{Single-channel gold-free and with-gold dual-channel witness certification.}
+In an initial gold-free single-channel (Channel~1 soundness-only) Lean~4.22.0 witness audit ($192/192$ replayable receipts across two $16$-task sub-banks), all three frontier families achieved $0/32$ certified false alarms and $30$--$31/32$ pooled recall ($15$--$16/16$ per sub-bank), with one unresolved shared $120.091$~s timeout on \texttt{gcd}; an unconfounded $96/96$ ablation isolated the $\RPS$ improvement ($-0.296$ to $-0.461$, Holm $p=9.16\times 10^{-5}$) to the soundness-plus-completeness criterion rather than witness requesting alone.
+Extending clean-scope Lean~4.22.0 certification to both unsoundness and wrong-program ($f_{\mathrm{bug}}$) incompleteness with gold context on the $24$-task cue-matched benchmark ($216/216$ receipts, untrusted-input-free existential theorem statements blocking theorem splicing) yielded $0/24$ certified false alarms per model ($95\%$ Clopper--Pearson $[0.000,0.142]$), $24/24$ unsoundness witnesses, and $22$--$23/24$ incompleteness witnesses ($46$--$47/48$ total recall), cutting Astra's false alarms from $2/24$ to $0/24$ ($\RPS$ $0.0275\to 0.0139$).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_main_reffree_and_wild_witnesses.pdf}
+  \caption{\textbf{Stage~2 Reference-Free Witness Verification and Wild Artifact Audit.} \emph{Left:} On $40$ scalar tasks spanning $14$ domains with \emph{zero human gold Lean specifications} ($720/720$ calls, $360/360$ receipts), all three frontier families achieve $100\%$ certified recall ($240/240$) and $0/120$ certified false alarms, matching the aligned text-only baseline ($0\%$ FA) while contrasting with unaligned $24$-task reference-free false alarms ($25\%$--$92\%$). \emph{Right:} On the stratified $N=32$ wild agent slice (structural + literal-syntax flags, zero Lean kernel compilation), Gemini separates human FSC ratings by $-1.48$ points (Holm $p=0.0068$), while preregistered hypotheses fail and $2$--$7/16$ $5.0$-rated controls are flagged.}
+  \label{fig:reffree_wild}
+\end{figure*}
+
+\paragraph{Reference-free dual-channel executable-oracle witness verification ($40$ scalar tasks, $14$ domains).}
+To remove the human-written gold Lean specification dependency, we evaluated Stage~2 (\cref{prop:zero_fa}) on $40$ scalar \texttt{Nat}/\texttt{Bool} tasks ($30$ synthetic, $10$ real) spanning $14$ safety-critical domains (max $3/40$ per domain), backed by $280/280$ standard-axiom Lean proofs and $4{,}400/4{,}400$ Python--Lean differential-oracle checks with zero divergences (\cref{fig:reffree_wild}, left; \cref{tab:stress}).
+On this gold-free bank, $16$-feature lexical classifiers remain at chance (logistic regression $\RPS=0.2227$, AUROC $0.5548$; random forest $\RPS=0.2149$, AUROC $0.6289$ vs.\ constant $0.2222$), and $10/10$ adversarial theorem-splicing exploits are deterministically blocked.
+Across $720/720$ valid reference-free calls and $360/360$ Lean~4.22.0 + Python receipts, every frontier model family (Claude Opus~5.5, GPT-6 Astra, Gemini~4 Neon) achieves $0/40$ certified false alarms ($95\%$ Clopper--Pearson $[0.000,0.088]$; $0/120$ pooled, guaranteed by \cref{prop:zero_fa}), $40/40$ Lean-verified unsoundness witnesses, and $40/40$ Lean-verified wrong-program incompleteness witnesses ($240/240=100.0\%$ certified defect recall), driving certified $\RPS$ to $0.0000$ across all three families (reducing Opus from $0.0011$ and Gemini from $3.67\times 10^{-5}$ at Holm $m=6$ $p<0.0001$, while unglossed raw soundness-probability $\RPS$ is $0.2929$--$0.3333$ on sound-but-incomplete items).
+Crucially, cleanly aligning the Lean function definition and precondition with the executable Python source also gave text-only reference-free judging $0/40$ rewrite false alarms and $80/80$ recall ($\text{AUROC}=1.0000$) across all three models---pinpointing specification--source misalignment as the primary driver of earlier reference-free over-flagging, while showing that Stage~2 matches an already-ceiling aligned text judge and upgrades unverified text flags into zero-false-alarm kernel certificates.
+
+\paragraph{Wild agent-generated Lean artifacts and the human-rating bridge.}
+Finally, we audited $100$ unedited agent-generated Lean files from the human-rating cohort.
+Deterministic structural scanning flags $5/100$ files containing \texttt{sorry} ($22$ occurrences; mean human FSC $4.23$ vs.\ $4.60$ clean), $1$ file with a vacuous \texttt{: True} theorem (human rating $3.0$), $0$ custom \texttt{axiom} declarations, and $98/100$ files containing \texttt{native\_decide} ($2{,}793$ occurrences).
+On a stratified $N=32$ wild slice ($16$ low-rated $\le 4.0$ vs.\ $16$ $5.0$-rated controls: $4$ same-task + $12$ random-task; zero gold Lean specs; $96/96$ valid calls; $29/32$ middle-truncated at $14{,}000$ characters, omitting $313/830$ theorems), we applied reference-free structural-plus-literal-syntax auditing (Python \texttt{ast.literal\_eval} checks on $20/29$ flags and structural checks on $9/29$, with \emph{zero} Lean compilation or Python execution).
+Both preregistered hypotheses failed (\texttt{NOT\_CONFIRMED}): Gemini flagged $6/16$ low vs.\ $2/16$ high artifacts, yielding a $-1.479$-point human-rating separation ($2.938$ vs.\ $4.417$, Holm $p=0.0068$; \cref{fig:reffree_wild}, right), whereas Opus ($5/16$ vs.\ $2/16$, $-1.066$, $p=0.0583$) and Astra ($7/16$ vs.\ $7/16$ parsed; $10/16$ vs.\ $8/16$ raw, $-0.316$, $p=0.2412$) were non-significant.
+This surfaces the concrete gap between scalar kernel certification and wild multi-theorem files.
 
 \begin{table*}[t]
-\caption{Controlled specification and decision evidence. Each row states its denominator and the boundary that prevents a broader trust claim.}
+\caption{\textbf{Summary of controlled, witness-verified, and wild specification-trust studies.} Each row states its denominator, headline quantitative result, and explicit scope boundary.}
 \label{tab:stress}
 \centering\scriptsize
-\begin{tabular}{@{}p{2.2cm}p{2.1cm}p{6.2cm}p{5.2cm}@{}}
+\begin{tabular}{@{}p{2.7cm}p{2.1cm}p{6.2cm}p{4.7cm}@{}}
 \toprule
-Study & Denominator & Quantitative result & Boundary\\
+Study Pillar & Denominator & Headline Quantitative Result & Scope Boundary\\
 \midrule
-Exp~54 concrete crossed & 32 tasks; 128 cells & $64/64$ defects and $0/64$ controls flagged by each of 3 judges & Concrete obligations only\\
-Exp~68 hard synthetic & 24 tasks & All pairs Holm $p=3.58{\times}10^{-7}$; $35.94{\times}$ CE gap on tied crossed-wins; $3/3$ abstention cure & \texttt{Nat->Nat}; H68a $0/3$\\
-Exp~70 real algorithms & 16 tasks; $576/576$ & $16/16$ crossed-wins; $2.4$--$8.9{\times}$ stubbed CE; $3/3$ cure & Amended gate; M1L literal overlap\\
-Exp~71/75/76 VB256 & 16 tasks; $N=13$ sensitivity & M1 rewrite FA $11$--$15/16$; gold contrast $3/3$; H75b $p\le0.0167$ at $N=13$ & Full-cue RPS $0.0088$, below M2 in $3/3$ point estimates ($2/3$ Holm); H75a $0/3$; redundancy unresolved\\
-Exp~76 clean witnesses & $192/192$ receipts & Certified FA $0/32$ per model; Exp~70 recall $15$--$16/16$; Exp~71 $15/16$ & One shared $120.091$~s timeout unresolved\\
-Exp~74 ablation & $96/96$ valid & Pure witness effect $0/3$; criterion $\Delta$RPS $-0.296$ to $-0.461$ & Criterion wording changed with witness prompt\\
-Exp~73 ensembles & 5 suites & No uniform dominance; Exp~71 M1 log-odds CE $1.3859$ & Post-hoc contrasts; no across-suite rule\\
-Exp~72/77 decomposition & 449 ratings; 13 arms & Astra MCB share $44.4\%$; LOTO MCB $-43\%$; $0/13$ NI (shrunk), $4/13$ (unshrunk) & Opened panel; fixed-forecast intervals\\
-Exp~78 M2 vs.\ M4 & 449 ratings; 500 splits & Fam.\ B: \texttt{M4\_rps} beats raw Pearson $500/500$ ($-0.0882$); edges ord.-fitted $76.6\%$ (higher DSC) & Opened panel; Fam.\ A ties; H78b CI crosses 0\\
-Exp~79 VB256 cue-matched & 24 tasks; $432/432$; $168$ proofs & M2 RPS $0.0001$--$0.0275$ beats Const, RF ($0.1094$--$0.1219$), \texttt{M1\_equiv} ($3/3$, $p\le0.0073$) & $4/24$ \texttt{source.py}-divergent ($N{=}20$ $3/3$); residual \texttt{0+} cue ($0.1460$)\\
-Exp~80 dual witness & 24 tasks; $216/216$ receipts & Cert.\ FA $0/24$ ($3/3$); Unsound $24/24$ ($3/3$); Incomplete $f_{\text{bug}}$ $22$--$23/24$ ($46$--$47/48$) & $1/24$ displayed tautology (\texttt{easy\_set\_\_32}); $1$ Opus \texttt{Nat.ble} reject\\
+Objective comparison & $449$ rat.; $500$ splits & $6$-feat.\ ordinal: $\RPS$ beats raw Pearson $500/500$ ($-0.0882$); ord.-fit closes $\mathrm{MCB}$ ($0.0131$) & Opened panel; ties after post-hoc fitting \& in simplex; $0/13$ human NI\\
+Task-clustered LTT & $1{,}000$ trials; $50$ hum.\ tasks & Synth.\ pop.\ $\le 0.002$ vs.\ naive $0.062$--$0.142$; human $\le 0.015$ vs.\ naive $0.114$--$0.219$ & Small $n=25$ human ($0\%$ at $\alpha{\le}0.10$, $12.2\%$ at $0.15$); $0\%$ on $24$-task spec\\
+Cue-free \& abstention & $32$ conc.; $24$ hard; $16$ real & $64/64$ conc.; $35.94\times$ $\CE$ gap on tied wins; abstention cuts $\mathrm{MCB}$ $95$--$100\%$ ($3/3$) & Concrete/stubbed tasks; log-odds ensemble fails ($\CE=1.39$)\\
+Cue-matched with-gold & $24$ tasks; $168$ proofs; $432$ calls & Gold $\RPS$ $0.0001$--$0.0275$ beats Const., RF ($0.1094$--$0.1219$), ref.-free ($3/3$, $p\le 0.0073$) & $17/24$ security; $4/24$ Python-divergent ($N=20$ $0/20$ FA); $1$ regex cue\\
+Gold dual-channel wit. & $24$ tasks; $216$ receipts & Cert.\ FA $0/24$ ($3/3$); Unsound $24/24$; Incomplete $f_{\mathrm{bug}}$ $22$--$23/24$ ($46$--$47/48$) & $1/24$ tautology task; prior gold-free single-ch.\ had $1$ shared $120$~s timeout\\
+Ref.-free dual witness & $40$ scalar ($14$ dom.); $720$ calls & \textbf{Zero gold specs:} Cert.\ FA $0/120$; Unsound $120/120$; Inc.\ $120/120$ ($\RPS=0.0000$) & Scalar \texttt{Nat}/\texttt{Bool} ($30$ synth., $10$ real); aligned text baseline also $0/40$ FA\\
+Wild agent audit & $100$ struct.; $32$ ref.-free & $5/100$ \texttt{sorry}, $1$ \texttt{: True}; Gemini $\Delta$Human $=-1.479$ ($p=0.0068$); $1/3$ sig. & Prereg.\ null; $0$ Lean checks; $29/32$ truncated ($313/830$ thms omitted)\\
 \bottomrule
 \end{tabular}
 \end{table*}
-
-\paragraph{Correlation's blindness is proved, not assumed.}\label{sec:corr}
-Experiment~52 proves positive-affine invariance in Lean and shows on released public judge scores that correlations of $0.5$--$0.6$ can coexist with systematic under-grading.
-Those benchmarks are not FSC tasks and are supporting metric evidence only.

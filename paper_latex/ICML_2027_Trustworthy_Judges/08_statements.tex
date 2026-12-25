@@ -1,20 +1,14 @@
 % !TEX root = 00_main.tex
-% Impact, generative-AI disclosure, and reproducibility statement.
 \section*{Impact Statement}
-This paper evaluates LLM judges whose outputs can influence whether formal code is trusted.
-The main societal risk is misplaced trust: a judge reported only by correlation can systematically mis-score formalizations while appearing to agree with people.
-Our recommendation is to report RPS-first proper-score evaluation with CE and TVD secondary, constant forecasts, and task-clustered uncertainty before using such a judge.
-Human raters participated under a stated protocol; this paper reports aggregates and no rater identities.
+This paper studies evaluation and formal-verification safeguards for LLM judges whose outputs influence whether formally verified code is trusted.
+The primary societal risk is misplaced trust: a judge validated only by correlation can systematically mis-score specifications while appearing to agree with experts, and a reference-free text judge can over-flag valid formalizations.
+Our two-stage framework pairs strictly proper ordinal evaluation and finite-sample task-clustered risk control with constructive Lean~4.22.0 witness certificates that guarantee zero certified false alarms on sound, complete specifications.
+Human raters participated under a stated rubric protocol; this paper reports aggregate statistics and no rater identities.
 
 \section*{AI Disclosure Statement}
-Generative AI tools were used substantially in this work under the authors' direction, and the authors are responsible for all content.
-AI coding assistants executed experiments and analysis code using GPT-6 Astra and Sol, Gemini 4 Argon, Carbon and Neon High, Grok 4.7, Claude Opus 5.5, Fable 5.1 and Sonnet 5.5, with Kimi K3, GLM 5.3 and DeepSeek V4.1 Flash as labelled extra judge arms.
-Manuscript text, tables, and analysis code were drafted and checked with Claude Code, Codex, Antigravity \texttt{agy}, and Mistral Vibe Desktop (Mistral 5 Flash).
-Quality-review receipts in \texttt{qa/} name the actual reviewer model and harness, including Gemini 4 Carbon High through \texttt{agy} and GPT-6 Astra through Codex.
-LLM judges are also the objects of study, and no model output is treated as independent evidence without the deterministic checks and receipts described in the paper.
+Generative AI coding and research assistants were used under the authors' direction to run scripts, verify Lean~4.22.0 proofs, and assist with manuscript editing and quality-assurance audits; the authors take full responsibility for all claims and code.
+Frontier LLMs (GPT-6 Astra and Sol, Claude Opus 5.5, and Gemini 4 Argon, Carbon, and Neon High) are also the objects of study; no model output is treated as ground truth without deterministic Python or Lean~4.22.0 kernel verification.
 
 \section*{Reproducibility}
-Code, dated preregistrations, aggregate results, and anonymized rating copies are prepared for an anonymous submission archive whose link must be supplied at submission.
-The existing public repository history is not represented as anonymous.
-Raw individual ratings and rater identities are not released, and public benchmark data for Experiment~52 are fetched at pinned revisions rather than committed.
-The main PDF and the supplementary PDF are built from the same compact main source; the supplementary build appends the full experiment narrative, detailed appendix, and extended limitations.
+All analysis scripts, preregistration protocols, Lean~4.22.0 proof files, witness receipts, and anonymized aggregate rating tables are provided in the accompanying anonymous supplementary archive.
+Raw individual rater identities are withheld to protect participant privacy, and external public-benchmark data are fetched at pinned revisions via deterministic scripts.

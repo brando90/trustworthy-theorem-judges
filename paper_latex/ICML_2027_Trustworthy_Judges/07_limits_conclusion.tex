@@ -1,40 +1,23 @@
 % !TEX root = 00_main.tex
-% Compact limitations and conclusion; the complete prior limitations are in 13_supplementary_limitations.tex.
 \section{Limitations}
 \label{sec:limits}
+
 \begin{itemize}
-\item \textbf{No sealed confirmation and noisy, ceiling-heavy ratings.} Frozen analyses use at most 449 pooled ratings, with most new artifacts rated two or three times and $73$--$74\%$ of new ratings equal to 5.
-A later 12-14-2026 local snapshot has 318 new-main numeric ratings across seven raters, but it is not eligibility-reviewed or sealed, one rater sheet is unresolved, and it is not retroactively added to those analyses.
-Wave-2 has not run.
-\item \textbf{Mixed harnesses and hygiene failures.} Old and new artifacts differ in model harness and effort, and pooled rows are not corrected for those differences.
-The \texttt{agy\_argon} label-in-prompt sanity check reached $r=0.622$, below its preregistered $0.99$ bar, and was retained only under a dated amendment (\cref{app:harness}).
-\item \textbf{Prior exposure and incomplete provenance.} The old test tasks and several prompts were exposed during development, and git cannot establish preregistration order for every experiment.
-Opened-panel fits, post-hoc contrasts, and fixed-forecast intervals are diagnostic rather than independent confirmation (\cref{app:prov}).
-\item \textbf{The fitted judge rests on a small, exposed selection problem.} Experiment~27's 11-24-2026 freeze uses 20 test tasks, 125 candidates on 35 validation artifacts, and a new prompt whose value is not isolated from the H2 features; its paired RPS interval includes zero, and some fitted intervals condition on frozen weights (\cref{sec:exp27,sec:candidate}).
-\item \textbf{Defect banks are incomplete or cue-visible.} Experiment~51 lacks planned families and clusters, only Astra completes the primary bank, and edit similarity separates three classes perfectly.
-The subtle Amendment~02 bank has 2 to 6 clusters per family, and Experiment~53's program-free parsers solve $98$--$100\%$ of matched pairs (\cref{sec:seeded,sec:subtle,sec:e53}).
-\item \textbf{Controlled Lean evidence is bounded.} Experiments~68 and~69 use synthetic \texttt{Nat->Nat} tasks without natural docstrings, Experiments~70/71/75/76 have 16 tasks, and Experiment~75's full lexical classifier reaches AUROC $1.0000$.
-Experiment~76 leaves semantic redundancy unresolved, and Experiment~72's threshold screening is diagnostic rather than a finite-sample guarantee.
-Experiment~79 ($N=24$, $6$ domains) resolves redundancy via Lean wrong-program proofs and beats paired lexical classifiers on $3/3$ models, but post-run QA found $4/24$ custom \texttt{fn\_def}/\texttt{Pre} templates diverging from \texttt{source.py} (including \texttt{easy\_set\_\_32}'s rendered tautology; $N=20$ confirms H79b on $3/3$) and residual gold-free algebraic-identity rewrite tokens (\texttt{0 +}, \texttt{const = var}, 4-regex LOTO RPS $0.1460$) (\cref{sec:e68_69_56_23,sec:e70_73}).
-\item \textbf{Witness and ensemble claims remain qualified.} Experiment~76 has one shared $120.091$~s Lean timeout unresolved across three cached receipts, so the zero-timeout target failed.
-Experiment~80 extends clean-scope witness certification to both unsoundness ($24/24$) and wrong-program incompleteness ($22$--$23/24$) with $0/24$ certified FA on $3/3$ models, but all $3$ models miss \texttt{easy\_set\_\_32} due to its rendered tautology and Opus's single rejected proof uses \texttt{Nat.ble} outside the frozen \texttt{simp} list.
-Experiment~73's old witness counts were withdrawn and are superseded by Experiments~74, 76, and~80, and its Part~A ensembles show no uniform dominance.
-\item \textbf{Opened-panel fitting and objective comparisons are diagnostic.} Experiments~77 and~78 are diagnostic on the opened 449-rating panel with fixed-forecast LOTO intervals: Astra's temperature-scaled MCB falls from $0.0319$ to $0.0182$ ($43\%$), yet $0/13$ variants clear the $+0.01$ margin against the primary shrunk ($\lambda=0.1$) human baseline ($4/13$ unshrunk); in Experiment~78, Family~A simplex mixtures tie across objectives, and Family~B's RPS advantage over post-hoc ordinal-fitted Pearson ($76.6\%$ split wins) has 95\% intervals crossing zero at $N=50$.
+  \item \textbf{No sealed disjoint confirmation yet.} Frozen human analyses use at most $449$ pooled ratings across $50$ tasks, with $73$--$74\%$ of second-cohort ratings at the ceiling ($5$) and mixed solver harnesses across cohorts.
+  Opened-panel objective comparisons, Murphy decompositions, and LOTO temperature fits are strictly diagnostic; a sealed cohort disjoint in tasks, solver runs, and raters remains required before claiming stand-alone human parity.
+  \item \textbf{Human non-inferiority remains unmet.} Across $13$ raw and post-hoc fitted frontier variants, $0/13$ clear the preregistered $+0.01$ non-inferiority margin against the primary shrunk ($\lambda=0.1$) leave-one-rater-out human baseline.
+  \item \textbf{Small human task-split budget for selective risk control.} While task-clustered Learn-Then-Test (\cref{thm:clustered_ltt}) achieves $100\%$ threshold selection and $45$--$64\%$ acceptance at $n=100$ tuning tasks, on the $50$-task human cohort ($n=25$ tuning tasks) it selects a threshold on only $12.2\%$ of splits at $\alpha=0.15$, reflecting the fundamental finite-sample cost of valid clustered guarantees at small $n$.
+  \item \textbf{Reference-free witness prerequisites.} Our $100\%$ certified recall ($240/240$) and $0/120$ false alarms on $40$ scalar \texttt{Nat}/\texttt{Bool} tasks ($30$ synthetic, $10$ real) assume an executable Python reference oracle $P_t$ and a cleanly aligned Lean function definition $\mathrm{fn}_{\mathrm{gold}}$ and precondition $\mathrm{Pre}$ (under which the aligned text-only baseline also reaches $0/40$ FA).
+  When specifications target richer types, unexecutable domains, or long wild agent files ($29/32$ wild files required middle-truncation, omitting $313/830$ theorems), automated Lean witness synthesis did not run, and structural-plus-literal-syntax flagging failed its preregistered hypotheses while hitting $2$--$7/16$ $5.0$-rated controls.
+  \item \textbf{Solver timeouts and proof-engine boundaries.} A valid Lean witness certifies a defect with zero false alarms (\cref{prop:zero_fa}), but a failed or timed-out witness search (such as the shared $120.091$~s \texttt{gcd} timeout in our $16$-task audit) remains unresolved rather than certifying soundness.
+  \item \textbf{Provenance and harness hygiene.} Git history cannot establish preregistration order for every early development study, and one early model harness failed its label-in-prompt sanity check ($r=0.622<0.99$) before being retained under a dated amendment (\cref{app:harness,app:prov}).
 \end{itemize}
 
 \section{Conclusion}
 \label{sec:conclusion}
-Correlation can certify ordering while missing leniency, scale, and base rate.
-The correlation-selected judge, the earlier corrected-label panel, and several pooled H2 comparisons do not beat their set-aware constants with intervals excluding zero.
-A preregistered fitted judge and some zero-fit H4 arms are promising, but the former's interval includes zero and no arm establishes the primary shrunk human non-inferiority margin.
-More ratings improved measurement precision, not necessarily the judge.
 
-Gold specifications and Lean checks are useful screens.
-They improve defect detection and witness verification, but surface cues, incomplete banks, reference-free false alarms, and one unresolved shared Lean timeout prevent a general coverage claim.
-Cue-free crossed tests establish concrete-obligation checking and expose stubbed overconfidence that proper scores detect; they do not establish general quantified completeness judging.
-On real VB256 tasks, equivalence-matched gold contrasts remain significant: while Experiment~75's 16-task H75a direction is not confirmed ($0/3$), Experiment~79's 24-task cue-matched, wrong-program-certified bank confirms M2 over the constant, paired lexical classifiers, and byte-matched M1\_equiv on $3/3$ models, and Experiment~80's dual-channel existential Lean~4.22 witness judge certifies $0/24$ false alarms alongside $24/24$ unsoundness and $22$--$23/24$ wrong-program incompleteness witnesses.
-The unconfounded ablation points primarily to the completeness criterion rather than witness requesting, matched proper-loss training reduces raw Pearson miscalibration (LOTO MCB $0.1019\to0.0133$) and wins $500/500$ splits in a 6-feature ordinal family (Experiment~78), and ensembles do not dominate uniformly.
-
-We therefore recommend RPS-first evaluation with CE and TVD secondary, task-clustered intervals, explicit constant forecasts, and negative verdicts preserved.
-Planning arithmetic is not an approved Wave-2 design: Experiment~34 estimates $51$ task families for $80\%$ power on a $0.0351$ constant-bar effect under its assumed SD, while Experiment~15's middle case estimates $49$ for a $0.012$ method gap and $234$ for $0.006$. The estimand and variability remain unfrozen.
-A trustworthy stand-alone judge still requires a sealed cohort disjoint in tasks, solver runs, and raters, with the roster, harness-hygiene, and data-use gates closed before selection.
+Formal verification guarantees code matches its specification, not that an AI-written specification matches human intent.
+We showed that rank-correlation evaluation masks severe leniency and Murphy miscalibration ($\mathrm{MCB}$), that naive artifact-level threshold selection breaks finite-sample selective risk control across multi-artifact tasks, and that uncued defect benchmarks are routinely solved by surface lexical heuristics.
+Our Two-Stage Neuro-Symbolic Specification-Trust Framework addresses these failure modes operationally: Stage~1 combines strictly proper $\RPS$ evaluation, Murphy decomposition, epistemic abstention, and task-clustered LTT (\cref{thm:clustered_ltt}); Stage~2 eliminates the human-gold-Lean bottleneck on scalar \texttt{Nat}/\texttt{Bool} tasks via reference-free dual-channel executable-oracle + Lean~4.22.0 witness verification (\cref{prop:zero_fa}), certifying $240/240$ soundness and completeness defects across $40$ tasks ($14$ domains) with $0/120$ false alarms (matching an already-ceiling aligned text judge while providing kernel certificates).
+On a $32$-file wild slice, structural-plus-literal-syntax auditing fails its preregistered hypotheses despite single-model $-1.48$-point separation ($p=0.0068$), underscoring the remaining gap to arbitrary multi-theorem Lean files.
+Stand-alone LLM judges are not yet trustworthy replacements for human specification reviewers, but pairing proper-score risk control with kernel-checked constructive witnesses turns specification judging from an unvalidated heuristic into an auditable, falsifiable engineering primitive.

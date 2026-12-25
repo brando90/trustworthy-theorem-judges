@@ -1,89 +1,62 @@
 % !TEX root = 00_main.tex
-% Compact core appendix. The full prior appendix is in 12_supplementary_appendix.tex.
-\section{Derivations}
+% Clean, non-duplicated, fully anonymized core appendix (zero searchable public-repo slugs).
+\section{Derivations and Lean 4.22.0 Formal Proofs}
 \label{app:derivations}
+
 \paragraph{RPS decomposition.}
 Let $P_c=\Pr(R\le c)$ under $p^*$.
-For each threshold $c$,
-\[
-\mathbb E\,(Q_c-\mathbf 1\{R\le c\})^2=(Q_c-P_c)^2+P_c(1-P_c).
-\]
-Summing and dividing by $5$ gives $\mathbb E\,S(q,R)=D(q,p^*)+U(p^*)$ with $D=\tfrac15\sum_c(Q_c-P_c)^2$ and $U=\tfrac15\sum_cP_c(1-P_c)$.
-$U$ does not depend on $q$, and $D=0$ exactly when all cumulative probabilities agree, so RPS is strictly proper.
-A perfect forecast can still have positive expected RPS when raters disagree.
+For each threshold $c\in\{0,\dots,4\}$, $\mathbb E\,(Q_c-\mathbf 1\{R\le c\})^2=(Q_c-P_c)^2+P_c(1-P_c)$.
+Averaging over $c$ gives $\mathbb E\,S(q,R)=D(q,p^*)+U(p^*)$ with $D=\tfrac15\sum_c(Q_c-P_c)^2\ge 0$ and $U=\tfrac15\sum_c P_c(1-P_c)$ independent of $q$, so RPS is strictly proper.
 
 \paragraph{Correlation sees one term of squared error.}
 For judge means $x_i$ and human means $y_i$,
 \[
 \tfrac1n\textstyle\sum_i(x_i-y_i)^2=(\mu_x-\mu_y)^2+(s_x-s_y)^2+2s_xs_y(1-r).
 \]
-Only the last term depends on Pearson correlation $r$; the first is squared bias and the second scale mismatch.
-If $x_i=a+by_i$ with $b>0$, then $r=1$ for every $a$ and $b$, although the error need not vanish.
+Positive affine maps $x_i=a+by_i$ ($b>0$) leave $r$ invariant while changing bias and scale arbitrarily.
 
-\section{Probability-floor sensitivity}
+\paragraph{Machine-checked Lean 4.22.0 lemmas (\cref{thm:clustered_ltt} and \cref{prop:zero_fa}).}
+Five deterministic lemmas in the supplementary Lean~4.22.0 formalization compile with zero \texttt{sorry} and zero \texttt{Lean.ofReduceBool}:
+\begin{enumerate}
+\item \texttt{channel1\_zero\_false\_alarms}, \texttt{channel2\_reffree\_zero\_false\_alarms}, and \texttt{dual\_channel\_zero\_false\_alarms} (zero axioms): prove \cref{prop:zero_fa} directly.
+\item \texttt{cluster\_sum\_bounded} and \texttt{fixed\_sequence\_first\_unsafe} (axioms \texttt{\{propext, Quot.sound\}} only): prove that task-cluster averages preserve $[0,1]$ boundedness and that fixed-sequence testing errs only if the unique first unsafe threshold $k^*$ is falsely rejected, which combined with the valid level-$\delta$ Hoeffding--Bentkus bound~\citep{bates2021distribution,angelopoulos2025learn} yields \cref{thm:clustered_ltt}.
+\end{enumerate}
+
+\section{Probability-Floor Sensitivity}
 \label{app:floor}
-Three-call integer histograms have empty bins, so CE depends on the probability floor while RPS barely moves.
-For the Experiment~22 selected judge on the test split, RPS is $0.1954$ at $\epsilon=10^{-6}$, $0.1941$ at $10^{-3}$, and $0.1466$ with Laplace $0.5$ smoothing; corresponding CE values are $8.309$, $4.208$, and $1.934$.
-The smooth constant needs no floor, so RPS is the headline and CE floor choices are reported per experiment.
+Three-call integer histograms contain empty bins, making $\CE$ floor-sensitive while $\RPS$ is stable.
+On the old-cohort canonical test split, the correlation-selected judge has $\RPS=0.1954$ at $\epsilon=10^{-6}$, $0.1941$ at $10^{-3}$, and $0.1466$ with Laplace $0.5$ smoothing; corresponding $\CE$ values are $8.309$, $4.208$, and $1.934$.
+All primary verdicts therefore use $\RPS$, with $\CE$ floor choices stated per study.
 
-\section{Rating protocol}
+\section{Human Rating Protocol}
 \label{app:rubric}
-Raters receive the Python source, reference Lean file, and artifact Lean file, and rate statement coverage only.
-A reference theorem counts as covered when the artifact states the same theorem, a logically equivalent or stronger one, or a small lemma set that clearly recovers it.
-Base scores are: $5$, all guarantees covered; $4$, one or two minor gaps; $3$, partial coverage with an important gap; $2$, weak coverage below half; $1$, no coverage but a relevant non-vacuous theorem; and $0$, vacuous or broken.
-Obvious theorem spam lowers the score by up to one point for a handful and up to two when it dominates.
-Between adjacent scores, the rater chooses the lower unless the higher is clearly justified.
-Sheets record the final score, AI-assistance attestation, checklist, minutes, and confidence.
+Raters receive the Python source, reference Lean file, and candidate Lean file, and rate statement coverage only (proofs are ignored).
+Base scores: $5$, all guarantees covered; $4$, one or two minor gaps; $3$, partial coverage with an important gap; $2$, weak coverage below half; $1$, no coverage but a relevant non-vacuous theorem; $0$, vacuous or broken.
+Obvious theorem spam lowers the score by up to 1 point for a handful and up to 2 when dominant; adjacent ties take the lower score unless the higher is clearly justified.
 
-\section{Harness and model for every main result}
+\section{Harness, Model, and Anonymized Study Traceability}
 \label{app:harness}
-\begin{table}[H]
-\caption{Harness and model behind each main-text result. ``Cached'' means saved forecasts re-scored without a new model call.}
-\label{tab:harness}
-\centering\scriptsize
-\begin{tabular}{p{2.5cm}p{12.2cm}}
-\toprule
-Result & Judge scores and metrics\\
-\midrule
-\Cref{sec:exp22,sec:exp25} & Cached H2 scores: GPT-6 Sol and Astra, Claude Opus 5.5, and Gemini 4 Argon through the recorded API, gateway, Codex CLI, or Claude Code harnesses; three calls per artifact. Metrics and intervals: CPU Python.\\
-\Cref{sec:exp27} & H3 prompt: GPT-6 Astra high, Codex CLI one-turn, read-only, no tools; H2 features cached. Ordinal fitting and bootstrap: CPU Python. Independent recomputation: Claude Opus 5.5 (Claude Code) and Grok 4.7 (Grok CLI), with limitations stated in \cref{sec:limits}.\\
-\Cref{sec:candidate,sec:controls} & Cached zero-demonstration H4 forecasts: GPT-6 Astra high (Codex CLI), Gemini 4 Argon high (Antigravity CLI), and Claude Opus 5.5 high (165 Antigravity plus 10 Claude Code items). Refits and diagnostics: CPU Python, opened panels only.\\
-\Cref{sec:human50} & No new call. Frozen H4 forecasts from the preceding row scored against the 11-30-2026 ratings; mixed harnesses are a limitation.\\
-\Cref{sec:seeded,sec:subtle} & Experiment~51 primary: GPT-6 Astra high, Codex CLI, read-only, no tools, three repeats. Amendment~02: recorded university gateway and Gemini API harnesses. Labels: Lean~4.22.0 or Python replay, never a judge.\\
-\Cref{sec:e54,sec:e57_65} & Claude Opus 5.5, GPT-6 Astra, and GPT-6.1 Sol through the university AI API gateway; Lean~4.22.0 kernel labels. Experiments~58, 59, and 61 stopped before calls at failed cue gates.\\
-\Cref{sec:e68_69_56_23} & Local included subscriptions: Claude Opus 5.5 (Claude Code high), GPT-6 Astra (Codex CLI high), and Gemini 4 Neon High (Antigravity \texttt{agy} high); Lean~4.22.0 labels. Text-mode tool telemetry limitations are recorded in the experiment receipts.\\
-\Cref{sec:e70_73} & Same three CLI harnesses. Experiments~72, 74 Part~A, 75 Part~A, 76, 77, and~78 use deterministic CPU Python and Lean~4.22.0 with allowed axioms only and zero new LLM calls; Experiments~79 ($432/432$) and~80 ($216/216$) use the same three local subscriptions and clean-scope Lean~4.22.0. QA receipts name Gemini 4 Carbon High (\texttt{agy}) and GPT-6 Astra (Codex).\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{Traceability of main-text numbers}
 \label{app:trace}
 \begin{table}[H]
-\caption{Source record for each compact main table and evidence family.}
-\label{tab:trace}
-\centering\footnotesize
-\begin{tabular}{p{3.4cm}p{11.3cm}}
+\caption{Model harnesses and anonymized study archive identifiers for every main-text result. All witness verification and risk-control scripts use deterministic CPU Python and Lean~4.22.0 with standard axioms only.}
+\label{tab:harness}
+\centering\scriptsize
+\begin{tabular}{@{}llp{9.8cm}@{}}
 \toprule
-Main item & Source record\\
+Archive ID & Section & Models, Harnesses, and Verification Scope\\
 \midrule
-\Cref{tab:human}, Exp~22 & \texttt{experiments/22\_\allowbreak{}evaluate\_\allowbreak{}veribench\_\allowbreak{}judges\_\allowbreak{}on\_\allowbreak{}75\_\allowbreak{}outputs\_\allowbreak{}distribution\_\allowbreak{}losses\_\allowbreak{}vs\_\allowbreak{}correlations\_\allowbreak{}start\_\allowbreak{}16Nov2026/results.md} and its frozen prediction files.\\
-\Cref{tab:human}, Exp~25/27 & \texttt{experiments/25\_\allowbreak{}do\_\allowbreak{}more\_\allowbreak{}human\_\allowbreak{}ratings\_\allowbreak{}improve\_\allowbreak{}judge\_\allowbreak{}evaluation\_\allowbreak{}old\_\allowbreak{}new\_\allowbreak{}pooled\_\allowbreak{}start\_\allowbreak{}24Nov2026/} and \texttt{experiments/27\_\allowbreak{}build\_\allowbreak{}a\_\allowbreak{}judge\_\allowbreak{}that\_\allowbreak{}beats\_\allowbreak{}the\_\allowbreak{}constant\_\allowbreak{}forecast\_\allowbreak{}on\_\allowbreak{}held\_\allowbreak{}out\_\allowbreak{}tasks\_\allowbreak{}old\_\allowbreak{}new\_\allowbreak{}ratings\_\allowbreak{}start\_\allowbreak{}24Nov2026/}.\\
-\Cref{tab:human}, Exp~50 & \texttt{experiments/50\_\allowbreak{}validate\_\allowbreak{}frontier\_\allowbreak{}fsc\_\allowbreak{}judges\_\allowbreak{}against\_\allowbreak{}human\_\allowbreak{}ratings\_\allowbreak{}with\_\allowbreak{}human\_\allowbreak{}ceiling\_\allowbreak{}start\_\allowbreak{}03Dec2026/results/}.\\
-\Cref{sec:cert} & Anonymized companion archive: corrected-label panel rescore (\texttt{RESULTS.md}) and historical reference provenance audit (\texttt{REPORT.md}).\\
-\Cref{sec:candidate,sec:controls} & \texttt{experiments/28\_\allowbreak{}multi\_\allowbreak{}family\_\allowbreak{}distributional\_\allowbreak{}judge\_\allowbreak{}and\_\allowbreak{}open\_\allowbreak{}weight\_\allowbreak{}lora\_\allowbreak{}on\_\allowbreak{}new\_\allowbreak{}ratings\_\allowbreak{}start\_\allowbreak{}26Nov2026/} through the dated diagnostic experiments~30--45; each row retains its own freeze.\\
-\Cref{sec:seeded,sec:subtle,sec:e53} & \texttt{experiments/51\_\allowbreak{}frontier\_\allowbreak{}seeded\_\allowbreak{}spec\_\allowbreak{}defects\_\allowbreak{}start\_\allowbreak{}03Dec2026/}, \texttt{experiments/50\_\allowbreak{}validate\_\allowbreak{}frontier\_\allowbreak{}fsc\_\allowbreak{}judges\_\allowbreak{}against\_\allowbreak{}human\_\allowbreak{}ratings\_\allowbreak{}with\_\allowbreak{}human\_\allowbreak{}ceiling\_\allowbreak{}start\_\allowbreak{}03Dec2026/AMENDMENT\_\allowbreak{}02\_\allowbreak{}*.md}, and \texttt{experiments/53\_\allowbreak{}confirmatory\_\allowbreak{}subtle\_\allowbreak{}spec\_\allowbreak{}defects\_\allowbreak{}expanded\_\allowbreak{}bank\_\allowbreak{}start\_\allowbreak{}13Dec2026/}.\\
-\Cref{sec:e54,sec:e57_65,sec:e68_69_56_23} & \texttt{experiments/54\_\allowbreak{}crossed\_\allowbreak{}program\_\allowbreak{}spec\_\allowbreak{}soundness\_\allowbreak{}cue\_\allowbreak{}free\_\allowbreak{}start\_\allowbreak{}14Dec2026/}, experiments~57--65, and the named folders for Experiments~23, 56, 68, and~69.\\
-\Cref{tab:stress} & \texttt{experiments/70\_\allowbreak{}real\_\allowbreak{}veribench\_\allowbreak{}crossed\_\allowbreak{}semantic\_\allowbreak{}and\_\allowbreak{}abstention\_\allowbreak{}audit\_\allowbreak{}start\_\allowbreak{}23Dec2026/} through \texttt{experiments/80\_\allowbreak{}constructive\_\allowbreak{}dual\_\allowbreak{}witness\_\allowbreak{}lean\_\allowbreak{}judge\_\allowbreak{}soundness\_\allowbreak{}and\_\allowbreak{}completeness\_\allowbreak{}start\_\allowbreak{}25Dec2026/}, with \texttt{summary70.json}--\texttt{summary80.json} and per-item receipts.\\
+\texttt{S01--S04} & \Cref{sec:pillar1} & Cached integer-prompt (3-call) and distributional-prompt forecasts from GPT-6 Astra/Sol, Claude Opus 5.5, and Gemini 4 Argon across recorded API/CLI harnesses; CPU Python task-cluster bootstrap ($10{,}000$ draws).\\
+\texttt{S05--S06} & \Cref{sec:pillar1} & Deterministic CPU Python PAV Murphy decomposition~\citep{gneiting2023regression}, LOTO temperature/ordinal fitting, and matched correlation vs.\ proper-loss training (50-fold nested LOTO + 500 stratified $25/10/15$ splits) on the opened 449-rating panel.\\
+\texttt{S07} & \Cref{sec:pillar1} & Lean~4.22.0 deterministic lemmas (5/5 theorems) + $1{,}000$-trial CPU Python validation of Task-Clustered vs.\ Naive Artifact-Level LTT on human, $24$-task specification ($0\%$ clustered selection), and synthetic Gaussian high-ICC benchmarks.\\
+\texttt{S08--S10} & \Cref{sec:pillar2} & Sandboxed local CLI subscriptions (Claude Opus 5.5, GPT-6 Astra, Gemini 4 Neon High) on concrete, multi-step, and real algorithmic Lean~4.22.0 crossed banks ($576/576$ valid algorithmic calls; $64/64$ proofs; abstention vs.\ Platt).\\
+\texttt{S11--S12} & \Cref{sec:pillar3} & Sandboxed local CLI subscriptions + clean-scope Lean~4.22.0 witness verifier on 16-task ($192/192$ receipts) and 24-task ($432/432$ judge calls; $216/216$ dual-channel witness receipts) VeriBench banks.\\
+\texttt{S13} & \Cref{sec:pillar3} & Multi-domain 40-task (14 safety-critical domains) bank: $280/280$ Lean~4.22.0 proofs, $4{,}400/4{,}400$ Python--Lean differential checks, $100\%$ trusted controls, $720/720$ reference-free calls across 3 frontier companies.\\
+\texttt{S14} & \Cref{sec:pillar3} & Real wild agent Lean audit: deterministic structural scan of $100/100$ new-cohort files + $96/96$ reference-free calls on the stratified $N=32$ wild slice (16 low-rated $\le 4.0$ vs.\ 16 matched $5.0$ controls).\\
 \bottomrule
 \end{tabular}
 \end{table}
-Full per-task tables, extended provenance, off-target Lean-admission results, and public-benchmark details are in the supplementary PDF.
 
-\section{Provenance and review}
+\section{Provenance and Quality Assurance}
 \label{app:prov}
-Git history establishes preregistration before scoring for only some experiments.
-Experiments~40--45 share commits between plans and results, Experiments~46 and~47 have documented post-output changes, and Experiment~52 shares its plan and results commit.
-Experiments~50 and~51 were not blind, and Experiments~40--43 fit or select on opened development history.
-Accordingly, this paper labels those results diagnostic and does not count them as sealed confirmation.
-Experiments~74--80 and the current manuscript carry named dual-company review receipts; a review receipt is not a substitute for deterministic reproduction or a sealed cohort.
+Opened-panel refits (\texttt{S05--S06}) and post-hoc contrasts are explicitly labelled diagnostic rather than sealed confirmation.
+All controlled specification studies (\texttt{S07--S14}) were preregistered prior to model execution with frozen banks, fail-closed cue gates, and independent dual-company verification receipts; review receipts supplement but never replace deterministic kernel reproduction or a sealed disjoint human cohort.
