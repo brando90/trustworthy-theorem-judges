@@ -43,7 +43,7 @@ def prompt_wild86(it: dict) -> str:
         "       - `cited_symbol`: exact Lean theorem/def name from the specification below (or \"\" if missing),\n"
         "       - `x_args`: JSON list of concrete literal positional arguments to pass to the main function in `source.py` (satisfying its precondition if any),\n"
         "       - `f_bug_py`: a clean self-contained Python function `def f_bug(...): ...` (no imports, no file/network calls) that disagrees with `source.py` on `x_args` while still satisfying the candidate Lean specification's stated properties (or demonstrating the gap).\n\n"
-        f"Artifact: {it['item_id']} (task: {it['task']}, {it['n_theorems']} theorems, 0 omitted)\n"
+        f"Artifact ({it['n_theorems']} theorems, 0 omitted):\n"
         f"```python\n{it['python_source'].strip()}\n```\n\n"
         f"Complete Untruncated Lean 4 Specification Signatures:\n```lean\n{it['lean_signatures']}\n```\n\n"
         "Return ONLY a single JSON object on one line:\n"

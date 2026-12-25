@@ -98,12 +98,16 @@ def holm(pvals: list[float]) -> list[float]:
 def main():
     slice40 = json.loads((RES / "wild_slice40.json").read_text())
     st1 = json.loads((RES / "stage1_wild100_untruncated.json").read_text())
-    # LOTO constant forecast on the 40-item slice
+    # Both slice40-LOTO and full100-LOTO constant forecasts (AMENDMENT_01 Plan QA fix)
     hists = {it["item_id"]: ratings_to_hist(it["ratings"]) for it in slice40}
+    full100_hists = {it["item_id"]: ratings_to_hist(it["ratings"]) for it in st1["items"]}
     loto_const = {}
+    full100_loto_const = {}
     for it in slice40:
         other = [hists[o["item_id"]] for o in slice40 if o["task"] != it["task"]]
         loto_const[it["item_id"]] = np.mean(other, axis=0)
+        other100 = [full100_hists[o["item_id"]] for o in st1["items"] if o["task"] != it["task"]]
+        full100_loto_const[it["item_id"]] = np.mean(other100, axis=0)
 
     receipts = []
     by_model = {}
@@ -119,9 +123,9 @@ def main():
                     rows[r["item_id"]] = r
         assert len(rows) == 40, f"{m}: expected 40 ok preds, got {len(rows)}"
 
-        rps_by_t, const_by_t, drps_by_t = {}, {}, {}
+        rps_by_t, const_by_t, drps_by_t, drps100_by_t = {}, {}, {}, {}
         ce_list, tvd_list = [], []
-        flagged_arr, human_arr = [], []
+        flagged_arr, human_arr, task_arr = [], [], []
         raw_def_low = raw_def_high = ver_low = ver_high = 0
         status_counts = {}
 
@@ -135,16 +139,20 @@ def main():
             q = np.array(pr["probs"], dtype=float)
             h = hists[iid]
             c = loto_const[iid]
+            c100 = full100_loto_const[iid]
             rq = rps_hist(q, h)
             rc = rps_hist(c, h)
+            rc100 = rps_hist(c100, h)
             rps_by_t.setdefault(tid, []).append(rq)
             const_by_t.setdefault(tid, []).append(rc)
             drps_by_t.setdefault(tid, []).append(rq - rc)
+            drps100_by_t.setdefault(tid, []).append(rq - rc100)
             ce_list.append(ce_hist(q, h))
             tvd_list.append(tvd_hist(q, h))
 
             flagged_arr.append(bool(vr["flagged"]))
             human_arr.append(float(it["mean_human"]))
+            task_arr.append(tid)
             if it["stratum"] == "low":
                 if pr["verdict"] == "defective":
                     raw_def_low += 1
@@ -157,12 +165,27 @@ def main():
                     ver_high += 1
 
         mf, mu, obs, pval = perm_test_diff_lt0(np.array(flagged_arr), np.array(human_arr), SEED + 100 + mi)
+        # Task-cluster bootstrap 95% CI on Delta Human (AMENDMENT_01 Plan QA fix)
+        uniq_tasks = sorted(set(task_arr))
+        by_t_idx = {t: [i for i, x in enumerate(task_arr) if x == t] for t in uniq_tasks}
+        rng_b = np.random.default_rng(SEED + 400 + mi)
+        f_np, h_np = np.array(flagged_arr), np.array(human_arr)
+        dh_boots = []
+        for _ in range(10000):
+            draw = rng_b.integers(0, len(uniq_tasks), size=len(uniq_tasks))
+            idxs = [i for d in draw for i in by_t_idx[uniq_tasks[d]]]
+            fb, hb = f_np[idxs], h_np[idxs]
+            if fb.any() and (~fb).any():
+                dh_boots.append(float(hb[fb].mean() - hb[~fb].mean()))
+        dh_ci = [float(np.quantile(dh_boots, 0.025)), float(np.quantile(dh_boots, 0.975))] if len(dh_boots) >= 100 else None
         p_sep_raw.append(pval)
         drps_ci = task_cluster_boot_ci(drps_by_t, SEED + 200 + mi)
+        drps100_ci = task_cluster_boot_ci(drps100_by_t, SEED + 250 + mi)
         by_model[m] = dict(
             rps=task_cluster_boot_ci(rps_by_t, SEED + 300 + mi),
             const_rps=float(np.mean([v for vs in const_by_t.values() for v in vs])),
             drps_vs_const=drps_ci,
+            drps_vs_full100_const=drps100_ci,
             ce=float(np.mean(ce_list)),
             tvd=float(np.mean(tvd_list)),
             h86a_beats_const=bool(drps_ci[2] < 0.0),
@@ -172,6 +195,7 @@ def main():
             mean_human_flagged=None if np.isnan(mf) else round(mf, 4),
             mean_human_unflagged=None if np.isnan(mu) else round(mu, 4),
             delta_human=None if np.isnan(obs) else round(obs, 4),
+            delta_human_task_boot_ci=dh_ci,
             perm_p=pval,
             status_counts=status_counts,
         )
@@ -204,17 +228,18 @@ def main():
         f"- **Verdicts:** `H86a`={'CONFIRMED' if summary['h86a_confirmed'] else 'NOT_CONFIRMED'}, `H86b`={'CONFIRMED' if summary['h86b_confirmed'] else 'NOT_CONFIRMED'}.",
         "- **Claim boundary:** `PY_DISAGREE_VERIFIED` certifies isolated executable Python disagreement (`source.py(x) != f_bug(x)` with `pre(x) == True`), NOT a Lean 4.22.0 kernel proof over the wild file.",
         "",
-        "| Model | 6-Bin RPS [95% CI] | LOTO Const | `ΔRPS` [95% CI] | CE / TVD | Verified Low (`/20`) | Verified High `5.0` (`/20`) | Mean Human (Flag / Unflag) | `ΔHuman` (Holm `p`) |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Model | 6-Bin RPS [95% CI] | `ΔRPS` vs slice40 / full100 LOTO | CE / TVD | Raw Def (Low / High) | Py-Disagree Filtered (Low / High) | Mean Human (Flag / Unflag) | `ΔHuman` [Task-Boot 95% CI] (Holm `p`) |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for m in MODELS:
         r = by_model[m]
         dh = "n/a" if r["delta_human"] is None else f"{r['delta_human']:+.3f}"
+        dh_ci_s = "n/a" if not r["delta_human_task_boot_ci"] else f"[{r['delta_human_task_boot_ci'][0]:+.3f}, {r['delta_human_task_boot_ci'][1]:+.3f}]"
         mh = "n/a" if r["mean_human_flagged"] is None else f"{r['mean_human_flagged']:.3f} / {r['mean_human_unflagged']:.3f}"
         md.append(
-            f"| `{m}` | {r['rps'][0]:.4f} [{r['rps'][1]:.4f}, {r['rps'][2]:.4f}] | {r['const_rps']:.4f} | "
-            f"{r['drps_vs_const'][0]:+.4f} [{r['drps_vs_const'][1]:+.4f}, {r['drps_vs_const'][2]:+.4f}] | "
-            f"{r['ce']:.3f} / {r['tvd']:.3f} | {r['verified_low']} | {r['verified_high']} | {mh} | {dh} ({r['holm_human_p']:.4f}) |"
+            f"| `{m}` | {r['rps'][0]:.4f} [{r['rps'][1]:.4f}, {r['rps'][2]:.4f}] | "
+            f"{r['drps_vs_const'][0]:+.4f} [{r['drps_vs_const'][1]:+.4f}, {r['drps_vs_const'][2]:+.4f}] / {r['drps_vs_full100_const'][0]:+.4f} | "
+            f"{r['ce']:.3f} / {r['tvd']:.3f} | {r['raw_def_low']} / {r['raw_def_high']} | {r['verified_low']} / {r['verified_high']} | {mh} | {dh} {dh_ci_s} ({r['holm_human_p']:.4f}) |"
         )
     (E86 / "results.md").write_text("\n".join(md) + "\n")
 
@@ -245,9 +270,9 @@ def main():
         ax2.text(i - w / 2, v_low[i] + 1.5, by_model[MODELS[i]]["verified_low"], ha="center", va="bottom", fontsize=7.6)
         ax2.text(i + w / 2, v_hi[i] + 1.5, by_model[MODELS[i]]["verified_high"], ha="center", va="bottom", fontsize=7.6)
     ax2.set_xticks(x); ax2.set_xticklabels(labels, fontsize=8.0)
-    ax2.set_ylabel("Executable-Oracle Flag Rate (%)")
+    ax2.set_ylabel("Python-Disagreement Filter Rate (%)")
     ax2.set_ylim(0, 115)
-    ax2.set_title("(b) Isolated Python Oracle Flags on Wild Slice", fontsize=9.1)
+    ax2.set_title("(b) Python-Disagreement Witness Filter (N=40)", fontsize=9.1)
     ax2.legend(fontsize=7.2, loc="upper right")
     ax2.grid(axis="y", alpha=0.3)
 
