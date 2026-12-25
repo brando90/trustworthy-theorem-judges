@@ -39,6 +39,9 @@
 35 & 12-25-2026 & 80 & Dual-channel existential Lean-4.22 witness judge achieves 0/24 (0.0\%, CP95 [0.000, 0.142]) certified false alarms on 3/3 frontier companies, 24/24 (100\%) Lean-verified unsoundness witness recall on 3/3, and 22--23/24 (91.7--95.8\%) Lean-verified wrong-program incompleteness witness recall (46--47/48 total certified recall). \\
 36 & 12-25-2026 & 78 & Diagnostic on opened DEV\_HISTORY\_449 (50 tasks, 449 ratings): in Family B (6-feature ordinal judge), M4\_rps beats raw Pearson on 100.0\% (500/500) of stratified task splits (-0.0882 [-0.1225, -0.0538]) and edges post-hoc ordinal-fitted Pearson on 76.6\% of splits via higher Murphy DSC (+0.0035; CI crosses 0), while Family A simplex mixtures of already-distributional H4 forecasts tie. \\
 37 & 12-25-2026 & 79 & On N=24 kernel-clean VB256 tasks (168/168 Lean-4.22 theorems, 100\% wrong-program-certified non-redundant), M2 beats Constant, paired full\_lexical\_rf (0.1219), and paired sim\_only\_rf (0.1094) on 3/3 frontier companies (M2 RPS 0.0001--0.0275, Holm p <= 0.0073) and beats byte-matched reference-free M1\_equiv on 3/3 (joint m=9 Holm p <= 0.0015). \\
+38 & 12-25-2026 & 83 & 5/5 Lean 4.22 algebraic/combinatorial lemmas (0 sorry, standard/empty axioms) + 1,000-trial validation: Task-Clustered LTT holds exact population miscoverage <= 0.0020 <= delta=0.05 (45.1--64.2\% accept at alpha=0.10--0.15) while Naive Artifact-Level LTT violates delta=0.05 on both exact population DGP (0.0620--0.1420) and Exp 50 held-out splits (0.1140--0.2190). \\
+39 & 12-25-2026 & 82 & Stage A (100/100 wild agent Lean files): 5 sorry, 1 vacuous True theorem (human 3.0), 98 native\_decide. Stage B (N=32 stratified wild slice, 96/96 ref-free calls): Gemini flags 6/16 low vs 2/16 high (-1.479 human rating drop, Holm p=0.0068) and Opus 5/16 vs 2/16 (-1.066, p=0.0583), while Astra over-flags 7/16 high controls; H82a/H82b NOT\_CONFIRMED (>=2/3), proving why full Lean kernel checking is essential on wild files. \\
+40 & 12-25-2026 & 81 & ZERO human gold Lean spec across N=40 real VB256 tasks (14 safety-critical domains, 280 Lean proofs, 4,400 Python-Lean diff checks, 720/720 valid calls): RefFree-DualWitness achieves 0/40 (CP95 [0.000, 0.088]) certified FA, 40/40 unsoundness witnesses, and 40/40 wrong-program f\_bug witnesses (240/240 = 100.0\% certified recall, Cert RPS 0.0000) across 3/3 frontier companies. \\
 \bottomrule
 \end{longtable}
 
@@ -226,3 +229,18 @@
 \section{Cue-matched, wrong-program-certified completeness and soundness benchmark on 24 real VB256 tasks (12-25-2026)}
 \ResultMeta{37}{79}{12-25-2026 11:40}{79_vb256_cue_free_wrong_program_certified_completeness_start_25Dec2026}
 \input{results/79_vb256_cue_matched_wrong_program_completeness}
+
+\clearpage
+\section{Task-clustered vs. naive artifact-level selective risk control (Lean 4.22 lemmas + 1,000-trial validation, 12-25-2026)}
+\ResultMeta{38}{83}{12-25-2026 15:02}{83_finite_sample_task_clustered_selective_risk_control_lean_and_empirical_start_25Dec2026}
+\input{results/83_finite_sample_task_clustered_selective_risk_control}
+
+\clearpage
+\section{Real wild agent-generated Lean artifacts: reference-free witness audit and human-rating bridge (12-25-2026)}
+\ResultMeta{39}{82}{12-25-2026 15:05}{82_wild_agent_artifacts_witness_audit_and_human_rating_bridge_start_25Dec2026}
+\input{results/82_wild_agent_artifacts_witness_human_bridge}
+
+\clearpage
+\section{Reference-free dual-channel executable-oracle + Lean 4.22 witness verification across 40 multi-domain VB256 tasks (12-25-2026)}
+\ResultMeta{40}{81}{12-25-2026 15:26}{81_ref_free_executable_oracle_and_dual_witness_40_multidomain_vb256_start_25Dec2026}
+\input{results/81_ref_free_executable_oracle_dual_witness_40_multidomain}
