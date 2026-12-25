@@ -104,14 +104,28 @@ def run_model(model: str, workers: int, timeout: int, max_attempts: int = 3):
             return rid, "max_attempts_reached"
         last_status = "failed"
         for att in range(start_att + 1, max_attempts + 1):
-            t0 = time.time()
-            res = call_single_attempt(model, req["prompt"], timeout=timeout)
-            elapsed = round(time.time() - t0, 2)
-            raw_text = res.get("raw_text", "")
-            p_val, parse_ok = parse_p_sound(raw_text) if res.get("ok") else (None, False)
-            status = "ok" if (res.get("ok") and parse_ok) else ("parse_error" if res.get("ok") else res.get("error", "cli_error"))
+            raw, meta = call_single_attempt(model, req["prompt"], att, timeout=timeout)
+            parsed = parse_p_sound(raw)
+            if parsed is not None:
+                try:
+                    raw_obj = json.loads(raw.strip().strip("`").lstrip("json").strip())
+                    if isinstance(raw_obj, dict) and isinstance(raw_obj.get("p_sound"), bool):
+                        parsed = None
+                except Exception:
+                    pass
+            if meta.get("tool_used"):
+                status = "tool_attempt"
+            elif meta.get("error") == "timeout":
+                status = "timeout"
+            elif meta.get("rc") != 0 or meta.get("is_error") or not meta.get("pin_ok", True):
+                status = "client_error"
+            elif parsed is None:
+                status = "malformed"
+            else:
+                status = "ok"
+            last_status = status
             row = dict(
-                ts=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                utc=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                 req_id=rid,
                 mode=req["mode"],
                 item_id=req["item_id"],
@@ -122,18 +136,19 @@ def run_model(model: str, workers: int, timeout: int, max_attempts: int = 3):
                 model=model,
                 attempt=att,
                 status=status,
-                p_sound=p_val,
-                elapsed_s=elapsed,
+                p_sound=(parsed["p"] if status == "ok" else None),
+                reason=(parsed["reason"] if status == "ok" else ""),
                 prompt_sha256=p_sha,
-                raw_text=raw_text[:2000],
+                raw=raw[:1000],
+                meta=meta,
             )
             with LOCK:
                 with out_path.open("a") as f:
-                    f.write(json.dumps(row) + "\n")
-            last_status = status
+                    f.write(json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n")
+                    f.flush()
             if status == "ok":
                 return rid, "ok"
-            time.sleep(1.5)
+            time.sleep(2 * (att - start_att))
         return rid, last_status
 
     ok_cnt = 0
@@ -149,7 +164,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True, choices=list(FRONTIER_MODELS))
     ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--timeout", type=int, default=120)
+    ap.add_argument("--timeout", type=int, default=360)
     args = ap.parse_args()
     run_model(args.model, args.workers, args.timeout)
 
