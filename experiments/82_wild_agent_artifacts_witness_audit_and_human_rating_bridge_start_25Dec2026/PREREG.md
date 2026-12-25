@@ -1,0 +1,14 @@
+# Experiment 82 Preregistration — Real Wild Agent-Generated Lean Artifacts: Reference-Free Structural + Executable-Oracle Witness Audit & Human-Rating Bridge
+
+- **Date:** 12-25-2026 (`$0.00` extra API spend; local included subscriptions + Lean 4.22.0 + executable Python).
+- **Motivation:** Experiments 79, 80, and 81 evaluate constructive Lean witness judges on controlled single-function VB256 banks. Experiment 82 bridges constructive defect certification directly to **real, wild, multi-theorem agent-generated Lean artifacts** from the human-rated VeriBench new-set panel (`experiments/09_.../rating_task_packet/main_rating_task/task_01..task_25`, 100 wild artifacts across 25 tasks paired with frozen `human_ratings_new_11-26-2026.csv`).
+- **Stage A (Deterministic Structural Audit, `100/100` wild artifacts):** Scans every `agent_{1..4}.lean` file for `sorry`/`admit`, `axiom`, `native_decide`/`ofReduceBool`, zero-theorem files, and vacuous `: True` theorem statements.
+- **Stage B (Stratified Reference-Free Constructive Witness Audit, `N = 32` wild artifacts):**
+  - **Slice:** ALL `16` new-set wild artifacts with `mean human rating <= 4.0` (`low_rated`) PLUS `16` task-matched `mean == 5.0` wild controls (`high_rated`, deterministic seed `2026122582`), joined via `Brando_Miranda__native_main_A1.csv` to frozen `human_ratings_new_11-26-2026.csv`.
+  - **Input (Reference-Free):** Each frontier model (`claude-opus-5-5`, `gpt-6-astra`, `gemini-4-neon-high`) sees ONLY `python_source/*.py` and the wild `agent_k.lean` file (**ZERO `gold_lean/reference.lean`**).
+  - **Constructive Executable Certificate:** For each artifact flagged defective, the model must output either:
+    1. A deterministic structural certificate (`sorry`/`admit`/`axiom`/vacuous `: True`, verified deterministically on `agent_k.lean`), OR
+    2. An **executable Python buggy-program / missing-obligation certificate**: a self-contained Python `def bug_fn(...)` and concrete valid test input `test_args` that (a) **fails `source.py` oracle** (`bug_fn(*test_args) != source_fn(*test_args)` in isolated Python execution) AND (b) names the specific missing property / weakened theorem in `agent_k.lean` (verified against `agent_k.lean` symbol/theorem presence).
+- **Pre-Registered Hypotheses:**
+  - **`H82a` (Separation on Real Wild Artifacts):** Certified defect rate on low-rated wild artifacts (`mean <= 4.0`, `n = 16`) strictly exceeds certified defect rate on `5.0`-rated wild controls (`n = 16`) on `>= 2/3` frontier companies (one-sided Fisher exact `p < 0.05`, Holm `m = 3`).
+  - **`H82b` (Direct Human-Rating Bridge):** Across the `N = 32` wild slice, artifacts with a verified defect certificate have strictly lower mean human FSC ratings than uncertified artifacts (`Δmean_human < 0`, permutation `p < 0.05`, Holm `m = 3`) on `>= 2/3` frontier companies.
