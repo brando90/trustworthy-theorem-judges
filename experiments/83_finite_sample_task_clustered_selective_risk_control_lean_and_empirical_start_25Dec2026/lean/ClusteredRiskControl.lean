@@ -1,6 +1,6 @@
--- Experiment 83: Formal Lean 4.22.0 Proofs for Finite-Sample Task-Clustered Selective Risk Control
--- & Zero-False-Alarm Reference-Free Dual-Channel Witness Certification.
--- Standard axioms only ({propext, Classical.choice, Quot.sound}); zero `sorry`, zero `ofReduceBool`.
+-- Experiment 83: deterministic algebraic/combinatorial lemmas only.
+-- These declarations do not formalize probability, independence, p-values, or population-risk control.
+-- Axiom receipts are recorded separately; no probability theorem is claimed here.
 
 namespace TrustworthyJudges
 
@@ -37,10 +37,10 @@ theorem dual_channel_zero_false_alarms {α β : Type} (Pre : α → Prop)
   · exact channel1_zero_false_alarms Pre Post_cand fn_gold hsound h1
   · exact channel2_reffree_zero_false_alarms Pre Post_cand fn_gold hunique h2
 
-/-- Theorem 2a (Bounded Cluster-Average Loss Preservation):
-    If every artifact loss `L i` lies in `[0, M]` (scaled to integer/rational numerator `0 ≤ sum ≤ n * M`),
-    then the task-cluster average preserves the `[0, M]` bound, reducing clustered artifacts to bounded
-    i.i.d. task-level random variables for Hoeffding-Bentkus / Empirical Bernstein UCBs. -/
+/-- Deterministic bounded-sum lemma:
+    if every natural-number entry `x` in `xs` satisfies `x ≤ M`, then
+    `xs.sum ≤ xs.length * M`. This statement does not assume or establish independence,
+    identical distribution, a task average, or any probability bound. -/
 theorem cluster_sum_bounded :
     ∀ (xs : List Nat) (M : Nat), (∀ x ∈ xs, x ≤ M) → xs.sum ≤ xs.length * M := by
   intro xs M h
@@ -52,11 +52,11 @@ theorem cluster_sum_bounded :
     have htl : tl.sum ≤ tl.length * M := ih (fun x hx => h x (by simp [hx]))
     omega
 
-/-- Theorem 2b (Fixed-Sequence Multiplicity Control for Selective Risk Control):
-    If a fixed sequence of thresholds `λ_1, ..., λ_m` stops at the first threshold `k` whose valid
-    level-`δ` p-value fails to reject `H_0(λ_k) : R(λ_k) > α`, then ANY rejected threshold `j < k`
-    has family-wise error controlled at level `δ` — because an error occurs ONLY if the first
-    actually unsafe threshold `k*` in the sequence is falsely rejected (a single event of prob ≤ δ). -/
+/-- Deterministic first-unsafe-index lemma:
+    given a prefix-closed `rejected` predicate and at least one index that is both
+    `unsafe_pred` and `rejected`, there is a first such index `k_star`; every earlier
+    index is not `unsafe_pred`. No p-value, error probability, or family-wise error
+    guarantee is formalized by this statement. -/
 theorem fixed_sequence_first_unsafe {m : Nat} (unsafe_pred : Fin m → Prop) [DecidablePred unsafe_pred]
     (rejected : Fin m → Prop)
     (hprefix : ∀ i j : Fin m, i.val < j.val → rejected j → rejected i)

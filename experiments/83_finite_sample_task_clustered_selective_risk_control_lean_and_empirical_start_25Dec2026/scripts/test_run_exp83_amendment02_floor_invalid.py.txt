@@ -1,0 +1,363 @@
+#!/usr/bin/env python3
+"""Deterministic unit, numerical, and saved-artifact checks for Experiment 83."""
+from __future__ import annotations
+# EXECUTION DISABLED: invalid Amendment 02 floor source preserved only for audit.
+# Exact original executable bytes are retained in private coordinator evidence.
+# This copy raises before any other import or write; use the active Amendment 03 runner.
+raise RuntimeError("EXECUTION DISABLED: invalid historical Amendment 02 floor artifact")
+
+import json
+import math
+import unittest
+from pathlib import Path
+from statistics import NormalDist
+
+import numpy as np
+
+import run_exp83 as exp
+
+
+class Experiment83Tests(unittest.TestCase):
+    def test_loader_denominators_and_missingness(self):
+        panels = {panel.name: panel for panel in exp.load_panels()}
+        expected = {
+            exp.EXP50: (175, 50, 52),
+            exp.EXP68: (96, 24, 48),
+            exp.EXP70: (63, 16, None),
+            exp.EXP81: (120, 40, 80),
+            exp.EXP79: (72, 24, 48),
+        }
+        for name, (items, tasks, defects) in expected.items():
+            panel = panels[name]
+            self.assertEqual(len(panel.items), items, name)
+            self.assertEqual(len({item["task_id"] for item in panel.items}), tasks, name)
+            self.assertEqual(panel.expected_items, {'Exp50_Human449_Astra': 175, 'Exp68_DefaultM1L_Astra': 96, 'Exp70_DefaultM1L_Astra_AvailableCase': 64, 'Exp81_M1Equiv_Astra': 120, 'Exp79_VB256_M1equiv_Opus_Secondary': 72}[name])
+            if defects is not None:
+                self.assertEqual(sum(item["defect"] for item in panel.items), defects, name)
+            exp.validate_items(panel.items)
+        self.assertEqual(panels[exp.EXP50].n_ratings, 449)
+        self.assertEqual(panels[exp.EXP50].missing_predictions, [])
+        self.assertEqual(panels[exp.EXP68].missing_predictions, [])
+        self.assertEqual(panels[exp.EXP70].missing_predictions, [exp.EXP70_MISSING])
+        self.assertEqual(panels[exp.EXP81].missing_predictions, [])
+        self.assertEqual(panels[exp.EXP79].missing_predictions, [])
+
+        bank70_path = Path(panels[exp.EXP70].sources["exp70_bank_m1l"]["path"])
+        bank70 = json.loads((exp.ROOT / bank70_path).read_text())
+        missing_row = next(row for row in bank70 if f"default_m1l__{row['id']}" == exp.EXP70_MISSING)
+        expected_defects70 = sum(1 - int(row["y"]) for row in bank70) - (1 - int(missing_row["y"]))
+        self.assertEqual(sum(item["defect"] for item in panels[exp.EXP70].items), expected_defects70)
+
+    def test_hb_pvalue_exact_binomial_boundary(self):
+        requested = 0
+        executed = 0
+        invalid = 0
+        failures = []
+        worst_probability = -1.0
+        worst_case = None
+        worst_excess = 0.0
+        for n in range(1, 31):
+            for alpha in (0.05, 0.10, 0.15, 0.25, 0.50):
+                probabilities = [
+                    math.comb(n, k) * alpha**k * (1.0 - alpha)**(n - k)
+                    for k in range(n + 1)
+                ]
+                if not math.isclose(sum(probabilities), 1.0, rel_tol=0.0, abs_tol=1e-12):
+                    invalid += 1
+                for delta in (0.01, 0.05, 0.10):
+                    requested += 1
+                    rejection_probability = 0.0
+                    for k, probability in enumerate(probabilities):
+                        p_value = exp.hb_pvalue(k / n, n, alpha)
+                        if not math.isfinite(p_value) or not 0.0 <= p_value <= 1.0:
+                            invalid += 1
+                        if p_value <= delta + 1e-15:
+                            rejection_probability += probability
+                    executed += 1
+                    excess = rejection_probability - delta
+                    if excess > worst_excess:
+                        worst_excess = excess
+                    if rejection_probability > worst_probability:
+                        worst_probability = rejection_probability
+                        worst_case = {"n": n, "alpha": alpha, "delta": delta}
+                    if rejection_probability > delta + 1e-12:
+                        failures.append({
+                            "n": n,
+                            "alpha": alpha,
+                            "delta": delta,
+                            "rejection_probability": rejection_probability,
+                        })
+        receipt = {
+            "label": "Numerically checked; not a proof",
+            "command": "python3 scripts/test_run_exp83.py",
+            "sampler": "exact enumeration of the binomial boundary, not random sampling",
+            "domain": "n=1..30; alpha={0.05,0.10,0.15,0.25,0.50}; delta={0.01,0.05,0.10}",
+            "precision": "Python double precision with exact integer binomial coefficients",
+            "tolerance": 1e-12,
+            "tolerance_reason": "allow only floating-point summation error in exact enumeration",
+            "requested": requested,
+            "executed": executed,
+            "failed": len(failures),
+            "invalid": invalid,
+            "skipped": requested - executed,
+            "worst_excess_over_delta": worst_excess,
+            "largest_rejection_probability": worst_probability,
+            "largest_rejection_case": worst_case,
+            "first_counterexamples": failures[:10],
+            "source_sha256": exp.sha256_bytes(Path(exp.__file__).read_bytes()),
+        }
+        (exp.RES / "pvalue_check83.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+        self.assertEqual(requested, 450)
+        self.assertEqual(executed, 450)
+        self.assertEqual(invalid, 0)
+        self.assertEqual(failures, [])
+
+    def test_hb_pvalue_boundaries_and_selection(self):
+        self.assertEqual(exp.hb_pvalue(0.10, 100, 0.10), 1.0)
+        self.assertEqual(exp.hb_pvalue(0.20, 100, 0.10), 1.0)
+        self.assertTrue(0.0 <= exp.hb_pvalue(0.0, 100, 0.10) <= 1.0)
+        with self.assertRaises(ValueError):
+            exp.hb_pvalue(0.0, 0, 0.10)
+        with self.assertRaises(ValueError):
+            exp.hb_pvalue(-0.1, 100, 0.10)
+        losses = {
+            threshold: np.full(100, 0.0 if threshold > 0.50 else 0.20)
+            for threshold in exp.LAMBDA_GRID
+        }
+        self.assertEqual(exp.select_threshold_fixed_seq(losses, 0.10), 0.55)
+        none_losses = {threshold: np.full(100, 1.0) for threshold in exp.LAMBDA_GRID}
+        self.assertIsNone(exp.select_threshold_fixed_seq(none_losses, 0.10))
+        zero_losses = {threshold: np.zeros(100) for threshold in exp.LAMBDA_GRID}
+        self.assertEqual(exp.select_threshold_fixed_seq(zero_losses, 0.10), 0.05)
+
+    def test_wilson_and_mean_intervals(self):
+        lower = exp.wilson_interval(0, 1000)
+        self.assertEqual(lower[0], 0.0)
+        z = NormalDist().inv_cdf(0.975)
+        expected_upper = z * z / (1000.0 + z * z)
+        self.assertAlmostEqual(lower[1], expected_upper, places=12)
+        upper = exp.wilson_interval(1000, 1000)
+        self.assertEqual(upper[1], 1.0)
+        self.assertAlmostEqual(upper[0], 1.0 - lower[1], places=12)
+        self.assertIsNone(exp.wilson_interval(0, 0))
+        empty = exp.mean_summary([])
+        self.assertIsNone(empty["mean"])
+        self.assertEqual(empty["denominator"], 0)
+        single = exp.mean_summary([0.25])
+        self.assertEqual(single["mean"], 0.25)
+        self.assertIsNone(single["ci95"])
+        pair = exp.mean_summary([0.0, 1.0])
+        self.assertEqual(pair["mean"], 0.5)
+        self.assertEqual(pair["denominator"], 2)
+        self.assertIsNotNone(pair["ci95"])
+
+    def test_acceptance_and_event_denominators(self):
+        accumulator = exp.new_accumulator(4)
+        accumulator["event"] = 1
+        accumulator["selected"] = 1
+        accumulator["unconditional"][0] = 0.5
+        accumulator["conditional"] = [0.5]
+        accumulator["thresholds"]["0.55"] = 1
+        accumulator["thresholds"]["none"] = 3
+        metrics = exp.accumulator_metrics(accumulator, 4, "heldout_exceedance")
+        self.assertEqual(metrics["heldout_exceedance_count"], 1)
+        self.assertEqual(metrics["heldout_exceedance_rate"], 0.25)
+        self.assertEqual(metrics["conditional_heldout_exceedance_rate"], 1.0)
+        self.assertEqual(metrics["selected_count"], 1)
+        self.assertEqual(metrics["non_selected_count"], 3)
+        self.assertEqual(metrics["unconditional_acceptance"]["mean"], 0.125)
+        self.assertEqual(metrics["unconditional_acceptance"]["denominator"], 4)
+        self.assertEqual(metrics["conditional_acceptance"]["mean"], 0.5)
+        self.assertEqual(metrics["conditional_acceptance"]["denominator"], 1)
+        empty = exp.accumulator_metrics(exp.new_accumulator(4), 4, "heldout_exceedance")
+        self.assertIsNone(empty["conditional_acceptance"]["mean"])
+        self.assertIsNone(empty["conditional_heldout_exceedance_rate"])
+        self.assertEqual(empty["unconditional_acceptance"]["mean"], 0.0)
+
+    def test_task_disjoint_splits_and_small_panel(self):
+        splits = exp.make_permutations(10, 12345, 25)
+        self.assertEqual(splits.shape, (25, 10))
+        self.assertTrue(exp.verify_task_disjoint(splits))
+        np.testing.assert_array_equal(splits, exp.make_permutations(10, 12345, 25))
+        self.assertFalse(np.array_equal(splits, exp.make_permutations(10, 12346, 25)))
+        items = []
+        for task in range(4):
+            for artifact in range(2):
+                items.append({
+                    "item_id": f"t{task}a{artifact}",
+                    "task_id": f"t{task}",
+                    "score": 0.55 + 0.1 * artifact,
+                    "defect": (task + artifact) % 2,
+                })
+        panel = exp.Panel(
+            name="synthetic_unit_panel",
+            role="secondary",
+            seed=12345,
+            items=items,
+            sources={},
+            expected_items=8,
+            expected_tasks=4,
+            missing_predictions=[],
+            limitation="unit test",
+        )
+        result, saved = exp.evaluate_real_panel(panel, total=20)
+        self.assertTrue(result["task_disjoint_verified"])
+        np.testing.assert_array_equal(saved, exp.make_permutations(4, 12345, 20))
+        for alpha in exp.ALPHAS:
+            for method in ("clustered", "naive"):
+                data = result["by_alpha"][f"{alpha:.2f}"][method]
+                self.assertEqual(data["executed_splits"], 20)
+                self.assertEqual(data["selected_count"] + data["non_selected_count"], 20)
+                self.assertEqual(data["unconditional_acceptance"]["denominator"], 20)
+                self.assertEqual(data["conditional_acceptance"]["denominator"], data["selected_count"])
+
+    def test_finite_population_reference(self):
+        total = 5
+        n_cal = 4
+        k_per_task = 2
+        n_pop = 50
+        result, indices = exp.evaluate_finite_population(
+            total=total,
+            n_cal_tasks=n_cal,
+            k_per_task=k_per_task,
+            n_pop=n_pop,
+        )
+        self.assertEqual(indices.shape, (total, n_cal))
+        self.assertTrue(np.all(indices >= 0))
+        self.assertTrue(np.all(indices < n_pop))
+        expected_indices = np.random.default_rng(exp.SEEDS[exp.SYNTHETIC]).integers(
+            0, n_pop, size=(total, n_cal), dtype=np.int64
+        )
+        np.testing.assert_array_equal(indices, expected_indices)
+
+        rng = np.random.default_rng(exp.SEEDS[exp.SYNTHETIC] + 777)
+        defects = (rng.random(n_pop) < 0.20).astype(np.int64)
+        base = np.where(
+            defects == 0,
+            rng.normal(0.75, 0.18, n_pop),
+            rng.normal(0.55, 0.18, n_pop),
+        )
+        scores = np.clip(base[:, None] + rng.normal(0.0, 0.03, (n_pop, k_per_task)), 0.0, 1.0)
+        defect_matrix = defects[:, None] * np.ones((1, k_per_task), dtype=np.int64)
+        for threshold in (0.95, 0.50, 0.05):
+            accepted = scores >= threshold
+            losses = (accepted & (defect_matrix == 1)).astype(float)
+            exact_risk = float(losses.mean(axis=1).mean())
+            self.assertEqual(result["population_risk_by_threshold"][f"{threshold:.2f}"], exp.r6(exact_risk))
+            exact_acceptance = float(accepted.mean())
+            self.assertEqual(result["population_acceptance_by_threshold"][f"{threshold:.2f}"], exp.r6(exact_acceptance))
+        self.assertEqual(result["metric_type"], "finite_population_miscoverage_exact_for_declared_population")
+        self.assertIsNone(result["task_disjoint_verified"])
+
+    def fake_panels(self, clustered_count=0, naive_count=0):
+        panels = {}
+        for name in exp.PRIMARY:
+            by_alpha = {}
+            for alpha in exp.ALPHAS:
+                by_alpha[f"{alpha:.2f}"] = {
+                    method: {
+                        "executed_splits": 1000,
+                        "selected_count": 1000,
+                        "heldout_exceedance_count": clustered_count if method == "clustered" else naive_count,
+                    }
+                    for method in ("clustered", "naive")
+                }
+            panels[name] = {"by_alpha": by_alpha, "limitation": "fake"}
+        return panels
+
+    def test_hypothesis_thresholds(self):
+        verdict = exp.evaluate_hypotheses(self.fake_panels(clustered_count=70, naive_count=50))
+        self.assertEqual(verdict["H83a"]["prospective_available_case_verdict"], "PASS")
+        self.assertEqual(verdict["H83b"]["prospective_available_case_verdict"], "FAIL")
+        self.assertEqual(verdict["H83a"]["original_literal_verdict"], "NOT_EVALUABLE_AS_WRITTEN")
+        verdict = exp.evaluate_hypotheses(self.fake_panels(clustered_count=71, naive_count=51))
+        self.assertEqual(verdict["H83a"]["prospective_available_case_verdict"], "FAIL")
+        self.assertEqual(verdict["H83b"]["prospective_available_case_verdict"], "PASS")
+
+    def test_runner_has_no_forbidden_write_target(self):
+        source = Path(exp.__file__).read_text()
+        self.assertNotIn("paper_latex", source)
+        self.assertNotIn("FIG_OUT", source)
+        self.assertEqual(exp.RES, exp.E83 / "results")
+
+    def test_saved_summary_when_present(self):
+        summary_path = exp.RES / "summary83.json"
+        if not summary_path.exists():
+            self.skipTest("full summary has not been generated")
+        summary = json.loads(summary_path.read_text())
+        if summary.get("protocol", {}).get("name") != "Experiment 83 prospective available-case restoration":
+            self.skipTest("historical Amendment 01 summary is present")
+        self.assertEqual(summary["protocol"]["b_splits"], 1000)
+        self.assertEqual(summary["completion"]["primary_split_evaluations_requested_per_method"], 12000)
+        self.assertEqual(summary["completion"]["primary_split_evaluations_executed_per_method"], 12000)
+        self.assertEqual(summary["completion"]["primary_split_evaluations_executed_by_method"], {"clustered": 12000, "naive": 12000})
+        self.assertEqual(summary["completion"]["invalid_split_count"], 0)
+        self.assertEqual(summary["completion"]["skipped_split_count"], 0)
+        self.assertFalse(summary["completion"]["original_protocol_closed"])
+        self.assertFalse(summary["completion"]["probability_proof_closed"])
+        splits_path = exp.RES / "splits83.json"
+        self.assertEqual(exp.sha256_bytes(splits_path.read_bytes()), summary["artifacts"]["splits_sha256"])
+        splits = json.loads(splits_path.read_text())
+        for name in exp.PRIMARY + (exp.EXP79,):
+            panel = summary["panels"][name]
+            permutations = np.asarray(splits["panels"][name]["permutations"], dtype=np.int64)
+            self.assertEqual(permutations.shape, (1000, panel["n_tasks"]))
+            self.assertTrue(exp.verify_task_disjoint(permutations))
+            self.assertEqual(exp.sha256_array(permutations), panel["split_sha256"])
+            for alpha in exp.ALPHAS:
+                for method in ("clustered", "naive"):
+                    data = panel["by_alpha"][f"{alpha:.2f}"][method]
+                    self.assertEqual(data["requested_splits"], 1000)
+                    self.assertEqual(data["executed_splits"], 1000)
+                    self.assertEqual(data["selected_count"] + data["non_selected_count"], 1000)
+                    self.assertEqual(data["unconditional_acceptance"]["denominator"], 1000)
+                    self.assertEqual(data["conditional_acceptance"]["denominator"], data["selected_count"])
+                    self.assertEqual(
+                        data["heldout_exceedance_wilson95"],
+                        exp.r6_list(exp.wilson_interval(data["heldout_exceedance_count"], 1000)),
+                    )
+        self.assertEqual(len(summary["hypotheses"]["H83a"]["pair_results"]), 12)
+        self.assertEqual(summary["hypotheses"]["H83a"]["pairs_total"], 12)
+        diagnostic = summary["hypotheses"]["H83a"]["selection_diagnostic"]
+        self.assertEqual(diagnostic["pairs_total"], 12)
+        self.assertEqual(
+            diagnostic["pairs_with_zero_clustered_selection"],
+            sum(pair["clustered_selected_count"] == 0 for pair in summary["hypotheses"]["H83a"]["pair_results"]),
+        )
+        self.assertEqual(
+            diagnostic["pairs_with_zero_clustered_selection"] + diagnostic["pairs_with_any_clustered_selection"],
+            12,
+        )
+        self.assertFalse(diagnostic["decision_rule_changed"])
+        self.assertEqual(summary["hypotheses"]["H83b"]["panels_total"], 4)
+
+
+def main() -> None:
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase(Experiment83Tests)
+    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    run_timestamp = exp.RUN_TIMESTAMP
+    summary_path = exp.RES / "summary83.json"
+    if summary_path.exists():
+        protocol = json.loads(summary_path.read_text()).get("protocol", {})
+        run_timestamp = protocol.get("run_timestamp", run_timestamp)
+    receipt = {
+        "run_timestamp": run_timestamp,
+        "command": "python3 scripts/test_run_exp83.py",
+        "outcome": "passed" if result.wasSuccessful() else "failed",
+        "tests_run": result.testsRun,
+        "failures": len(result.failures),
+        "errors": len(result.errors),
+        "skipped": len(result.skipped),
+        "failure_details": [str(value) for value in result.failures],
+        "error_details": [str(value) for value in result.errors],
+        "source_sha256": exp.sha256_bytes(Path(exp.__file__).read_bytes()),
+        "test_source_sha256": exp.sha256_bytes(Path(__file__).read_bytes()),
+    }
+    (exp.RES / "test83_receipt.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+    if not result.wasSuccessful():
+        raise SystemExit(1)
+    print(f"EXP83_TESTS_PASS tests_run={result.testsRun} skipped={len(result.skipped)}")
+
+
+if __name__ == "__main__":
+    main()

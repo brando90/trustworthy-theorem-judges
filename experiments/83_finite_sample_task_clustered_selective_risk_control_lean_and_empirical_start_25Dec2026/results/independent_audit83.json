@@ -1,0 +1,25 @@
+{
+  "audit_sha256": "93f51a5595027c2fad1cf780fa44889a341ec9c65e5bba9d9922ea6525b53791",
+  "cells_checked": 36,
+  "command": "python3 scripts/audit_exp83.py",
+  "evaluation_count_scope": "each saved draw is reused across three alphas and two methods; 36,000 split-method evaluations are not 36,000 independent observations",
+  "hypothesis_records_checked": {
+    "H83b_pairs": 12,
+    "H83b_panels": 4
+  },
+  "independent_random_draws": 6000,
+  "label": "Independent numerical recomputation; not a proof",
+  "method": "separate split traversal, threshold selection, risk evaluation, and acceptance accumulation over saved split indices",
+  "mismatch_count": 0,
+  "mismatches": [],
+  "not_covered": "interval formulas are checked against saved rounded summaries by scripts/test_run_exp83.py; raw split-level coverage, shared loaders, real-panel independence, and general mathematical validity are not proved",
+  "outcome": "passed",
+  "p_value_formula": "ceil(n*r_hat) per Learn then Test Proposition 1 Equation 6; Amendment 02 floor is invalid for general fractional losses",
+  "run_timestamp": "12-25-2026 16:42 CST",
+  "runner_sha256": "e99b635d98998f90263895dd88d11b76e6246807758eede5f1c05a4a55013450",
+  "scope": "all 24 primary, 6 Exp79, and 6 finite-population method-alpha cells; event counts/rates, conditional counts/rates, selection counts/rates, unconditional and conditional acceptance means, all finite-population threshold risks, and 12 H83b-specific pair records plus four panel records and the panel-level verdict",
+  "shared_components": "frozen loaders, threshold grid, and seeds; the published ceiling p-value is implemented separately here",
+  "split_method_evaluations_checked": 36000,
+  "splits_sha256": "dd37f0b857699b104a544dff9cbd5d0989ba5ca27b0d1d8c71b05f8aad4f0501",
+  "summary_sha256": "bb54966293e730b3ef023dd21f396a851d260156f5ab710e83a274458c0440a6"
+}
