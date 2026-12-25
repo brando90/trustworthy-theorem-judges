@@ -1,0 +1,15 @@
+**REJECT — 1 model, 1 stage.**
+
+Verified: Lean **4.22.0** compiles cleanly; all **5 theorems** use only the reported standard axioms, with no `sorryAx`. Both `summary83.json` and `results.md` reproduce **byte-identically** in memory. No calibration/test leakage was found in threshold selection.
+
+Verified discrepancies:
+
+- **The claimed probability theorem is absent.** [PREREG.md:4](/Users/brandomiranda/trustworthy-theorem-judges/experiments/83_finite_sample_task_clustered_selective_risk_control_lean_and_empirical_start_25Dec2026/PREREG.md:4) claims Lean-proved finite-sample risk control. [ClusteredRiskControl.lean:60](/Users/brandomiranda/trustworthy-theorem-judges/experiments/83_finite_sample_task_clustered_selective_risk_control_lean_and_empirical_start_25Dec2026/lean/ClusteredRiskControl.lean:60) proves a deterministic first-unsafe-index lemma; neither it nor `cluster_sum_bounded` formalizes independence, valid p-values, or a probability bound.
+
+- **“Miscoverage” measures the wrong event for the stated guarantee.** [run_exp83.py:94](/Users/brandomiranda/trustworthy-theorem-judges/experiments/83_finite_sample_task_clustered_selective_risk_control_lean_and_empirical_start_25Dec2026/scripts/run_exp83.py:94) tests finite held-out mean loss exceeding α; [Learn-Then-Test guarantees concern population risk](https://mapie.readthedocs.io/en/v1.3.0/theoretical_description_risk_control.html#learn-then-test). Verified counterexample: 62 tasks, four defective, scores all 1, 31/31 split, α=0.10 yields **5.6405%** exact reported “miscoverage,” despite population risk **4/62 < 0.10**.
+
+- **Acceptance rates omit unsuccessful selections.** [run_exp83.py:112](/Users/brandomiranda/trustworthy-theorem-judges/experiments/83_finite_sample_task_clustered_selective_risk_control_lean_and_empirical_start_25Dec2026/scripts/run_exp83.py:112) averages only splits selecting a threshold. [results.md:10](/Users/brandomiranda/trustworthy-theorem-judges/experiments/83_finite_sample_task_clustered_selective_risk_control_lean_and_empirical_start_25Dec2026/results.md:10) reports **60.7%** acceptance without that qualification; selection occurs in **12.2%** of splits, giving approximately **7.4%** acceptance averaged over all splits.
+
+- **Executed benchmarks differ from the preregistration.** [PREREG.md:4](/Users/brandomiranda/trustworthy-theorem-judges/experiments/83_finite_sample_task_clustered_selective_risk_control_lean_and_empirical_start_25Dec2026/PREREG.md:4) specifies Experiments **50/68/70/81**; [run_exp83.py:163](/Users/brandomiranda/trustworthy-theorem-judges/experiments/83_finite_sample_task_clustered_selective_risk_control_lean_and_empirical_start_25Dec2026/scripts/run_exp83.py:163) executes **50/79/synthetic**.
+
+**TLDR-end:** [trustworthy-theorem-judges: Experiment 83 Light Results QA] Compilation and reproduction pass; the formal and empirical risk-control claims do not.
