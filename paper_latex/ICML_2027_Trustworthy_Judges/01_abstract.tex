@@ -1,15 +1,17 @@
 % !TEX root = 00_main.tex
 % Sources: 50 Stage A, 78 family B, 81/85 witness receipts, 86 and 87 matched analyses.
 % Sources: 87 summary.json, 88 deletion study, graph and precondition checks.
+% Experiment 89 family.json, fibonacci.json and fibonacci_equivalence.json.
 \begin{abstract}
 A proof can establish every property a programmer stated while leaving a crucial requirement unspecified.
 We evaluate language models that predict human ratings of formal specification coverage or propose evidence of a missing requirement.
 Across 449 ratings of 175 Lean files, averaging three judges improves on a cohort-specific constant under ranked probability score.
-When we train an ordinal model on one cohort and test on the other, it loses to averaging in both directions, even after deleting any one training and one test task.
+When we train an ordinal model on one cohort and test on the other, it loses to averaging in both directions, even after excluding target families present in training.
 At a 15\% risk target the acceptance rule selects a threshold on only 120 of 1,000 human-panel splits.
 On 70 controlled tasks, models supply checkable witnesses for all 140 seeded defects.
 Text judgments already classify every case correctly given the aligned implementation.
 On unedited files, three proposed counterexamples contradict examples missing from the displayed Lean text.
-In another file, both reviewers gave full credit, yet Lean proves the candidate precondition excludes an input admitted by the reference.
+On a file with two maximum ratings, a proposed counterexample matches both candidate implementations on every natural number.
+Lean locates the gap in the precondition, which excludes a reference input where all three disagree with the source.
 These cases show why human agreement and executable disagreement each need a separate check against the stated requirements.
 \end{abstract}

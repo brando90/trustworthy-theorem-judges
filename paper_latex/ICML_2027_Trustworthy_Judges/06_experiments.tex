@@ -103,6 +103,14 @@ In contrast, the ordering of RPS training and fitted Pearson reverses in $103/62
 Deleting a training task alone suffices for a reversal in each direction.
 These ranges measure sensitivity to deletion on the observed cohorts.
 
+% Experiment 89 family.json, family definitions fixed in the November amendment.
+\paragraph{Removing related tasks.}
+Of $25$ algorithm families, seven appear in both cohorts.
+Excluding those seven from each target leaves $40$ newer and $27$ older files.
+The fitted mixture still loses to averaging by $0.0166$ and $0.0098$ RPS, respectively.
+The paired $95\%$ intervals from resampling whole target families are $[0.0051,0.0280]$ and $[0.0013,0.0199]$.
+The six-feature fit also loses in both directions.
+
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_main_murphy_and_risk_control.pdf}
@@ -202,7 +210,7 @@ Failure to find a witness leaves validity unresolved.
 We extracted $2{,}731$ named theorem and lemma signatures from $100$ files.
 The extractor retained single-line example proofs using \texttt{native\_decide} in $24/40$ sampled files.
 The judges saw Python and extracted Lean text without the reference and rated a selected subset of $40$ files, half with mean ratings at most $4.5$ and half rated $5$.
-We reproduced the prompt hashes for all $120$ model--file pairs ($124$ attempts, one unresolved Carbon timeout).
+We reproduced the prompt hashes for all $120$ model--file pairs ($124$ saved records, one unresolved Carbon timeout).
 Of $1{,}077$ source lines beginning with \texttt{example} followed by a colon, the Lean excerpts contained $457$.
 In $37/40$ files the excerpts contained fewer such lines.
 These lexical counts do not establish the number of distinct obligations.
@@ -232,6 +240,17 @@ For the flags, excluding those tasks leaves no lower-rated case flagged among $1
 A large gap between mean ratings of flagged and unflagged files can therefore coexist with very limited coverage of lower-rated files.
 
 % Experiment 88 obligations.json. These are four selected files, not a random sample.
+% Experiment 89 visibility.json. The task includes the gold reference.
+\paragraph{Do the missing examples matter for rating prediction?}
+In a new paired test, Opus saw the Python source and both Lean specifications, with proof bodies of theorems, lemmas and examples removed.
+Only the candidate examples varied.
+All $60$ calls succeeded on $30$ selected files.
+On the $28$ changed pairs, RPS was $0.0747$ with examples and $0.0653$ without.
+The paired family interval for the difference was $[-0.0019,0.0210]$.
+Both identical-input controls also varied.
+We cannot resolve an improvement or explain the earlier reference-free flags from this test.
+
+% Experiment 88 obligations.json.
 \paragraph{Checking all eleven positive disagreements.}
 Eleven flags across four files survived the Python check.
 In topological sorting, each proposed program returns no order on a graph for which the file explicitly requires an order.
@@ -247,13 +266,16 @@ One file required a proof repair with unchanged statements.
 The remaining two flags concern a function returning the $n$th prime Fibonacci number.
 The human reference admits every positive $n$.
 The candidate requires at least $n$ prime Fibonacci numbers within a fixed search window.
-Lean proves that the candidate domain contains $1$, is contained in the reference domain and excludes $11$.
-The reference admits $11$.
-This establishes a missing input obligation.
-It leaves open whether the proposed programs satisfy every candidate statement.
+% Experiment 89 fibonacci.json and fibonacci_equivalence.json. Experiment 88 obligations.json.
+Lean proves the candidate admits exactly $1$ through $10$.
+Neon's proposed table, translated to the natural numbers, satisfies all five postcondition clauses on that domain and all eleven direct examples.
+In a derived module with a repaired proof, Lean proves the table equals both candidate implementations on every natural number.
+All three return zero at $11$, where the recorded Python output is $2{,}971{,}215{,}073$.
+The gap lies in the excluded input, outside the scope of both witness searches.
 The reference also warrants scrutiny.
 Its isolated postcondition permits an always-zero function because three requirements have success guards and zero is a Fibonacci number.
 A separate reference example excludes that function.
 Yet a lookup function matching the first seven answers satisfies all four clauses and all nine base-function examples.
 It returns zero at input $8$, where the source test requires $28{,}657$.
-Across all four files we established no complete certificate for an original model proposal.
+The candidate rejects this shorter table at $8$.
+Neither check certifies an entire unedited file.

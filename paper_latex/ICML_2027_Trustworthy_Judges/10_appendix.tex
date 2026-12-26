@@ -56,6 +56,7 @@ Archive ID & Section & Models, Harnesses, and Verification Scope\\
 \texttt{S16} & \Cref{sec:pillar3} & Named-signature audit ($100/100$ files, $2{,}731$ named signatures extracted, partial coverage of examples and helpers) + isolated Python-disagreement filter on stratified $N=40$ slice ($20$ low $\le 4.5$ vs.\ $20$ $5.0$ controls, $8/20$ same-task; $119/120$ valid calls, $1/40$ $300$~s Carbon timeout).\\
 \texttt{S17} & \Cref{sec:pillar1,sec:pillar3} & Two transfers across $25$-task cohorts, paired Opus forecasts on $40$ unedited files and a binary-decision audit on $630$ model--item pairs.\\
 \texttt{S18} & \Cref{sec:pillar1,sec:pillar3} & Source and target task deletions, paired defect flags and Lean~4.22.0 checks of obligations in four previously flagged files.\\
+\texttt{S19} & \Cref{sec:pillar1,sec:pillar3} & Transfer to families absent from training, paired example visibility and all-input equality on a selected file.\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -73,4 +74,5 @@ We exclude those labels from the transfer and matched witness analyses.
 S17 is a retrospective comparison using previously opened forecasts.
 S18 reuses the same ratings and forecasts.
 It includes a proof repair on a copy, a domain comparison and tests of examples and reference clauses.
+S19 uses the existing ratings with new forecasts and a second derived proof repair.
 None changes a reference or a human rating.

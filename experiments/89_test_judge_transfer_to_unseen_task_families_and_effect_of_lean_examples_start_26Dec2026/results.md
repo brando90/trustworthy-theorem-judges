@@ -2,14 +2,14 @@
 
 **Status:** RUNNING (started 12-26-2026 11:39 CST)
 
-**Last updated:** 12-26-2026 11:47 CST
+**Last updated:** 12-26-2026 12:01 CST
 
 | Phase | Status | Record |
 | --- | --- | --- |
 | Protocol | DONE | [Questions, falsifiers and scope](README.md) |
 | Unseen families | DONE | [Paired family comparisons](family.json) |
 | Candidate obligations | DONE | [Exact input domain and table](fibonacci.json) |
-| Example visibility | IN PROGRESS | [60 planned forecasts](manifest.json) on 30 files |
+| Example visibility | DONE | [60 returned forecasts](forecasts.jsonl) on 30 files |
 
 ## Does the average still win on families absent from training?
 
@@ -32,4 +32,28 @@ In the other direction, Experiment 88's seven-answer construction passes the iso
 
 The [checker](check_fibonacci.py) binds the exact table, fallback, precondition, five clauses, direct examples, and previous control to the [Lean source](FibonacciTables.lean). The [axiom report](fibonacci_checker.json) covers five claims. The check excludes unrelated helpers and does not certify Python semantics or the entire original file.
 
-**TLDR-end:** [trustworthy-theorem-judges: test the remaining claims and reassess ICML readiness] Averaging retains its advantage on the restricted historical targets. Other tests are running.
+### Exploratory extension checked twice
+
+The [extended checker](check_fibonacci_equivalence.py) reproduced the two implementations and the supporting definitions verbatim. On a derived copy it replaced only a failing proof step at lines 294–296. The original file was untouched. Lean proves equality to the translated proposal on every natural number, for both the functional and imperative implementation. At zero all return one. At one through ten all return the corresponding prime Fibonacci value. Above ten all return zero. All [13 checked declarations](fibonacci_equivalence_checker.json) passed with standard axioms, including the five earlier checks. The [generated module hash](fibonacci_equivalence.json) and checker outputs matched across two independent builds. The gap at 11 is in the input obligation. Zero is permitted by the isolated reference postcondition.
+
+### Correction to historical request counts
+
+The [audit](records.json) found 124 saved records for 120 distinct model–file pairs in Experiment 86. The 119 successes have one-based attempt counters summing to 145. Five failure records have no counter. Experiment 88 used the word attempts for saved records. We corrected the text and retained its original machine-readable receipt. This has no effect on any forecast, score or comparison.
+
+## Does showing the examples improve forecasts of human ratings?
+
+We did not establish improvement or harm. All 60 scheduled calls returned valid probabilities on the first attempt. The 28 changed pairs have 66 ratings across 13 tasks and 11 families. Showing the examples reduced error on 15 files, raised it on 12 and tied on one. Larger losses outweighed the more frequent wins. Our decision rule required a negative upper endpoint for improvement. The observed interval crosses zero.
+
+| Files | With examples RPS | Without examples RPS | Paired difference [95% interval] |
+| --- | ---: | ---: | ---: |
+| 28 changed prompts, primary | 0.07472 | 0.06531 | +0.00941 [−0.00192, 0.02098] |
+| 2 identical prompts, one family | 0.03803 | 0.03219 | +0.00584, no interval |
+| All 30, 71 historical ratings | 0.07227 | 0.06310 | +0.00917 [−0.00114, 0.02034] |
+
+On changed prompts the leave-one-family-out range was +0.00561 to +0.01141. With and without examples respectively, cross-entropy was 1.0430 and 0.9630 nats and mean total variation was 0.4537 and 0.4374. The mean absolute change in expected rating was 0.154 on changed inputs and 0.123 on the controls. Two controls in a single family cannot identify the distribution of run-to-run variation. Intervals use 10,000 paired family draws conditional on the observed calls. See [full results](visibility.json) and [scorer](score_visibility.py).
+
+We requested Claude Opus 5.5 High via Antigravity 1.6.4 under included usage. Each call reported one turn. There was no separate server model ID or complete tool trace. All 30 candidates and 14 references parsed as syntax. The candidate text contained 819 theorem declarations, 94 lemmas and 827 examples before masking. We kept the Python source and reference constant and varied only candidate examples. We removed theorem, lemma and example proofs. Definitions and instances retained their bodies including embedded tactics. The [syntax audit](mask_audit.json) and [60 prompt hashes](manifest.json) reproduced byte-for-byte. No inference is required for replay.
+
+The new test predicts ratings with a reference on a historical rating-selected sample. It cannot explain prior reference-free witness flags. As a qualitative check, on the Fibonacci file both responses noted the bounded precondition yet assigned 0.50 or 0.55 probability to a rating of five. A judge can anticipate full credit even while identifying the gap.
+
+**TLDR-end:** [trustworthy-theorem-judges: test the remaining claims and reassess ICML readiness] The historical average wins. Lean proves an excluded input. The paired trial does not establish improvement from showing examples.

@@ -43,6 +43,8 @@ The verifier asks Lean to check one of two existential statements:
 The verifier inserts proposed witnesses in proof terms and keeps the statement fixed.
 We require successful kernel checking with only standard axioms and a Python check at the proposed input.
 Channel~2 establishes disagreement with a particular implementation.
+A separate domain check asks whether some input satisfies the reference precondition but violates the candidate precondition.
+Such an input is excluded from both witness searches when they use the candidate precondition.
 Inferring a coverage defect requires a violated reference obligation or a requirement that the output be unique.
 For example, on two isolated vertices, the reference order relation permits both $[0,1]$ and $[1,0]$.
 A deterministic implementation returns at most one of them.

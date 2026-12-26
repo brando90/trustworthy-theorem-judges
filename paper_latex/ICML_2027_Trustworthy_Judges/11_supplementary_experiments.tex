@@ -887,7 +887,10 @@ We counted $351$ lines containing both an example start and the proof \texttt{by
 In the Fibonacci excerpt $22$ of $27$ example starts had this exact single-line form, with other proofs split across lines.
 The graph excerpt contained none.
 The extractor also left a helper truncation marker in $21/40$ files.
-Opus made $43$ attempts for $40$ successes, Neon $40$ for $40$, and Carbon $41$ for $39$.
+% Experiment 89 records.json, audited against the historical runner.
+Opus has $43$ saved records for $40$ successes, Neon $40$ for $40$, and Carbon $41$ for $39$.
+The one-based attempt counters on successes sum to $145$.
+The five failure records lack counters, so the record count is not a count of model invocations.
 The Python source could convey related information.
 No matched full-input rerun isolates the effect of these omissions.
 The prompt allowed a program demonstrating a gap.
@@ -934,3 +937,67 @@ The reference clauses and base-function examples together therefore permit behav
 We have not proved equivalence to the optimized implementation or satisfaction of the entire reference file.
 Separately, Lean verifies that both permutations of two isolated vertices satisfy the reference topological order relation.
 The relation alone cannot justify rejecting one of them on the basis of deterministic disagreement.
+
+\subsection{Experiment 89. Task families, example visibility and a domain gap}
+% Experiment 89 family.json and family.py. Historical panels only.
+\paragraph{Transfer beyond shared families.}
+We reproduced all $374$ recorded score and fit values from Experiment 87 before restricting its targets.
+We used the existing grouping of related tasks, treating each ungrouped task as a singleton.
+Of $25$ families across $50$ tasks, seven occur in both cohorts.
+The source models still use all $25$ source tasks, with no target-dependent changes.
+The newer target retains $10$ families, $10$ tasks, $40$ files and $102$ ratings.
+The older target retains eight families, nine tasks, $27$ files and $75$ ratings.
+The average scores $0.03409$ and $0.12289$ RPS, respectively.
+The six-feature RPS fit minus the average scores $+0.37907$ $[0.31384,0.43548]$ and $+0.02657$ $[0.00738,0.05464]$.
+Both those differences and both mixture differences stay positive after any one target family is omitted.
+The RPS fit minus fitted Pearson gives $-0.00474$ $[-0.01209,0.00310]$ and $-0.00404$ $[-0.01971,0.01360]$.
+Each pointwise $95\%$ percentile interval uses $10{,}000$ paired draws of whole target families with replacement and file weighting within draws.
+The intervals condition on the source fits, the family grouping and the available ratings.
+Both panels had been examined before these analyses.
+
+% Experiment 89 check_fibonacci.py, check_fibonacci_equivalence.py and checker JSON.
+\paragraph{Why agreement with the candidate can reveal a gap.}
+The reference precondition is positivity.
+The candidate counts prime Fibonacci values in a bounded search and requires this count to reach the requested index.
+The count is exactly ten.
+We read the literal dictionary and fallback from the saved Neon proposal without executing it and represented them as a function on natural numbers.
+Lean checks the candidate's five postcondition clauses on the entire admitted domain and all eleven direct examples, including zero.
+The shorter seven-answer table from Experiment 88 fails the candidate's primality and lower-bound clauses and contradicts its example at eight.
+The reference subset thus allows some behavior that the candidate excludes even on a shared input.
+
+We subsequently asked whether the ten-answer table also agrees with the candidate outside the domain.
+We extracted the unchanged functional and imperative definitions and their supporting declarations, repairing a failed arithmetic proof on a copy.
+At zero both functions and the table return one.
+They agree on indices one through ten, and beyond ten the search is exhausted and all three return zero.
+Lean~4.22.0 checked both equalities for every natural number with only standard axioms.
+This explains the disagreement at eleven without establishing a violation of the isolated reference postcondition, which permits zero.
+The proof concerns the translation and extracted definitions only.
+
+% Experiment 89 manifest.json, mask_audit.json, forecasts.jsonl and visibility.json.
+\paragraph{Showing anonymous examples.}
+Before making calls, we fixed $30$ files on $14$ tasks from the earlier rating-selected sample, including all four flagged files.
+The same judge saw the Python source and reference on both calls for each file.
+One prompt included the candidate's anonymous examples and the other omitted them.
+We parsed $30$ candidates and $14$ references as syntax under common imports.
+The candidates contained $819$ theorem declarations, $94$ lemmas and $827$ examples.
+We removed imports, evaluation commands, comments and proof bodies of these three declaration types from the displayed text.
+Definitions and instances retained their bodies, including embedded tactics.
+Successful parsing does not imply that a file type-checks.
+We requested Claude Opus 5.5 High in Antigravity 1.6.4 in separate sessions in pseudorandom order (seed $20261226$).
+All $60$ first attempts returned six valid probabilities and one reported turn.
+The client did not supply a separate server model identifier or a complete tool log.
+
+The primary contrast uses $28$ changed pairs with $66$ prior ratings across $13$ tasks and $11$ families.
+With examples minus without, the RPS difference is $+0.00941$ $[-0.00192,0.02098]$ using the same family bootstrap as above.
+The prespecified improvement criterion required complete responses and a negative upper endpoint.
+Omitting one family at a time gives $+0.00561$ to $+0.01141$.
+Showing examples improves $15$ files, worsens $12$ and ties on one.
+Larger losses outweigh the more frequent wins.
+Cross-entropy in nats is $1.0430$ versus $0.9630$, and mean total variation from empirical ratings is $0.4537$ versus $0.4374$.
+Including all $30$ files ($71$ ratings) gives $+0.00917$ $[-0.00114,0.02034]$ RPS.
+The mean absolute change in expected rating is $0.154$ on changed pairs and $0.123$ on two identical prompts from one family.
+These two controls cannot characterize call variability.
+The intervals condition on the realized forecasts.
+The new test changes the target and supplies the reference, so it cannot isolate why the earlier witness search produced a specific flag.
+On the Fibonacci file both new responses mention the limited precondition yet assign probability $0.50$ or $0.55$ to a maximum rating.
+A forecast of high ratings is compatible with recognizing an excluded input.
