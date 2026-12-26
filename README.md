@@ -17,6 +17,8 @@ Brando, 12-03-2026 (voice): "the one part that cannot be made automatically by L
 
 **TLDR:** This project learns and evaluates artificial-intelligence (AI) judges, including large language models (LLMs), that predict how humans rate formal specification coverage (FSC). Three efforts are tracked below: the original VeriBench rating study, the current rating packet and collection, and the estimate of how many tasks, solver configurations and raters a study needs.
 
+As of 12-25-2026, [Experiment 87](experiments/87_compare_specification_judges_across_human_cohorts_and_matched_witness_controls_start_25Dec2026/README.md) tests whether specification judges predict human coverage ratings across cohorts and whether witnesses change decisions on matched files.
+
 ## Three efforts to track
 
 | Effort | Start here | Status checked 11-24-2026 |
