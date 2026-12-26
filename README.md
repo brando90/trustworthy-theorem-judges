@@ -21,6 +21,8 @@ As of 12-25-2026, [Experiment 87](experiments/archive/87_compare_specification_j
 
 On 12-25-2026, [Experiment 88](experiments/archive/88_audit_witnesses_on_original_lean_files_and_stress_test_judge_transfer_start_25Dec2026_end_25Dec2026/results.md) proved that a file rated five twice excludes a valid input. The simple average still beat the six-feature RPS fit and the fitted mixture after every paired task omission on two previously examined cohorts.
 
+As of 12-26-2026, [Experiment 89](experiments/89_test_judge_transfer_to_unseen_task_families_and_effect_of_lean_examples_start_26Dec2026/README.md) tests whether specification judges generalize across task families and whether exposing Lean examples changes agreement with human ratings.
+
 ## Three efforts to track
 
 | Effort | Start here | Status checked 11-24-2026 |
