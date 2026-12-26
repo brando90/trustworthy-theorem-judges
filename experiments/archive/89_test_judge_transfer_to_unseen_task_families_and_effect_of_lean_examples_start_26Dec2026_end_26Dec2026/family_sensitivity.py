@@ -75,10 +75,10 @@ def test():
 
 def report(data):
     def diffs(rows, a, b):
-        return [(r["sums"][a]["rps"] - r["sums"][b]["rps"], r["files"]) for r in rows]
+        return [(r["differences"][f"{a} - {b}"], r["files"]) for r in rows]
     result = {}
     for key in ("old_to_new", "new_to_old"):
-        rows = data["transfer"][key]["unseen"]
+        rows = data["transfer"][key]["unseen"]["families"]
         result[key] = {
             a + "_minus_" + b: contrast(diffs(rows, a, b), b == "M2_pearson_recal")
             for a, b in (("M4_rps", "average"), ("mixture", "average"),

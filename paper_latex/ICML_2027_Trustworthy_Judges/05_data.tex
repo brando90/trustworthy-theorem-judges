@@ -7,7 +7,9 @@ Our human-rating studies use VeriBench~\citep{veribench2026} tasks paired with e
 The older cohort contains $75$ files and $195$ ratings from three experts.
 The newer cohort contains $100$ files from four coding agents with $247$--$254$ ratings depending on the snapshot.
 Each cohort has $25$ distinct task identifiers, with no identifiers in common.
-We pool $449$ ratings for the diagnostic analyses, yielding mean file ratings of $2.63$ and $4.58$ for the two cohorts.
+The diagnostic panel pairs the $195$ older ratings with $254$ newer ones, yielding mean file ratings of $2.63$ and $4.58$.
+The newer protocol required localized AI help and a human final score.
+Earlier assistance disclosures are incomplete (\cref{app:rubric}).
 We keep a separate historical panel of $59$ files on $20$ tasks with corrected labels (\cref{tab:data}).
 A later 12-14-2026 local snapshot (318 new-cohort ratings across seven raters) is not eligibility-reviewed or sealed and is excluded from all frozen analyses.
 
@@ -39,7 +41,8 @@ Wild agent artifacts (slices) & 25 (21) & 100 (32/40) & 2{,}731 named signatures
 
 \paragraph{Models and inputs.}
 The model panel varies by study (\cref{app:harness}).
-We use cached forecasts from GPT-6 Astra and Sol, Claude Opus 5.5 and Gemini 4 Argon, Neon and Carbon.
+Most analyses use saved forecasts from GPT-6 Astra and Sol, Claude Opus 5.5 and Gemini 4 Argon, Neon and Carbon.
+The paired declaration study adds $60$ Opus forecasts.
 Some command-line clients recorded requested tool restrictions without a runtime trace.
 Four-demonstration integer prompts produce three-call empirical histograms; zero-demonstration distributional prompts output explicit six-bin vectors.
 Lean~4.22.0 is used strictly to establish defect labels and verify constructive witnesses with standard axioms only, never as a substitute for human coverage ratings.

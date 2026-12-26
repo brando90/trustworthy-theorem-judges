@@ -1,17 +1,19 @@
 % !TEX root = 00_main.tex
-% Sources: 50 Stage A, 78 family B, 81/85 witness receipts, 86 and 87 matched analyses.
-% Sources: 87 summary.json, 88 deletion study, graph and precondition checks.
-% Experiment 89 family.json, fibonacci.json and fibonacci_equivalence.json.
 \begin{abstract}
-A proof can establish every property a programmer stated while leaving a crucial requirement unspecified.
-We evaluate language models that predict human ratings of formal specification coverage or propose evidence of a missing requirement.
-Across 449 ratings of 175 Lean files, averaging three judges improves on a cohort-specific constant under ranked probability score.
-When we train an ordinal model on one cohort and test on the other, it loses to averaging in both directions, even after excluding target families present in training.
-At a 15\% risk target the acceptance rule selects a threshold on only 120 of 1,000 human-panel splits.
-On 70 controlled tasks, models supply checkable witnesses for all 140 seeded defects.
-Text judgments already classify every case correctly given the aligned implementation.
-On unedited files, three proposed counterexamples contradict examples missing from the displayed Lean text.
-On a file with two maximum ratings, a proposed counterexample matches both candidate implementations on every natural number.
-Lean locates the gap in the precondition, which excludes a reference input where all three disagree with the source.
-These cases show why human agreement and executable disagreement each need a separate check against the stated requirements.
+% A verified implementation can satisfy an incomplete specification.
+An AI system that writes a formal specification decides which errors a proof must exclude.
+% The two ways of evaluating judges answer different questions.
+Can a judge that anticipates human ratings also tell us which guarantees are missing?
+% Separate the forecast from the obligation check.
+We evaluate rating forecasts and test proposed counterexamples against the statements they concern.
+% Experiments 50, 87 and 89, historical panel and family restrictions.
+Across $449$ ratings of $175$ Lean files, averaging three judges improves on a cohort-specific constant under ranked probability score.
+An ordinal model trained on one cohort loses to averaging on the other in both directions, even after excluding shared task families.
+% Experiments 81 and 85, aligned inputs.
+On $70$ controlled tasks, models provide checkable witnesses for all $140$ seeded defects, but text judgments already classify every case correctly given the same implementation.
+% Experiment 89, counterexample_at_eleven and counterexample_at_shared_ten.
+On a specification both raters scored five out of five, Lean verifies that a function can satisfy all five candidate postcondition clauses and eleven direct examples yet violate a reference guarantee on an input both specifications admit.
+% The boundary can affect a guarantee on its neighbor.
+The failure at input ten depends on what the candidate leaves unspecified at eleven.
+We show how checking input domains and adjacent outputs reveals this gap.
 \end{abstract}

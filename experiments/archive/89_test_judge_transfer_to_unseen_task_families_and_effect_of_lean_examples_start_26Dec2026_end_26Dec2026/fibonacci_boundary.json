@@ -1,0 +1,67 @@
+{
+  "item": "native-heavy-11-11-2026__item094",
+  "scope": "Audit construction over extracted base-function statements. No complete file, generated proposal, runtime or human assessment is certified.",
+  "change": "Return 4 at input 11. At every other natural input use the original table.",
+  "candidate": {
+    "domain": "1 through 10",
+    "all_five_clauses": "proved on every admitted input",
+    "direct_examples": "11/11, including zero"
+  },
+  "reference_violations": [
+    {
+      "input": 11,
+      "candidate_admitted": false,
+      "reference_admitted": true,
+      "output": 4,
+      "nonzero": true,
+      "isPrime": false,
+      "failed": [
+        "result_is_prime_prop",
+        "Post_prop"
+      ]
+    },
+    {
+      "input": 10,
+      "candidate_admitted": true,
+      "reference_admitted": true,
+      "output": 433494437,
+      "next_output": 4,
+      "failed": [
+        "monotone_prop",
+        "Post_prop"
+      ]
+    }
+  ],
+  "proofs_passed": [
+    "TableAudit.Neon.direct_examples",
+    "TableAudit.exact_domain",
+    "TableAudit.neon_all_clauses",
+    "TableAudit.seven_counterexample",
+    "TableAudit.neon_at_eleven",
+    "TableAudit.Boundary.unchanged_elsewhere",
+    "TableAudit.Boundary.changed_at_eleven",
+    "TableAudit.Boundary.Candidate.all_examples",
+    "TableAudit.Boundary.Candidate.all_clauses",
+    "TableAudit.Boundary.Reference.rejects_four",
+    "TableAudit.Boundary.Reference.fails_primality",
+    "TableAudit.Boundary.Reference.fails_post",
+    "TableAudit.Boundary.Reference.fails_monotonicity",
+    "TableAudit.Boundary.counterexample_at_eleven",
+    "TableAudit.Boundary.counterexample_at_shared_ten"
+  ],
+  "toolchain": "leanprover/lean4:v4.22.0",
+  "mathlib_revision_in_manifest": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "sha256": {
+    "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_15_prime_fibonacci_search/agent_lean/agent_4.lean": "fda66e93bf9a98b188a868c7dd928fdcc9f3f4e8486fe47b8a87624040057694",
+    "experiments/archive/88_audit_witnesses_on_original_lean_files_and_stress_test_judge_transfer_start_25Dec2026_end_25Dec2026/FibLookup.lean": "99128673274b9d7239b60fd7dd387f44e68793ead8f9c7918a078ce884c4679e",
+    "experiments/86_zero_truncation_wild_multitheorem_executable_oracle_audit_start_25Dec2026/results/preds86_gemini-4-neon-high.jsonl#L26": "ea9ec7a709246c0672ebe3b7ededade27787478ea18608168d042cd364816361",
+    "f_bug_py": "e1c919c8a0ed9923db0038ed1a1a022bf35fb3491bec68b79e2e757f0a72bac5",
+    "FibonacciTables.lean": "4f435c5a438d0a8f9c485d18b67706af50332b5f19dbe1c463452548172e844a",
+    "lean_check.py": "ed061341d1067c52ee961676648e91f8fb4cec270c9dfefaba9e0c24472a8a43",
+    "lake-manifest.json": "cd879bd79130a17ff75a6cf11f7b708791b80feac6cdd3c91f029e6c283788a5",
+    "check_fibonacci.py": "961bee7d096972c02246e121d1fcdc8a42ed6836ada7fe45f72ef0ae792ae97e",
+    "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_15_prime_fibonacci_search/gold_lean/reference.lean": "d7236fd458562ca842163b7555a186f1878b9451e2bdd78001caab528b5e9ee3",
+    "FibonacciBoundary.lean": "ef15b601a03e977609bb29d213d2576315011433ab63861a178dabea82aedafc",
+    "combined_module": "4df175fd19d384b94a9247cfd170a265142c0b03109f9548dd7aff976f83c406"
+  }
+}

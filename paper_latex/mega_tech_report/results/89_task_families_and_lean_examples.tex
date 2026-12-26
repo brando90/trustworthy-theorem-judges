@@ -1,0 +1,65 @@
+%% title: Can a top-rated specification miss a guarantee on a shared input? (12-26-2026)
+%% result-date: 12-26-2026
+%% result-time: 12:04
+%% experiment: 89_test_judge_transfer_to_unseen_task_families_and_effect_of_lean_examples_start_26Dec2026_end_26Dec2026
+%% headline: Lean verifies a missing obligation at a shared input. Averaging beats the ordinal fit on both historical targets. Showing examples has no clear benefit.
+
+\begingroup
+\small
+\paragraph{A checked failure on a specification rated five twice.}
+Lean 4.22.0 proves that a candidate for the $n$th prime Fibonacci value admits exactly $1$ through $10$.
+The human reference admits every positive input.
+The natural-number translation of Neon's proposed table agrees with both extracted candidate implementations on every input, using a proof repair with definitions preserved.
+All three return zero at $11$.
+The recorded Python output is $2{,}971{,}215{,}073$.
+Zero is allowed by the guarded reference clauses at $11$.
+
+\paragraph{A separate construction.}
+We changed only the table value at $11$ to four.
+Lean verified all five candidate postcondition clauses on all ten admitted inputs and all eleven direct examples.
+The reference requires nonzero results to be prime.
+At $10$ it also requires the result to increase if the next output is nonzero.
+This would require $433{,}494{,}437 < 4$.
+The construction thus violates a reference obligation even at a shared input.
+It concerns the extracted statements on a selected file, with no prevalence or complete-file claim.
+
+\paragraph{Transfer to task families absent from training.}
+The original grouping leaves 67 files with 177 ratings.
+Lower individual-rating ranked probability score (RPS) is better.
+Intervals use 10,000 paired draws of whole target families holding the source fits fixed.
+Each estimate subtracts the unfitted average of Argon, Opus and Astra.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Target & Families / files & Ordinal RPS fit [95\% interval] & Fitted mixture [95\% interval]\\
+\midrule
+Newer & 10 / 40 & $+.3791\ [.3138,.4355]$ & $+.0166\ [.0051,.0280]$\\
+Older & 8 / 27 & $+.0266\ [.0074,.0546]$ & $+.0098\ [.0013,.0199]$\\
+Newer, broader grouping & 8 / 32 & $+.3598\ [.2855,.4275]$ & $+.0169\ [.0027,.0303]$\\
+Older, broader grouping & 7 / 24 & $+.0243\ [.0047,.0567]$ & $+.0071\ [-.0008,.0167]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Dropping any two original target families preserves all four signs.
+The fitted RPS model also loses in point estimate to the corresponding untrained forecasts in all seven component subsets in both directions.
+Two older-target intervals include zero, including Astra alone.
+Neither original target separates RPS training from fitted Pearson.
+The older cohort influenced prompt design, and both cohorts have already been examined.
+
+\paragraph{Showing candidate example declarations.}
+Claude Opus 5.5 High in Antigravity 1.6.4 returned all 60 forecasts on 30 files.
+On 28 changed pairs (66 ratings, 11 families), RPS was $0.07472$ with and $0.06531$ without examples.
+The difference of $+0.00941$ $[-0.00192,0.02098]$ fails the prespecified improvement criterion.
+Both prompts retain Python and the reference, with theorem, lemma and example proof bodies removed from the Lean text.
+The treatment changes text length and can remove quantified statements.
+Two identical-input pairs varied and cannot quantify call variability.
+
+\paragraph{Decision.}
+Hold submission.
+The family comparisons are historical, the new paired forecasts reuse selected ratings and the formal result concerns one case.
+The replication package verifies paired statistics and 23 declarations, with potential linkage for small groups.
+
+\href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/archive/89_test_judge_transfer_to_unseen_task_families_and_effect_of_lean_examples_start_26Dec2026_end_26Dec2026/results.md}{Evidence and commands}
+\quad\href{https://docs.google.com/document/d/1OkpusNl_TwsebkHRStoHYm6lY4DKwp1WF9dfY7SVqQM/edit}{Dated report}
+\quad\href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/paper_latex/ICML_2027_Trustworthy_Judges/00_main.pdf}{Paper}
+\endgroup

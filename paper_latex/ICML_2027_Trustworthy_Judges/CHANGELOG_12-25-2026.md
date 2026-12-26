@@ -2,10 +2,10 @@
 
 **Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/paper_latex/ICML_2027_Trustworthy_Judges/CHANGELOG_12-25-2026.md>
 
-**TLDR:** The initial compact draft replaced the earlier 33-page manuscript. The current 12-page paper and 46-page extended version incorporate Experiments 87 and 88 and the subsequent review corrections.
+**TLDR:** The initial compact draft replaced the earlier 33-page manuscript. The 12-25-2026 versions incorporated Experiments 87 and 88. The current versions also include Experiment 89 and the derived boundary counterexample.
 
 **Date:** 12-25-2026  
-**Last updated:** 12-25-2026 21:19 CST
+**Last updated:** 12-26-2026 12:25 CST
 
 ## Layout and builds
 
@@ -20,8 +20,8 @@
 
 | PDF | Total pages | Main narrative and statements | References | Core appendix | Supplementary evidence |
 |---|---:|---|---|---|---|
-| `00_main.pdf` | 12 | pp. 1-8 | pp. 8-10 | pp. 11-12 | not included |
-| `00_main_supplementary.pdf` | 46 | pp. 1-8 | pp. 8-10 | pp. 11-12 | pp. 13-46 |
+| `00_main.pdf` | 13 | pp. 1-8 | pp. 9-10 | pp. 11-13 | not included |
+| `00_main_supplementary.pdf` | 49 | pp. 1-8 | pp. 9-10 | pp. 11-13 | pp. 14-49 |
 
 The pre-restructure source backup is private scratch evidence, not a submission artifact. The earlier `CHANGELOG_12-07-2026.md` is unchanged.
 
@@ -49,3 +49,10 @@ The pre-restructure source backup is private scratch evidence, not a submission 
 ## Verification boundary
 
 These edits used deterministic local checks and read-only claim review. They did not collect human ratings, open sealed data, contact co-authors, submit the paper, or authorize paid APIs. Two requested Vibe GLM dispatches (`zai-glm-5-3` and `zai-glm-5-3-flash`) were stopped because the runtime journal recorded `mistral-5-0-flash`; no GLM QA verdict is claimed. The frozen manifest, hash checker, and review prompt are preserved outside public Git and require refreshing after the integration commit.
+
+
+## 12-26-2026 revision
+
+The working title is *A Top-Rated Formal Specification Can Miss a Required Guarantee* (9 words). It states a concrete failure on a selected file and makes no claim about how often it occurs. Two alternatives are *Checking Input Boundaries Reveals a Missing Formal Guarantee* (8 words), which emphasizes the mechanism but omits human judgment, and *When Formal Specifications Earn Full Credit Despite Missing Guarantees* (9 words), which risks suggesting a broader case series. The title, abstract and appendix now distinguish the altered function from the actual model proposal.
+
+The independent reviewer checked the earlier numerical and proof receipts. Follow-ups add a checked implication failure at a shared input, broader grouping, all component exclusions and an explicit description of what the limited reproduction package contains. Human collection disclosures, data-use decisions, a fresh disjoint panel and the completeness of the anonymous release remain open. Historical page counts below dated headings refer to earlier snapshots.

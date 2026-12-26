@@ -11,6 +11,46 @@ INPUTS = ("A_argon", "A_opus", "A_astra")
 METHODS = ("M4_rps", "M2_pearson_recal", "M4_ce", "M4_brier")
 
 
+def fit_ordinal(base, X_tr, emp_tr, F_tr, hm_tr, X_te, method: str, lam: float) -> np.ndarray:
+    # Experiment 78 family B restricted to the used methods.
+    # Only the two fixed-length initializers now depend on the input width.
+    assert method in METHODS and X_tr.shape[1] in (2, 4, 6)
+    mu = X_tr.mean(axis=0)
+    sd = X_tr.std(axis=0) + 1e-8
+    Ztr = (X_tr - mu) / sd
+    Zte = (X_te - mu) / sd
+    d = Ztr.shape[1]
+    init_cuts = np.array([-2.0, 0.0, 0.0, 0.0, 0.0])
+
+    if method == "M2_pearson_recal":
+        # Ridge-regularized Pearson maximization (equivalent to unit-norm regularized direction)
+        def loss_b(beta):
+            s = Ztr @ beta
+            return base.neg_pearson(s, hm_tr) + 0.01 * lam * float(np.sum(beta ** 2)) + 1e-4 * (float(np.sum(beta ** 2)) - 1.0) ** 2
+        b0 = np.r_[np.ones(d // 2), np.zeros(d // 2)] / np.sqrt(d // 2)
+        beta_opt, _ = base.fit_solve(loss_b, b0, bounds=[(-5.0, 5.0)] * d)
+        s_tr = Ztr @ beta_opt
+        s_te = Zte @ beta_opt
+        # Leak-free in-fold ordinal recalibration on frozen Pearson scalar score
+        def loss_head(p):
+            a = float(np.exp(np.clip(p[0], -3.0, 3.0)))
+            Q = base.ord_probs_from_score(a * s_tr, p[1:])
+            return base.proper_loss(Q, emp_tr, F_tr, "rps")
+        p_opt, _ = base.fit_solve(loss_head, np.concatenate([[0.0], init_cuts]))
+        a = float(np.exp(np.clip(p_opt[0], -3.0, 3.0)))
+        return base.ord_probs_from_score(a * s_te, p_opt[1:])
+    else:
+        loss_name = method.split("_")[1]
+        def loss_all(x):
+            beta = x[:d]
+            cuts = x[d:]
+            Q = base.ord_probs_from_score(Ztr @ beta, cuts)
+            return base.proper_loss(Q, emp_tr, F_tr, loss_name) + 0.01 * lam * float(np.sum(beta ** 2))
+        x0 = np.concatenate([np.r_[np.full(d // 2, 0.5), np.zeros(d // 2)], init_cuts])
+        x_opt, _ = base.fit_solve(loss_all, x0)
+        return base.ord_probs_from_score(Zte @ x_opt[:d], x_opt[d:])
+
+
 def train(audit, x, hist, tasks, folds, src, dst, method):
     base = audit.base
     train_tasks = set(tasks[src])
@@ -30,7 +70,7 @@ def train(audit, x, hist, tasks, folds, src, dst, method):
         assert not (a & b).any() and not (a & dst).any()
         assert set(tasks[a]).isdisjoint(tasks[b])
         h = hist[a]
-        return audit.prob(base.fit_predict_family_B(
+        return audit.prob(fit_ordinal(base,
             x[a], h, h.cumsum(1)[:, :-1], h @ np.arange(6), x[b], method, lam))
 
     risk = []

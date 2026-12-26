@@ -635,7 +635,9 @@ Cleanly aligning \texttt{fn\_def} and \texttt{Pre} with \texttt{source.py} also 
 \paragraph{Experiment 82: Wild agent-generated Lean artifact witness audit and human-rating bridge.}
 Stage~A deterministically audits $100/100$ unedited wild agent-generated Lean files from the human-rating cohort, finding $5/100$ files containing \texttt{sorry} ($22$ occurrences; mean human rating $4.23$ vs.\ $4.60$ clean), $1$ file with a vacuous \texttt{: True} theorem (human rating $3.0$), $0$ custom \texttt{axiom} declarations, and $98/100$ files containing \texttt{native\_decide} ($2{,}793$ occurrences; \cref{supp:fig:exp82_wild}).
 Stage~B runs $96/96$ valid reference-free calls (zero \texttt{gold\_lean}) on a stratified $N=32$ wild slice ($16$ low-rated $\le 4.0$ vs.\ $16$ $5.0$-rated controls: $4/16$ same-task + $12/16$ random-task; $29/32$ middle-truncated at $14{,}000$ chars): Gemini flags $6/16$ low vs.\ $2/16$ high ($\Delta\text{Human}=-1.479$, $2.938$ vs.\ $4.417$, Holm $p=0.0068$), Opus flags $5/16$ vs.\ $2/16$ ($-1.066$, $p=0.0583$), and Astra flags $7/16$ vs.\ $7/16$ ($-0.316$, $p=0.2412$).
-Preregistered hypotheses H82a and H82b are honestly reported as \texttt{NOT\_CONFIRMED} (uncertified free-form flagging still produces false flags on $5.0$-rated wild files, and one low-rated item had a proof-\texttt{sorry} outside theorem statements).
+H82a and H82b missed their prespecified criteria.
+The free-form judge flagged files rated $5.0$ and one low-rated file contained a proof placeholder outside the theorem statements.
+A maximum rating cannot establish that a flag is false.
 
 \begin{figure*}[t]
 \centering
@@ -890,7 +892,9 @@ The extractor also left a helper truncation marker in $21/40$ files.
 % Experiment 89 records.json, audited against the historical runner.
 Opus has $43$ saved records for $40$ successes, Neon $40$ for $40$, and Carbon $41$ for $39$.
 The one-based attempt counters on successes sum to $145$.
-The five failure records lack counters, so the record count is not a count of model invocations.
+The runner exhausts three attempts before saving a failure.
+Under this runner the five failures bring the implied total to $160$ command-line attempts ($72$ Opus, $48$ Carbon and $40$ Neon).
+Backend invocation counts remain unknown.
 The Python source could convey related information.
 No matched full-input rerun isolates the effect of these omissions.
 The prompt allowed a program demonstrating a gap.
@@ -973,13 +977,30 @@ Lean~4.22.0 checked both equalities for every natural number with only standard 
 This explains the disagreement at eleven without establishing a violation of the isolated reference postcondition, which permits zero.
 The proof concerns the translation and extracted definitions only.
 
+% FibonacciBoundary.lean and fibonacci_boundary_checker.json.
+\paragraph{A checked failure of implication.}
+Let $g$ denote the ten-answer table and define $f(11)=4$, with $f(n)=g(n)$ otherwise.
+We interpret both sets of postcondition definitions over this same $f$.
+Lean checks the candidate clauses on all ten admitted inputs and its eleven direct examples.
+In the reference, $n>0$ and $f(n)\ne0$ imply that $f(n)$ must be prime.
+This fails at $11$.
+Also, $n>0$ and $f(n+1)\ne0$ require $f(n)<f(n+1)$, which fails at $10$.
+This second result uses an input in both domains.
+The original model table returns zero at $11$ and does not activate either guard at the respective inputs.
+The counterexample disproves implication for these extracted obligations.
+Other declarations in a complete file could constrain the function further.
+
 % Experiment 89 manifest.json, mask_audit.json, forecasts.jsonl and visibility.json.
 \paragraph{Showing anonymous examples.}
 Before making calls, we fixed $30$ files on $14$ tasks from the earlier rating-selected sample, including all four flagged files.
 The same judge saw the Python source and reference on both calls for each file.
 One prompt included the candidate's anonymous examples and the other omitted them.
 We parsed $30$ candidates and $14$ references as syntax under common imports.
-The candidates contained $819$ theorem declarations, $94$ lemmas and $827$ examples.
+The candidates contained $819$ theorem declarations, $94$ lemmas and $827$ anonymous \texttt{example} declarations.
+A removed median statement quantifies over arbitrary lists.
+Both conditions retained $216$ reference examples across the distinct references and $136$ Python assertion lines across the distinct sources.
+There were $58$ distinct prompts.
+This intervention changes declaration visibility and length together.
 We removed imports, evaluation commands, comments and proof bodies of these three declaration types from the displayed text.
 Definitions and instances retained their bodies, including embedded tactics.
 Successful parsing does not imply that a file type-checks.
@@ -998,6 +1019,57 @@ Including all $30$ files ($71$ ratings) gives $+0.00917$ $[-0.00114,0.02034]$ RP
 The mean absolute change in expected rating is $0.154$ on changed pairs and $0.123$ on two identical prompts from one family.
 These two controls cannot characterize call variability.
 The intervals condition on the realized forecasts.
-The new test changes the target and supplies the reference, so it cannot isolate why the earlier witness search produced a specific flag.
+The new test predicts ratings and supplies the reference, so it cannot isolate why the earlier witness search produced a specific flag.
 On the Fibonacci file both new responses mention the limited precondition yet assign probability $0.50$ or $0.55$ to a maximum rating.
 A forecast of high ratings is compatible with recognizing an excluded input.
+
+% Experiment 89 excluded_judges.json and regroup.json.
+\paragraph{Removing input judges.}
+To test whether the comparison depends on one input, we repeated source-only selection for all seven nonempty subsets.
+Each ordinal model used the remaining judges' means and standard deviations.
+For one judge the comparator is its unchanged forecast.
+For two or three judges we averaged their probabilities with a $0.001$ cell floor and renormalization before and after averaging, as in the historical loader.
+Each proper-loss fit started with mean weights $0.5$ and zero spread weights.
+Pearson started with equal mean weights of unit Euclidean norm and zero spread weights.
+We retained the original threshold starts, training-only standardization, five source folds and five penalties.
+All $1{,}820$ optimizer calls for RPS, fitted Pearson, cross-entropy and Brier reported success.
+Three-input predictions reproduced the earlier forecasts within $10^{-10}$.
+The fitted mixture assumes three inputs and was excluded from this comparison.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Ordinal RPS fit minus unfitted forecast & Newer targets & Older targets\\
+\midrule
+Argon, Opus, Astra & $+0.37907\ [0.31384, 0.43548]$ & $+0.02657\ [0.00738, 0.05464]$\\
+Argon, Opus & $+0.31428\ [0.25885, 0.36387]$ & $+0.01784\ [0.00782, 0.02908]$\\
+Argon, Astra & $+0.23504\ [0.16207, 0.30543]$ & $+0.00771\ [-0.01321, 0.03494]$\\
+Opus, Astra & $+0.30295\ [0.24525, 0.35399]$ & $+0.03005\ [0.01337, 0.05079]$\\
+Argon & $+0.21058\ [0.14753, 0.27335]$ & $+0.01179\ [0.00225, 0.02045]$\\
+Opus & $+0.31482\ [0.26140, 0.36236]$ & $+0.02791\ [0.00985, 0.04925]$\\
+Astra & $+0.08915\ [0.05153, 0.12392]$ & $+0.00511\ [-0.00567, 0.01484]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These comparisons use the same $40$ newer and $27$ older files with the original family grouping.
+The fourteen differences are positive, but two pointwise intervals on older files contain zero.
+Each subset shares outcomes with the others.
+The study cannot identify a client effect or justify selecting a subset on these targets.
+Under broader grouping there are $23$ families, of which eight overlap.
+The retained newer and older panels contain $78$ and $69$ ratings in eight and seven families.
+Holding the original three-judge source fits fixed, the mixture interval on older targets now includes zero (\cref{app:robust}).
+
+% Experiment 89 sensitivity.json, subset enumeration and normal approximations.
+\paragraph{Family sensitivity and prospective precision.}
+We examined every nonempty subset of the original target families, with fixed fits and file weights within subsets.
+Averaging beats the six-feature fit in $10/10$ newer and $7/8$ older families, and the mixture in $8/10$ and $6/8$.
+Every two-family deletion preserves the four overall signs.
+A single older-family deletion can reverse the ordering of RPS and fitted Pearson.
+Subsets are sensitivity checks and share observations.
+For the RPS fit minus fitted Pearson, the sample standard deviations of the equally weighted family means are $0.0129$ and $0.0281$.
+A normal planning approximation $\lceil ((1.96+0.842)s/0.006)^2\rceil$ yields about $37$ or $173$ independent families for $80\%$ power at two-sided $5\%$ size.
+These scenarios assume fixed judges and similar variability.
+Across the two panels, dropping one family before estimating the standard deviation gives estimates from $23$ to $202$ families.
+They cannot determine the sample size for a new solver and rater population.

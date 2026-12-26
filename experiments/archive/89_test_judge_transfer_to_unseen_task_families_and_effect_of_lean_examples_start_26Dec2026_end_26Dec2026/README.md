@@ -57,3 +57,41 @@ Second, do broader family boundaries change the result? Merge minimum and maximu
 ### Reproduction correction before scoring subsets
 
 The three-input replay stopped before the first subset comparison. Directly averaging normalized inputs differed from the cached baseline by up to 0.00000481 per probability on the first target. The pinned Experiment 72 loader floors input cells at 0.001 and renormalizes, then repeats this operation after averaging. Reproduce that exact historical rule for every average of two or three inputs. A singleton retains its original normalized probabilities. Do not relax the replay tolerance. The separate scoring floor for cross-entropy remains 0.000001.
+
+The corrected three-input reference passed in both directions. The first reduced-input fit then stopped because Experiment 78 hard-codes both six-dimensional starting vectors. Use the same family B formulas with one entry per remaining mean and spread. Start Pearson with equal mean weights normalized to unit length, and proper losses with mean weights 0.5. Start all spread weights at zero. Keep the five initial thresholds, fitted Pearson transformation, training-only standardization, optimizer, validation and penalty grid unchanged. Repeat the full three-input agreement test.
+
+## Replay from the repository root
+
+Use Python 3.11.6, NumPy 2.2.6, SciPy 1.16.3, scikit-learn 1.8.0rc1 and Matplotlib 3.10.7. The checked environment used the Experiment 09 packet's prebuilt Mathlib at revision `79e94a093aff4a60fb1b1f92d9681e407124c2ca` with Lean 4.22.0. The checker from agents-config revision `89ba19d4` is pinned in the proof receipts by SHA-256. The code checks the pinned source declarations separately from the derived modules.
+
+The protocol was committed at [00ffcf43](https://github.com/brando90/trustworthy-theorem-judges/commit/00ffcf43), the call schedule at [73424e44](https://github.com/brando90/trustworthy-theorem-judges/commit/73424e44) and the paired scorer at [4a6dfecf](https://github.com/brando90/trustworthy-theorem-judges/commit/4a6dfecf). Follow-ups after seeing primary results are exploratory. These commands operate on the saved forecasts. No model or network calls are needed with dependencies and the packet build in place. Use a clean copy because several scripts rewrite the tracked receipts.
+
+```bash
+set -e
+E=experiments/archive/89_test_judge_transfer_to_unseen_task_families_and_effect_of_lean_examples_start_26Dec2026_end_26Dec2026
+packet=$(echo experiments/09_*/rating_task_packet/main_rating_task)
+checker="$HOME/agents-config/skills/proof-lean-numeric/scripts/lean_check.py"
+work=$(mktemp -d)
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1 LEAN_NUM_THREADS=2
+python3 -B "$E/family.py"
+python3 -B "$E/exclude_judges.py"
+python3 -B "$E/regroup.py" > "$work/regroup.json"
+cmp "$work/regroup.json" "$E/regroup.json"
+python3 -B "$E/audit_records.py"
+python3 -B "$E/mask.py" --packet-build "$packet" --output "$work"
+cmp "$work/mask_audit.json" "$E/mask_audit.json"
+python3 -B "$E/visibility.py" "$work/masked.json"
+python3 -B "$E/score_visibility.py" "$work/masked.json"
+python3 -B "$E/check_fibonacci.py" --packet "$packet" --checker "$checker"
+python3 -B "$E/check_fibonacci_equivalence.py" --packet "$packet" --checker "$checker" --emit "$work/all.lean"
+python3 -B "$E/check_fibonacci_boundary.py" --packet "$packet" --checker "$checker"
+python3 -B "$E/make_replication.py" --equivalence "$work/all.lean" "$work/replication.zip"
+unzip -q "$work/replication.zip" -d "$work/kit"
+python3 -B "$work/kit/reproduce.py" --lean "$packet"
+python3 -B "$work/kit/family_sensitivity.py" > "$work/sensitivity.json"
+cmp "$work/sensitivity.json" "$E/sensitivity.json"
+git diff --exit-code -- "$E"
+```
+
+The ZIP contains a claim map, aggregate summaries and paired differences, two Python scripts and a Lean module. The module uses a renamed namespace and removes identifying comment references. The source scripts retain the exact original pins. No raw participant rows enter the ZIP. Four single-file families expose one loss difference each, so external linkage is possible. Keep the ZIP within the review audience.

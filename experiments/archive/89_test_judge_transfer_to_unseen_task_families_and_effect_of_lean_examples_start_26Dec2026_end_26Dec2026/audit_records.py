@@ -32,7 +32,16 @@ def main():
     total = sum(r["attempt"] for r in success)
     assert total == 145
     runner = dirs[0].parent / "scripts/run_exp86.py"
-    out = dict(sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+    # Under this specific runner a failure is written only after all three
+    # iterations, and call_model tries exactly one CLI process per iteration.
+    assert hashlib.sha256(runner.read_bytes()).hexdigest() == (
+        "7bb030141d6d027105f6f4074d418dff33002362ad3e0c8b902daf7c07fd9fed")
+    for entry in audit.values():
+        entry["implied_cli_attempts"] = (entry["sum_of_success_counters"] +
+                                         3*entry["failed_records_without_counter"])
+    attempts = sum(row["implied_cli_attempts"] for row in audit.values())
+    assert attempts == 160 and sorted(x["implied_cli_attempts"] for x in audit.values()) == [40, 48, 72]
+    out = dict(implied_cli_attempts=attempts, backend_calls=None, sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                        for p in [runner, *files]}, pairs=len(keys), records=len(rows),
                successes=len(success), success_counter_sum=total, by_model=audit)
     (here / "records.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")

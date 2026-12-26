@@ -28,5 +28,6 @@ A useful coverage judge should improve on both a constant forecast and a simple 
 The unfitted average was a strong baseline across our two cohorts.
 Training by ranked probability score improved on a fixed mapping of correlation scores, but its advantage over fitted Pearson scores was uncertain.
 For controlled defects, verification made rejections independently checkable even when classification was already perfect.
-On unedited files, the strongest evidence came from comparing the exact input domains.
-Automating that comparison while retaining every relevant obligation remains open.
+The top-rated example shows why checking only inputs in the shared domain can miss a failure.
+A guarantee about one input can depend on an output beyond the boundary.
+Coverage audits should compare preconditions and follow each output mentioned in the postcondition.

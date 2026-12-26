@@ -53,6 +53,10 @@ The $500$ splits share partitions across methods, whereas the nested evaluation 
 \paragraph{Transfer to a different cohort.}
 We fit each model on one cohort and evaluate on the other, then reverse their roles.
 All fitted methods use the same five source-task folds and select among five penalties by validation RPS.
+% Experiment 50 historical prompt exposure and Experiment 89 subset checks.
+The prompt was developed using older raters' explanations.
+The reverse transfer therefore evaluates an exposed target even though its ratings never enter fitting.
+The average combines three distributions, flooring cells at $0.001$ and renormalizing both before and after averaging.
 For Pearson, rescaling the weights can change the penalty without changing the correlation.
 Each target contains $25$ tasks.
 The mean human rating differs by almost two points ($2.63$ versus $4.58$).
@@ -110,6 +114,9 @@ Excluding those seven from each target leaves $40$ newer and $27$ older files.
 The fitted mixture still loses to averaging by $0.0166$ and $0.0098$ RPS, respectively.
 The paired $95\%$ intervals from resampling whole target families are $[0.0051,0.0280]$ and $[0.0013,0.0199]$.
 The six-feature fit also loses in both directions.
+Broader family boundaries leave the mixture comparison on older files unresolved ($+0.0071$, $[-0.0008,0.0167]$).
+Argon failed a prompt check and Opus used two clients.
+Using Astra alone, fitting still increases error on newer files, but the older-file interval crosses zero (\cref{app:robust}).
 
 \begin{figure*}[t]
   \centering
@@ -243,10 +250,10 @@ A large gap between mean ratings of flagged and unflagged files can therefore co
 % Experiment 89 visibility.json. The task includes the gold reference.
 \paragraph{Do the missing examples matter for rating prediction?}
 In a new paired test, Opus saw the Python source and both Lean specifications, with proof bodies of theorems, lemmas and examples removed.
-Only the candidate examples varied.
+We varied only the candidate's anonymous \texttt{example} declarations, which can include general statements.
 All $60$ calls succeeded on $30$ selected files.
 On the $28$ changed pairs, RPS was $0.0747$ with examples and $0.0653$ without.
-The paired family interval for the difference was $[-0.0019,0.0210]$.
+The paired $95\%$ family interval for the difference was $[-0.0019,0.0210]$.
 Both identical-input controls also varied.
 We cannot resolve an improvement or explain the earlier reference-free flags from this test.
 
@@ -271,8 +278,19 @@ Lean proves the candidate admits exactly $1$ through $10$.
 Neon's proposed table, translated to the natural numbers, satisfies all five postcondition clauses on that domain and all eleven direct examples.
 In a derived module with a repaired proof, Lean proves the table equals both candidate implementations on every natural number.
 All three return zero at $11$, where the recorded Python output is $2{,}971{,}215{,}073$.
-The gap lies in the excluded input, outside the scope of both witness searches.
-The reference also warrants scrutiny.
+Zero satisfies the guarded reference postcondition at $11$.
+Disagreement with Python alone would miss the logical issue.
+
+% Experiment 89 FibonacciBoundary.lean, both counterexample theorems.
+\paragraph{A violation on a shared input.}
+We change the table's output at $11$ to four and leave every other value fixed.
+Lean verifies that the altered function still satisfies all five candidate clauses at every admitted input and all eleven direct examples.
+The reference requires nonzero results to be prime, so four fails at $11$.
+More subtly, at $10$ the reference requires the output to increase if the next value is nonzero.
+This would require $433{,}494{,}437 < 4$.
+Thus the candidate's obligations fail to imply the reference even at an input both admit.
+The altered function is our construction (\cref{app:boundary}).
+\paragraph{What the reference permits.}
 Its isolated postcondition permits an always-zero function because three requirements have success guards and zero is a Fibonacci number.
 A separate reference example excludes that function.
 Yet a lookup function matching the first seven answers satisfies all four clauses and all nine base-function examples.
