@@ -22,3 +22,16 @@ See [results](results.md) and the [checkpoint](CKPT_witness_audit.md).
 ## Scope amendment after source inspection and first Lean failures, 12-25-2026
 
 The original graph helper statements give the order variable type Nat in two places where they use list operations. The original graph source fails elaboration. The first length-guard construction also failed to prove every example by reduction. The planned full-file test therefore fails. In a separate exploratory test, use an explicit lookup function on the graph examples, returning none otherwise. Check all 14 example propositions, the precondition equivalence and the gold contradiction without asserting the remaining helper claims. Recheck the original sources unchanged, with proof-only repair on a copy of the list heap helper if possible. For the Fibonacci file compare the extracted preconditions, then test whether an always-zero function satisfies the four conjuncts of the isolated gold postcondition and fails a unit example. Preserve all historical sources and verdicts. The second question is about the postcondition in isolation. Examples and other theorems can add further constraints.
+
+## Reproduction
+
+Use Python 3, NumPy, SciPy and the existing scripts pinned by the previous experiment. From this folder run the following commands. Set PACKET to the built main_rating_task folder from Experiment 09 and CHECKER to the lean_check.py program in the proof-lean-numeric skill of agents-config. The script checks the pinned Lean 4.22.0 and Mathlib revision, then builds in a temporary directory. The optional export directory must be new.
+
+~~~bash
+python3 refit.py --self-test
+python3 refit.py --workers 3
+python3 paired_decisions.py
+python3 check_obligations.py --packet-build "$PACKET" --checker "$CHECKER" --export "$TMPDIR/lean-audit-88"
+~~~
+
+Compare the regenerated JSON to the archived outputs. The negative control and three original files are expected to fail at recorded obligations. A toolchain or import failure does not qualify. Axiom checks apply to the four derived modules. The diagnostic logs for unchanged sources serve only to establish which inputs elaborate without modification.
