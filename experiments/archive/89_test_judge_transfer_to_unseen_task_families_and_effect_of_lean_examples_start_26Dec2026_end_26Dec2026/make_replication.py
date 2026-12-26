@@ -159,6 +159,12 @@ Run `python3 reproduce.py > results.json` with Python 3.11 and NumPy 2.2.6.
 The script needs no network access. It recomputes the results from anonymous
 family totals, without the original data repository.
 
+Run `python3 family_sensitivity.py` for the exploratory subset analysis.
+Positive contrasts indicate more error for the first method. A null minimum
+means no nonempty retained subset erased the sign. The sample sizes are
+normal approximations for equally weighted independent new families under
+assumed fixed variability. They are scenarios, not recruitment targets.
+
 ## Reading the output
 
 Each row of `families.json` represents one family within that panel. Row order
@@ -337,6 +343,7 @@ def build(path, data, expected, equivalence):
     compare(replay["summarize"](json.loads(payload)), expected)
     files = {"README.md": GUIDE.encode(), "reproduce.py": REPLAY.encode(),
              "families.json": payload, EQUIVALENCE: proof(equivalence)}
+    files["family_sensitivity.py"] = (HERE / "family_sensitivity.py").read_bytes()
     forbidden = rb"(?i)(?:/Users/|/home/|@|\.git\b|\bitem[ _-]*\d+|task_\d+|native-heavy|humaneval|rater_id|rater_name|prompt_sha|\bexperiment \d+)"
     for name, contents in files.items():
         assert not re.search(forbidden, contents), name

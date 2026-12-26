@@ -8,7 +8,7 @@
 
 | Home | Purpose and status |
 | --- | --- |
-| [89. Transfer across families and the effect of Lean examples](89_test_judge_transfer_to_unseen_task_families_and_effect_of_lean_examples_start_26Dec2026/results.md) | In progress 12-26-2026. |
+| [89. Transfer across families and the effect of Lean examples](archive/89_test_judge_transfer_to_unseen_task_families_and_effect_of_lean_examples_start_26Dec2026_end_26Dec2026/results.md) | Completed 12-26-2026. The average won on 67 files from families absent from training. The 60 new forecasts did not resolve the effect of showing examples. Lean verified an input-domain gap. |
 | [88. Witnesses on original Lean files and transfer after refitting](archive/88_audit_witnesses_on_original_lean_files_and_stress_test_judge_transfer_start_25Dec2026_end_25Dec2026/results.md) | A top-rated specification excludes a reference input. Averaging beat both RPS fits under all paired omissions. The prompt audit corrects the scope of Experiment 86. Completed 12-25-2026. |
 | [85_non_scalar_hard_algorithmic_reffree_dual_witness_start_25Dec2026](85_non_scalar_hard_algorithmic_reffree_dual_witness_start_25Dec2026/results.md) | Checked witnesses for 180/180 model–defect pairs on 30 structured tasks. Aligned text classifications were already perfect. |
 | [86_zero_truncation_wild_multitheorem_executable_oracle_audit_start_25Dec2026](86_zero_truncation_wild_multitheorem_executable_oracle_audit_start_25Dec2026/results.md) | On 40 selected files the Python disagreement filter changed no flags on top-rated controls. No Lean satisfaction claim. |
