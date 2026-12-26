@@ -1,0 +1,1864 @@
+{
+  "experiment87_sha256": {
+    "analyze.py": "7fab85ca236125e70428c364500ce335baae04e1b46b0f5c03ac38fbc43f9ffe",
+    "inputs.sha256": "6c013af33678a9c95df585bd9787b6208c9ffa62bf16b86f752b103dda435f78",
+    "summary.json": "a3b9ca3bdd301dacbbf5c73c602748d5d81c3faa91ee9effc0a9a8062a541a8b"
+  },
+  "manifest_entries": 27,
+  "tie_tolerance": 1e-12,
+  "penalties": [
+    0.0,
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "old_to_new": {
+    "full_rps": {
+      "average": 0.0323049781140112,
+      "M4_rps": 0.3973575029600985,
+      "M2_pearson_recal": 0.40336590613118545,
+      "mixture": 0.0487423598008686
+    },
+    "full_choices": {
+      "M4_rps": {
+        "penalty": 0.01,
+        "validation_rps": [
+          0.09303338388283804,
+          0.09237328332413683,
+          0.09573668500113182,
+          0.10140945488485247,
+          0.12546668434062994
+        ]
+      },
+      "M2_pearson_recal": {
+        "penalty": 0.0,
+        "validation_rps": [
+          0.09639130617974709,
+          0.09640490194227548,
+          0.17160665251844895,
+          0.1801728621407233,
+          0.18085866086536914
+        ]
+      },
+      "mixture": {
+        "penalty": 0.01,
+        "validation_rps": [
+          0.12900998852270162,
+          0.12869969074252074,
+          0.1327528066590856,
+          0.13373143033935023,
+          0.1338343756440602
+        ]
+      }
+    },
+    "penalty_switches": {
+      "M4_rps": 3,
+      "M2_pearson_recal": 9,
+      "mixture": 6
+    },
+    "contrasts": {
+      "M4_rps - average": {
+        "full": 0.3650525248460873,
+        "source_only": {
+          "count": 25,
+          "minimum": {
+            "value": 0.2949168511099878,
+            "source": "5_unsafeFormatString_safe",
+            "target": null
+          },
+          "maximum": {
+            "value": 0.43213702762826,
+            "source": "selection_sort",
+            "target": null
+          },
+          "negative": 0,
+          "positive": 25,
+          "ties": 0,
+          "sign_reversals": 0,
+          "same_strict_sign": true
+        },
+        "target_only": {
+          "count": 25,
+          "minimum": {
+            "value": 0.3588058885661651,
+            "source": null,
+            "target": "task_19_string_prefixes"
+          },
+          "maximum": {
+            "value": 0.3754700199933767,
+            "source": null,
+            "target": "task_01_heap_sort"
+          },
+          "negative": 0,
+          "positive": 25,
+          "ties": 0,
+          "sign_reversals": 0,
+          "same_strict_sign": true
+        },
+        "joint": {
+          "count": 625,
+          "minimum": {
+            "value": 0.28976926945036374,
+            "source": "5_unsafeFormatString_safe",
+            "target": "task_19_string_prefixes"
+          },
+          "maximum": {
+            "value": 0.44563379824462185,
+            "source": "selection_sort",
+            "target": "task_01_heap_sort"
+          },
+          "negative": 0,
+          "positive": 625,
+          "ties": 0,
+          "sign_reversals": 0,
+          "same_strict_sign": true
+        }
+      },
+      "M4_rps - M2_pearson_recal": {
+        "full": -0.006008403171086889,
+        "source_only": {
+          "count": 25,
+          "minimum": {
+            "value": -0.037455346054507295,
+            "source": "5_unsafeFormatString_safe",
+            "target": null
+          },
+          "maximum": {
+            "value": 0.06588141443362532,
+            "source": "selection_sort",
+            "target": null
+          },
+          "negative": 21,
+          "positive": 4,
+          "ties": 0,
+          "sign_reversals": 4,
+          "same_strict_sign": false
+        },
+        "target_only": {
+          "count": 25,
+          "minimum": {
+            "value": -0.007084847409278641,
+            "source": null,
+            "target": "task_08_base32_encoding"
+          },
+          "maximum": {
+            "value": -0.0052041705720963505,
+            "source": null,
+            "target": "task_07_transport_layer_security_downgrade"
+          },
+          "negative": 25,
+          "positive": 0,
+          "ties": 0,
+          "sign_reversals": 0,
+          "same_strict_sign": true
+        },
+        "joint": {
+          "count": 625,
+          "minimum": {
+            "value": -0.039439591298957195,
+            "source": "5_unsafeFormatString_safe",
+            "target": "task_01_heap_sort"
+          },
+          "maximum": {
+            "value": 0.06931995694435228,
+            "source": "selection_sort",
+            "target": "task_01_heap_sort"
+          },
+          "negative": 522,
+          "positive": 103,
+          "ties": 0,
+          "sign_reversals": 103,
+          "same_strict_sign": false
+        }
+      },
+      "mixture - average": {
+        "full": 0.016437381686857398,
+        "source_only": {
+          "count": 25,
+          "minimum": {
+            "value": 0.012405911633868727,
+            "source": "selection_sort",
+            "target": null
+          },
+          "maximum": {
+            "value": 0.020639495733146482,
+            "source": "1_unsafeMultiply_safe",
+            "target": null
+          },
+          "negative": 0,
+          "positive": 25,
+          "ties": 0,
+          "sign_reversals": 0,
+          "same_strict_sign": true
+        },
+        "target_only": {
+          "count": 25,
+          "minimum": {
+            "value": 0.015164610964353257,
+            "source": null,
+            "target": "task_21_tor_hidden_service"
+          },
+          "maximum": {
+            "value": 0.017712829085570456,
+            "source": null,
+            "target": "task_12_mean_absolute_deviation"
+          },
+          "negative": 0,
+          "positive": 25,
+          "ties": 0,
+          "sign_reversals": 0,
+          "same_strict_sign": true
+        },
+        "joint": {
+          "count": 625,
+          "minimum": {
+            "value": 0.011174509695553348,
+            "source": "33_MyMinimum",
+            "target": "task_21_tor_hidden_service"
+          },
+          "maximum": {
+            "value": 0.022069116778851896,
+            "source": "1_unsafeMultiply_safe",
+            "target": "task_12_mean_absolute_deviation"
+          },
+          "negative": 0,
+          "positive": 625,
+          "ties": 0,
+          "sign_reversals": 0,
+          "same_strict_sign": true
+        }
+      }
+    },
+    "source_runs": [
+      {
+        "omitted": "0_bisect_right",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.41989006705914605,
+          "M2_pearson_recal": 0.4324466211823627,
+          "mixture": 0.05046387008815091
+        },
+        "penalty": {
+          "M4_rps": 0.01,
+          "M2_pearson_recal": 0.0,
+          "mixture": 0.01
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.3815240820186785,
+            0.3979343636306852
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.012955307347730538,
+            -0.012077379052221499
+          ],
+          "mixture - average": [
+            0.016836353000415166,
+            0.01950013424723926
+          ]
+        }
+      },
+      {
+        "omitted": "0_unsafeCopy_safe",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.3996706907645693,
+          "M2_pearson_recal": 0.40353189276450135,
+          "mixture": 0.0514984074530293
+        },
+        "penalty": {
+          "M4_rps": 0.01,
+          "M2_pearson_recal": 0.0,
+          "mixture": 0.01
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.36090102377500893,
+            0.37799150746474836
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.0053544451980746316,
+            -0.0026951556116935893
+          ],
+          "mixture - average": [
+            0.017843365531353978,
+            0.02056585184368835
+          ]
+        }
+      },
+      {
+        "omitted": "13_MyUppercase",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.38449906601107287,
+          "M2_pearson_recal": 0.3891570273008601,
+          "mixture": 0.048257908951076026
+        },
+        "penalty": {
+          "M4_rps": 0.01,
+          "M2_pearson_recal": 0.01,
+          "mixture": 0.01
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.34590179461298093,
+            0.36191302463783753
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.005961245082363967,
+            -0.0036614440950139965
+          ],
+          "mixture - average": [
+            0.014687769566936971,
+            0.017227277598962584
+          ]
+        }
+      },
+      {
+        "omitted": "18_MyFibonacci",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.4034254028752124,
+          "M2_pearson_recal": 0.4041218430313577,
+          "mixture": 0.04963114803407839
+        },
+        "penalty": {
+          "M4_rps": 0.01,
+          "M2_pearson_recal": 0.01,
+          "mixture": 0.01
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.3648116768897282,
+            0.3817924434076085
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.0017817580033412164,
+            0.00038247874377913106
+          ],
+          "mixture - average": [
+            0.016044676382954252,
+            0.01862925972208175
+          ]
+        }
+      },
+      {
+        "omitted": "1_MyAdd",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.40884282617362294,
+          "M2_pearson_recal": 0.4232534610905223,
+          "mixture": 0.04861560138553069
+        },
+        "penalty": {
+          "M4_rps": 0.01,
+          "M2_pearson_recal": 0.0,
+          "mixture": 0.01
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.3704138196844604,
+            0.387168702732485
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.015249683251588797,
+            -0.013674042523648115
+          ],
+          "mixture - average": [
+            0.015076705979485386,
+            0.017560734072090762
+          ]
+        }
+      },
+      {
+        "omitted": "1_bisect_left",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.3990929552230584,
+          "M2_pearson_recal": 0.4066365055450349,
+          "mixture": 0.04890002472017864
+        },
+        "penalty": {
+          "M4_rps": 0.01,
+          "M2_pearson_recal": 0.0,
+          "mixture": 0.01
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.3605035510740737,
+            0.3773313019337823
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.008688931183055637,
+            -0.006715980481817717
+          ],
+          "mixture - average": [
+            0.015333043980316203,
+            0.017856781503167343
+          ]
+        }
+      },
+      {
+        "omitted": "1_unsafeMultiply_safe",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.391079494300337,
+          "M2_pearson_recal": 0.3954388965028731,
+          "mixture": 0.05294447384715768
+        },
+        "penalty": {
+          "M4_rps": 0.01,
+          "M2_pearson_recal": 0.01,
+          "mixture": 0.01
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.3525340057172525,
+            0.36916480027983095
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.005551084763174073,
+            -0.003467528200339201
+          ],
+          "mixture - average": [
+            0.01925227906447695,
+            0.022069116778851896
+          ]
+        }
+      },
+      {
+        "omitted": "2_heappush",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.4121449718000758,
+          "M2_pearson_recal": 0.4180733946311222,
+          "mixture": 0.04924583952981696
+        },
+        "penalty": {
+          "M4_rps": 0.01,
+          "M2_pearson_recal": 0.0,
+          "mixture": 0.01
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.37348946075670647,
+            0.39070694123636746
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.007197023940899089,
+            -0.005015906080767528
+          ],
+          "mixture - average": [
+            0.01568299638949179,
+            0.01820846844742815
+          ]
+        }
+      },
+      {
+        "omitted": "33_MyMinimum",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.36829639571557676,
+          "M2_pearson_recal": 0.37557412418550057,
+          "mixture": 0.045137577222332935
+        },
+        "penalty": {
+          "M4_rps": 0.01,
+          "M2_pearson_recal": 0.0,
+          "mixture": 0.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.3301115436283604,
+            0.3453862973409895
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.007944874894520667,
+            -0.006608234377354356
+          ],
+          "mixture - average": [
+            0.011174509695553348,
+            0.013930653940262987
+          ]
+        }
+      },
+      {
+        "omitted": "3_heappop",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.39522937235069683,
+          "M2_pearson_recal": 0.3965028215243094,
+          "mixture": 0.047430359815076525
+        },
+        "penalty": {
+          "M4_rps": 0.01,
+          "M2_pearson_recal": 0.0,
+          "mixture": 0.01
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.35672894345851125,
+            0.3736305734677819
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.0024643467382510736,
+            -0.0003714287549795644
+          ],
+          "mixture - average": [
+            0.01390938940141923,
+            0.016336216860679795
+          ]
+        }
+      },
+      {
+        "omitted": "43_replace_spaces",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.41663828443999745,
+          "M2_pearson_recal": 0.40813997260044954,
+          "mixture": 0.049241719242600526
+        },
+        "penalty": {
+          "M4_rps": 0.0,
+          "M2_pearson_recal": 0.0,
+          "mixture": 0.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.3779622860398226,
+            0.39538755562245204
+          ],
+          "M4_rps - M2_pearson_recal": [
+            0.007471425002199231,
+            0.01022194295926824
+          ],
+          "mixture - average": [
+            0.015192948105230357,
+            0.018223549214021872
+          ]
+        }
+      },
+      {
+        "omitted": "4_json_decoder",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.4065892330171905,
+          "M2_pearson_recal": 0.3995334206871841,
+          "mixture": 0.04861904089954379
+        },
+        "penalty": {
+          "M4_rps": 0.01,
+          "M2_pearson_recal": 0.01,
+          "mixture": 0.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.3680034131378314,
+            0.3849059056277064
+          ],
+          "M4_rps - M2_pearson_recal": [
+            0.006173909489642161,
+            0.008213682513813741
+          ],
+          "mixture - average": [
+            0.014597363981469401,
+            0.017563193448864683
+          ]
+        }
+      },
+      {
+        "omitted": "4_unsafeCounter_safe",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.40215879177252567,
+          "M2_pearson_recal": 0.4046738264079368,
+          "mixture": 0.05105388987523118
+        },
+        "penalty": {
+          "M4_rps": 0.01,
+          "M2_pearson_recal": 0.0,
+          "mixture": 0.01
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.363536304273464,
+            0.3804481764233089
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.0038274174837874026,
+            -0.0015445933577921862
+          ],
+          "mixture - average": [
+            0.01739758820353932,
+            0.020103534439933724
+          ]
+        }
+      },
+      {
+        "omitted": "5_unsafeFormatString_safe",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.327221829223999,
+          "M2_pearson_recal": 0.3646771752785063,
+          "mixture": 0.05150258256389212
+        },
+        "penalty": {
+          "M4_rps": 0.01,
+          "M2_pearson_recal": 0.0,
+          "mixture": 0.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.28976926945036374,
+            0.3030222693529455
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.039439591298957195,
+            -0.036391429993748496
+          ],
+          "mixture - average": [
+            0.017030189536568412,
+            0.020565189720707092
+          ]
+        }
+      },
+      {
+        "omitted": "9_pathTraversal_safe",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.3987750193358921,
+          "M2_pearson_recal": 0.40911997902199765,
+          "mixture": 0.0520666738155404
+        },
+        "penalty": {
+          "M4_rps": 0.01,
+          "M2_pearson_recal": 0.01,
+          "mixture": 0.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.3601029550923947,
+            0.3770864324295451
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.012193689279184494,
+            -0.00889408085697616
+          ],
+          "mixture - average": [
+            0.01782227682136946,
+            0.02108369706334302
+          ]
+        }
+      },
+      {
+        "omitted": "binary_search",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.39107390990536467,
+          "M2_pearson_recal": 0.4004442476606878,
+          "mixture": 0.04710616700637096
+        },
+        "penalty": {
+          "M4_rps": 0.01,
+          "M2_pearson_recal": 0.0,
+          "mixture": 0.01
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.3524636494182061,
+            0.36937265698530947
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.010682926757295562,
+            -0.00841175595622494
+          ],
+          "mixture - average": [
+            0.013609526615511612,
+            0.015988922262117882
+          ]
+        }
+      },
+      {
+        "omitted": "bubble_sort",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.4053013912823029,
+          "M2_pearson_recal": 0.41127693083167877,
+          "mixture": 0.04810445042092981
+        },
+        "penalty": {
+          "M4_rps": 0.01,
+          "M2_pearson_recal": 0.0,
+          "mixture": 0.01
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.366708622985994,
+            0.3835358684891565
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.007030454279207406,
+            -0.0051907645333660905
+          ],
+          "mixture - average": [
+            0.014586640875102239,
+            0.01702484401700912
+          ]
+        }
+      },
+      {
+        "omitted": "humaneval_13__gcd",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.40319987968939514,
+          "M2_pearson_recal": 0.41977657483498776,
+          "mixture": 0.049068307711114804
+        },
+        "penalty": {
+          "M4_rps": 0.01,
+          "M2_pearson_recal": 0.01,
+          "mixture": 0.01
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.3645145493591533,
+            0.3813820838998037
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.0177882463213014,
+            -0.015646345224062164
+          ],
+          "mixture - average": [
+            0.015507874432603616,
+            0.01802683699356482
+          ]
+        }
+      },
+      {
+        "omitted": "humaneval_31_is_prime",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.3934292132779131,
+          "M2_pearson_recal": 0.403753405706597,
+          "mixture": 0.045903208329287064
+        },
+        "penalty": {
+          "M4_rps": 0.01,
+          "M2_pearson_recal": 0.0,
+          "mixture": 0.01
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.35493454309481626,
+            0.37146999240685435
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.01141855120374829,
+            -0.00947682777886087
+          ],
+          "mixture - average": [
+            0.012497124988797686,
+            0.014761651579250605
+          ]
+        }
+      },
+      {
+        "omitted": "humaneval_3_below_zero",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.3976784888380994,
+          "M2_pearson_recal": 0.401024740183395,
+          "mixture": 0.04813573630132031
+        },
+        "penalty": {
+          "M4_rps": 0.01,
+          "M2_pearson_recal": 0.01,
+          "mixture": 0.01
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.35895343145866326,
+            0.3760008658981455
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.004393759137008389,
+            -0.0019264959121338286
+          ],
+          "mixture - average": [
+            0.01461503924561358,
+            0.01707831190562425
+          ]
+        }
+      },
+      {
+        "omitted": "humaneval_47_median",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.39974619173402176,
+          "M2_pearson_recal": 0.40262574814918856,
+          "mixture": 0.04894299924289235
+        },
+        "penalty": {
+          "M4_rps": 0.01,
+          "M2_pearson_recal": 0.01,
+          "mixture": 0.01
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.3611516906946392,
+            0.3781268546561684
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.003953287609935539,
+            -0.0019700585472593544
+          ],
+          "mixture - average": [
+            0.015342373392406461,
+            0.017927865640407933
+          ]
+        }
+      },
+      {
+        "omitted": "humaneval_8_sum_product",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.4051249694075073,
+          "M2_pearson_recal": 0.40764162532761594,
+          "mixture": 0.04955982819301817
+        },
+        "penalty": {
+          "M4_rps": 0.01,
+          "M2_pearson_recal": 0.0,
+          "mixture": 0.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.36646497021764896,
+            0.3833393164790268
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.0035329574095771424,
+            -0.001742551916477976
+          ],
+          "mixture - average": [
+            0.015489479407778861,
+            0.01856165542351307
+          ]
+        }
+      },
+      {
+        "omitted": "insertion_sort",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.43629727716474354,
+          "M2_pearson_recal": 0.39273082056613084,
+          "mixture": 0.046475839463989886
+        },
+        "penalty": {
+          "M4_rps": 0.0,
+          "M2_pearson_recal": 0.01,
+          "mixture": 0.01
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.39728541649434757,
+            0.4163879008477643
+          ],
+          "M4_rps - M2_pearson_recal": [
+            0.042217246376951366,
+            0.046431498806536665
+          ],
+          "mixture - average": [
+            0.013029696649095167,
+            0.015333068983480453
+          ]
+        }
+      },
+      {
+        "omitted": "merge_sort",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.39388510844328123,
+          "M2_pearson_recal": 0.39740647299776904,
+          "mixture": 0.04655506818712233
+        },
+        "penalty": {
+          "M4_rps": 0.01,
+          "M2_pearson_recal": 0.0,
+          "mixture": 0.01
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.3553536932521772,
+            0.3719486685770464
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.004609419022809558,
+            -0.0027141791960360946
+          ],
+          "mixture - average": [
+            0.013090296393668507,
+            0.015422491789174105
+          ]
+        }
+      },
+      {
+        "omitted": "selection_sort",
+        "rps": {
+          "average": 0.0323049781140112,
+          "M4_rps": 0.46444200574227124,
+          "M2_pearson_recal": 0.39856059130864596,
+          "mixture": 0.044710889747879935
+        },
+        "penalty": {
+          "M4_rps": 0.0,
+          "M2_pearson_recal": 0.0,
+          "mixture": 0.01
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.4252630836622575,
+            0.44563379824462185
+          ],
+          "M4_rps - M2_pearson_recal": [
+            0.06422541827936042,
+            0.06931995694435228
+          ],
+          "mixture - average": [
+            0.011266646095812965,
+            0.013519253704005892
+          ]
+        }
+      }
+    ],
+    "optimizer_calls": {
+      "L-BFGS-B": 2704
+    },
+    "optimizer_warnings": []
+  },
+  "new_to_old": {
+    "full_rps": {
+      "average": 0.1388506838628641,
+      "M4_rps": 0.17655410555715367,
+      "M2_pearson_recal": 0.1683347230103165,
+      "mixture": 0.1483895327480137
+    },
+    "full_choices": {
+      "M4_rps": {
+        "penalty": 0.1,
+        "validation_rps": [
+          0.034470376123905036,
+          0.0341638703661499,
+          0.032938218426466964,
+          0.03465172675317018,
+          0.049559227850130935
+        ]
+      },
+      "M2_pearson_recal": {
+        "penalty": 0.01,
+        "validation_rps": [
+          0.036655047831423364,
+          0.03664949504978787,
+          0.057904800458580256,
+          0.0680360105944621,
+          0.07061676422407542
+        ]
+      },
+      "mixture": {
+        "penalty": 10.0,
+        "validation_rps": [
+          0.03231987986400059,
+          0.03153218683533718,
+          0.03120333219210014,
+          0.03116729804475144,
+          0.03115521846335315
+        ]
+      }
+    },
+    "penalty_switches": {
+      "M4_rps": 1,
+      "M2_pearson_recal": 13,
+      "mixture": 3
+    },
+    "contrasts": {
+      "M4_rps - average": {
+        "full": 0.0377034216942896,
+        "source_only": {
+          "count": 25,
+          "minimum": {
+            "value": 0.030236703424164898,
+            "source": "task_06_counting_sort",
+            "target": null
+          },
+          "maximum": {
+            "value": 0.0486210625569444,
+            "source": "task_14_statistical_quantiles",
+            "target": null
+          },
+          "negative": 0,
+          "positive": 25,
+          "ties": 0,
+          "sign_reversals": 0,
+          "same_strict_sign": true
+        },
+        "target_only": {
+          "count": 25,
+          "minimum": {
+            "value": 0.032234351969836254,
+            "source": null,
+            "target": "5_unsafeFormatString_safe"
+          },
+          "maximum": {
+            "value": 0.03967236640191843,
+            "source": null,
+            "target": "1_unsafeMultiply_safe"
+          },
+          "negative": 0,
+          "positive": 25,
+          "ties": 0,
+          "sign_reversals": 0,
+          "same_strict_sign": true
+        },
+        "joint": {
+          "count": 625,
+          "minimum": {
+            "value": 0.02421486385534115,
+            "source": "task_06_counting_sort",
+            "target": "5_unsafeFormatString_safe"
+          },
+          "maximum": {
+            "value": 0.051982818092774004,
+            "source": "task_14_statistical_quantiles",
+            "target": "13_MyUppercase"
+          },
+          "negative": 0,
+          "positive": 625,
+          "ties": 0,
+          "sign_reversals": 0,
+          "same_strict_sign": true
+        }
+      },
+      "M4_rps - M2_pearson_recal": {
+        "full": 0.008219382546837206,
+        "source_only": {
+          "count": 25,
+          "minimum": {
+            "value": -0.005221180194271529,
+            "source": "task_06_counting_sort",
+            "target": null
+          },
+          "maximum": {
+            "value": 0.01572325116288147,
+            "source": "task_14_statistical_quantiles",
+            "target": null
+          },
+          "negative": 2,
+          "positive": 23,
+          "ties": 0,
+          "sign_reversals": 2,
+          "same_strict_sign": false
+        },
+        "target_only": {
+          "count": 25,
+          "minimum": {
+            "value": -0.0005743624070470052,
+            "source": null,
+            "target": "5_unsafeFormatString_safe"
+          },
+          "maximum": {
+            "value": 0.010160204232054503,
+            "source": null,
+            "target": "13_MyUppercase"
+          },
+          "negative": 1,
+          "positive": 24,
+          "ties": 0,
+          "sign_reversals": 1,
+          "same_strict_sign": false
+        },
+        "joint": {
+          "count": 625,
+          "minimum": {
+            "value": -0.014866565223529415,
+            "source": "task_06_counting_sort",
+            "target": "5_unsafeFormatString_safe"
+          },
+          "maximum": {
+            "value": 0.01863224603323595,
+            "source": "task_14_statistical_quantiles",
+            "target": "13_MyUppercase"
+          },
+          "negative": 56,
+          "positive": 569,
+          "ties": 0,
+          "sign_reversals": 56,
+          "same_strict_sign": false
+        }
+      },
+      "mixture - average": {
+        "full": 0.009538848885149573,
+        "source_only": {
+          "count": 25,
+          "minimum": {
+            "value": 0.0076970160004706314,
+            "source": "task_05_factorial",
+            "target": null
+          },
+          "maximum": {
+            "value": 0.011618411312276455,
+            "source": "task_12_mean_absolute_deviation",
+            "target": null
+          },
+          "negative": 0,
+          "positive": 25,
+          "ties": 0,
+          "sign_reversals": 0,
+          "same_strict_sign": true
+        },
+        "target_only": {
+          "count": 25,
+          "minimum": {
+            "value": 0.00824517631044297,
+            "source": null,
+            "target": "selection_sort"
+          },
+          "maximum": {
+            "value": 0.010798698430200605,
+            "source": null,
+            "target": "9_pathTraversal_safe"
+          },
+          "negative": 0,
+          "positive": 25,
+          "ties": 0,
+          "sign_reversals": 0,
+          "same_strict_sign": true
+        },
+        "joint": {
+          "count": 625,
+          "minimum": {
+            "value": 0.006488140146086989,
+            "source": "task_05_factorial",
+            "target": "selection_sort"
+          },
+          "maximum": {
+            "value": 0.013146458976359278,
+            "source": "task_12_mean_absolute_deviation",
+            "target": "5_unsafeFormatString_safe"
+          },
+          "negative": 0,
+          "positive": 625,
+          "ties": 0,
+          "sign_reversals": 0,
+          "same_strict_sign": true
+        }
+      }
+    },
+    "source_runs": [
+      {
+        "omitted": "task_01_heap_sort",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.18477106497503124,
+          "M2_pearson_recal": 0.17436357345477826,
+          "mixture": 0.14819235423876317
+        },
+        "penalty": {
+          "M4_rps": 0.1,
+          "M2_pearson_recal": 0.0,
+          "mixture": 10.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.0397755342216812,
+            0.04840601461310504
+          ],
+          "M4_rps - M2_pearson_recal": [
+            0.002241771190172892,
+            0.01214085490752927
+          ],
+          "mixture - average": [
+            0.008160143278263329,
+            0.010456689104067503
+          ]
+        }
+      },
+      {
+        "omitted": "task_02_edit_distance",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.17891718630115575,
+          "M2_pearson_recal": 0.168189442410431,
+          "mixture": 0.14956089492961694
+        },
+        "penalty": {
+          "M4_rps": 0.1,
+          "M2_pearson_recal": 0.01,
+          "mixture": 10.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.034683938967306024,
+            0.04219951840410853
+          ],
+          "M4_rps - M2_pearson_recal": [
+            0.002221672091318408,
+            0.012745592530567089
+          ],
+          "mixture - average": [
+            0.009386209333812179,
+            0.011983617235482748
+          ]
+        }
+      },
+      {
+        "omitted": "task_03_application_entitlements",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.1757697857939274,
+          "M2_pearson_recal": 0.16818936589119018,
+          "mixture": 0.14799735117144486
+        },
+        "penalty": {
+          "M4_rps": 0.1,
+          "M2_pearson_recal": 0.01,
+          "mixture": 10.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.03173290019974642,
+            0.038869930076921265
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.0010834552687266383,
+            0.009477001491798427
+          ],
+          "mixture - average": [
+            0.007889456255194254,
+            0.010369037399098458
+          ]
+        }
+      },
+      {
+        "omitted": "task_04_integer_string_sequence",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.17532227006453535,
+          "M2_pearson_recal": 0.16709978941862916,
+          "mixture": 0.14771501882020524
+        },
+        "penalty": {
+          "M4_rps": 0.1,
+          "M2_pearson_recal": 0.01,
+          "mixture": 10.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.03129677051863596,
+            0.03840486176592364
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.0003228662273079475,
+            0.010119720402821608
+          ],
+          "mixture - average": [
+            0.007638060790993515,
+            0.010053978908846274
+          ]
+        }
+      },
+      {
+        "omitted": "task_05_factorial",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.1758464282617398,
+          "M2_pearson_recal": 0.16584792600447903,
+          "mixture": 0.1465476998633347
+        },
+        "penalty": {
+          "M4_rps": 0.1,
+          "M2_pearson_recal": 0.01,
+          "mixture": 0.01
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.03118331634774071,
+            0.03926929197757103
+          ],
+          "M4_rps - M2_pearson_recal": [
+            0.001140422050375445,
+            0.011913237361642813
+          ],
+          "mixture - average": [
+            0.006488140146086989,
+            0.009100238585988081
+          ]
+        }
+      },
+      {
+        "omitted": "task_06_counting_sort",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.169087387287029,
+          "M2_pearson_recal": 0.17430856748130052,
+          "mixture": 0.14987562116498593
+        },
+        "penalty": {
+          "M4_rps": 1.0,
+          "M2_pearson_recal": 0.01,
+          "mixture": 10.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.02421486385534115,
+            0.033263060024391264
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.014866565223529415,
+            -0.0015437233656622974
+          ],
+          "mixture - average": [
+            0.009589591632138147,
+            0.01243708314398748
+          ]
+        }
+      },
+      {
+        "omitted": "task_07_transport_layer_security_downgrade",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.17491576288733307,
+          "M2_pearson_recal": 0.16632379230269048,
+          "mixture": 0.1480967291485088
+        },
+        "penalty": {
+          "M4_rps": 0.1,
+          "M2_pearson_recal": 0.0,
+          "mixture": 1.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.03014989856462824,
+            0.03805324377829927
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -1.0069725881575423e-05,
+            0.010536904542591947
+          ],
+          "mixture - average": [
+            0.008000248517287124,
+            0.010452137628622609
+          ]
+        }
+      },
+      {
+        "omitted": "task_08_base32_encoding",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.1761332960288439,
+          "M2_pearson_recal": 0.17655205685314532,
+          "mixture": 0.14805630531978764
+        },
+        "penalty": {
+          "M4_rps": 0.1,
+          "M2_pearson_recal": 0.0,
+          "mixture": 10.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.03207037725751522,
+            0.039256326157794105
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.009939885433034003,
+            0.0024202807733802313
+          ],
+          "mixture - average": [
+            0.007942055073932638,
+            0.010434732537857032
+          ]
+        }
+      },
+      {
+        "omitted": "task_09_sum_of_digits",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.17793879571355298,
+          "M2_pearson_recal": 0.1701402069016629,
+          "mixture": 0.14779003332155013
+        },
+        "penalty": {
+          "M4_rps": 0.1,
+          "M2_pearson_recal": 0.0,
+          "mixture": 10.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.03434405501405578,
+            0.04122682060670785
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.0005743025439226572,
+            0.009663402333396938
+          ],
+          "mixture - average": [
+            0.00772027385403352,
+            0.01011719458351348
+          ]
+        }
+      },
+      {
+        "omitted": "task_10_lower_median",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.17205309557527967,
+          "M2_pearson_recal": 0.16687797047640718,
+          "mixture": 0.14856036227197755
+        },
+        "penalty": {
+          "M4_rps": 0.1,
+          "M2_pearson_recal": 0.01,
+          "mixture": 10.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.02768428132449907,
+            0.03490618732995805
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.004928468499790512,
+            0.007374620721544665
+          ],
+          "mixture - average": [
+            0.008346393869105536,
+            0.01129275220909553
+          ]
+        }
+      },
+      {
+        "omitted": "task_11_html_escaping",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.17677876882835394,
+          "M2_pearson_recal": 0.16857359035864514,
+          "mixture": 0.14808550595513498
+        },
+        "penalty": {
+          "M4_rps": 0.1,
+          "M2_pearson_recal": 0.0,
+          "mixture": 10.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.032977450058252616,
+            0.039966172101836256
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.0002157668256749913,
+            0.010087911783439442
+          ],
+          "mixture - average": [
+            0.007970265226286006,
+            0.01046444661888174
+          ]
+        }
+      },
+      {
+        "omitted": "task_12_mean_absolute_deviation",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.1796265675854065,
+          "M2_pearson_recal": 0.17010467190371745,
+          "mixture": 0.15046909517514054
+        },
+        "penalty": {
+          "M4_rps": 0.1,
+          "M2_pearson_recal": 0.01,
+          "mixture": 10.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.03661142439369237,
+            0.04308866009619561
+          ],
+          "M4_rps - M2_pearson_recal": [
+            0.001292820701857085,
+            0.011563759187187739
+          ],
+          "mixture - average": [
+            0.010096722548256897,
+            0.013146458976359278
+          ]
+        }
+      },
+      {
+        "omitted": "task_13_primality_testing",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.17594559932811887,
+          "M2_pearson_recal": 0.167746018416568,
+          "mixture": 0.14803850503144772
+        },
+        "penalty": {
+          "M4_rps": 0.1,
+          "M2_pearson_recal": 0.0,
+          "mixture": 10.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.032033364429507376,
+            0.03907280770478
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.00020049454892116173,
+            0.010094289768203379
+          ],
+          "mixture - average": [
+            0.007925864078948472,
+            0.010415295121084158
+          ]
+        }
+      },
+      {
+        "omitted": "task_14_statistical_quantiles",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.18747174641980854,
+          "M2_pearson_recal": 0.17174849525692704,
+          "mixture": 0.14779827313373975
+        },
+        "penalty": {
+          "M4_rps": 0.1,
+          "M2_pearson_recal": 0.01,
+          "mixture": 10.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.041698362169987985,
+            0.051982818092774004
+          ],
+          "M4_rps - M2_pearson_recal": [
+            0.004595175595688105,
+            0.01863224603323595
+          ],
+          "mixture - average": [
+            0.007672535915016521,
+            0.010354792743971766
+          ]
+        }
+      },
+      {
+        "omitted": "task_15_prime_fibonacci_search",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.17644440803766545,
+          "M2_pearson_recal": 0.16728195036658278,
+          "mixture": 0.14823782708875097
+        },
+        "penalty": {
+          "M4_rps": 0.1,
+          "M2_pearson_recal": 0.01,
+          "mixture": 10.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.03306247518130761,
+            0.03965756433476176
+          ],
+          "M4_rps - M2_pearson_recal": [
+            0.0015386385154203496,
+            0.010944323187000527
+          ],
+          "mixture - average": [
+            0.008081870692658123,
+            0.010688936310454238
+          ]
+        }
+      },
+      {
+        "omitted": "task_16_certificate_hostname",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.17651033988801026,
+          "M2_pearson_recal": 0.17186271509337406,
+          "mixture": 0.14779964554984404
+        },
+        "penalty": {
+          "M4_rps": 0.1,
+          "M2_pearson_recal": 0.0,
+          "mixture": 10.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.03305235581620718,
+            0.03971766807257759
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.004248843496657558,
+            0.007289967069829623
+          ],
+          "mixture - average": [
+            0.0077129305311737445,
+            0.010149019726598619
+          ]
+        }
+      },
+      {
+        "omitted": "task_17_heapsort_algorithm",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.1780861598299556,
+          "M2_pearson_recal": 0.17125177900885816,
+          "mixture": 0.14878101553496834
+        },
+        "penalty": {
+          "M4_rps": 0.1,
+          "M2_pearson_recal": 0.0,
+          "mixture": 10.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.03365176996777278,
+            0.041297568296969366
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.0022384358267741027,
+            0.008826554779055076
+          ],
+          "mixture - average": [
+            0.00859688983108325,
+            0.011232566684916253
+          ]
+        }
+      },
+      {
+        "omitted": "task_18_topological_sorting",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.1744735407938151,
+          "M2_pearson_recal": 0.16683135640758087,
+          "mixture": 0.15026963043675776
+        },
+        "penalty": {
+          "M4_rps": 0.1,
+          "M2_pearson_recal": 0.0,
+          "mixture": 10.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.02996359654309909,
+            0.03752834559315376
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.0005131353245129422,
+            0.009630927354967253
+          ],
+          "mixture - average": [
+            0.009918226278991922,
+            0.012906033087973029
+          ]
+        }
+      },
+      {
+        "omitted": "task_19_string_prefixes",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.1775877243879669,
+          "M2_pearson_recal": 0.16874224061576576,
+          "mixture": 0.14812815567805881
+        },
+        "penalty": {
+          "M4_rps": 0.1,
+          "M2_pearson_recal": 0.0,
+          "mixture": 10.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.03418117718497661,
+            0.04087414472438968
+          ],
+          "M4_rps - M2_pearson_recal": [
+            0.0005050314061883945,
+            0.010718834347716462
+          ],
+          "mixture - average": [
+            0.00800682424267982,
+            0.010513929136326431
+          ]
+        }
+      },
+      {
+        "omitted": "task_20_integer_exponentiation",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.17346067196859746,
+          "M2_pearson_recal": 0.16546311773254627,
+          "mixture": 0.14743526832965673
+        },
+        "penalty": {
+          "M4_rps": 0.1,
+          "M2_pearson_recal": 0.01,
+          "mixture": 10.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.029299861682766087,
+            0.03649425713367066
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.0009368619584500896,
+            0.009968744286177436
+          ],
+          "mixture - average": [
+            0.007396857247320467,
+            0.009731539921880205
+          ]
+        }
+      },
+      {
+        "omitted": "task_21_tor_hidden_service",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.17144553102299187,
+          "M2_pearson_recal": 0.16431806081500566,
+          "mixture": 0.14732609959151524
+        },
+        "penalty": {
+          "M4_rps": 0.1,
+          "M2_pearson_recal": 0.01,
+          "mixture": 1.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.025428115875207304,
+            0.03478290297218903
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.0018894447611017997,
+            0.009145290446207805
+          ],
+          "mixture - average": [
+            0.007308074210703177,
+            0.009600179952420275
+          ]
+        }
+      },
+      {
+        "omitted": "task_22_shell_quoting",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.17676121844287493,
+          "M2_pearson_recal": 0.16774044001004465,
+          "mixture": 0.14802653949607666
+        },
+        "penalty": {
+          "M4_rps": 0.1,
+          "M2_pearson_recal": 0.0,
+          "mixture": 10.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.033715519640601245,
+            0.0399857727730428
+          ],
+          "M4_rps - M2_pearson_recal": [
+            0.0020648380262649787,
+            0.010753517157253596
+          ],
+          "mixture - average": [
+            0.007914994675601245,
+            0.010402225064018954
+          ]
+        }
+      },
+      {
+        "omitted": "task_23_duplicate_characters",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.17831426300867978,
+          "M2_pearson_recal": 0.1700762321097779,
+          "mixture": 0.14945043995467056
+        },
+        "penalty": {
+          "M4_rps": 0.1,
+          "M2_pearson_recal": 0.0,
+          "mixture": 10.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.032964890337184354,
+            0.04159873322015248
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.0011304586569845757,
+            0.01025613256594107
+          ],
+          "mixture - average": [
+            0.009211500030815934,
+            0.011959233850621758
+          ]
+        }
+      },
+      {
+        "omitted": "task_24_trusted_platform_module_hash_safe",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.17560176878654388,
+          "M2_pearson_recal": 0.16813111488563345,
+          "mixture": 0.147823942202111
+        },
+        "penalty": {
+          "M4_rps": 0.1,
+          "M2_pearson_recal": 0.0,
+          "mixture": 10.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.031611123646850696,
+            0.038697692643438364
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.001272241654806787,
+            0.009374678657904858
+          ],
+          "mixture - average": [
+            0.0077336050369071025,
+            0.010177399779992187
+          ]
+        }
+      },
+      {
+        "omitted": "task_25_maximum_list_element",
+        "rps": {
+          "average": 0.1388506838628641,
+          "M4_rps": 0.17544750339828208,
+          "M2_pearson_recal": 0.16682451799959241,
+          "mixture": 0.14887407591922389
+        },
+        "penalty": {
+          "M4_rps": 0.1,
+          "M2_pearson_recal": 0.01,
+          "mixture": 10.0
+        },
+        "joint_range": {
+          "M4_rps - average": [
+            0.03003468757540089,
+            0.038673937514422455
+          ],
+          "M4_rps - M2_pearson_recal": [
+            -0.0006561917051687448,
+            0.01067112402671124
+          ],
+          "mixture - average": [
+            0.008685369419196669,
+            0.011329610795390577
+          ]
+        }
+      }
+    ],
+    "optimizer_calls": {
+      "L-BFGS-B": 2704
+    },
+    "optimizer_warnings": []
+  }
+}

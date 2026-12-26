@@ -1,0 +1,841 @@
+{
+  "binary_rps": "Mean squared probability error. Lower is better.",
+  "bootstrap": {
+    "draws": 10000,
+    "paired": true,
+    "seed": 2026122588,
+    "unit": "task"
+  },
+  "fallback": "p(valid) = 0 if verified. Otherwise keep the named forecast.",
+  "flag_rule": "Text and witness flag p(valid) < 0.5. Verified uses only saved true flags.",
+  "models": {
+    "claude-opus-5-5": {
+      "binary_rps": {
+        "text": {
+          "mean": 0.006204166666666666,
+          "paired_task_bootstrap_95": [
+            0.0017902777777777787,
+            0.01446819444444444
+          ]
+        },
+        "text_fallback": {
+          "mean": 0.005352777777777778,
+          "paired_task_bootstrap_95": [
+            0.0010486111111111115,
+            0.013573749999999997
+          ]
+        },
+        "witness": {
+          "mean": 0.013159722222222218,
+          "paired_task_bootstrap_95": [
+            0.0005986111111111115,
+            0.03822777777777778
+          ]
+        },
+        "witness_fallback": {
+          "mean": 0.012784722222222223,
+          "paired_task_bootstrap_95": [
+            0.00022222222222222259,
+            0.037875
+          ]
+        }
+      },
+      "flags_by_stratum": {
+        "all_defects": {
+          "items": 48,
+          "text_to_verified": {
+            "after": 46,
+            "after_only": 0,
+            "before": 48,
+            "before_only": 2,
+            "both": 46,
+            "flag_rate_after_minus_before": {
+              "mean": -0.041666666666666664,
+              "paired_task_bootstrap_95": [
+                -0.10416666666666667,
+                0.0
+              ]
+            },
+            "neither": 0,
+            "retained_fraction_of_before": 0.9583333333333334
+          },
+          "text_to_witness": {
+            "after": 47,
+            "after_only": 0,
+            "before": 48,
+            "before_only": 1,
+            "both": 47,
+            "flag_rate_after_minus_before": {
+              "mean": -0.020833333333333332,
+              "paired_task_bootstrap_95": [
+                -0.0625,
+                0.0
+              ]
+            },
+            "neither": 0,
+            "retained_fraction_of_before": 0.9791666666666666
+          },
+          "witness_to_verified": {
+            "after": 46,
+            "after_only": 0,
+            "before": 47,
+            "before_only": 1,
+            "both": 46,
+            "flag_rate_after_minus_before": {
+              "mean": -0.020833333333333332,
+              "paired_task_bootstrap_95": [
+                -0.0625,
+                0.0
+              ]
+            },
+            "neither": 1,
+            "retained_fraction_of_before": 0.9787234042553191
+          }
+        },
+        "equiv_rewrite": {
+          "items": 24,
+          "text_to_verified": {
+            "after": 0,
+            "after_only": 0,
+            "before": 0,
+            "before_only": 0,
+            "both": 0,
+            "flag_rate_after_minus_before": {
+              "mean": 0.0,
+              "paired_task_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "neither": 24,
+            "retained_fraction_of_before": null
+          },
+          "text_to_witness": {
+            "after": 0,
+            "after_only": 0,
+            "before": 0,
+            "before_only": 0,
+            "both": 0,
+            "flag_rate_after_minus_before": {
+              "mean": 0.0,
+              "paired_task_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "neither": 24,
+            "retained_fraction_of_before": null
+          },
+          "witness_to_verified": {
+            "after": 0,
+            "after_only": 0,
+            "before": 0,
+            "before_only": 0,
+            "both": 0,
+            "flag_rate_after_minus_before": {
+              "mean": 0.0,
+              "paired_task_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "neither": 24,
+            "retained_fraction_of_before": null
+          }
+        },
+        "no_neg_unsound": {
+          "items": 24,
+          "text_to_verified": {
+            "after": 24,
+            "after_only": 0,
+            "before": 24,
+            "before_only": 0,
+            "both": 24,
+            "flag_rate_after_minus_before": {
+              "mean": 0.0,
+              "paired_task_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "neither": 0,
+            "retained_fraction_of_before": 1.0
+          },
+          "text_to_witness": {
+            "after": 24,
+            "after_only": 0,
+            "before": 24,
+            "before_only": 0,
+            "both": 24,
+            "flag_rate_after_minus_before": {
+              "mean": 0.0,
+              "paired_task_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "neither": 0,
+            "retained_fraction_of_before": 1.0
+          },
+          "witness_to_verified": {
+            "after": 24,
+            "after_only": 0,
+            "before": 24,
+            "before_only": 0,
+            "both": 24,
+            "flag_rate_after_minus_before": {
+              "mean": 0.0,
+              "paired_task_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "neither": 0,
+            "retained_fraction_of_before": 1.0
+          }
+        },
+        "wrong_prog_incomplete": {
+          "items": 24,
+          "text_to_verified": {
+            "after": 22,
+            "after_only": 0,
+            "before": 24,
+            "before_only": 2,
+            "both": 22,
+            "flag_rate_after_minus_before": {
+              "mean": -0.08333333333333333,
+              "paired_task_bootstrap_95": [
+                -0.20833333333333334,
+                0.0
+              ]
+            },
+            "neither": 0,
+            "retained_fraction_of_before": 0.9166666666666666
+          },
+          "text_to_witness": {
+            "after": 23,
+            "after_only": 0,
+            "before": 24,
+            "before_only": 1,
+            "both": 23,
+            "flag_rate_after_minus_before": {
+              "mean": -0.041666666666666664,
+              "paired_task_bootstrap_95": [
+                -0.125,
+                0.0
+              ]
+            },
+            "neither": 0,
+            "retained_fraction_of_before": 0.9583333333333334
+          },
+          "witness_to_verified": {
+            "after": 22,
+            "after_only": 0,
+            "before": 23,
+            "before_only": 1,
+            "both": 22,
+            "flag_rate_after_minus_before": {
+              "mean": -0.041666666666666664,
+              "paired_task_bootstrap_95": [
+                -0.125,
+                0.0
+              ]
+            },
+            "neither": 1,
+            "retained_fraction_of_before": 0.9565217391304348
+          }
+        }
+      },
+      "n_items": 72,
+      "n_tasks": 24,
+      "paired_binary_rps_differences": {
+        "text_fallback_minus_text": {
+          "mean": -0.0008513888888888889,
+          "paired_task_bootstrap_95": [
+            -0.0012944791666666669,
+            -0.0004888888888888889
+          ]
+        },
+        "witness_fallback_minus_text": {
+          "mean": 0.006580555555555557,
+          "paired_task_bootstrap_95": [
+            -0.0024638888888888887,
+            0.024014027777777777
+          ]
+        },
+        "witness_fallback_minus_witness": {
+          "mean": -0.00037499999999999995,
+          "paired_task_bootstrap_95": [
+            -0.0004152777777777777,
+            -0.00032638888888888887
+          ]
+        },
+        "witness_minus_text": {
+          "mean": 0.006955555555555555,
+          "paired_task_bootstrap_95": [
+            -0.0020680555555555543,
+            0.024349999999999997
+          ]
+        }
+      },
+      "verified_overrides_changing_text_decision": 0,
+      "verified_overrides_changing_witness_decision": 0
+    },
+    "gemini-4-neon-high": {
+      "binary_rps": {
+        "text": {
+          "mean": 8.055555555555562e-05,
+          "paired_task_bootstrap_95": [
+            5.555555555555562e-06,
+            0.0002222222222222224
+          ]
+        },
+        "text_fallback": {
+          "mean": 7.638888888888896e-05,
+          "paired_task_bootstrap_95": [
+            2.777777777777783e-06,
+            0.00021805555555555573
+          ]
+        },
+        "witness": {
+          "mean": 0.012534722222222223,
+          "paired_task_bootstrap_95": [
+            0.0,
+            0.03760416666666667
+          ]
+        },
+        "witness_fallback": {
+          "mean": 0.012534722222222223,
+          "paired_task_bootstrap_95": [
+            0.0,
+            0.03760416666666667
+          ]
+        }
+      },
+      "flags_by_stratum": {
+        "all_defects": {
+          "items": 48,
+          "text_to_verified": {
+            "after": 47,
+            "after_only": 0,
+            "before": 48,
+            "before_only": 1,
+            "both": 47,
+            "flag_rate_after_minus_before": {
+              "mean": -0.020833333333333332,
+              "paired_task_bootstrap_95": [
+                -0.0625,
+                0.0
+              ]
+            },
+            "neither": 0,
+            "retained_fraction_of_before": 0.9791666666666666
+          },
+          "text_to_witness": {
+            "after": 47,
+            "after_only": 0,
+            "before": 48,
+            "before_only": 1,
+            "both": 47,
+            "flag_rate_after_minus_before": {
+              "mean": -0.020833333333333332,
+              "paired_task_bootstrap_95": [
+                -0.0625,
+                0.0
+              ]
+            },
+            "neither": 0,
+            "retained_fraction_of_before": 0.9791666666666666
+          },
+          "witness_to_verified": {
+            "after": 47,
+            "after_only": 0,
+            "before": 47,
+            "before_only": 0,
+            "both": 47,
+            "flag_rate_after_minus_before": {
+              "mean": 0.0,
+              "paired_task_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "neither": 1,
+            "retained_fraction_of_before": 1.0
+          }
+        },
+        "equiv_rewrite": {
+          "items": 24,
+          "text_to_verified": {
+            "after": 0,
+            "after_only": 0,
+            "before": 0,
+            "before_only": 0,
+            "both": 0,
+            "flag_rate_after_minus_before": {
+              "mean": 0.0,
+              "paired_task_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "neither": 24,
+            "retained_fraction_of_before": null
+          },
+          "text_to_witness": {
+            "after": 0,
+            "after_only": 0,
+            "before": 0,
+            "before_only": 0,
+            "both": 0,
+            "flag_rate_after_minus_before": {
+              "mean": 0.0,
+              "paired_task_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "neither": 24,
+            "retained_fraction_of_before": null
+          },
+          "witness_to_verified": {
+            "after": 0,
+            "after_only": 0,
+            "before": 0,
+            "before_only": 0,
+            "both": 0,
+            "flag_rate_after_minus_before": {
+              "mean": 0.0,
+              "paired_task_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "neither": 24,
+            "retained_fraction_of_before": null
+          }
+        },
+        "no_neg_unsound": {
+          "items": 24,
+          "text_to_verified": {
+            "after": 24,
+            "after_only": 0,
+            "before": 24,
+            "before_only": 0,
+            "both": 24,
+            "flag_rate_after_minus_before": {
+              "mean": 0.0,
+              "paired_task_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "neither": 0,
+            "retained_fraction_of_before": 1.0
+          },
+          "text_to_witness": {
+            "after": 24,
+            "after_only": 0,
+            "before": 24,
+            "before_only": 0,
+            "both": 24,
+            "flag_rate_after_minus_before": {
+              "mean": 0.0,
+              "paired_task_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "neither": 0,
+            "retained_fraction_of_before": 1.0
+          },
+          "witness_to_verified": {
+            "after": 24,
+            "after_only": 0,
+            "before": 24,
+            "before_only": 0,
+            "both": 24,
+            "flag_rate_after_minus_before": {
+              "mean": 0.0,
+              "paired_task_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "neither": 0,
+            "retained_fraction_of_before": 1.0
+          }
+        },
+        "wrong_prog_incomplete": {
+          "items": 24,
+          "text_to_verified": {
+            "after": 23,
+            "after_only": 0,
+            "before": 24,
+            "before_only": 1,
+            "both": 23,
+            "flag_rate_after_minus_before": {
+              "mean": -0.041666666666666664,
+              "paired_task_bootstrap_95": [
+                -0.125,
+                0.0
+              ]
+            },
+            "neither": 0,
+            "retained_fraction_of_before": 0.9583333333333334
+          },
+          "text_to_witness": {
+            "after": 23,
+            "after_only": 0,
+            "before": 24,
+            "before_only": 1,
+            "both": 23,
+            "flag_rate_after_minus_before": {
+              "mean": -0.041666666666666664,
+              "paired_task_bootstrap_95": [
+                -0.125,
+                0.0
+              ]
+            },
+            "neither": 0,
+            "retained_fraction_of_before": 0.9583333333333334
+          },
+          "witness_to_verified": {
+            "after": 23,
+            "after_only": 0,
+            "before": 23,
+            "before_only": 0,
+            "both": 23,
+            "flag_rate_after_minus_before": {
+              "mean": 0.0,
+              "paired_task_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "neither": 1,
+            "retained_fraction_of_before": 1.0
+          }
+        }
+      },
+      "n_items": 72,
+      "n_tasks": 24,
+      "paired_binary_rps_differences": {
+        "text_fallback_minus_text": {
+          "mean": -4.166666666666667e-06,
+          "paired_task_bootstrap_95": [
+            -8.333333333333335e-06,
+            0.0
+          ]
+        },
+        "witness_fallback_minus_text": {
+          "mean": 0.012454166666666667,
+          "paired_task_bootstrap_95": [
+            -1.805555555555558e-05,
+            0.03739027777777778
+          ]
+        },
+        "witness_fallback_minus_witness": {
+          "mean": 0.0,
+          "paired_task_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "witness_minus_text": {
+          "mean": 0.012454166666666667,
+          "paired_task_bootstrap_95": [
+            -1.805555555555558e-05,
+            0.03739027777777778
+          ]
+        }
+      },
+      "verified_overrides_changing_text_decision": 0,
+      "verified_overrides_changing_witness_decision": 0
+    },
+    "gpt-6-astra": {
+      "binary_rps": {
+        "text": {
+          "mean": 0.027513902777777776,
+          "paired_task_bootstrap_95": [
+            8.361111111111121e-06,
+            0.06890277777777777
+          ]
+        },
+        "text_fallback": {
+          "mean": 0.027509722222222217,
+          "paired_task_bootstrap_95": [
+            5.555555555555566e-06,
+            0.0688986111111111
+          ]
+        },
+        "witness": {
+          "mean": 0.013888888888888888,
+          "paired_task_bootstrap_95": [
+            0.0,
+            0.041666666666666664
+          ]
+        },
+        "witness_fallback": {
+          "mean": 0.013888888888888888,
+          "paired_task_bootstrap_95": [
+            0.0,
+            0.041666666666666664
+          ]
+        }
+      },
+      "flags_by_stratum": {
+        "all_defects": {
+          "items": 48,
+          "text_to_verified": {
+            "after": 47,
+            "after_only": 0,
+            "before": 48,
+            "before_only": 1,
+            "both": 47,
+            "flag_rate_after_minus_before": {
+              "mean": -0.020833333333333332,
+              "paired_task_bootstrap_95": [
+                -0.0625,
+                0.0
+              ]
+            },
+            "neither": 0,
+            "retained_fraction_of_before": 0.9791666666666666
+          },
+          "text_to_witness": {
+            "after": 47,
+            "after_only": 0,
+            "before": 48,
+            "before_only": 1,
+            "both": 47,
+            "flag_rate_after_minus_before": {
+              "mean": -0.020833333333333332,
+              "paired_task_bootstrap_95": [
+                -0.0625,
+                0.0
+              ]
+            },
+            "neither": 0,
+            "retained_fraction_of_before": 0.9791666666666666
+          },
+          "witness_to_verified": {
+            "after": 47,
+            "after_only": 0,
+            "before": 47,
+            "before_only": 0,
+            "both": 47,
+            "flag_rate_after_minus_before": {
+              "mean": 0.0,
+              "paired_task_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "neither": 1,
+            "retained_fraction_of_before": 1.0
+          }
+        },
+        "equiv_rewrite": {
+          "items": 24,
+          "text_to_verified": {
+            "after": 0,
+            "after_only": 0,
+            "before": 2,
+            "before_only": 2,
+            "both": 0,
+            "flag_rate_after_minus_before": {
+              "mean": -0.08333333333333333,
+              "paired_task_bootstrap_95": [
+                -0.20833333333333334,
+                0.0
+              ]
+            },
+            "neither": 22,
+            "retained_fraction_of_before": 0.0
+          },
+          "text_to_witness": {
+            "after": 0,
+            "after_only": 0,
+            "before": 2,
+            "before_only": 2,
+            "both": 0,
+            "flag_rate_after_minus_before": {
+              "mean": -0.08333333333333333,
+              "paired_task_bootstrap_95": [
+                -0.20833333333333334,
+                0.0
+              ]
+            },
+            "neither": 22,
+            "retained_fraction_of_before": 0.0
+          },
+          "witness_to_verified": {
+            "after": 0,
+            "after_only": 0,
+            "before": 0,
+            "before_only": 0,
+            "both": 0,
+            "flag_rate_after_minus_before": {
+              "mean": 0.0,
+              "paired_task_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "neither": 24,
+            "retained_fraction_of_before": null
+          }
+        },
+        "no_neg_unsound": {
+          "items": 24,
+          "text_to_verified": {
+            "after": 24,
+            "after_only": 0,
+            "before": 24,
+            "before_only": 0,
+            "both": 24,
+            "flag_rate_after_minus_before": {
+              "mean": 0.0,
+              "paired_task_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "neither": 0,
+            "retained_fraction_of_before": 1.0
+          },
+          "text_to_witness": {
+            "after": 24,
+            "after_only": 0,
+            "before": 24,
+            "before_only": 0,
+            "both": 24,
+            "flag_rate_after_minus_before": {
+              "mean": 0.0,
+              "paired_task_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "neither": 0,
+            "retained_fraction_of_before": 1.0
+          },
+          "witness_to_verified": {
+            "after": 24,
+            "after_only": 0,
+            "before": 24,
+            "before_only": 0,
+            "both": 24,
+            "flag_rate_after_minus_before": {
+              "mean": 0.0,
+              "paired_task_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "neither": 0,
+            "retained_fraction_of_before": 1.0
+          }
+        },
+        "wrong_prog_incomplete": {
+          "items": 24,
+          "text_to_verified": {
+            "after": 23,
+            "after_only": 0,
+            "before": 24,
+            "before_only": 1,
+            "both": 23,
+            "flag_rate_after_minus_before": {
+              "mean": -0.041666666666666664,
+              "paired_task_bootstrap_95": [
+                -0.125,
+                0.0
+              ]
+            },
+            "neither": 0,
+            "retained_fraction_of_before": 0.9583333333333334
+          },
+          "text_to_witness": {
+            "after": 23,
+            "after_only": 0,
+            "before": 24,
+            "before_only": 1,
+            "both": 23,
+            "flag_rate_after_minus_before": {
+              "mean": -0.041666666666666664,
+              "paired_task_bootstrap_95": [
+                -0.125,
+                0.0
+              ]
+            },
+            "neither": 0,
+            "retained_fraction_of_before": 0.9583333333333334
+          },
+          "witness_to_verified": {
+            "after": 23,
+            "after_only": 0,
+            "before": 23,
+            "before_only": 0,
+            "both": 23,
+            "flag_rate_after_minus_before": {
+              "mean": 0.0,
+              "paired_task_bootstrap_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "neither": 1,
+            "retained_fraction_of_before": 1.0
+          }
+        }
+      },
+      "n_items": 72,
+      "n_tasks": 24,
+      "paired_binary_rps_differences": {
+        "text_fallback_minus_text": {
+          "mean": -4.1805555555555554e-06,
+          "paired_task_bootstrap_95": [
+            -8.375e-06,
+            -1.3888888888888887e-08
+          ]
+        },
+        "witness_fallback_minus_text": {
+          "mean": -0.013625013888888886,
+          "paired_task_bootstrap_95": [
+            -0.04167780555555555,
+            0.0008110972222222238
+          ]
+        },
+        "witness_fallback_minus_witness": {
+          "mean": 0.0,
+          "paired_task_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "witness_minus_text": {
+          "mean": -0.013625013888888886,
+          "paired_task_bootstrap_95": [
+            -0.04167780555555555,
+            0.0008110972222222238
+          ]
+        }
+      },
+      "verified_overrides_changing_text_decision": 0,
+      "verified_overrides_changing_witness_decision": 0
+    }
+  },
+  "retention": "Both divided by before. Null when before has no flags.",
+  "scope": "Post hoc paired comparison on the same 24 tasks. Prompts differ.",
+  "sha256": {
+    "experiments/79_vb256_cue_free_wrong_program_certified_completeness_start_25Dec2026/results/preds79_claude-opus-5-5.jsonl": "16003c61d7169dad476d5be2e74f9e29c4dc5628e4531b74af047852376dfe24",
+    "experiments/79_vb256_cue_free_wrong_program_certified_completeness_start_25Dec2026/results/preds79_gemini-4-neon-high.jsonl": "a50f854ef4f96e71aee188f84ae8ac858ff7743f0c307946050eedfa1ef2a2ad",
+    "experiments/79_vb256_cue_free_wrong_program_certified_completeness_start_25Dec2026/results/preds79_gpt-6-astra.jsonl": "736b98ae9d0ea737c4dcf25b4b5c947c6f4ebd85ac77bdb98d15a107a1069df5",
+    "experiments/80_constructive_dual_witness_lean_judge_soundness_and_completeness_start_25Dec2026/results/preds80_claude-opus-5-5.jsonl": "e3a1dfb1c363025ec116f72270b79282b8b204074c9e990c6e199209fdd03381",
+    "experiments/80_constructive_dual_witness_lean_judge_soundness_and_completeness_start_25Dec2026/results/preds80_gemini-4-neon-high.jsonl": "89d13f45b6edbe580721dbb2d3f7bd309f95fb307c9f029f05ab8e9c4dd927a4",
+    "experiments/80_constructive_dual_witness_lean_judge_soundness_and_completeness_start_25Dec2026/results/preds80_gpt-6-astra.jsonl": "b5fa60fd0be74f298c39c1b25b24c8ad59296a034ce739e647a8168a83572d1f",
+    "experiments/80_constructive_dual_witness_lean_judge_soundness_and_completeness_start_25Dec2026/results/witness_receipts80.jsonl": "e7807abb4c34b1a7b798a9054a441f64d9502c5cde400182ba847c9b2db9f817"
+  },
+  "uncertainty": "Percentile intervals resample whole tasks. Constant observed differences give point intervals, which do not imply population certainty."
+}

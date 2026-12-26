@@ -18,3 +18,7 @@ The source and target folds are separated by task identifier. All identical inpu
 Use bounded local CPU, up to four processes, included subscription review only. The reviewer will assess the fixed results and implementation independently. No new calls for scientific predictions.
 
 See [results](results.md) and the [checkpoint](CKPT_witness_audit.md).
+
+## Scope amendment after source inspection and first Lean failures, 12-25-2026
+
+The original graph helper statements give the order variable type Nat in two places where they use list operations. The original graph source fails elaboration. The first length-guard construction also failed to prove every example by reduction. The planned full-file test therefore fails. In a separate exploratory test, use an explicit lookup function on the graph examples, returning none otherwise. Check all 14 example propositions, the precondition equivalence and the gold contradiction without asserting the remaining helper claims. Recheck the original sources unchanged, with proof-only repair on a copy of the list heap helper if possible. For the Fibonacci file compare the extracted preconditions, then test whether an always-zero function satisfies the four conjuncts of the isolated gold postcondition and fails a unit example. Preserve all historical sources and verdicts. The second question is about the postcondition in isolation. Examples and other theorems can add further constraints.
