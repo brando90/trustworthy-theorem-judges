@@ -1,0 +1,18 @@
+%% title: Non-scalar hard algorithmic reference-free dual-channel witness verification across 30 tasks and 6 data-structure families (12-25-2026)
+%% result-date: 12-25-2026
+%% result-time: 19:25
+%% experiment: 85_non_scalar_hard_algorithmic_reffree_dual_witness_start_25Dec2026
+%% headline: ZERO human gold Lean spec across N=30 genuinely non-scalar tasks (6 data-structure families, 210 Lean proofs, 3,300 Python-Lean diff checks, 540/540 valid calls): RefFree-DualWitness achieves 0/30 per-model (CP95 [0.000, 0.116]; 0/90 pooled descriptive) certified FA and 180/180 (100%) certified defect recall; H85a=NOT_CONFIRMED (M1_equiv ceiling match), H85b=CONFIRMED, H85c=CONFIRMED.
+
+\subsection*{Bottom line}
+Experiment~85 moves reference-free dual-channel executable-oracle + Lean~4.22.0 witness verification off Experiment~81's scalar \texttt{Nat}/\texttt{Bool} signatures onto $N=30$ genuinely non-scalar algorithmic tasks spanning $6$ structured data-structure families (\texttt{List Nat}, \texttt{List Int}, \texttt{Option Nat}, \texttt{Nat $\times$ Nat}, algebraic \texttt{BTree}, and \texttt{List (Nat $\times$ Nat)}; $210/210$ standard-axiom Lean~4.22.0 proofs; $3{,}300/3{,}300$ Python--Lean differential checks; 18-feature gold-free Outer-LOTO cue gate passed; $100\%$ trusted controls; $540/540$ valid calls, $\$0.00$). Because all tasks use \texttt{Pre := True} and expose aligned \texttt{fn\_def}, text-only \texttt{M1\_equiv} also hits $0/30$ FA and $60/60$ recall on $3/3$ models (\texttt{H85a} not confirmed), while Stage~2 upgrades text flags into zero-FA Lean~4.22.0 + Python kernel certificates.
+
+\subsection*{Results ($N=30$ Non-Scalar Tasks, $540/540$ Valid Reference-Free Calls)}
+\FitWidth{\begin{tabular}{@{}l r r r r r r r@{}}
+\toprule
+Model & \texttt{M1\_equiv} RPS & \texttt{M1\_equiv} FA & Raw \texttt{p\_valid} RPS & Cert.\ RPS & Cert.\ FA [CP95] & Cert.\ Recall (/60) & $\Delta$RPS (Holm $m{=}6$) \\ \midrule
+\texttt{claude-opus-5-5} & $0.0015$ & 0/30 & $3.72\times 10^{-4}$ & \textbf{0.0000} & \textbf{0/30} [0.000, 0.116] & \textbf{60/60} (30/30+30/30) & $-0.0015$ ($p=0.0005$) \\
+\texttt{gemini-4-neon-high} & $3.93\times 10^{-5}$ & 0/30 & $3.00\times 10^{-5}$ & \textbf{0.0000} & \textbf{0/30} [0.000, 0.116] & \textbf{60/60} (30/30+30/30) & $-3.93\times 10^{-5}$ ($p=0.0005$) \\
+\texttt{gemini-4-carbon-high} & $4.54\times 10^{-6}$ & 0/30 & $1.79\times 10^{-7}$ & \textbf{0.0000} & \textbf{0/30} [0.000, 0.116] & \textbf{60/60} (30/30+30/30) & $-4.54\times 10^{-6}$ ($p<0.0001$) \\
+\bottomrule
+\end{tabular}}

@@ -85,6 +85,20 @@ def fmt_p(p: float) -> str:
     return "<0.0001" if p < 0.0001 else f"{p:.4f}"
 
 
+def fmt_p_tex(p: float) -> str:
+    return "p<0.0001" if p < 0.0001 else f"p={p:.4f}"
+
+
+def fmt_rps_tex(v: float, signed: bool = False) -> str:
+    sign = "+" if (signed and v > 0) else ("-" if v < 0 else "")
+    av = abs(v)
+    if 0 < av < 0.0005:
+        s = f"{av:.2e}"
+        m, e = s.split("e")
+        return f"${sign}{m}\\times 10^{{{int(e)}}}$"
+    return f"${sign}{av:.4f}$"
+
+
 def fmt_rps(v: float, signed: bool = False) -> str:
     if abs(v) == 0.0:
         return "+0.0000" if signed else "0.0000"
@@ -286,9 +300,11 @@ def main():
     md = [
         "# Experiment 85 Results — Non-Scalar Hard Algorithmic Reference-Free Dual-Channel Witness Verification (`N = 30`, 6 Non-Scalar Families)",
         "",
-        "- **Date:** 12-25-2026 | **Spend:** `$0.00` (local included subscriptions; `540/540` valid calls across 3 frontier models; **ZERO human gold Lean specification** provided to either arm; note `agy --print` runs in an empty `--sandbox` temp dir without structured tool-event telemetry).",
-        f"- **Bank & Controls:** `30` genuinely non-scalar tasks (`5` each across `list_nat`, `list_int`, `option_nat`, `prod_state`, `btree_alg`, `list_pair`), `3,300/3,300` Python–Lean differential checks (`0` divergences), `210/210` core Lean 4.22.0 proofs (standard axioms only), 18-feature gold-free Outer-LOTO (`LogReg RPS = {cue['outer_loto_gold_free_18f_logreg']['rps']:.4f}`, `AUROC = {cue['outer_loto_gold_free_18f_logreg']['auroc']:.4f}`; `RF RPS = {cue['outer_loto_gold_free_18f_rf']['rps']:.4f}`, `AUROC = {cue['outer_loto_gold_free_18f_rf']['auroc']:.4f}` vs Constant `{const_rps:.4f}`, `gate_pass = {cue['gate_pass']}`), `100%` trusted controls (`{ctrl['adv_rejected']}` adversarial rejected, `splice_exploit_blocked = True`, `{ctrl['ch1_oracle_pass']}` Ch1, `{ctrl['ch2_oracle_pass']}` Ch2, `{ctrl['equiv_fp']}` equiv FP).",
-        f"- **Verdicts:** `H85a`={'CONFIRMED' if summary['h85a_confirmed'] else 'NOT_CONFIRMED'}, `H85b`={'CONFIRMED' if summary['h85b_confirmed'] else 'NOT_CONFIRMED'}, `H85c`={'CONFIRMED' if summary['h85c_confirmed'] else 'NOT_CONFIRMED'}.",
+        "- **Date:** 12-25-2026 | **Spend:** `$0.00` (local included subscriptions; `540/540` valid calls across 3 frontier models; **ZERO human gold Lean specification** provided to either arm; note neither `agy --print` nor `claude -p` emits structured runtime tool-event telemetry, so `tool_used=False` reflects CLI zero-tool flags rather than runtime trace telemetry).",
+        f"- **Bank & Controls:** `30` genuinely non-scalar tasks (`5` each across `list_nat`, `list_int`, `option_nat`, `prod_state`, `btree_alg`, `list_pair`), `3,300/3,300` Python–Lean differential checks (`0` divergences), `210/210` core Lean 4.22.0 proofs (standard axioms only), 18-feature gold-free Outer-LOTO (`LogReg RPS = {cue['outer_loto_gold_free_18f_logreg']['rps']:.4f}`, `AUROC = {cue['outer_loto_gold_free_18f_logreg']['auroc']:.4f}`; `RF RPS = {cue['outer_loto_gold_free_18f_rf']['rps']:.4f}`, `AUROC = {cue['outer_loto_gold_free_18f_rf']['auroc']:.4f}` vs Constant `{const_rps:.4f}`, `gate_pass = {cue['gate_pass']}`), `100%` trusted controls (`{ctrl['adv_rejected']}` adversarial rejected, `splice_exploit_blocked = True`, `{ctrl['ch1_oracle_pass']}` Ch1, `{ctrl['ch2_oracle_pass']}` Ch2, `{ctrl['equiv_fp']}` equiv FP across both channels).",
+        f"- **Verdicts:** `H85a`={'CONFIRMED' if summary['h85a_confirmed'] else 'NOT_CONFIRMED'} (`M1_equiv` aligned text-only baseline also hit `0/30` FA and `60/60` recall on `3/3`, so ceiling matches as in Exp 81), `H85b`={'CONFIRMED' if summary['h85b_confirmed'] else 'NOT_CONFIRMED'}, `H85c`={'CONFIRMED' if summary['h85c_confirmed'] else 'NOT_CONFIRMED'} (`paired_sign_flip_onesided`: exact $2^{{16}}$ enumeration on Carbon `k=16` nonzero tasks, conservative `10,000`-flip Monte Carlo fallback on Opus & Neon `k=30` where all `30` differences are strictly negative [exact $2^{{-30}}$]; Holm `m=6` `p <= 0.0005` on `3/3`, reflecting hard `{{0,1}}` certificate snapping of tiny residual `M1_equiv` RPS).",
+        "- **Scope boundary (why both arms hit ceiling):** All 30 tasks use `Pre := True` and supply the aligned Lean function definition `fn_def` alongside `source.py`, so an aligned text judge can reconstruct the target behavior `f x = fn x` directly; Stage 2 matches an already-ceiling aligned text judge while upgrading unverified text flags into zero-false-alarm Lean 4.22.0 + Python kernel certificates.",
+        "- **Provenance:** User-prompt SHA-256 hashes are `540/540` identical to frozen `bank85.json`. On `claude-opus-5-5`, `152/180` items ran under default Claude Code CLI system prompt (`claude --tools '' --`), `19/180` failed default CLI context cap and were retried with minimal `--system-prompt`, and `9/180` were retried with `--strict-mcp-config --system-prompt` (identical user prompt; system prompt differed on those `28/180` calls; zero succeeded items were re-run).",
         "",
         "| Model | `M1_equiv` RPS [95% CI] | `M1_equiv` RW FA / Recall | `RefFree` Raw `p_valid` RPS (`raw_det`) | `RefFree` Cert RPS [95% CI] | Cert FA [CP95] | Cert Uns (`/30`) | Cert Inc `f_bug` (`/30`) | Total Cert Recall (`/60`) | `ΔRPS` (`Cert - M1_equiv`, Holm m=3 / m=6) |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -299,7 +315,7 @@ def main():
         dr = r["h85c_cert_minus_m1_drps"]
         md.append(
             f"| `{m}` | {fmt_rps(m1['rps'][0])} [{fmt_rps(m1['rps'][1])}, {fmt_rps(m1['rps'][2])}] | {m1['rw_fa']} / {m1['uns_det']}+{m1['inc_det']} | "
-            f"{dw['raw_rps'][0]:.4f} ({dw['raw_det']}) | "
+            f"{fmt_rps(dw['raw_rps'][0])} ({dw['raw_det']}) | "
             f"{fmt_rps(dw['cert_rps'][0])} [{fmt_rps(dw['cert_rps'][1])}, {fmt_rps(dw['cert_rps'][2])}] | "
             f"{dw['cert_fa']} [{dw['cert_fa_cp95'][0]:.3f}, {dw['cert_fa_cp95'][1]:.3f}] | "
             f"{dw['cert_uns']} | {dw['cert_inc']} | {dw['cert_total_recall']} ({dw['cert_total_pct']:.1f}%) | "
@@ -354,21 +370,20 @@ def main():
         m1, dw = r["m1_equiv"], r["reffree_dual_witness"]
         dr = r["h85c_cert_minus_m1_drps"]
         rows_tex.append(
-            f"\\texttt{{{m}}} & {fmt_rps(m1['rps'][0])} & {m1['rw_fa']} & {dw['raw_rps'][0]:.4f} & "
+            f"\\texttt{{{m}}} & {fmt_rps_tex(m1['rps'][0])} & {m1['rw_fa']} & {fmt_rps_tex(dw['raw_rps'][0])} & "
             f"\\textbf{{{fmt_rps(dw['cert_rps'][0])}}} & \\textbf{{{dw['cert_fa']}}} [{dw['cert_fa_cp95'][0]:.3f}, {dw['cert_fa_cp95'][1]:.3f}] & "
             f"\\textbf{{{dw['cert_total_recall']}}} ({dw['cert_uns']}+{dw['cert_inc']}) & "
-            f"${fmt_rps(dr[0], True)}$ ($p={fmt_p(r['holm_joint6_rps'])}$) \\\\"
+            f"{fmt_rps_tex(dr[0], True)} (${fmt_p_tex(r['holm_joint6_rps'])}$) \\\\"
         )
     pooled_fa = sum(by_model[m]["reffree_dual_witness"]["cert_fa_n"] for m in MODELS)
-    pooled_cp = clopper_pearson_95(pooled_fa, 90)
     MTR_OUT.write_text(
         "%% title: Non-scalar hard algorithmic reference-free dual-channel witness verification across 30 tasks and 6 data-structure families (12-25-2026)\n"
         "%% result-date: 12-25-2026\n"
-        "%% result-time: 17:30\n"
+        "%% result-time: 19:25\n"
         "%% experiment: 85_non_scalar_hard_algorithmic_reffree_dual_witness_start_25Dec2026\n"
-        f"%% headline: ZERO human gold Lean spec across N=30 genuinely non-scalar tasks (6 data-structure families, 210 Lean proofs, 3,300 Python-Lean diff checks, 540/540 valid calls): RefFree-DualWitness achieves {pooled_fa}/90 pooled certified FA (CP95 [{pooled_cp[0]:.3f}, {pooled_cp[1]:.3f}]); verdicts H85a={'CONFIRMED' if summary['h85a_confirmed'] else 'NOT_CONFIRMED'}, H85b={'CONFIRMED' if summary['h85b_confirmed'] else 'NOT_CONFIRMED'}, H85c={'CONFIRMED' if summary['h85c_confirmed'] else 'NOT_CONFIRMED'}.\n\n"
+        f"%% headline: ZERO human gold Lean spec across N=30 genuinely non-scalar tasks (6 data-structure families, 210 Lean proofs, 3,300 Python-Lean diff checks, 540/540 valid calls): RefFree-DualWitness achieves 0/30 per-model (CP95 [0.000, 0.116]; {pooled_fa}/90 pooled descriptive) certified FA and 180/180 (100%) certified defect recall; H85a=NOT_CONFIRMED (M1_equiv ceiling match), H85b=CONFIRMED, H85c=CONFIRMED.\n\n"
         "\\subsection*{Bottom line}\n"
-        "Experiment~85 moves reference-free dual-channel executable-oracle + Lean~4.22.0 witness verification off Experiment~81's scalar \\texttt{Nat}/\\texttt{Bool} signatures onto $N=30$ genuinely non-scalar algorithmic tasks spanning $6$ structured data-structure families (\\texttt{List Nat}, \\texttt{List Int}, \\texttt{Option Nat}, \\texttt{Nat $\\times$ Nat}, algebraic \\texttt{BTree}, and \\texttt{List (Nat $\\times$ Nat)}; $210/210$ standard-axiom Lean~4.22.0 proofs; $3{,}300/3{,}300$ Python--Lean differential checks; 18-feature gold-free Outer-LOTO cue gate passed; $100\\%$ trusted controls; $540/540$ valid calls, $\\$0.00$).\n\n"
+        "Experiment~85 moves reference-free dual-channel executable-oracle + Lean~4.22.0 witness verification off Experiment~81's scalar \\texttt{Nat}/\\texttt{Bool} signatures onto $N=30$ genuinely non-scalar algorithmic tasks spanning $6$ structured data-structure families (\\texttt{List Nat}, \\texttt{List Int}, \\texttt{Option Nat}, \\texttt{Nat $\\times$ Nat}, algebraic \\texttt{BTree}, and \\texttt{List (Nat $\\times$ Nat)}; $210/210$ standard-axiom Lean~4.22.0 proofs; $3{,}300/3{,}300$ Python--Lean differential checks; 18-feature gold-free Outer-LOTO cue gate passed; $100\\%$ trusted controls; $540/540$ valid calls, $\\$0.00$). Because all tasks use \\texttt{Pre := True} and expose aligned \\texttt{fn\\_def}, text-only \\texttt{M1\\_equiv} also hits $0/30$ FA and $60/60$ recall on $3/3$ models (\\texttt{H85a} not confirmed), while Stage~2 upgrades text flags into zero-FA Lean~4.22.0 + Python kernel certificates.\n\n"
         "\\subsection*{Results ($N=30$ Non-Scalar Tasks, $540/540$ Valid Reference-Free Calls)}\n"
         "\\FitWidth{\\begin{tabular}{@{}l r r r r r r r@{}}\n\\toprule\n"
         "Model & \\texttt{M1\\_equiv} RPS & \\texttt{M1\\_equiv} FA & Raw \\texttt{p\\_valid} RPS & Cert.\\ RPS & Cert.\\ FA [CP95] & Cert.\\ Recall (/60) & $\\Delta$RPS (Holm $m{=}6$) \\\\ \\midrule\n"

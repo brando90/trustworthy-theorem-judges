@@ -1,0 +1,50 @@
+**Verdict: PASS-WITH-NOTES.** Every number, CI (confidence interval), denominator and verdict traces back to the raw files, and I found no gold leakage and no non-standard axioms. Three things still need fixing: the "exact 2^k" sign-flip claim is wrong for 2 of the 3 models, the provenance of the 28 Opus retries isn't reproducible from committed code, and the MTR (mega tech report) fragment isn't landed yet. Separately, a design limit means the ceiling result proves less than it looks.
+
+### (1) Numbers, CIs, denominators, p-values — match
+- **Calls:** each prediction file has 180/180 successful rows with no duplicate successes, so no cherry-picking. All 540/540 prompt hashes match prompts rebuilt from `bank85.json`.
+- **Receipts:** 270/270, one per model and item. Every receipt's payload hash and `p_valid` match its prediction row.
+- **`results.md` against `summary85.json`:** every table cell matches, including the RPS (ranked probability score) CIs, ΔRPS CIs, Clopper–Pearson 95% interval for 0/30 (0.116), Holm m=3 and m=6 p-values, and the cue gate and trusted controls (10/10, 30/30, 30/30, 0/60).
+- **MTR headline:** pooled 0/90 with interval [0, 0.040] is correct.
+
+### (2) Leakage and axioms — clean
+- The literal gold spec text appears in 0/540 prompts and in no helper or Python source. 0/90 candidate specs equal the gold spec.
+- The 180 certified receipts use only standard axioms: 76 none, 57 `{propext, Quot.sound}`, 31 adding `Classical.choice`, 16 `{propext}`.
+- I replayed one empty-axiom receipt in Lean 4.22.0. It matched the stored Lean hash and printed `does not depend on any axioms`.
+- 0 certified receipts skipped the Python–Lean agreement theorem.
+- **Design note:** in `scripts/verify_reffree85.py`, a missing axiom line counts as clean (fail-open). The data are fine, but the receipts don't store the raw Lean line.
+
+### (3) Hypothesis verdicts — correct under the preregistered rules
+- **H85a NOT_CONFIRMED is correct.** `M1_equiv` (the text-only judge) also has 0/30 false alarms on rewrites, so "strictly lower" can't hold.
+- **H85b CONFIRMED is correct.** All 3 models certify 60/60 defects, through the intended channel each time (unsound items via channel 1, incomplete items via channel 2).
+- **H85c CONFIRMED is correct, but the "exact 2^k" label is wrong.** The script enumerates exactly only when 16 or fewer task differences are nonzero:
+  - Carbon has 16 nonzero, so its p = 2⁻¹⁶ is exact.
+  - Opus and Neon have 30 nonzero, all negative. They fall back to Monte Carlo, giving p = 1/10001; the exact value would be 2⁻³⁰ ≈ 9.3e-10.
+  - The verdict doesn't change, since Monte Carlo is conservative here. But `results.md` claims "exact `2^k` … on `3/3`", and that is false for Opus and Neon.
+- **Practical note:** H85c is close to trivial at ceiling. `M1_equiv` already sorts every item correctly (valid items ≥ 0.88, defects ≤ 0.03). The RPS "gain" of 4.5e-06 to 0.0015 just comes from certified hard 0/1 outputs.
+
+### (4) Provenance of the 28 Opus retries — counts confirmed, code not reproducible
+- **Counts confirmed:** 28 requests failed on the default command line with "Prompt is too long ~1.38M tokens (limit 1M)". 19 then succeeded with a minimal `--system-prompt`. The other 9 failed again and succeeded with `--strict-mcp-config`. That gives 37 failure rows and the 152/19/9 split. Of the 28, 16 are `M1_equiv` calls and 12 are dual-witness calls.
+- **Not reproducible from Git:**
+  - The data's default-run note (`claude --tools '' --`) doesn't match the committed script's note string.
+  - The minimal-prompt-only variant exists in no script version.
+  - The working tree holds only the final variant, and that change is uncommitted.
+- **Tool-use flag is not measured:** `tool_used=False` is hardcoded in `call_model`. The 152 default calls loaded about 1.38M tokens of extra context, apparently from MCP (Model Context Protocol) tools. `results.md` mentions the missing telemetry only for `agy`, not for Claude.
+- **MTR fragment numbers are consistent, but:**
+  - The fragment is untracked, and `mega_tech_report.pdf` (15:57) predates it (19:15).
+  - `result-time: 17:30` is hardcoded.
+  - `$p=<0.0001$` and `$-3.93e-05$` render badly in math mode.
+  - Raw RPS for the Gemini models prints as `0.0000` when the true values are 3.0e-05 and 1.8e-07.
+
+### Other notes
+- **Prose values are hardcoded:** the verdict wording and provenance numbers in `scripts/analyze85.py` are typed in, not computed. They match today's data but won't follow a rerun.
+- **Validity limit:** all 90 gold specs have the form `Post_prop f x := f x = fn x`, and all 90 preconditions are `True`. Since both prompts show `fn_def`, a model can rebuild the gold spec. "Zero gold leakage" is literally true, but this probably explains why both arms hit the ceiling, and the results should say so.
+
+Next steps:
+- Fix the "exact 2^k" wording, compute the prose values, and correct the MTR fragment formatting [p 8/10].
+- Commit the run script with all three Opus command variants recorded [p 7/10].
+- Land the fragment and rebuild the MTR PDF [p 7/10].
+- Add the gold-is-reconstructible limitation to `results.md` [p 6/10].
+
+Review scope: 1 model, 1 stage. Nothing was modified; my only side effect was a temporary Lean replay file.
+
+**TLDR-end:** [trustworthy-theorem-judges: Exp 85 results QA] PASS-WITH-NOTES. Numbers, leakage, axioms and verdicts all check out. The "exact 2^k" claim is exact only for Carbon (Monte Carlo for Opus and Neon, verdict unchanged), the code for the Opus retry commands isn't committed, the MTR fragment is unlanded and has formatting bugs, and the gold spec can be rebuilt from `fn_def`, which explains the ceiling.

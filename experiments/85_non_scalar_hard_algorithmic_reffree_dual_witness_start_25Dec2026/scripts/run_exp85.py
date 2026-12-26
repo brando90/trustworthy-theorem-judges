@@ -173,8 +173,8 @@ def call_model(model: str, prompt: str, timeout: int = 300) -> tuple[str, dict]:
     t0 = time.time()
     with tempfile.TemporaryDirectory(prefix="exp85_cli_") as td:
         if model == "claude-opus-5-5":
-            cmd = ["claude", "-p", "--model", "claude-opus-5-5", "--effort", "high", "--tools", "", prompt]
-            audit_note = "claude --tools ''"
+            cmd = ["claude", "-p", "--model", "claude-opus-5-5", "--effort", "high", "--tools", "", "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}', "--system-prompt", "You are a formal-specification auditor.", "--", prompt]
+            audit_note = "claude --tools '' --strict-mcp-config --system-prompt minimal --"
         elif model in ("gemini-4-neon-high", "gemini-4-carbon-high"):
             cmd = ["agy", "--model", model, "--sandbox", "--disable-slash-commands", "-p", prompt]
             audit_note = "agy --sandbox --disable-slash-commands (text mode lacks structured tool telemetry)"

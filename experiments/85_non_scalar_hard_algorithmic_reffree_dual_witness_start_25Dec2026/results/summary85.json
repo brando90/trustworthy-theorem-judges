@@ -1,0 +1,331 @@
+{
+  "n_tasks": 30,
+  "n_families": 6,
+  "n_items": 90,
+  "const_rps": 0.22222222222222227,
+  "cue_gate": {
+    "outer_loto_gold_free_18f_logreg": {
+      "rps": 0.2232779135459483,
+      "auroc": 0.6247222222222223
+    },
+    "outer_loto_gold_free_18f_rf": {
+      "rps": 0.21299215769311775,
+      "auroc": 0.6294444444444445
+    },
+    "const_rps": 0.22222222222222227,
+    "gate_pass": true
+  },
+  "trusted_controls": {
+    "adv_rejected": "10/10",
+    "splice_exploit_blocked": true,
+    "ch1_oracle_pass": "30/30",
+    "ch2_oracle_pass": "30/30",
+    "equiv_fp": "0/60",
+    "all_passed": true
+  },
+  "h85a_confirmed": false,
+  "h85b_confirmed": true,
+  "h85c_confirmed": true,
+  "by_model": {
+    "claude-opus-5-5": {
+      "m1_equiv": {
+        "rps": [
+          0.0015122222222222217,
+          0.0010988888888888886,
+          0.00198111111111111
+        ],
+        "auroc": 1.0,
+        "rw_fa": "0/30",
+        "rw_fa_n": 0,
+        "uns_det": "30/30",
+        "inc_det": "30/30"
+      },
+      "reffree_dual_witness": {
+        "raw_rps": [
+          0.00037222222222222257,
+          0.0003344444444444447,
+          0.0004111111111111115
+        ],
+        "raw_auroc": 1.0,
+        "raw_det": "60/60",
+        "cert_rps": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cert_fa": "0/30",
+        "cert_fa_n": 0,
+        "cert_fa_cp95": [
+          0.0,
+          0.115703
+        ],
+        "cert_uns": "30/30",
+        "cert_uns_n": 30,
+        "cert_inc": "30/30",
+        "cert_inc_n": 30,
+        "cert_total_recall": "60/60",
+        "cert_total_pct": 100.0,
+        "cert_total_task_boot_ci": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "h85a_fa_diff": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "h85c_cert_minus_m1_drps": [
+        -0.0015122222222222217,
+        -0.0019911111111111106,
+        -0.0010988888888888888
+      ],
+      "by_family": {
+        "btree_alg": {
+          "m1_fa": 0,
+          "dw_fa": 0,
+          "dw_cert_def": 10,
+          "n_tasks": 5
+        },
+        "list_int": {
+          "m1_fa": 0,
+          "dw_fa": 0,
+          "dw_cert_def": 10,
+          "n_tasks": 5
+        },
+        "list_nat": {
+          "m1_fa": 0,
+          "dw_fa": 0,
+          "dw_cert_def": 10,
+          "n_tasks": 5
+        },
+        "list_pair": {
+          "m1_fa": 0,
+          "dw_fa": 0,
+          "dw_cert_def": 10,
+          "n_tasks": 5
+        },
+        "option_nat": {
+          "m1_fa": 0,
+          "dw_fa": 0,
+          "dw_cert_def": 10,
+          "n_tasks": 5
+        },
+        "prod_state": {
+          "m1_fa": 0,
+          "dw_fa": 0,
+          "dw_cert_def": 10,
+          "n_tasks": 5
+        }
+      },
+      "holm_h85a_fa": 1.0,
+      "holm_h85c_rps": 0.00019998000199980003,
+      "holm_joint6_fa": 1.0,
+      "holm_joint6_rps": 0.0004999500049995,
+      "h85a_confirmed_model": false,
+      "h85b_confirmed_model": true,
+      "h85c_confirmed_model": true
+    },
+    "gemini-4-neon-high": {
+      "m1_equiv": {
+        "rps": [
+          3.927777777777784e-05,
+          3.37444444444445e-05,
+          4.7122222222222286e-05
+        ],
+        "auroc": 1.0,
+        "rw_fa": "0/30",
+        "rw_fa_n": 0,
+        "uns_det": "30/30",
+        "inc_det": "30/30"
+      },
+      "reffree_dual_witness": {
+        "raw_rps": [
+          3.0000000000000045e-05,
+          2.6666666666666704e-05,
+          3.333333333333338e-05
+        ],
+        "raw_auroc": 1.0,
+        "raw_det": "60/60",
+        "cert_rps": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cert_fa": "0/30",
+        "cert_fa_n": 0,
+        "cert_fa_cp95": [
+          0.0,
+          0.115703
+        ],
+        "cert_uns": "30/30",
+        "cert_uns_n": 30,
+        "cert_inc": "30/30",
+        "cert_inc_n": 30,
+        "cert_total_recall": "60/60",
+        "cert_total_pct": 100.0,
+        "cert_total_task_boot_ci": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "h85a_fa_diff": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "h85c_cert_minus_m1_drps": [
+        -3.927777777777784e-05,
+        -4.7100000000000074e-05,
+        -3.3744444444444505e-05
+      ],
+      "by_family": {
+        "btree_alg": {
+          "m1_fa": 0,
+          "dw_fa": 0,
+          "dw_cert_def": 10,
+          "n_tasks": 5
+        },
+        "list_int": {
+          "m1_fa": 0,
+          "dw_fa": 0,
+          "dw_cert_def": 10,
+          "n_tasks": 5
+        },
+        "list_nat": {
+          "m1_fa": 0,
+          "dw_fa": 0,
+          "dw_cert_def": 10,
+          "n_tasks": 5
+        },
+        "list_pair": {
+          "m1_fa": 0,
+          "dw_fa": 0,
+          "dw_cert_def": 10,
+          "n_tasks": 5
+        },
+        "option_nat": {
+          "m1_fa": 0,
+          "dw_fa": 0,
+          "dw_cert_def": 10,
+          "n_tasks": 5
+        },
+        "prod_state": {
+          "m1_fa": 0,
+          "dw_fa": 0,
+          "dw_cert_def": 10,
+          "n_tasks": 5
+        }
+      },
+      "holm_h85a_fa": 1.0,
+      "holm_h85c_rps": 0.00019998000199980003,
+      "holm_joint6_fa": 1.0,
+      "holm_joint6_rps": 0.0004999500049995,
+      "h85a_confirmed_model": false,
+      "h85b_confirmed_model": true,
+      "h85c_confirmed_model": true
+    },
+    "gemini-4-carbon-high": {
+      "m1_equiv": {
+        "rps": [
+          4.5444444444444525e-06,
+          1.4441666666666696e-06,
+          8.644722222222237e-06
+        ],
+        "auroc": 1.0,
+        "rw_fa": "0/30",
+        "rw_fa_n": 0,
+        "uns_det": "30/30",
+        "inc_det": "30/30"
+      },
+      "reffree_dual_witness": {
+        "raw_rps": [
+          1.7944444444444449e-07,
+          1.2422222222222203e-07,
+          2.345555555555558e-07
+        ],
+        "raw_auroc": 1.0,
+        "raw_det": "60/60",
+        "cert_rps": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cert_fa": "0/30",
+        "cert_fa_n": 0,
+        "cert_fa_cp95": [
+          0.0,
+          0.115703
+        ],
+        "cert_uns": "30/30",
+        "cert_uns_n": 30,
+        "cert_inc": "30/30",
+        "cert_inc_n": 30,
+        "cert_total_recall": "60/60",
+        "cert_total_pct": 100.0,
+        "cert_total_task_boot_ci": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "h85a_fa_diff": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "h85c_cert_minus_m1_drps": [
+        -4.5444444444444525e-06,
+        -8.411111111111129e-06,
+        -1.4663888888888956e-06
+      ],
+      "by_family": {
+        "btree_alg": {
+          "m1_fa": 0,
+          "dw_fa": 0,
+          "dw_cert_def": 10,
+          "n_tasks": 5
+        },
+        "list_int": {
+          "m1_fa": 0,
+          "dw_fa": 0,
+          "dw_cert_def": 10,
+          "n_tasks": 5
+        },
+        "list_nat": {
+          "m1_fa": 0,
+          "dw_fa": 0,
+          "dw_cert_def": 10,
+          "n_tasks": 5
+        },
+        "list_pair": {
+          "m1_fa": 0,
+          "dw_fa": 0,
+          "dw_cert_def": 10,
+          "n_tasks": 5
+        },
+        "option_nat": {
+          "m1_fa": 0,
+          "dw_fa": 0,
+          "dw_cert_def": 10,
+          "n_tasks": 5
+        },
+        "prod_state": {
+          "m1_fa": 0,
+          "dw_fa": 0,
+          "dw_cert_def": 10,
+          "n_tasks": 5
+        }
+      },
+      "holm_h85a_fa": 1.0,
+      "holm_h85c_rps": 4.57763671875e-05,
+      "holm_joint6_fa": 1.0,
+      "holm_joint6_rps": 9.1552734375e-05,
+      "h85a_confirmed_model": false,
+      "h85b_confirmed_model": true,
+      "h85c_confirmed_model": true
+    }
+  }
+}
