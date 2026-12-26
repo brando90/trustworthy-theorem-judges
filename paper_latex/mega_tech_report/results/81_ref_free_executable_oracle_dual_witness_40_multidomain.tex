@@ -2,12 +2,23 @@
 %% result-date: 12-25-2026
 %% result-time: 15:26
 %% experiment: 81_ref_free_executable_oracle_and_dual_witness_40_multidomain_vb256_start_25Dec2026
-%% headline: ZERO human gold Lean spec across N=40 real VB256 tasks (14 safety-critical domains, 280 Lean proofs, 4,400 Python-Lean diff checks, 720/720 valid calls): RefFree-DualWitness achieves 0/40 (CP95 [0.000, 0.088]) certified FA, 40/40 unsoundness witnesses, and 40/40 wrong-program f\_bug witnesses (240/240 = 100.0\% certified recall, Cert RPS 0.0000) across 3/3 frontier companies.
+%% headline: For each of three models, the aligned text judge and witness judge both detected 80/80 seeded defects with 0/40 false alarms. The witness judge also produced checked evidence for every defect.
 
 \subsection*{Bottom line}
-Experiment~81 evaluates \textbf{Reference-Free Dual-Channel Executable-Oracle + Lean~4.22.0 Witness Verification} (\texttt{M1\_RefFree\_DualWitness}, seeing \textbf{zero human gold Lean specification}) against text-only reference-free \texttt{M1\_equiv} on $N=40$ real VeriBench VB256 tasks evenly balanced across $14$ safety-critical domains (aerospace, compilers, concurrency, critical infrastructure, cryptography, finance, government certification, hardware, hypervisors, medical software, memory safety, embedded OS, regulated control, RFCs; max $3/40=7.5\%$ per domain; $280/280$ Lean~4.22.0 theorems; $4{,}400/4{,}400$ Python--Lean differential-oracle fidelity checks; $100\%$ trusted controls with \texttt{splice\_exploit\_blocked = True}; $720/720$ valid calls, $\$0.00$).
-Across all $3/3$ frontier companies (\texttt{claude-opus-5-5}, \texttt{gpt-6-astra}, \texttt{gemini-4-neon-high}), \texttt{M1\_RefFree\_DualWitness} achieves \textbf{0/40} (CP95 $[0.000, 0.088]$) certified rewrite false alarms, \textbf{40/40} ($100\%$) Lean+Python-certified unsoundness witnesses, and \textbf{40/40} ($100\%$) Lean+Python-certified wrong-program ($f_{\text{bug}}$) incompleteness witnesses (\textbf{80/80 = 100.0\%} per model; $240/240$ certified receipts using standard axioms only; Cert RPS \textbf{0.0000}; unglossed Arm~2 raw \texttt{p\_sound} RPS $0.2929$--$0.3333$ because models output high \texttt{p\_sound} on sound-but-incomplete items), confirming \textbf{H81b} ($3/3$) and \textbf{H81c} ($2/3$ strictly lower RPS than \texttt{M1\_equiv}, Holm $p<10^{-4}$; Astra tied at $0.0000$).
-Because \texttt{M1\_equiv} also receives the exact differential-tested \texttt{fn\_def} and \texttt{Pre} matching \texttt{source.py} (eliminating Exp~71/75/79's Python-vs-Lean domain-typing ambiguity), \texttt{M1\_equiv} already reaches $0/40$ rewrite FA and $80/80$ recall ($\text{AUROC}=1.0000$ on $3/3$); hence \textbf{H81a} is \textbf{not confirmed}, and \textbf{H81c}'s reduction reflects hard $\{0,1\}$ kernel-certificate snapping over \texttt{M1\_equiv} probability hedging while upgrading text-only predictions into kernel-checked certificates with mathematically zero false alarms.
+Experiment~81 compared text judgments with verified witnesses on 40 VeriBench tasks across 14 domains (10 task identifiers marked \texttt{set\_real}, 30 marked \texttt{set\_synthetic}).
+Both arms received the Python source, its aligned Lean definition, the precondition and the candidate postcondition without a human gold Lean specification.
+Amendment~01 added the precondition to the text prompt before inference, correcting the original Arm~1 description without changing the hypotheses or thresholds.
+The bank passed $280/280$ Lean~4.22.0 theorem checks, $4{,}400/4{,}400$ differential checks and $10/10$ adversarial controls.
+All $720/720$ calls returned valid outputs.
+
+For each model, both arms identified $40/40$ unsound specifications and $40/40$ incomplete specifications with $0/40$ false alarms on equivalent rewrites (exact 95\% interval per model $[0,0.088]$).
+H81a failed because the text judge already reached this ceiling.
+H81b passed on all three models with $240/240$ checked defect witnesses across models.
+Requiring a valid witness against a rewrite already proved equivalent makes zero certified false alarms partly a consequence of the design.
+H81c passed on two of three models.
+The verified decisions reduced ranked probability score (RPS) by $0.0011$ for Opus and $3.67\times10^{-5}$ for Gemini (both Holm-adjusted $p<10^{-4}$), while Astra tied at zero ($p=1$).
+The gains came from replacing probabilities with binary decisions without correcting any classification errors.
+The raw witness prompt left \texttt{p\_sound} undefined, and models assigned high probabilities to sound but incomplete items.
 
 \subsection*{Results ($N=40$ Tasks, 14 Domains, $720/720$ Valid Reference-Free Calls)}
 \FitWidth{\begin{tabular}{@{}l r r r r r r r@{}}
@@ -21,5 +32,9 @@ Model & \texttt{M1\_equiv} RPS & \texttt{M1\_equiv} FA & Raw \texttt{p\_sound} R
 
 \subsection*{Appendix: methods, harness and model}
 \begin{itemize}
-  \item Local included subscriptions ($\$0.00$): \texttt{claude-opus-5-5}, \texttt{gpt-6-astra}, \texttt{gemini-4-neon-high}; Lean~4.22.0 + executable Python oracle. Audited by 1-pass \texttt{agy} Plan QA (\texttt{AMENDMENT\_01}) and dual-company (\texttt{agy} + \texttt{codex-su}) Results QA. Vector figure: \texttt{fig\_exp81\_reffree\_dual\_witness\_breakthrough.pdf}. \href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/81_ref_free_executable_oracle_and_dual_witness_40_multidomain_vb256_start_25Dec2026/results.md}{Full results}.
+  \item The study used local subscriptions ($\$0.00$ extra), Lean~4.22.0 and an executable Python oracle.
+  \item Antigravity reviewed the plan and results once each.
+  The results verdict was \texttt{ACCEPT-WITH-FIXES}, and the reporting fixes have been applied.
+  The Codex results receipt is empty, so we withdraw the earlier dual-company review claim.
+  \href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/81_ref_free_executable_oracle_and_dual_witness_40_multidomain_vb256_start_25Dec2026/results.md}{Full results}.
 \end{itemize}

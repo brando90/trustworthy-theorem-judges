@@ -1,6 +1,6 @@
 # Do specification judges transfer across human cohorts and beat matched controls? (12-25-2026)
 
-**Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/tree/main/experiments/87_compare_specification_judges_across_human_cohorts_and_matched_witness_controls_start_25Dec2026>
+**Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/tree/main/experiments/archive/87_compare_specification_judges_across_human_cohorts_and_matched_witness_controls_start_25Dec2026_end_25Dec2026>
 
 **TLDR:** Three paired comparisons test whether a judge detects missing or wrong formal properties under a change of human cohort, a change of judging instructions, or equal decision rules.
 
@@ -16,7 +16,7 @@ These are retrospective diagnostics on opened evidence at 1e4c77cf. The original
 
 Average normalized RPS over ratings within file, then equally over files. Retain cross-entropy (probability floor 1e-6 then normalize), total variation distance, correlations, absolute error and signed bias as diagnostics. For paired RPS differences resample tasks with replacement 10,000 times (seed 2026122587), carrying all files together. Use percentile intervals conditional on fixed predictions and two-sided task sign flips as descriptive checks. No independent replication or multiplicity-adjusted discovery claims. Expose failed fits and all denominators. Confirm probability normalization, score anchors, source isolation, exact joins, and the identity between rating RPS and histogram RPS plus within-file uncertainty. Fail on drift.
 
-Run from the repository root with `python3 experiments/87_compare_specification_judges_across_human_cohorts_and_matched_witness_controls_start_25Dec2026/analyze.py`. See [results](results.md).
+Run from the repository root with `python3 experiments/archive/87_compare_specification_judges_across_human_cohorts_and_matched_witness_controls_start_25Dec2026_end_25Dec2026/analyze.py`. See [results](results.md).
 
 ## Plan review and decisions before analysis, 12-25-2026
 

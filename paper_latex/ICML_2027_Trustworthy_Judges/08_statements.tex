@@ -2,13 +2,10 @@
 \section*{Impact Statement}
 This paper studies evaluation and formal-verification safeguards for LLM judges whose outputs influence whether formally verified code is trusted.
 The primary societal risk is misplaced trust: a judge validated only by correlation can systematically mis-score specifications while appearing to agree with experts, and a reference-free text judge can over-flag valid formalizations.
-Our two-stage framework pairs strictly proper ordinal evaluation and finite-sample task-clustered risk control with constructive Lean~4.22.0 witness certificates that guarantee zero certified false alarms on sound, complete specifications.
+A high rating or an unsuccessful witness search can still leave a critical requirement unchecked.
+We would retain human review for unresolved specifications.
 Human raters participated under a stated rubric protocol; this paper reports aggregate statistics and no rater identities.
 
 \section*{AI Disclosure Statement}
 Generative AI coding and research assistants were used under the authors' direction to run scripts, verify Lean~4.22.0 proofs, and assist with manuscript editing and quality-assurance audits; the authors take full responsibility for all claims and code.
-Frontier LLMs (GPT-6 Astra and Sol, Claude Opus 5.5, and Gemini 4 Argon, Carbon, and Neon High) are also the objects of study; no model output is treated as ground truth without deterministic Python or Lean~4.22.0 kernel verification.
-
-\section*{Reproducibility}
-All analysis scripts, preregistration protocols, Lean~4.22.0 proof files, witness receipts, and anonymized aggregate rating tables are provided in the accompanying anonymous supplementary archive.
-Raw individual rater identities are withheld to protect participant privacy, and external public-benchmark data are fetched at pinned revisions via deterministic scripts.
+Language models (GPT-6 Astra and Sol, Claude Opus 5.5, and Gemini 4 Argon, Carbon, and Neon High) are also the objects of study; no model output is treated as ground truth without deterministic Python or Lean~4.22.0 kernel verification.

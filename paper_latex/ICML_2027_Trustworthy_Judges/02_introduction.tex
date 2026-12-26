@@ -2,40 +2,48 @@
 \section{Introduction}
 \label{sec:intro}
 
-A Lean~4 formalization can prove every theorem it states and still omit the core property a program must satisfy, or state a vacuous or unsound specification that admits buggy code.
-We call statement-level coverage of the intended program specification an artifact's \emph{formal specification coverage} (FSC).
-Because a proof assistant verifies proofs against the stated specification rather than deciding whether that specification says the right thing, an LLM judge of FSC creates part of the trust that formal verification relies on.
-If that judge is silently lenient, shows high miscalibration ($\mathrm{MCB}$), or relies on surface cues, verified code can still be wrong.
+Consider a sorting routine with a proof that its output is ordered.
+An implementation that always returns the empty list satisfies that theorem.
+To rule it out, the specification also needs to preserve the input elements and their multiplicities.
+A proof assistant can check a proof of either property.
+Which properties the author chose to state determines what the proof buys us.
 
-Standard LLM-judge evaluation relies on correlation with human scores, yet correlation is not a validity certificate.
-Spearman correlation ignores everything except rank order, and Pearson correlation is invariant to positive affine shifts of location and scale: a judge that over-grades every specification by one full rating point can achieve correlation $1.0$ with an exact judge.
-Moreover, deploying an unfitted judge as a selective screen across multi-artifact coding tasks violates finite-sample risk guarantees when intra-task correlations are ignored, while naive reference-free LLM judging over-flags valid semantic rewrites when formal definitions and preconditions drift from the executable source.
-
-We address all three failure modes with a unified \textbf{Two-Stage Neuro-Symbolic Specification-Trust Framework} (\cref{fig:framework}).
-In \textbf{Stage~1 (Probabilistic Screening \& Risk Control)}, judges output six-category ordinal distributions scored by strictly proper normalized ranked probability score ($\RPS$) against a set-aware task constant, decomposed into uncertainty, discrimination, and miscalibration ($\mathrm{MCB}$), and gated by a finite-sample \emph{task-clustered} selective risk controller (\cref{thm:clustered_ltt}).
-In \textbf{Stage~2 (Constructive Witness Verification)}, flagged or uncertain specifications are escalated to a clean-scope Lean~4.22.0 kernel verifier paired with an executable Python oracle---requiring \emph{zero human gold Lean specifications}---that demands machine-checked counterexamples for unsoundness (Channel~1) and buggy-program witnesses for incompleteness (Channel~2), guaranteeing identically zero certified false alarms (\cref{prop:zero_fa}).
+We study \emph{formal specification coverage} (FSC), the extent to which a candidate formalization states the requirements in a human reference.
+A human reviewer compares specifications even when implementations, representations and theorem boundaries differ.
+A language model can assist by forecasting a reviewer's rating or proposing a concrete reason to reject a specification.
+These tasks require different tests (\cref{fig:framework}).
+A correct ranking can hide systematic overgrading.
+A plausible counterexample can violate the specification it was meant to expose.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\columnwidth]{figures/fig_main_framework_overview.pdf}
-  \caption{\textbf{Two-Stage Neuro-Symbolic Specification-Trust Framework.} Stage~1 evaluates ordinal FSC forecasts with strictly proper $\RPS$, Murphy decomposition, and Lean-verified task-clustered selective risk control (\cref{thm:clustered_ltt}). Stage~2 escalates flagged or uncertain specifications to reference-free dual-channel executable-oracle + Lean~4.22.0 witness verification with zero certified false alarms (\cref{prop:zero_fa}).}
+  \caption{Two questions about the same sorting specification.
+  Human ratings assess coverage relative to a rubric.
+  A witness establishes a specific failure relative to a formal target.
+  We evaluate the two components separately.}
   \label{fig:framework}
 \end{figure}
 
-\paragraph{Contributions.}
-\begin{enumerate}
-  \item \textbf{Proper-score evaluation, Murphy decomposition, and matched objective testing (\cref{sec:pillar1}).}
-  On the initial $10$-task held-out panel, a correlation-selected judge (Spearman $0.83$) fails to beat the training constant on $\RPS$ ($0.195$ vs.\ $0.184$, $55\%$ squared-error bias).
-  Across $449$ pooled human ratings ($50$ tasks), matched proper-loss versus Pearson training on $500$ task splits shows $\RPS$ training beats raw Pearson on $500/500$ splits in a $6$-feature ordinal family ($\Delta\RPS=-0.0882$, reducing leave-one-task-out [LOTO] $\mathrm{MCB}$ from $0.1019$ to $0.0133$), while tying post-hoc ordinal-fitted Pearson ($\mathrm{MCB}=0.0131$; $95\%$ interval crosses zero) and simplex mixtures; no variant ($0/13$) clears the $+0.01$ shrunk human non-inferiority margin.
-  \item \textbf{Finite-sample task-clustered selective risk control (\cref{thm:clustered_ltt}, \cref{sec:pillar1}).}
-  We machine-check the deterministic cluster-bound and fixed-sequence reduction lemmas in Lean~4.22.0 (zero \texttt{sorry}) and validate empirically across $1{,}000$ trials at $\delta=0.05$: task-clustered Learn-Then-Test (LTT) holds Monte Carlo population miscoverage $\le 0.0020$ on a synthetic $20{,}000$-task high-intraclass-correlation benchmark (naive artifact-level selection: $0.0620$--$0.1420$) and $\le 0.0150$ on $50$-task human splits (naive: $0.1140$--$0.2190$, $2.3\times$--$4.4\times$ above $\delta$).
-  \item \textbf{Cue-audited stress tests and epistemic abstention (\cref{sec:pillar2}).}
-  We show that surface cues let program-free parsers solve $98$--$100\%$ of naive defect pairs and lexical classifiers reach area under the receiver operating characteristic curve (AUROC) $1.0000$ on cue-unaudited banks.
-  On a cue-matched, wrong-program-certified $24$-task benchmark ($168$ Lean proofs), with-gold frontier judges beat the constant, paired lexical classifiers (Holm $p\le 0.0073$), and byte-matched reference-free prompts (Holm $p\le 0.0015$) on $3/3$ model families; explicit epistemic abstention cures $2.4\times$--$8.9\times$ stubbed-program cross-entropy overconfidence and reduces $\mathrm{MCB}$ by $95$--$100\%$.
-  \item \textbf{Reference-free dual-channel executable-oracle witness certification (\cref{prop:zero_fa}, \cref{sec:pillar3}).}
-  On $40$ scalar \texttt{Nat}/\texttt{Bool} tasks spanning $14$ safety-critical domains ($30$ synthetic, $10$ real; $280$ Lean proofs, $4{,}400$ Python--Lean differential checks) with \emph{zero human gold Lean specifications}, all three frontier model families certify $40/40$ unsoundness and $40/40$ wrong-program incompleteness witnesses ($240/240=100\%$ recall) with $0/120$ certified false alarms ($\RPS=0.0000$), matching an already-ceiling aligned text judge while upgrading text flags into kernel certificates.
-  On $100$ wild agent-generated Lean files (structural scan) and a stratified $32$-file reference-free structural-plus-literal-syntax slice, preregistered hypotheses fail despite single-model $-1.48$-point human separation (Holm $p=0.0068$), exposing the exact gap between scalar witness certification and wild multi-theorem files.
-\end{enumerate}
+\paragraph{When do ratings transfer?}
+We ask judges to forecast a distribution over the six possible human ratings.
+The normalized ranked probability score (RPS) measures how well these forecasts predict each rater, averaging files equally.
+We compare a judge to both a constant forecast and an unfitted average of three judges.
+The second baseline matters when a fitted model learns features specific to the training cohort.
 
-Lean file admission is context only, never our headline target.
-All scripts, theorem files, receipts, and extended per-study tables appear in the supplementary material and core appendices (\cref{app:derivations,app:rubric,app:harness,app:trace}).
+% Sources: 50, 77, 78 and 87.
+On a ten-task test panel, a judge with Spearman correlation $0.83$ shows no clear gain over a constant.
+On a larger, previously examined panel, the unfitted average beats a cohort-specific constant.
+When we train on one cohort and evaluate on the other, the same average outperforms every fitted variant we tested in both directions.
+This reversal motivates reporting performance under a change of cohort alongside within-panel comparisons.
+We also examine whether a judge can safely accept some files without human review.
+On the human panel, a conservative rule selects a threshold on only $120/1{,}000$ splits at its most permissive risk target.
+
+\paragraph{What does a witness add?}
+We test whether a model can exhibit an input where the intended implementation violates the specification.
+Alternatively, it can supply a wrong implementation and prove that the specification admits it, as in the sorting example.
+On controlled tasks, Lean checks both kinds of evidence against a supplied function definition.
+The models already classify the examples correctly from text alone.
+We therefore measure how often a proposed defect comes with a checkable reason and examine what survives on unedited files.
+There, a Python disagreement alone leaves a crucial question open.
+Does the wrong program actually satisfy the candidate's theorems?

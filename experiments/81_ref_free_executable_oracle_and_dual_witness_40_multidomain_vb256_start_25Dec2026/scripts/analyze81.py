@@ -262,12 +262,25 @@ def main():
 
     # Write results.md
     md = [
-        "# Experiment 81 Results — Breaking the Reference-Free (`M1`) Barrier via Executable-Oracle + Dual-Channel Lean 4.22.0 Witness Verification (`N = 40`, 14 Domains)",
+        "# Experiment 81 Results — Text judgments and Lean-checked witnesses on 40 VeriBench tasks without gold specifications",
         "",
         f"- **Date:** 12-25-2026 | **Spend:** `$0.00` (local included subscriptions; `720/720` valid calls across 3 frontier companies; **ZERO human gold Lean specification** provided to either arm; note `gemini-4-neon-high` via `agy --print` runs in an empty `--sandbox` temp dir without structured tool-event telemetry).",
-        f"- **Bank & Controls:** `40` real VB256 tasks across `14` safety-critical domains (max `3/40 = 7.5%` per domain), `4,400/4,400` Python-Lean differential-oracle fidelity checks (`0` `source.py` divergences), `280/280` Lean 4.22.0 theorems (standard axioms only), 16-feature gold-free Outer-LOTO (`LogReg RPS = {cue['outer_loto_gold_free_16f_logreg']['rps']:.4f}`, `AUROC = {cue['outer_loto_gold_free_16f_logreg']['auroc']:.4f}`; `RF RPS = {cue['outer_loto_gold_free_16f_rf']['rps']:.4f}`, `AUROC = {cue['outer_loto_gold_free_16f_rf']['auroc']:.4f}` vs Constant `{const_rps:.4f}`; note `AMENDMENT_01` also discloses residual `const + var` / `5` literal cues that cannot yield Lean-verified witnesses), `100%` trusted controls (`10/10` adversarial rejected, `splice_exploit_blocked = True`, `40/40` Ch1, `40/40` Ch2, `0/40` equiv FP).",
+        f"- **Bank & Controls:** `40` VB256 tasks (10 task IDs marked `set_real`, 30 marked `set_synthetic`) across `14` safety-critical domains (max `3/40 = 7.5%` per domain), `4,400/4,400` Python-Lean differential-oracle fidelity checks (`0` `source.py` divergences), `280/280` Lean 4.22.0 theorems (standard axioms only), 16-feature gold-free Outer-LOTO (`LogReg RPS = {cue['outer_loto_gold_free_16f_logreg']['rps']:.4f}`, `AUROC = {cue['outer_loto_gold_free_16f_logreg']['auroc']:.4f}`; `RF RPS = {cue['outer_loto_gold_free_16f_rf']['rps']:.4f}`, `AUROC = {cue['outer_loto_gold_free_16f_rf']['auroc']:.4f}` vs Constant `{const_rps:.4f}`; residual cues include `const + var`, the literal `5`, and equality patterns in [the cue audit](results/cue_gate81.json)), `100%` trusted controls (`10/10` adversarial rejected, `splice_exploit_blocked = True`, `40/40` Ch1, `40/40` Ch2, `0/40` equiv FP).",
         f"- **Verdicts:** `H81a`={'CONFIRMED' if summary['h81a_confirmed'] else 'NOT_CONFIRMED'}, `H81b`={'CONFIRMED' if summary['h81b_confirmed'] else 'NOT_CONFIRMED'}, `H81c`={'CONFIRMED' if summary['h81c_confirmed'] else 'NOT_CONFIRMED'}.",
-        f"- **Transparency notes (Results QA):** (1) Because `M1_equiv` received cleanly aligned `fn_def` + `Pre` matching `source.py`, `M1_equiv` already reached `0/40` rewrite FA, `40/40` unsoundness detection, `40/40` incompleteness detection (`80/80` recall), and `AUROC = 1.0000` on all `3/3` models; hence `H81a` is `NOT_CONFIRMED` at ceiling and `H81c`'s Holm `p < 0.0001` reduction reflects hard `{{0, 1}}` kernel-certificate snapping over `M1_equiv` probability hedging (`0.90–0.99` / `0.001–0.03`) rather than correcting binary misclassifications. (2) Arm 2 preregistered raw `p_sound` RPS is reported alongside `Cert RPS`: because `run_exp81.py:64` left `\"p_sound\"` unglossed, models output `p_sound ≈ 1.0` on sound-but-incomplete items (`raw_rps` `0.2929`–`0.3333`, `raw_det` `40–43/80`), demonstrating why deterministic Lean witness certification is essential.",
+        "- **Input correction, 12-25-2026.** The [original Arm 1 description](PREREG.md) omitted `Pre`. "
+        "Before inference, [Amendment 01](AMENDMENT_01.md) added the same `Precondition:` block to both arms. "
+        "Both saw `source.py`, the aligned Lean definition `fn_def`, `Pre` and the candidate postcondition, with no human gold Lean specification. "
+        "This prompt correction changed no hypothesis or decision threshold.",
+        "- **Binary decisions.** Each model in each arm detected all 80 seeded defects (40 unsound and 40 incomplete), with 0 false alarms on 40 equivalent rewrites. "
+        "The aligned text judge already reached this ceiling, so H81a failed. "
+        "The verifier added checkable evidence for each defect. Its zero false alarms follow in part from requiring a valid witness against rewrites proved equivalent by construction.",
+        "- **Ranked probability score (RPS).** H81c passed for 2 of 3 models. Compared with the aligned text judge, certificates reduced RPS by 0.0011 for Opus and 3.67e-05 for Gemini (both Holm-adjusted `p < 0.0001`). "
+        "Astra tied at 0.0000 (Holm-adjusted `p = 1.0000`). The differences came entirely from assigning 0 or 1 to the same correct binary decisions.",
+        "- **Raw probabilities.** The [Arm 2 prompt](scripts/run_exp81.py) left `p_sound` undefined, whereas Arm 1 explicitly requested the probability of both soundness and completeness. "
+        "High raw Arm 2 probabilities on sound but incomplete items contributed to RPS of 0.2929–0.3333 and detection of only 40–43 of 80 defects.",
+        "- **Review record, 12-25-2026.** Antigravity reviewed the [plan](qa/plan_qa_agy.txt) and [results](qa/results_qa_agy.txt) once each. "
+        "The results verdict was `ACCEPT-WITH-FIXES`, and the reporting fixes are included here. "
+        "The Codex results receipt is empty. The earlier claim of dual-company review is withdrawn.",
         "",
         "| Model | `M1_equiv` RPS [95% CI] | `M1_equiv` RW FA / Recall | `RefFree` Raw `p_sound` RPS (`raw_det`) | `RefFree` Cert RPS [95% CI] | Cert FA [CP95] | Cert Unsound (`/40`) | Cert Incomplete `f_bug` (`/40`) | Total Cert Recall (`/80`) | `ΔRPS` (`Cert - M1_equiv`, Holm m=3 / m=6) |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -293,23 +306,23 @@ def main():
     w = 0.34
     m1_fas = [100.0 * by_model[m]["m1_equiv"]["rw_fa_n"] / 40.0 for m in MODELS]
     dw_fas = [100.0 * by_model[m]["reffree_dual_witness"]["cert_fa_n"] / 40.0 for m in MODELS]
-    ax1.bar(x - w / 2, m1_fas, w, label="Text-only Ref-Free (M1_equiv)", color="#d95f02")
-    ax1.bar(x + w / 2, dw_fas, w, label="RefFree-DualWitness (Ours, 0 gold)", color="#1b9e77")
+    ax1.bar(x - w / 2, m1_fas, w, label="Aligned text judge", color="#d95f02")
+    ax1.bar(x + w / 2, dw_fas, w, label="Verified witnesses", color="#1b9e77")
     for i, v in enumerate(m1_fas):
         ax1.text(i - w / 2, v + 2.0, f"{by_model[MODELS[i]]['m1_equiv']['rw_fa']}", ha="center", va="bottom", fontsize=8)
     for i, v in enumerate(dw_fas):
-        ax1.text(i + w / 2, v + 2.0, f"{by_model[MODELS[i]]['reffree_dual_witness']['cert_fa']}", ha="center", va="bottom", fontsize=8, fontweight="bold", color="#1b9e77")
+        ax1.text(i + w / 2, v + 2.0, f"{by_model[MODELS[i]]['reffree_dual_witness']['cert_fa']}", ha="center", va="bottom", fontsize=8, color="#1b9e77")
     ax1.set_xticks(x); ax1.set_xticklabels(labels, fontsize=8.5)
     ax1.set_ylabel("Rewrite False Alarm Rate (%)")
     ax1.set_ylim(0, max(max(m1_fas) + 18, 35))
-    ax1.set_title("(a) Reference-Free Rewrite False Alarms (N=40)")
+    ax1.set_title("(a) False alarms on equivalent rewrites")
     ax1.legend(fontsize=7.5, loc="upper right")
     ax1.grid(axis="y", alpha=0.3)
 
     uns_rec = [100.0 * by_model[m]["reffree_dual_witness"]["cert_uns_n"] / 40.0 for m in MODELS]
     inc_rec = [100.0 * by_model[m]["reffree_dual_witness"]["cert_inc_n"] / 40.0 for m in MODELS]
-    ax2.bar(x - w / 2, uns_rec, w, label="Ch.1 Unsoundness Witness (/40)", color="#386cb0")
-    ax2.bar(x + w / 2, inc_rec, w, label="Ch.2 Wrong-Prog f_bug Witness (/40)", color="#7570b3")
+    ax2.bar(x - w / 2, uns_rec, w, label="Unsound specification", color="#386cb0")
+    ax2.bar(x + w / 2, inc_rec, w, label="Incomplete specification", color="#7570b3")
     for i, v in enumerate(uns_rec):
         ax2.text(i - w / 2, v + 1.5, f"{by_model[MODELS[i]]['reffree_dual_witness']['cert_uns']}", ha="center", va="bottom", fontsize=8)
     for i, v in enumerate(inc_rec):
@@ -317,13 +330,14 @@ def main():
     ax2.set_xticks(x); ax2.set_xticklabels(labels, fontsize=8.5)
     ax2.set_ylabel("Lean+Python Certified Recall (%)")
     ax2.set_ylim(0, 118)
-    ax2.set_title("(b) Reference-Free Dual-Channel Certified Recall")
+    ax2.set_title("(b) Verified witnesses for seeded defects")
     ax2.legend(fontsize=7.5, loc="lower right")
     ax2.grid(axis="y", alpha=0.3)
 
-    fig.tight_layout()
+    fig.text(0.5, 0.015, "Both judges identified 80 of 80 defects per model. Only the witness judge supplied checked evidence.", ha="center", fontsize=9)
+    fig.tight_layout(rect=(0, 0.055, 1, 1))
     FIG_OUT.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIG_OUT, bbox_inches="tight")
+    fig.savefig(FIG_OUT, bbox_inches="tight", metadata={"CreationDate": None})
     plt.close(fig)
     print("EXP81_ANALYZE_OK")
     print((E81 / "results.md").read_text())

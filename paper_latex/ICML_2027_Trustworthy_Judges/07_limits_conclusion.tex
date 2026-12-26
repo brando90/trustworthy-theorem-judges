@@ -2,22 +2,27 @@
 \section{Limitations}
 \label{sec:limits}
 
-\begin{itemize}
-  \item \textbf{No sealed disjoint confirmation yet.} Frozen human analyses use at most $449$ pooled ratings across $50$ tasks, with $73$--$74\%$ of second-cohort ratings at the ceiling ($5$) and mixed solver harnesses across cohorts.
-  Opened-panel objective comparisons, Murphy decompositions, and LOTO temperature fits are strictly diagnostic; a sealed cohort disjoint in tasks, solver runs, and raters remains required before claiming stand-alone human parity.
-  \item \textbf{Human non-inferiority remains unmet.} Across $13$ raw and post-hoc fitted frontier variants, $0/13$ clear the preregistered $+0.01$ non-inferiority margin against the primary shrunk ($\lambda=0.1$) leave-one-rater-out human baseline.
-  \item \textbf{Small human task-split budget for selective risk control.} While task-clustered Learn-Then-Test (\cref{thm:clustered_ltt}) achieves $100\%$ threshold selection and $45$--$64\%$ acceptance at $n=100$ tuning tasks, on the $50$-task human cohort ($n=25$ tuning tasks) it selects a threshold on only $12.2\%$ of splits at $\alpha=0.15$, reflecting the fundamental finite-sample cost of valid clustered guarantees at small $n$.
-  \item \textbf{Reference-free witness prerequisites.} Our $100\%$ certified recall ($240/240$) and $0/120$ false alarms on $40$ scalar \texttt{Nat}/\texttt{Bool} tasks ($30$ synthetic, $10$ real) assume an executable Python reference oracle $P_t$ and a cleanly aligned Lean function definition $\mathrm{fn}_{\mathrm{gold}}$ and precondition $\mathrm{Pre}$ (under which the aligned text-only baseline also reaches $0/40$ FA).
-  When specifications target richer types, unexecutable domains, or long wild agent files ($29/32$ wild files required middle-truncation, omitting $313/830$ theorems), automated Lean witness synthesis did not run, and structural-plus-literal-syntax flagging failed its preregistered hypotheses while hitting $2$--$7/16$ $5.0$-rated controls.
-  \item \textbf{Solver timeouts and proof-engine boundaries.} A valid Lean witness certifies a defect with zero false alarms (\cref{prop:zero_fa}), but a failed or timed-out witness search (such as the shared $120.091$~s \texttt{gcd} timeout in our $16$-task audit) remains unresolved rather than certifying soundness.
-  \item \textbf{Provenance and harness hygiene.} Git history cannot establish preregistration order for every early development study, and one early model harness failed its label-in-prompt sanity check ($r=0.622<0.99$) before being retained under a dated amendment (\cref{app:harness,app:prov}).
-\end{itemize}
+\paragraph{Who and what transfers.}
+Our two cohorts share a benchmark and differ in several ways at once.
+They have distinct task identifiers, but related algorithms can recur.
+The anonymous analysis inputs do not establish disjoint raters or solver families.
+Repeated splits reuse the same $50$ tasks.
+Task bootstrap intervals condition on the fitted models and the available reviews.
+They exclude uncertainty from refitting or drawing a different panel of reviewers.
+We have no sealed confirmation on unseen task families, solvers and raters.
+
+\paragraph{Where verification applies.}
+The controlled banks provide an aligned function, unrestricted preconditions and a specification that can be checked against that function.
+A proof of disagreement with the supplied definition cannot establish the user's intent.
+Unedited Lean files often split obligations across many definitions and theorems.
+Our Python check leaves their joint satisfaction unresolved.
+Choosing files by rating also prevents estimating the population frequency of specification defects.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-Formal verification guarantees code matches its specification, not that an AI-written specification matches human intent.
-We showed that rank-correlation evaluation masks severe leniency and Murphy miscalibration ($\mathrm{MCB}$), that naive artifact-level threshold selection breaks finite-sample selective risk control across multi-artifact tasks, and that uncued defect benchmarks are routinely solved by surface lexical heuristics.
-Our Two-Stage Neuro-Symbolic Specification-Trust Framework addresses these failure modes operationally: Stage~1 combines strictly proper $\RPS$ evaluation, Murphy decomposition, epistemic abstention, and task-clustered LTT (\cref{thm:clustered_ltt}); Stage~2 eliminates the human-gold-Lean bottleneck on scalar \texttt{Nat}/\texttt{Bool} tasks via reference-free dual-channel executable-oracle + Lean~4.22.0 witness verification (\cref{prop:zero_fa}), certifying $240/240$ soundness and completeness defects across $40$ tasks ($14$ domains) with $0/120$ false alarms (matching an already-ceiling aligned text judge while providing kernel certificates).
-On a $32$-file wild slice, structural-plus-literal-syntax auditing fails its preregistered hypotheses despite single-model $-1.48$-point separation ($p=0.0068$), underscoring the remaining gap to arbitrary multi-theorem Lean files.
-Stand-alone LLM judges are not yet trustworthy replacements for human specification reviewers, but pairing proper-score risk control with kernel-checked constructive witnesses turns specification judging from an unvalidated heuristic into an auditable, falsifiable engineering primitive.
+A useful coverage judge should improve on both a constant forecast and a simple combination of available judges.
+The unfitted average was a strong baseline across our two cohorts.
+Training by ranked probability score improved on a fixed mapping of correlation scores, but its advantage over fitted Pearson scores was uncertain.
+For controlled defects, verification made rejections independently checkable even when classification was already perfect.
+The open problem is to produce that evidence for the missing requirements in ordinary model-written specifications.

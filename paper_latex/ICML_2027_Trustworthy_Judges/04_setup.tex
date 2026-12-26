@@ -1,5 +1,5 @@
 % !TEX root = 00_main.tex
-\section{Framework: Proper Scores, Clustered Risk Control, and Constructive Witnesses}
+\section{Rating Forecasts and Defect Witnesses}
 \label{sec:setup}
 
 \paragraph{Formal specification coverage (FSC) and proper ordinal scoring.}
@@ -9,32 +9,41 @@ A judge outputs a six-category forecast $q_i\in\Delta^5$, evaluated by normalize
 \begin{equation}
   S(q,r)=\tfrac15\sum_{c=0}^{4}(Q_c-\mathbf 1\{r\le c\})^2,\quad Q_c=\sum_{j\le c}q_j.
 \end{equation}
-averaged within each artifact and then equally across artifacts.
+We average $S$ within each file, then equally across files.
 Cross-entropy ($\CE$) and total variation distance ($\TVD$) are secondary metrics; Spearman and Pearson correlations are secondary diagnostics because squared error decomposes into bias, scale mismatch, and $2s_xs_y(1-r)$, making correlation blind to positive-affine shifts (\cref{app:derivations}).
 Using isotonic pool-adjacent-violators (PAV) regression~\citep{gneiting2023regression}, $\RPS=\mathrm{UNC}-\mathrm{DSC}+\mathrm{MCB}$, where $\mathrm{MCB}=S(f_p,f_h)-S(f_{\mathrm{iso}},f_h)\ge 0$ isolates miscalibration.
-Every judge is compared against the training-task \emph{set-aware constant} (computed separately per cohort before pooling) using $10{,}000$-draw task-cluster bootstrap $95\%$ intervals~\citep{field2007bootstrapping}; opened-panel refits are strictly diagnostic.
+We compare paired forecasts on the same files with $10{,}000$ task bootstrap draws.
+In the pooled study, the constant is estimated separately in each cohort from other folds.
+For cross-cohort transfer, only source ratings are available for fitting.
 
-\paragraph{Stage 1: Finite-sample task-clustered selective risk control.}
+\paragraph{Task-level control of false acceptance.}
 Suppose each task $t\in\{1,\dots,T\}$ yields $m_t$ candidate artifacts with bounded selective acceptance loss $\ell_{t,j}(\lambda)=\mathbf 1\{s_{t,j}\ge\lambda \land d_{t,j}=1\}\in[0,1]$ at threshold $\lambda\in\Lambda=\{\lambda_1>\dots>\lambda_K\}$, where $s_{t,j}$ is the judge's validity score and $d_{t,j}\in\{0,1\}$ indicates a specification defect.
 Define the task-cluster average loss $L_t(\lambda)=\frac{1}{m_t}\sum_{j=1}^{m_t}\ell_{t,j}(\lambda)\in[0,1]$ and population task-level selective risk $R(\lambda)=\mathbb E[L_t(\lambda)]$.
-Given $n$ i.i.d.\ Learn-Then-Test (LTT) tuning tasks, let $p_{\mathrm{HB}}(\hat R_n(\lambda),n,\alpha)\in[0,1]$ be the valid Hoeffding--Bentkus $p$-value for $H_0(\lambda):R(\lambda)>\alpha$~\citep{bates2021distribution}.
+Given $n$ i.i.d.\ Learn-Then-Test (LTT) tuning tasks, let $p_{\mathrm{HB}}(\hat R_n(\lambda),n,\alpha)\in[0,1]$ be the published Hoeffding--Bentkus $p$-value using the literal ceiling rule $\lceil n\hat R_n(\lambda)\rceil$ for $H_0(\lambda):R(\lambda)>\alpha$~\citep{bates2021distribution,angelopoulos2025learn} (using $\lfloor n\hat R_n(\lambda)\rfloor$ is invalid for fractional task losses: on $\{0,0.95\}$ at $n=25$, $\alpha=0.15$, mean $0.151$, floor rejection reaches $0.0756>0.05$, whereas literal ceiling passes $450$ binary and $7{,}920$ two-point fractional-family exact checks with zero violations).
 Fixed-sequence LTT~\citep{angelopoulos2025learn} scans $\lambda_1,\dots,\lambda_K$ from strictest to most permissive and selects the last threshold $\hat\lambda$ before the first index where $p_{\mathrm{HB}}>\delta$ (returning the empty set $\emptyset$, with convention $R(\emptyset)=0$, if $p_{\mathrm{HB}}>\delta$ at $\lambda_1$).
 
-\begin{theorem}[Task-Clustered Selective Risk Control]
-\label{thm:clustered_ltt}
+\begin{proposition}[Task-Clustered Selective Risk Control; \citealt{bates2021distribution,angelopoulos2025learn}]
+\label{prop:clustered_ltt}
 Under i.i.d.\ LTT tuning tasks $t=1,\dots,n$ with bounded artifact losses $\ell_{t,j}(\lambda)\in[0,1]$, (i) every task-cluster average satisfies $L_t(\lambda)\in[0,1]$, and (ii) fixed-sequence testing over $\Lambda$ guarantees the unconditional bound $\Pr\!\bigl(R(\hat\lambda)>\alpha\bigr)\le\delta$ for every finite $n$, $\alpha\in(0,1)$, and $\delta\in(0,1)$ (with $R(\emptyset)=0$).
-\end{theorem}
-The deterministic cluster-bound and first-unsafe-index reduction lemmas are machine-checked in Lean~4.22.0 with zero \texttt{sorry} (\cref{app:derivations}); combining them with the published Hoeffding--Bentkus tail inequality yields \cref{thm:clustered_ltt}.
-Treating intra-task artifacts as independent violates i.i.d.\ sampling and inflates miscoverage above $\delta$ (\cref{sec:pillar1}).
+\end{proposition}
+Lean~4.22.0 machine-checks two deterministic helper declarations (\texttt{cluster\_sum\_bounded} and \texttt{fixed\_sequence\_first\_unsafe}) with zero \texttt{sorry} (\cref{app:derivations}); Lean does \emph{not} formalize random variables, independence, $p$-values, or population-risk control, which rest on the cited Hoeffding--Bentkus and LTT results under independent bounded task losses.
+This guarantee concerns the joint event of accepting a file and making an error, averaged within tasks.
+It does not bound the fraction of errors among accepted files or the probability of exceeding the risk target conditional on choosing a threshold.
+Treating related files as independent can invalidate the sampling argument.
 
-\paragraph{Stage 2: Reference-free dual-channel constructive witness verification.}
-When a candidate specification $\mathrm{Post}_{\mathrm{cand}}(f,x)$ is flagged or uncertain and \emph{no human gold Lean specification exists}, we pair an executable Python oracle $P_t$ (with Lean definition $\mathrm{fn}_{\mathrm{gold}}$ differential-tested against $P_t$) with clean-scope Lean~4.22.0 kernel verification of two untrusted-input-free existential obligations:
+\paragraph{Constructive witnesses without gold statements.}
+To check a defect without a human gold Lean specification, we require an executable Python oracle $P_t$ and an aligned Lean definition $\mathrm{fn}_{\mathrm{gold}}$.
+Differential tests check agreement on sampled inputs.
+The verifier asks Lean to check one of two existential statements:
 \begin{align}
   \text{Ch.\ 1:}\ &\exists x,\ \mathrm{Pre}(x)\land \neg\mathrm{Post}_{\mathrm{cand}}(\mathrm{fn}_{\mathrm{gold}},x),\\
   \text{Ch.\ 2:}\ &\exists f_{\mathrm{bug}},\ \bigl(\forall x,\ \mathrm{Pre}(x)\to \mathrm{Post}_{\mathrm{cand}}(f_{\mathrm{bug}},x)\bigr)\nonumber\\
   &\quad\land \bigl(\exists x,\ \mathrm{Pre}(x)\land f_{\mathrm{bug}}(x)\neq \mathrm{fn}_{\mathrm{gold}}(x)\bigr).
 \end{align}
-Untrusted LLM outputs ($x$ or $f_{\mathrm{bug}}$) appear \emph{only} inside the proof tactic block (\texttt{refine}), never in the theorem statement, blocking theorem-splicing attacks; witnesses are accepted iff Lean~4.22.0 checks the proof using standard axioms $\{\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}\}$ only and $P_t(x)$ confirms the input satisfies $\mathrm{Pre}(x)$ and matches $\mathrm{fn}_{\mathrm{gold}}(x)$.
+The verifier inserts proposed witnesses in proof terms and keeps the statement fixed.
+We require successful kernel checking with only standard axioms and a Python check at the proposed input.
+These checks establish a defect relative to the given formalization.
+Finite differential tests cannot establish that the formalization implements the intended behavior everywhere.
 
 \begin{proposition}[Zero-False-Alarm Witness Soundness]
 \label{prop:zero_fa}

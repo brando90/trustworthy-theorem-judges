@@ -8,6 +8,7 @@
 
 | Home | Status |
 | --- | --- |
+| [87. Specification judges across cohorts and matched controls](87_compare_specification_judges_across_human_cohorts_and_matched_witness_controls_start_25Dec2026_end_25Dec2026/results.md) | The three-judge average beat fitted alternatives on both 25-task targets. Matched verification added proof evidence and changed no seeded classifications. Completed 12-25-2026. |
 | [01_veribench_25_tasks_3_samples_5_raters_judge_evaluation_start_03May2026_end_29Sep2026](01_veribench_25_tasks_3_samples_5_raters_judge_evaluation_start_03May2026_end_29Sep2026/README.md) | Original human-rating evidence and subsequent judge analyses; the source records remain the historical anchor. |
 | [03_predict_prover_success_from_saved_judge_scores_1024_outputs_start_06Nov2026_end_06Nov2026](03_predict_prover_success_from_saved_judge_scores_1024_outputs_start_06Nov2026_end_06Nov2026/README.md) | Completed retrospective prover-outcome analysis. |
 | [04_test_prover_success_predictions_on_unseen_tasks_start_06Nov2026](04_test_prover_success_predictions_on_unseen_tasks_start_06Nov2026/README.md) | **Paused:** phase 0 is complete; phases 1–4 remain unstarted, gated on statement-context coverage and funding. |

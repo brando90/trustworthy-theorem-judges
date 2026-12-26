@@ -7,7 +7,9 @@ Guarantees enforced programmatically on ALL 40/40 tasks:
   2. 280/280 Lean 4.22.0 kernel-verified theorems (40 x 7) with standard axioms
      {propext, Classical.choice, Quot.sound} only (0 sorryAx, 0 Lean.ofReduceBool).
   3. Zero tautological rendered Post_prop (checked explicitly after substituting f -> fn_name).
-  4. Zero `>=`, `>`, `0 +`, `+ 0`, or `const = var` rewrite-only cues anywhere in the bank.
+
+The separate cue audit (results/cue_gate81.json) reports residual equality cues.
+Maximum absolute count differences are 1 for `const = var` and 2 for `var = const`.
 """
 from __future__ import annotations
 
@@ -34,8 +36,8 @@ def sha_bytes(b: bytes) -> str:
 
 
 # 40 real VB256 tasks across 14 safety-critical domains (max 3 tasks/domain = 7.5%).
-# Each task uses symmetric conjunct swapping and clean algebraic/logical rewrites
-# with ZERO `≥`, `>`, `0 +`, `+ 0`, or `const = var` cues.
+# Conjunct swaps and algebraic/logical rewrites can retain surface cues.
+# See max_abs_op_deltas in results/cue_gate81.json for the measured differences.
 TASKS = [
     # --- 1. aerospace (3) ---
     dict(

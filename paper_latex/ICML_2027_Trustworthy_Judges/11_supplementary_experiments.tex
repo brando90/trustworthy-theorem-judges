@@ -602,7 +602,7 @@ Leak-free in-fold post-hoc ordinal fitting (\texttt{M2\_pearson\_recal}, $0.0811
 \paragraph{Experiment 79: $N=24$ cue-matched, wrong-program-certified VB256 benchmark.}
 To resolve Experiment~75's full-lexical classifier ($0.0088$) and Experiment~76's unresolved semantic redundancy, Experiment~79 builds $N=24$ kernel-clean VB256 tasks across $6$ domains ($17$ MIT 6.858 \texttt{security}, $3$ \texttt{easy}, $1$ \texttt{finance}, $1$ \texttt{gov\_cert}, $1$ \texttt{rfc}, $1$ \texttt{crypto}; $16/24$ brand-new vs.\ Experiment~71; $432/432$ valid calls across three frontier companies).
 Every task carries $7$ Lean~4.22.0 kernel-verified theorems ($168/168$ total, standard axioms only, zero \texttt{sorryAx}/\texttt{ofReduceBool}), including \texttt{exp79\_gold\_unique} (uniqueness-complete $\text{Post\_gold}$ for \texttt{fn\_def} under \texttt{Pre}) and a Lean-proved wrong program $f_{\text{bug}}$ certifying every \texttt{wrong\_prog\_incomplete} mutant strictly weaker ($100\%$ non-redundant).
-On the pre-declared 12-feature operator-count/length representation, gold-free Outer-LOTO is pure chance ($0.2244/0.2156$ vs.\ constant $0.2222$; post-hoc audit noted residual algebraic-identity rewrite tokens \texttt{0 +} and \texttt{const = var} giving 4-regex LOTO LogReg $\text{RPS}=0.1460$); with-gold Outer-LOTO reaches $0.1219$ (\texttt{full\_lexical\_rf}, AUROC $0.8984$) and $0.1094$ (\texttt{sim\_only\_rf}, AUROC $0.8906$).
+On the pre-declared 12-feature operator-count/length representation, gold-free Outer-LOTO scores are close to the constant ($0.2244/0.2156$ vs.\ constant $0.2222$; post-hoc audit noted residual algebraic-identity rewrite tokens \texttt{0 +} and \texttt{const = var} giving 4-regex LOTO LogReg $\text{RPS}=0.1460$); with-gold Outer-LOTO reaches $0.1219$ (\texttt{full\_lexical\_rf}, AUROC $0.8984$) and $0.1094$ (\texttt{sim\_only\_rf}, AUROC $0.8906$).
 Gold-supplied \texttt{M2} reaches RPS $0.0062$ $[0.0018,0.0144]$ (Opus, $0/24$ FA), $0.0275$ $[0.0000,0.0686]$ (Astra, $2/24$ FA), and $0.0001$ $[0.0000,0.0002]$ (Gemini, $0/24$ FA), confirming H79a vs.\ Constant, vs.\ paired \texttt{full\_lexical\_rf} (Holm $p\le 0.0015$), and vs.\ stronger paired \texttt{sim\_only\_rf} (Holm $p\le 0.0073$) on $3/3$ models, and confirming H79b vs.\ byte-matched \texttt{M1\_equiv} ($11/24$, $22/24$, $6/24$ rewrite FA; $\Delta\text{RPS}=-0.1172$, $-0.2685$, $-0.0808$; joint $m=9$ Holm $p\le 0.0015$) on $3/3$ models.
 H79c detection asymmetry is not confirmed ($24/24$ ceiling detection on both defect classes, Holm $p=1.0000$; RPS significant on Opus only).
 Excluding $4/24$ custom \texttt{build\_bank79.py} templates diverging from \texttt{source.py} ($N=20$) yields $0/20$ \texttt{M2} FA on $3/3$ models and confirms H79b on $3/3$ ($-0.0872$, $-0.2885$, $-0.0314$; all Holm $p<10^{-4}$).
@@ -620,8 +620,8 @@ All three models' sole unattempted miss on \texttt{wrong\_prog\_incomplete} occu
 \end{figure*}
 
 \paragraph{Experiment 81: Reference-free dual-channel executable-oracle + Lean~4.22.0 witness verification across $N=40$ multi-domain safety-critical tasks.}
-Removing human gold Lean specifications entirely, Experiment~81 evaluates $N=40$ real VB256 tasks across $14$ safety-critical domains (\texttt{aerospace}, \texttt{compilers}, \texttt{concurrent}, \texttt{critical\_infra}, \texttt{crypto}, \texttt{finance}, \texttt{gov\_cert}, \texttt{hardware}, \texttt{hypervisor}, \texttt{medical\_oss}, \texttt{memory\_bugs}, \texttt{os\_embedded}, \texttt{regulated}, \texttt{rfc}; max $3/40=7.5\%$ per domain), backed by $280/280$ standard-axiom Lean~4.22.0 proofs and $4{,}400/4{,}400$ Python--Lean differential-oracle fidelity checks ($0$ \texttt{source.py} divergences; $10/10$ adversarial theorem-splicing exploits blocked; \cref{supp:fig:exp81_reffree}).
-Gold-free $16$-feature Outer-LOTO lexical classifiers are at chance (logistic regression $\RPS=0.2227$, AUROC $0.5548$; random forest $\RPS=0.2149$, AUROC $0.6289$ vs.\ constant $0.2222$).
+Removing human gold Lean specifications entirely, Experiment~81 evaluates $N=40$ VB256 tasks ($30$ synthetic and $10$ real-code) across $14$ safety-critical domains (\texttt{aerospace}, \texttt{compilers}, \texttt{concurrent}, \texttt{critical\_infra}, \texttt{crypto}, \texttt{finance}, \texttt{gov\_cert}, \texttt{hardware}, \texttt{hypervisor}, \texttt{medical\_oss}, \texttt{memory\_bugs}, \texttt{os\_embedded}, \texttt{regulated}, \texttt{rfc}; max $3/40=7.5\%$ per domain), backed by $280/280$ standard-axiom Lean~4.22.0 proofs and $4{,}400/4{,}400$ Python--Lean differential-oracle fidelity checks ($0$ \texttt{source.py} divergences; $10/10$ adversarial theorem-splicing exploits blocked; \cref{supp:fig:exp81_reffree}).
+Gold-free $16$-feature Outer-LOTO lexical classifiers pass the study's cue screen (logistic regression $\RPS=0.2227$, AUROC $0.5548$; random forest $\RPS=0.2149$, AUROC $0.6289$ vs.\ constant $0.2222$).
 Across $720/720$ valid reference-free calls (zero \texttt{gold\_spec} leakage) and $360/360$ replayable Lean~4.22.0 + executable Python witness receipts, all $3/3$ frontier model families (Claude Opus~5.5, GPT-6 Astra, Gemini~4 Neon High) achieve $0/40$ certified false alarms (CP95 $[0.000,0.088]$; $0/120$ pooled), $40/40$ Lean-verified unsoundness witnesses, and $40/40$ Lean-verified wrong-program ($f_{\text{bug}}$) incompleteness witnesses ($240/240=100.0\%$ total certified defect recall; certified $\RPS=0.0000$ on $3/3$; unglossed Arm~2 raw \texttt{p\_sound} $\RPS$ is $0.2929$--$0.3333$ because models output high \texttt{p\_sound} on sound-but-incomplete items).
 Cleanly aligning \texttt{fn\_def} and \texttt{Pre} with \texttt{source.py} also gave text-only \texttt{M1\_equiv} $0/40$ rewrite FA and $80/80$ recall ($\text{AUROC}=1.0000$) on all three models (so H81a is \texttt{NOT\_CONFIRMED} at ceiling, while H81b is \texttt{CONFIRMED} at $3/3$ $100\%$ certified recall and H81c is \texttt{CONFIRMED} on $2/3$ models—Opus $0.0011\to 0.0000$, Gemini $3.67\times 10^{-5}\to 0.0000$, Holm $m=6$ $p<0.0001$—reflecting hard $\{0,1\}$ kernel-certificate snapping over probability hedging).
 
@@ -644,28 +644,75 @@ Preregistered hypotheses H82a and H82b are honestly reported as \texttt{NOT\_CON
 \label{supp:fig:exp82_wild}
 \end{figure*}
 
-\paragraph{Experiment 83: Formal finite-sample task-clustered selective risk control (Lean~4.22.0 + $1{,}000$-trial validation).}
-Experiment~83 machine-checks five deterministic theorems in Lean~4.22.0 core (zero \texttt{sorry}, zero \texttt{ofReduceBool}; zero axioms on the three zero-false-alarm witness soundness theorems and \texttt{\{propext, Quot.sound\}} on \texttt{cluster\_sum\_bounded} and \texttt{fixed\_sequence\_first\_unsafe}) and validates finite-sample risk control across $1{,}000$ trials at $\delta=0.05$ and $\alpha\in\{0.05,0.10,0.15\}$ (\cref{supp:fig:exp83_risk}).
-On \texttt{HighICC\_Clustered\_100x6\_Pop} ($1{,}000$ fresh i.i.d.\ $100$-task synthetic Gaussian LTT tuning draws evaluated against a $20{,}000$-task population oracle), Task-Clustered Learn-Then-Test holds Monte Carlo population miscoverage to $0.0000 / 0.0010 / 0.0020$ ($\le 0.05$; $100\%$ selection and $45.1\%$--$64.2\%$ acceptance at $\alpha\in\{0.10,0.15\}$), whereas Naive Artifact-Level Learn-Then-Test violates $\delta=0.05$ everywhere ($0.1040 / 0.0620 / 0.1420$).
-On \texttt{Exp50\_Human449\_Astra} ($50/50$ finite held-out task splits), Task-Clustered Learn-Then-Test holds exceedance to $0.0000 / 0.0000 / 0.0150$ ($\text{select}=0.000$ at $\alpha\in\{0.05,0.10\}$ and $0.122$ at $\alpha=0.15$, with $\text{uncond\_acc}=0.074$, $\text{cond\_acc}=0.607$), whereas Naive Artifact-Level exceeds $\delta$ by $2.3\times$--$4.4\times$ ($0.1200 / 0.1140 / 0.2190$).
-On \texttt{Exp79\_VB256\_M1equiv\_Opus} ($24$ tasks, $n_{\text{tune}}=12$), Task-Clustered Learn-Then-Test selects $0.0\%$ across all $\alpha\in\{0.05,0.10,0.15\}$ while Naive Artifact-Level achieves $0.0000$ exceedance and $28.5\%$--$31.6\%$ acceptance.
+\paragraph{Experiment 83: Task-clustered selective risk control (Lean~4.22.0 deterministic declarations + Amendment~03 literal-ceiling validation).}
+Experiment~83 machine-checks five deterministic declarations in Lean~4.22.0 core (zero \texttt{sorry}, zero \texttt{ofReduceBool}; zero axioms on the three witness-channel soundness declarations and \texttt{\{propext, Quot.sound\}} on \texttt{cluster\_sum\_bounded} and \texttt{fixed\_sequence\_first\_unsafe}); Lean does \emph{not} formalize random variables, independence, $p$-values, or population-risk control.
+Following a post-run ceiling correction (Amendment~03, replacing an invalid floor rule that hit $0.0756>0.05$ on $\{0,0.95\}$ fractional losses with the published literal $\lceil n\hat R_n\rceil$ Bentkus rule verified on $450$ binary + $7{,}920$ fractional-family exact checks with zero violations), we evaluate $1{,}000$ trials at $\delta=0.05$ and $\alpha\in\{0.05,0.10,0.15\}$ (\cref{supp:tab:exp83_risk}).
+On \texttt{FinitePopulation\_Clustered\_100x6\_Secondary} ($1{,}000$ i.i.d.\ $100$-task draws against a fixed $20{,}000$-task finite population), Task-Clustered LTT holds finite-population miscoverage to $0.0030 / 0.0010 / 0.0070$ ($\le 0.05$; $82.6\%$--$100\%$ selection, $19.7\%$--$64.7\%$ unconditional acceptance), whereas Naive Artifact-Level LTT violates $\delta=0.05$ everywhere ($0.1030 / 0.0670 / 0.1450$).
+On \texttt{Exp50\_Human449\_Astra} ($25$ tuning and $25$ held-out tasks per split, sampled without replacement), Task-Clustered LTT holds unconditional exceedance to $0.0000 / 0.0000 / 0.0110$ ($11/1{,}000$; $\text{select}=0/1{,}000$ at $\alpha\in\{0.05,0.10\}$ and $120/1{,}000$ at $\alpha=0.15$, with $\text{uncond\_acc}=0.071$, $\text{cond\_acc}=0.595$, and conditional selected-split exceedance $11/120=0.0917>0.07$, so practical selected-split risk control is not established), whereas Naive Artifact-Level exceeds $\delta$ by $2.4\times$--$3.9\times$ ($0.1200 / 0.1430 / 0.1970$).
+On \texttt{Exp81\_M1Equiv\_Astra} ($40$ tasks), clustered LTT selects $1{,}000/1{,}000$ at $\alpha=0.15$ with $0/1{,}000$ exceedance ($33.3\%$ acceptance); $10/12$ primary real pairs have zero selections (including $0\%$ on \texttt{Exp68}, \texttt{Exp70} [$63/64$ available-case], and secondary \texttt{Exp79}).
 
-\begin{figure*}[t]
+\begin{table}[htbp]
+\centering\small
+\caption{Corrected Experiment~83 human-panel analysis.
+Each row uses $1{,}000$ splits of $25$ tuning and $25$ evaluation tasks.
+With no threshold selected, conditional exceedance is undefined.}
+\label{supp:tab:exp83_risk}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Clustered rule} & Artifact rule\\
+Target & Selected & Exceeded overall & Exceeded if selected & Exceeded overall\\
+\midrule
+$0.05$ & 0 & 0/1,000 & --- & 120/1,000\\
+$0.10$ & 0 & 0/1,000 & --- & 143/1,000\\
+$0.15$ & 120 & 11/1,000 & 11/120 & 197/1,000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Experiment 85: Non-scalar hard algorithmic reference-free dual-channel witness verification ($N=30$, $6$ data-structure families).}
+Experiment~85 extends the witness study beyond Experiment~81's scalar \texttt{Nat}/\texttt{Bool} signatures to $N=30$ non-scalar tasks ($5$ each across \texttt{List Nat}, \texttt{List Int}, \texttt{Option Nat}, \texttt{Nat}$\times$\texttt{Nat}, algebraic \texttt{BTree}, and \texttt{List(Nat$\times$Nat)}; $90$ items, $210/210$ standard-axiom Lean~4.22.0 proofs, $3{,}300/3{,}300$ Python--Lean differential checks, 18-feature gold-free Outer-LOTO cue gate passed: LogReg $\RPS=0.2233$/AUROC $0.6247$, RF $0.2130$/$0.6294$ vs.\ $0.2222$; $100\%$ trusted controls; $540/540$ valid calls, $270/270$ receipts, zero human gold Lean specs; \cref{supp:fig:exp85_nonscalar}).
+All three frontier models (Claude Opus~5.5, Gemini~4 Neon High, Gemini~4 Carbon High) certify $0/30$ false alarms (CP95 $[0.000,0.116]$; $0/90$ pooled descriptive), $30/30$ unsoundness witnesses, and $30/30$ non-scalar $f_{\mathrm{bug}}$ witnesses ($180/180=100\%$ certified recall, certified $\RPS=0.0000$ vs.\ \texttt{M1\_equiv} $4.54\times 10^{-6}$--$0.0015$, Holm $m=6$ $p\le 0.0005$: exact $2^{16}$ enumeration on Carbon $k=16$, conservative $10{,}000$-flip Monte Carlo fallback on Opus/Neon $k=30$).
+Because all $30$ tasks use \texttt{Pre := True} and expose aligned \texttt{fn\_def}, \texttt{M1\_equiv} also hits $0/30$ FA and $60/60$ recall on $3/3$ models (\texttt{H85a} \texttt{NOT\_CONFIRMED} at ceiling; \texttt{H85b} and \texttt{H85c} \texttt{CONFIRMED}); on Opus, $28/180$ default-CLI context-overflow calls were retried with minimal system-prompt/strict-MCP flags (identical user-prompt SHA-256 across $540/540$).
+
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=0.95\textwidth]{figures/fig_exp83_clustered_selective_risk_control.pdf}
-\caption{Experiment~83 finite-sample task-clustered selective risk control ($\delta=0.05$, $1{,}000$ trials). Task-Clustered Learn-Then-Test holds exact population miscoverage $\le 0.0020$ and human held-out exceedance $\le 0.0150$, whereas Naive Artifact-Level Learn-Then-Test violates $\delta=0.05$ at every risk level $\alpha\in\{0.05,0.10,0.15\}$.}
-\label{supp:fig:exp83_risk}
-\end{figure*}
+\includegraphics[width=.88\linewidth,height=.23\textheight,keepaspectratio]{figures/fig_exp85_nonscalar_dual_witness.pdf}
+\caption{Experiment~85 non-scalar reference-free dual-channel witness verification ($N=30$ tasks across $6$ data-structure families, $540/540$ valid calls, $270/270$ Lean~4.22.0 + Python receipts, zero gold specs). All three frontier models certify $60/60$ defects ($180/180=100\%$) with $0/30$ certified false alarms ($\RPS=0.0000$).}
+\label{supp:fig:exp85_nonscalar}
+\end{figure}
+
+\paragraph{Experiment 86: Zero-truncation full-signature wild multi-theorem audit + Python-disagreement witness filter ($N=100$ wild files, $N=40$ slice).}
+Experiment~86 removes Experiment~82's truncation and zero-execution bottlenecks by extracting all $2{,}731/2{,}731$ theorem/lemma signatures across all $100$ wild agent Lean files ($0$ omitted; $1/100$ statement vacuous \texttt{: True} \texttt{item093}, $0/100$ custom \texttt{axiom}, $5/100$ proof-body-only \texttt{sorry}) and running $119/120$ valid reference-free calls on a stratified $N=40$ slice ($20$ low-rated $\le 4.5$ vs.\ $20$ $5.0$-rated controls, $8/20$ same-task; $1/40$ genuine $300$~s timeout on Carbon \texttt{item011} reported on $39/40$ available-case; \cref{supp:fig:exp86_wild}).
+On the histogram version of RPS, Opus scored $0.0620$.
+Its difference from the within-slice leave-one-task-out constant was $-0.0368$ $[-0.0771,-0.0073]$.
+Neon's difference was $-0.0348$ $[-0.0874,0.0016]$.
+Only Opus cleared the primary criterion, fewer than the required two models.
+Using the full $100$ files for the constant instead changes the count to two.
+The check removed one low-rated flag each from Opus and Neon on the same timed-out case.
+It removed no flags on highest-rated files.
+The flagged-minus-unflagged mean difference was $-3.312$ $[-3.654,-2.977]$ for Opus, based on three flagged files.
+For Neon and Carbon the intervals included zero.
+The item-level permutation criterion passed under the original prompt interpretation but failed when a nonempty symbol was required.
+The task bootstrap excluded draws without both groups, namely $395$, $105$ and $121$ of $10{,}000$ for Opus, Neon and Carbon respectively.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.88\linewidth,height=.23\textheight,keepaspectratio]{figures/fig_exp86_zero_truncation_wild_oracle.pdf}
+\caption{Experiment~86 on $40$ selected files, with $119/120$ valid responses.
+A proposed Python implementation can disagree with the source even when it violates the Lean specification.
+A flag therefore does not certify incompleteness.}
+\label{supp:fig:exp86_wild}
+\end{figure}
 
 \begin{table}[t]
-\caption{Summary of Reviewer-2 and decision-theoretic defense studies (Experiments 70--83; Lean~4.22.0 verified; clipped CE at $\varepsilon=10^{-6}$).}
+\caption{Summary of stress tests and decision rules (Experiments 70--86; mixed evidence, clipped CE at $\varepsilon=10^{-6}$).}
 \label{supp:tab:e70_73}
 \centering\footnotesize\setlength{\tabcolsep}{2.5pt}
 \resizebox{\linewidth}{!}{\begin{tabular}{llcccl}
 \toprule
 Exp & Focus ($N$) & Opus 5.5 & GPT-6 Astra & Gemini 4 Neon & Key Verified Verdict\\
 \midrule
-70 & Real alg.\ \texttt{M1L}/\texttt{M0L} ($16$) & $16/16$; M0L $1.68\to 0.69$ & $16/16$; M0L $6.18\to 0.69$ & $16/16$; M0L $4.61\to 0.69$ & $3/3$ H70a/b/c confirmed; $\text{ECE}=0.0000$\\
+70 & Real alg.\ \texttt{M1L}/\texttt{M0L} ($16$) & $16/16$; M0L $1.68\to 0.69$ & $16/16$; M0L $6.18\to 0.69$ & $16/16$; M0L $4.61\to 0.69$ & $3/3$ amended gate only; $\text{ECE}=0.0000$; $12/12$ branch-literal cues\\
 71 & VB256 \texttt{M1}/\texttt{M2} ($16$) & $0.255\to 0.131^*$ & $0.327\to 0.205$ & $0.269\to 0.091^*$ & H71a $2/3$; M1 fails $0/3$; H71c $3/3$\\
 72 & Murphy PAV + triage & MCB $0.101\to 0.005$ & MCB $0.083\to 0.000$ & MCB $0.086\to 0.002$ & Exp 50 Astra 44.4\% emp.\ MCB; Platt hurts 10:1\\
 73 & Ensembles + witness ($64$) & \multicolumn{3}{c}{Log-odds RPS: E68 $0.0012$, E69 $0.0004$, E71 M2 $0.1215$} & H73a n.c.\ (E71 M1 CE $1.39$); Part B withdrawn; E74/76 replace\\
@@ -678,7 +725,9 @@ Exp & Focus ($N$) & Opus 5.5 & GPT-6 Astra & Gemini 4 Neon & Key Verified Verdic
 80 & Dual witness ($24$) & $0/24$; $24/24$; $22/24$ & $0/24$; $24/24$; $23/24$ & $0/24$; $24/24$; $23/24$ & H80a $0/24$ FA ($3/3$); $46$--$47/48$ total Lean-certified recall\\
 81 & Ref.-free dual witness ($40$) & $0/40$; $40/40$; $40/40$ & $0/40$; $40/40$; $40/40$ & $0/40$; $40/40$; $40/40$ & Zero gold specs; $240/240$ ($100\%$) recall, $0/120$ FA, $\RPS=0.0000$\\
 82 & Wild agent audit ($100$/$32$) & $5/16$ vs $2/16$ ($-1.07$) & $7/16$ vs $7/16$ ($-0.32$) & $6/16$ vs $2/16$ ($-1.48^*$) & $5$ \texttt{sorry}, $1$ \texttt{: True}; Gemini Holm $p{=}0.0068$; H82a/b n.c.\\
-83 & Clustered LTT (Lean + $1$k) & \multicolumn{3}{c}{Pop.\ miscov.\ $\le 0.002$ vs.\ naive $0.062$--$0.142$; Human $\le 0.015$ vs.\ naive $0.114$--$0.219$} & $5/5$ Lean~4.22.0 core theorems; valid finite-sample risk control\\
+83 & Clustered LTT (Amend.\ 03) & \multicolumn{3}{c}{Finite-pop.\ $\le 0.007$ vs.\ naive $0.067$--$0.145$; Human uncond.\ $\le 0.011$ (cond.\ $0.092$) vs.\ naive $0.120$--$0.197$} & $5/5$ Lean~4.22.0 deterministic decls; $10/12$ real pairs $0\%$ sel.\\
+85 & Non-scalar dual wit.\ ($30$) & $0/30$; $30/30$; $30/30$ & Carbon: $0/30$; $60/60$ & Neon: $0/30$; $60/60$ & $6$ non-scalar families; $180/180$ cert., $0/90$ FA; H85a n.c.\ (ceiling)\\
+86 & Zero-trunc.\ wild ($100$/$40$) & $3/20$ vs $0/20$ ($-3.31$) & Carbon: $3/19$ vs $1/20$ & Neon: $3/20$ vs $1/20$ & $2{,}731$ thms visible; H86a n.c.\ ($1/3$); H86b prompt-cons.\ $3/3$, strict n.c.\\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -691,3 +740,72 @@ On the released scores of public judges (no new judge call; scales and prompts d
 The pre-registered rule (at least two of three benchmarks with a judge and dimension at $r\ge0.5$, $|\text{bias}|\ge0.3$ with an interval excluding zero and $\text{CCC}\le r-0.1$) is met by SummEval and HANNA and not by BiGGen.
 This is a statement about metric behaviour, not about the quality of any judge in this paper: it is not formal-specification judging, the judges are 2023-era, and the pre-registration and results share one commit, so git cannot show the order.
 The raw benchmark data are downloaded at pinned revisions by a fetch script and are not committed; the repository holds the checksums, scripts and metric tables.
+
+% Provenance: Experiment 87, summary.json, natural and transfer.
+\clearpage
+\paragraph{Experiment 87. Cross-cohort forecasts and matched controls.}
+The transfer analysis uses $195$ old and $254$ new ratings.
+We floor each component probability at $0.001$ and normalize before averaging, then repeat flooring and normalization.
+For each direction we use five fixed source-task folds, selecting by mean validation rating RPS over penalties $\{0,0.01,0.1,1,10\}$.
+Penalizing the norm of a scale-invariant Pearson predictor need not change its direction.
+For RPS training minus ordinal-fitted Pearson, the difference is $-0.0060$ $[-0.0105,-0.0015]$ on newer tasks and $+0.0082$ $[-0.0106,0.0329]$ on older tasks.
+For the post hoc fitted mixture minus the average the differences are $0.0164$ $[0.0102,0.0226]$ and $0.0095$ $[0.0033,0.0159]$.
+All intervals use $10{,}000$ paired task draws conditional on fixed forecasts.
+
+The paired Opus comparison instead uses the earlier $40$-file rating snapshot from Experiment~86.
+We verified candidate and Python hashes across the two sources and used identical ratings for both prompts.
+Gold-aware predictions came from Antigravity ($37$ files) and Claude Code ($3$ files).
+The signature-only witness prompt used Claude Code.
+The RPS difference was $-0.0383$ $[-0.0694,-0.0084]$ overall and $-0.0318$ $[-0.0638,0.0019]$ after excluding three tasks.
+Here we use rating RPS, which adds the mean within-file uncertainty term to histogram RPS without changing paired differences.
+On the $25$ files shared with Experiment~82, raw flags among nine top-rated files changed from one to zero for Opus and stayed at one for Neon.
+This comparison also changes instructions and proof visibility.
+
+
+\begin{table}[H]
+\centering
+\caption{Transfer and matched coverage forecasts in Experiment~87.
+RPS is averaged over individual ratings within each file.
+Cross-entropy (CE, nats) uses a $10^{-6}$ floor and renormalization.
+Total variation distance (TVD) compares predicted and observed distributions.
+We report Pearson $r$, Spearman $\rho$, Kendall $\tau_b$, predicted mean, signed bias and mean absolute error (MAE) against human means.
+Correlations are undefined for a fixed histogram.}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+Target & Forecast & RPS & CE & TVD & $r$ & $\rho$ & $\tau_b$ & Mean & Bias & MAE\\
+\midrule
+New & Unfitted average & 0.0323 & 0.5255 & 0.2368 & 0.9327 & 0.6690 & 0.5497 & 4.4423 & -0.1361 & 0.2700\\
+New & Source histogram & 0.2589 & 1.8667 & 0.7805 & --- & --- & --- & 2.6267 & -1.9517 & 2.0426\\
+New & Fixed-scale Pearson & 0.4076 & 4.4574 & 0.9291 & 0.4855 & 0.3367 & 0.2633 & 2.0433 & -2.5350 & 2.5433\\
+New & Fitted Pearson & 0.4034 & 3.6950 & 0.9193 & 0.4827 & 0.3368 & 0.2633 & 2.1164 & -2.4620 & 2.4719\\
+New & Six features, RPS & 0.3974 & 3.3941 & 0.9094 & 0.4767 & 0.2280 & 0.1799 & 2.1283 & -2.4501 & 2.4581\\
+New & Six features, CE & 0.4487 & 4.6369 & 0.9347 & 0.3426 & 0.2348 & 0.1834 & 1.9178 & -2.6606 & 2.6702\\
+New & Six features, Brier & 0.4207 & 3.8488 & 0.9221 & 0.3496 & 0.2943 & 0.2279 & 2.0286 & -2.5497 & 2.5622\\
+New & Means only & 0.0650 & 0.8490 & 0.4190 & 0.8640 & 0.5729 & 0.4692 & 4.0182 & -0.5601 & 0.6058\\
+New & Fitted mixture & 0.0487 & 0.7025 & 0.3480 & 0.9190 & 0.6143 & 0.5026 & 4.0967 & -0.4817 & 0.5211\\
+\midrule
+Old & Unfitted average & 0.1389 & 1.6460 & 0.5016 & 0.7226 & 0.6971 & 0.5437 & 2.9671 & 0.3404 & 0.8221\\
+Old & Source histogram & 0.3649 & 4.0429 & 0.7838 & --- & --- & --- & 4.5783 & 1.9517 & 2.0304\\
+Old & Fixed-scale Pearson & 0.2066 & 2.5518 & 0.5969 & 0.6356 & 0.6147 & 0.4778 & 1.4555 & -1.1711 & 1.2390\\
+Old & Fitted Pearson & 0.1683 & 2.2901 & 0.5596 & 0.7343 & 0.6958 & 0.5303 & 3.1865 & 0.5599 & 0.9853\\
+Old & Six features, RPS & 0.1766 & 2.3172 & 0.5384 & 0.6441 & 0.6482 & 0.4819 & 3.0337 & 0.4070 & 1.0060\\
+Old & Six features, CE & 0.1859 & 2.4829 & 0.5564 & 0.6331 & 0.6364 & 0.4723 & 3.0360 & 0.4094 & 1.0529\\
+Old & Six features, Brier & 0.1726 & 2.4154 & 0.5297 & 0.6291 & 0.6331 & 0.4678 & 2.9953 & 0.3686 & 0.9833\\
+Old & Means only & 0.1546 & 2.1284 & 0.5216 & 0.7025 & 0.6959 & 0.5414 & 3.0567 & 0.4300 & 0.8964\\
+Old & Fitted mixture & 0.1484 & 1.8648 & 0.5081 & 0.7381 & 0.7026 & 0.5481 & 3.0907 & 0.4640 & 0.8529\\
+\midrule
+All 40 & Full files with gold & 0.0438 & 0.6974 & 0.3352 & 0.9398 & 0.8529 & 0.7391 & 4.0272 & -0.1477 & 0.3596\\
+All 40 & Candidate signatures & 0.0820 & 1.0793 & 0.4380 & 0.7725 & 0.5434 & 0.4317 & 4.3885 & 0.2135 & 0.5888\\
+All 40 & Task-excluded mean & 0.1189 & 1.3337 & 0.5585 & -0.7062 & -0.6804 & -0.5734 & 4.1799 & 0.0049 & 0.8902\\
+\midrule
+Other 35 & Full files with gold & 0.0431 & 0.6787 & 0.3411 & 0.8377 & 0.7947 & 0.6729 & 4.2677 & -0.1704 & 0.3873\\
+Other 35 & Candidate signatures & 0.0749 & 1.0066 & 0.4200 & 0.3380 & 0.4457 & 0.3466 & 4.5654 & 0.1273 & 0.5563\\
+Other 35 & Task-excluded mean & 0.0831 & 1.0067 & 0.4956 & -0.7177 & -0.6800 & -0.5899 & 4.4535 & 0.0154 & 0.6710\\
+\bottomrule
+\end{tabular}}
+\end{table}
+The two file subsets use a separate constant per task, estimated from the other tasks in that subset.
+The constant therefore varies across files and can have negative correlation mechanically.
+The source histogram in the transfer comparison is identical for all target files.
+The lower two blocks reuse selected files from the newer cohort and cannot be pooled as additional ratings.
+\clearpage

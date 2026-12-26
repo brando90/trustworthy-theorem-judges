@@ -41,7 +41,10 @@
 37 & 12-25-2026 & 79 & On N=24 kernel-clean VB256 tasks (168/168 Lean-4.22 theorems, 100\% wrong-program-certified non-redundant), M2 beats Constant, paired full\_lexical\_rf (0.1219), and paired sim\_only\_rf (0.1094) on 3/3 frontier companies (M2 RPS 0.0001--0.0275, Holm p <= 0.0073) and beats byte-matched reference-free M1\_equiv on 3/3 (joint m=9 Holm p <= 0.0015). \\
 38 & 12-25-2026 & 83 & 5/5 Lean 4.22 algebraic/combinatorial lemmas (0 sorry, standard/empty axioms) + 1,000-trial validation: Task-Clustered LTT holds exact population miscoverage <= 0.0020 <= delta=0.05 (45.1--64.2\% accept at alpha=0.10--0.15) while Naive Artifact-Level LTT violates delta=0.05 on both exact population DGP (0.0620--0.1420) and Exp 50 held-out splits (0.1140--0.2190). \\
 39 & 12-25-2026 & 82 & Stage A (100/100 wild agent Lean files): 5 sorry, 1 vacuous True theorem (human 3.0), 98 native\_decide. Stage B (N=32 stratified wild slice, 96/96 ref-free calls): Gemini flags 6/16 low vs 2/16 high (-1.479 human rating drop, Holm p=0.0068) and Opus 5/16 vs 2/16 (-1.066, p=0.0583), while Astra over-flags 7/16 high controls; H82a/H82b NOT\_CONFIRMED (>=2/3), proving why full Lean kernel checking is essential on wild files. \\
-40 & 12-25-2026 & 81 & ZERO human gold Lean spec across N=40 real VB256 tasks (14 safety-critical domains, 280 Lean proofs, 4,400 Python-Lean diff checks, 720/720 valid calls): RefFree-DualWitness achieves 0/40 (CP95 [0.000, 0.088]) certified FA, 40/40 unsoundness witnesses, and 40/40 wrong-program f\_bug witnesses (240/240 = 100.0\% certified recall, Cert RPS 0.0000) across 3/3 frontier companies. \\
+40 & 12-25-2026 & 81 & For each of three models, the aligned text judge and witness judge both detected 80/80 seeded defects with 0/40 false alarms. The witness judge also produced checked evidence for every defect. \\
+41 & 12-25-2026 & 86 & Across 40 unedited files, all three models flagged the same three low-rated sorting cases after checking. The Python check removed no flags on top-rated controls. \\
+42 & 12-25-2026 & 85 & On 30 structured tasks, all three models found 60/60 defects with 0/30 false alarms. Verified witnesses and aligned text agreed on every decision. \\
+43 & 12-25-2026 & 87 & An unfitted three-judge average transferred better than any tested fit in both directions across two 25-task cohorts. \\
 \bottomrule
 \end{longtable}
 
@@ -244,3 +247,18 @@
 \section{Reference-free dual-channel executable-oracle + Lean 4.22 witness verification across 40 multi-domain VB256 tasks (12-25-2026)}
 \ResultMeta{40}{81}{12-25-2026 15:26}{81_ref_free_executable_oracle_and_dual_witness_40_multidomain_vb256_start_25Dec2026}
 \input{results/81_ref_free_executable_oracle_dual_witness_40_multidomain}
+
+\clearpage
+\section{Zero-truncation full-signature wild multi-theorem audit and Python-disagreement witness filter (12-25-2026)}
+\ResultMeta{41}{86}{12-25-2026 17:45}{86_zero_truncation_wild_multitheorem_executable_oracle_audit_start_25Dec2026}
+\input{results/86_zero_truncation_wild_multitheorem_executable_oracle_audit}
+
+\clearpage
+\section{Non-scalar hard algorithmic reference-free dual-channel witness verification across 30 tasks and 6 data-structure families (12-25-2026)}
+\ResultMeta{42}{85}{12-25-2026 19:25}{85_non_scalar_hard_algorithmic_reffree_dual_witness_start_25Dec2026}
+\input{results/85_non_scalar_hard_algorithmic_reffree_dual_witness}
+
+\clearpage
+\section{Specification judges across two human cohorts and matched controls (12-25-2026)}
+\ResultMeta{43}{87}{12-25-2026 19:59}{87_compare_specification_judges_across_human_cohorts_and_matched_witness_controls_start_25Dec2026_end_25Dec2026}
+\input{results/87_judge_transfer_and_matched_controls}

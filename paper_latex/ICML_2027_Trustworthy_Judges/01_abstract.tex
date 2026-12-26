@@ -1,8 +1,15 @@
 % !TEX root = 00_main.tex
+% Sources: 50 Stage A, 78 family B, 81/85 witness receipts, 86 and 87 matched analyses.
 \begin{abstract}
-Proof assistants verify code against a formal specification, not that an AI-written specification captures intended behavior.
-Evaluating LLM judges of formal specification coverage (FSC) by rank correlation hides leniency and scale distortion: on an initial held-out panel ($10$ tasks, $78$ ratings), a correlation-selected judge reaches Spearman $0.83$ yet fails to beat a constant baseline on normalized ranked probability score (RPS), with bias causing $55\%$ of squared error.
-We present a two-stage neuro-symbolic framework combining (1)~proper ordinal scoring and finite-sample task-clustered Learn-Then-Test (LTT) risk control (deterministic lemmas Lean-checked) with (2)~reference-free dual-channel executable-oracle + Lean~4.22.0 witness verification.
-On $449$ human ratings ($50$ tasks), RPS training eliminates raw Pearson miscalibration ($500/500$ splits) while tying ordinal-fitted Pearson, and task-clustered LTT holds held-out exceedance $\le 0.015$ at $\delta=0.05$ where naive selection violates $\delta$ ($0.114$--$0.219$; synthetic population $\le 0.002$ vs.\ $0.062$--$0.142$).
-Across $40$ scalar tasks ($14$ domains, zero gold specs), three frontier families certify $240/240$ defects with $0/120$ false alarms, matching an aligned text baseline with kernel certificates; on a $32$-file wild slice, preregistered hypotheses fail despite single-model $-1.48$-point separation ($p=0.0068$).
+A proof can establish every property a programmer stated while leaving a crucial requirement unspecified.
+Can language models judge whether a formal specification covers the intended behavior?
+We evaluate two kinds of evidence, forecasts of human coverage ratings and machine-checked witnesses of specification defects.
+Across 449 ratings of 175 Lean files, averaging three judges improves on a cohort-specific constant under ranked probability score.
+Fitting an ordinal model on one cohort and testing on the other increases loss relative to averaging in both directions.
+The excess loss ranges from 0.038 to 0.365 across the two transfers.
+At a 15\% risk target, a conservative rule selects a threshold on only 120 of 1,000 human-panel splits.
+On 70 controlled tasks, models supply checkable witnesses for all 140 seeded defects.
+Text judgments already classify every case correctly when given the aligned implementation.
+On real model-written files, a Python disagreement check flags only three of twenty lower-rated files for two judges.
+These results distinguish agreement with reviewers from evidence that a specification admits a wrong program.
 \end{abstract}

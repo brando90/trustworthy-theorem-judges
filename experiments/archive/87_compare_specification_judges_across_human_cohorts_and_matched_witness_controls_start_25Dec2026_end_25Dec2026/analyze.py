@@ -163,6 +163,8 @@ def transfer():
     )
     x = np.column_stack([mu, std])
     methods = ["M2_pearson_raw", "M2_pearson_recal", "M4_rps", "M4_ce", "M4_brier"]
+    methods.extend(["means_only", "mixture"])
+    means_only = np.column_stack([mu, np.zeros_like(std)])
     out = {}
     for src, dst in (("old", "new"), ("new", "old")):
         train, test = cohort == src, cohort == dst
@@ -188,8 +190,24 @@ def transfer():
 
         def fit(a, b, method, lam):
             assert not (a & b).any() and not (a & test).any()
+            if method == "mixture":
+                return prob(
+                    base.fit_predict_family_A(
+                        [q[a] for q in components],
+                        h[a],
+                        f[a],
+                        y[a],
+                        [q[b] for q in components],
+                        "M4_rps",
+                        lam,
+                    )
+                )
+            features = x if method != "means_only" else means_only
+            loss_name = method if method != "means_only" else "M4_rps"
             return prob(
-                base.fit_predict_family_B(x[a], h[a], f[a], y[a], x[b], method, lam)
+                base.fit_predict_family_B(
+                    features[a], h[a], f[a], y[a], features[b], loss_name, lam
+                )
             )
 
         base.minimize = tracked
@@ -215,8 +233,14 @@ def transfer():
             preds,
             [r for r, keep in zip(ratings, test) if keep],
             tasks[test],
-            [("M4_rps", k) for k in preds if k != "M4_rps"] + [("average", "constant")],
+            [("M4_rps", k) for k in preds if k != "M4_rps"]
+            + [
+                ("average", "constant"),
+                ("means_only", "average"),
+                ("mixture", "average"),
+            ],
         )
+        assert len(choices) == 7
         out[f"{src}_to_{dst}"] = dict(
             **result,
             choices=choices,

@@ -4,11 +4,19 @@
 
 \paragraph{Human-rated formalization panels.}
 Our human-rating studies use VeriBench~\citep{veribench2026} tasks paired with expert 0--5 formal specification coverage ratings (\cref{app:rubric}).
-\Cref{tab:data} keeps dated freezes strictly separate rather than retroactively inserting later ratings: an \emph{old cohort} of 25 tasks (75 artifacts, 195 ratings from three experts; mean rating $2.63$), a disjoint \emph{new cohort} of 25 tasks (100 wild artifacts from four frontier coding agents, dated freezes of 247--254 ratings; $73$--$74\%$ of ratings equal $5$, mean $4.57$), their pooled 50-task / 175-artifact / 449-rating freeze (used diagnostically for opened-panel decomposition and objective comparisons), and a 20-task / 59-artifact historical corrected-label panel.
+The older cohort contains $75$ files and $195$ ratings from three experts.
+The newer cohort contains $100$ files from four coding agents with $247$--$254$ ratings depending on the snapshot.
+Each cohort has $25$ distinct task identifiers, with no identifiers in common.
+We pool $449$ ratings for the diagnostic analyses, yielding mean file ratings of $2.63$ and $4.58$ for the two cohorts.
+We keep a separate historical panel of $59$ files on $20$ tasks with corrected labels (\cref{tab:data}).
 A later 12-14-2026 local snapshot (318 new-cohort ratings across seven raters) is not eligibility-reviewed or sealed and is excluded from all frozen analyses.
 
 \paragraph{Controlled and multi-domain specification-defect banks.}
-To isolate semantic reasoning from lexical shortcuts, we evaluate four progressively stricter Lean~4.22.0 kernel-verified banks: (i) concrete and multi-step crossed program--specification banks (32 concrete and 24 multi-step tasks plus 16 real algorithmic data-structure tasks spanning lists, options, intervals, stacks, and binary trees); (ii) 16-task and 24-task real VeriBench specification banks comparing reference-free against gold-supplied judging; (iii) a \textbf{40-task, 14-domain safety-critical scalar bank} (120 items over scalar \texttt{Nat}/\texttt{Bool} signatures---30 synthetic and 10 real-code VeriBench tasks spanning aerospace, compilers, concurrency, critical infrastructure, cryptography, finance, government certification, hardware, hypervisors, medical software, memory safety, embedded operating systems, regulated control, and internet protocols; $\le 3$ tasks per domain, 280 Lean~4.22.0 proofs, and 4{,}400 Python--Lean differential-oracle checks confirming zero divergence from executable Python); and (iv) all 100 real wild multi-theorem agent artifacts from the new human-rated cohort (plus a stratified 32-artifact reference-free structural and literal-syntax audit slice).
+We vary gold visibility, lexical cues and the availability of an aligned Lean function.
+The scalar bank contains $30$ synthetic and $10$ real-code tasks across $14$ domains.
+The structured bank spans six data types, including lists, products and trees.
+Each task contributes one equivalent rewrite, an unsound specification and an incomplete specification.
+The unedited files have human ratings and no exhaustive formal defect labels.
 
 \begin{table*}[t]
 \caption{Datasets, human-rating freezes, and controlled Lean~4.22.0 specification banks evaluated in this paper.}
@@ -21,14 +29,17 @@ Dataset / Bank & Tasks & Items & Ground Truth & Primary Role\\
 Old human cohort & 25 & 75 & 195 expert ratings & Held-out proper-score vs.\ correlation test (\cref{sec:pillar1})\\
 New human cohort (frozen) & 25 & 100 & 247--254 ratings & Held-out fitted-judge test \& wild-artifact audit\\
 Pooled human panel (opened) & 50 & 175 & 449 ratings & Diagnostic Murphy MCB, objective tests, \& clustered LTT\\
-Algorithmic \& crossed banks & 16--32 & 64--128 & Lean~4.22 proofs & Cue-free soundness, stubbed overconfidence, \& abstention (\cref{sec:pillar2})\\
+Algorithmic \& crossed banks & 16--32 & 64--128 & Lean~4.22 proofs & Cue-audited soundness, stubbed overconfidence, \& abstention (\cref{sec:pillar2})\\
 Multi-domain scalar bank & 40 & 120 & 280 Lean proofs + Python & Reference-free dual-channel witness certification (\cref{sec:pillar3})\\
-Wild agent artifacts (slice) & 25 (15) & 100 (32) & Structural + human ratings & Real multi-theorem wild-artifact audit bridge (\cref{sec:pillar3})\\
+Non-scalar 6-family bank & 30 & 90 & 210 Lean proofs + Python & Non-scalar reference-free dual-channel witnesses (\cref{sec:pillar3})\\
+Wild agent artifacts (slices) & 25 (21) & 100 (32/40) & 2{,}731 thms + human ratings & Truncated \& zero-truncation wild-artifact audit (\cref{sec:pillar3})\\
 \bottomrule
 \end{tabular}}
 \end{table*}
 
-\paragraph{Frontier judge families.}
-We evaluate three independent frontier model families---GPT-6 Astra (and Sol), Claude Opus 5.5, and Gemini 4 Argon / Neon High---under zero-tool sandboxed harnesses recorded per study in \cref{app:harness}.
+\paragraph{Models and inputs.}
+The model panel varies by study (\cref{app:harness}).
+We use cached forecasts from GPT-6 Astra and Sol, Claude Opus 5.5 and Gemini 4 Argon, Neon and Carbon.
+Some command-line clients recorded requested tool restrictions without a runtime trace.
 Four-demonstration integer prompts produce three-call empirical histograms; zero-demonstration distributional prompts output explicit six-bin vectors.
 Lean~4.22.0 is used strictly to establish defect labels and verify constructive witnesses with standard axioms only, never as a substitute for human coverage ratings.

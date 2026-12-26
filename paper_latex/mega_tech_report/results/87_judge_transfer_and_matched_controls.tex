@@ -1,0 +1,43 @@
+%% title: Specification judges across two human cohorts and matched controls (12-25-2026)
+%% result-date: 12-25-2026
+%% result-time: 19:59
+%% experiment: 87_compare_specification_judges_across_human_cohorts_and_matched_witness_controls_start_25Dec2026_end_25Dec2026
+%% headline: An unfitted three-judge average transferred better than any tested fit in both directions across two 25-task cohorts.
+
+\subsection*{What transferred?}
+On previously examined human ratings, the six-feature ordinal model trained by ranked probability score (RPS) lost to averaging three judges.
+The paired excess losses were $0.3651$ $[0.3206,0.4066]$ on newer files and $0.0377$ $[0.0200,0.0586]$ on older files.
+The comparison against ordinal-fitted Pearson gave $-0.0060$ $[-0.0105,-0.0015]$ and $0.0082$ $[-0.0106,0.0329]$.
+Neither training objective consistently won.
+The older cohort had 75 files and 195 ratings, the newer 100 files and 254 ratings.
+
+\subsection*{Target-cohort forecasts}
+\FitWidth{\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Target & Forecast & RPS & Cross-entropy & Total variation & Spearman & Pearson\\ \midrule
+New & Average & .0323 & .5255 & .2368 & .6690 & .9327\\
+New & Six features, RPS & .3974 & 3.3941 & .9094 & .2280 & .4767\\
+New & Fitted Pearson & .4034 & 3.6950 & .9193 & .3368 & .4827\\
+New & Fitted mixture & .0487 & .7025 & .3480 & .6143 & .9190\\
+Old & Average & .1389 & 1.6460 & .5016 & .6971 & .7226\\
+Old & Six features, RPS & .1766 & 2.3172 & .5384 & .6482 & .6441\\
+Old & Fitted Pearson & .1683 & 2.2901 & .5596 & .6958 & .7343\\
+Old & Fitted mixture & .1484 & 1.8648 & .5081 & .7026 & .7381\\
+\bottomrule
+\end{tabular}}
+
+\paragraph{Matched controls.}
+The Opus configuration given complete files and gold scored $0.0438$ against $0.0820$ for the signature-based configuration on 40 files and 98 earlier ratings.
+The difference was $-0.0383$ $[-0.0694,-0.0084]$ over 21 tasks and $-0.0318$ $[-0.0638,0.0019]$ over 18 after excluding three sorting tasks.
+The rubric, harness and proof visibility changed along with gold access.
+The Python check removed zero flags on top-rated controls.
+On separate seeded banks, thresholded text judgments matched all 630 binary witness decisions.
+The witnesses provided checkable evidence, with no improvement in classification.
+
+\paragraph{Scope.}
+We reused Argon, Opus and Astra forecasts from Antigravity, Claude Code and Codex.
+We used five source folds and validation RPS. The mixture check was post hoc.
+The 95\% intervals resample target tasks 10{,}000 times at fixed fits.
+\href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/archive/87_compare_specification_judges_across_human_cohorts_and_matched_witness_controls_start_25Dec2026_end_25Dec2026/results.md}{Results and complete tables}
+\quad\href{https://docs.google.com/document/d/14uoOveZJL9APjlaxditBYsKu1pY8HnhgqHN4nRoxVjw/edit}{Dated report}
+\quad\href{https://github.com/brando90/trustworthy-theorem-judges/commit/941a6553}{Original estimates}.

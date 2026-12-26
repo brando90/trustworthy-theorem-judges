@@ -13,18 +13,18 @@ For judge means $x_i$ and human means $y_i$,
 \[
 \tfrac1n\textstyle\sum_i(x_i-y_i)^2=(\mu_x-\mu_y)^2+(s_x-s_y)^2+2s_xs_y(1-r).
 \]
-Positive affine maps $x_i=a+by_i$ ($b>0$) leave $r$ invariant while changing bias and scale arbitrarily.
+Replacing $x_i$ by $a+b x_i$ ($b>0$) preserves Pearson correlation while changing the mean and scale.
 
-\paragraph{Machine-checked Lean 4.22.0 lemmas (\cref{thm:clustered_ltt} and \cref{prop:zero_fa}).}
-Five deterministic lemmas in the supplementary Lean~4.22.0 formalization compile with zero \texttt{sorry} and zero \texttt{Lean.ofReduceBool}:
+\paragraph{Machine-checked Lean 4.22.0 declarations (\cref{prop:clustered_ltt} and \cref{prop:zero_fa}).}
+Five deterministic declarations in the Lean~4.22.0 formalization compile with zero \texttt{sorry} and zero \texttt{Lean.ofReduceBool}:
 \begin{enumerate}
 \item \texttt{channel1\_zero\_false\_alarms}, \texttt{channel2\_reffree\_zero\_false\_alarms}, and \texttt{dual\_channel\_zero\_false\_alarms} (zero axioms): prove \cref{prop:zero_fa} directly.
-\item \texttt{cluster\_sum\_bounded} and \texttt{fixed\_sequence\_first\_unsafe} (axioms \texttt{\{propext, Quot.sound\}} only): prove that task-cluster averages preserve $[0,1]$ boundedness and that fixed-sequence testing errs only if the unique first unsafe threshold $k^*$ is falsely rejected, which combined with the valid level-$\delta$ Hoeffding--Bentkus bound~\citep{bates2021distribution,angelopoulos2025learn} yields \cref{thm:clustered_ltt}.
+\item \texttt{cluster\_sum\_bounded} and \texttt{fixed\_sequence\_first\_unsafe} (axioms \texttt{\{propext, Quot.sound\}} only): prove a deterministic natural-number sum inequality and deterministic first-index existence under prefix closure. Lean does \emph{not} formalize random variables, independence, $p$-values, Hoeffding--Bentkus, or population-risk control; the probabilistic bound in \cref{prop:clustered_ltt} relies on \citet{bates2021distribution,angelopoulos2025learn} with the literal $\lceil n\hat R_n\rceil$ Bentkus rule ($450$ binary + $7{,}920$ two-point fractional-family exact numerical checks, $0$ violations).
 \end{enumerate}
 
 \section{Probability-Floor Sensitivity}
 \label{app:floor}
-Three-call integer histograms contain empty bins, making $\CE$ floor-sensitive while $\RPS$ is stable.
+Three-call integer histograms contain empty bins, making $\CE$ sensitive to the probability floor.
 On the old-cohort canonical test split, the correlation-selected judge has $\RPS=0.1954$ at $\epsilon=10^{-6}$, $0.1941$ at $10^{-3}$, and $0.1466$ with Laplace $0.5$ smoothing; corresponding $\CE$ values are $8.309$, $4.208$, and $1.934$.
 All primary verdicts therefore use $\RPS$, with $\CE$ floor choices stated per study.
 
@@ -47,11 +47,14 @@ Archive ID & Section & Models, Harnesses, and Verification Scope\\
 \midrule
 \texttt{S01--S04} & \Cref{sec:pillar1} & Cached integer-prompt (3-call) and distributional-prompt forecasts from GPT-6 Astra/Sol, Claude Opus 5.5, and Gemini 4 Argon across recorded API/CLI harnesses; CPU Python task-cluster bootstrap ($10{,}000$ draws).\\
 \texttt{S05--S06} & \Cref{sec:pillar1} & Deterministic CPU Python PAV Murphy decomposition~\citep{gneiting2023regression}, LOTO temperature/ordinal fitting, and matched correlation vs.\ proper-loss training (50-fold nested LOTO + 500 stratified $25/10/15$ splits) on the opened 449-rating panel.\\
-\texttt{S07} & \Cref{sec:pillar1} & Lean~4.22.0 deterministic lemmas (5/5 theorems) + $1{,}000$-trial CPU Python validation of Task-Clustered vs.\ Naive Artifact-Level LTT on human, $24$-task specification ($0\%$ clustered selection), and synthetic Gaussian high-ICC benchmarks.\\
+\texttt{S07} & \Cref{sec:pillar1} & Lean~4.22.0 deterministic declarations (5/5; probability bound not Lean-proved) + $1{,}000$-trial CPU Python validation of literal-ceiling Task-Clustered vs.\ Naive Artifact-Level LTT on human, specification ($63/64$ available-case on 16-task split), and finite-population high-ICC benchmarks ($450$ binary + $7{,}920$ fractional-family numerical checks).\\
 \texttt{S08--S10} & \Cref{sec:pillar2} & Sandboxed local CLI subscriptions (Claude Opus 5.5, GPT-6 Astra, Gemini 4 Neon High) on concrete, multi-step, and real algorithmic Lean~4.22.0 crossed banks ($576/576$ valid algorithmic calls; $64/64$ proofs; abstention vs.\ Platt).\\
 \texttt{S11--S12} & \Cref{sec:pillar3} & Sandboxed local CLI subscriptions + clean-scope Lean~4.22.0 witness verifier on 16-task ($192/192$ receipts) and 24-task ($432/432$ judge calls; $216/216$ dual-channel witness receipts) VeriBench banks.\\
 \texttt{S13} & \Cref{sec:pillar3} & Multi-domain 40-task (14 safety-critical domains) bank: $280/280$ Lean~4.22.0 proofs, $4{,}400/4{,}400$ Python--Lean differential checks, $100\%$ trusted controls, $720/720$ reference-free calls across 3 frontier companies.\\
-\texttt{S14} & \Cref{sec:pillar3} & Real wild agent Lean audit: deterministic structural scan of $100/100$ new-cohort files + $96/96$ reference-free calls on the stratified $N=32$ wild slice (16 low-rated $\le 4.0$ vs.\ 16 matched $5.0$ controls).\\
+\texttt{S14} & \Cref{sec:pillar3} & Real wild agent Lean audit (truncated): deterministic structural scan of $100/100$ new-cohort files + $96/96$ reference-free calls on the stratified $N=32$ wild slice (16 low-rated $\le 4.0$ vs.\ 16 matched $5.0$ controls).\\
+\texttt{S15} & \Cref{sec:pillar3} & Non-scalar 30-task bank (6 data-structure families: \texttt{List Nat}, \texttt{List Int}, \texttt{Option Nat}, \texttt{Nat}$\times$\texttt{Nat}, \texttt{BTree}, \texttt{List(Nat$\times$Nat)}): $210/210$ Lean~4.22.0 proofs, $3{,}300/3{,}300$ Python--Lean differential checks, $100\%$ trusted controls, $540/540$ valid reference-free calls (Opus 5.5, Gemini 4 Neon, Gemini 4 Carbon), $270/270$ receipts.\\
+\texttt{S16} & \Cref{sec:pillar3} & Zero-truncation wild multi-theorem audit ($100/100$ files, $2{,}731/2{,}731$ theorems visible, $0$ omitted) + isolated Python-disagreement filter on stratified $N=40$ slice ($20$ low $\le 4.5$ vs.\ $20$ $5.0$ controls, $8/20$ same-task; $119/120$ valid calls, $1/40$ $300$~s Carbon timeout).\\
+\texttt{S17} & \Cref{sec:pillar1,sec:pillar3} & Two transfers across $25$-task cohorts, paired Opus forecasts on $40$ unedited files and a binary-decision audit on $630$ model--item pairs.\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -59,4 +62,11 @@ Archive ID & Section & Models, Harnesses, and Verification Scope\\
 \section{Provenance and Quality Assurance}
 \label{app:prov}
 Opened-panel refits (\texttt{S05--S06}) and post-hoc contrasts are explicitly labelled diagnostic rather than sealed confirmation.
-All controlled specification studies (\texttt{S07--S14}) were preregistered prior to model execution with frozen banks, fail-closed cue gates, and independent dual-company verification receipts; review receipts supplement but never replace deterministic kernel reproduction or a sealed disjoint human cohort.
+Study S07 reports a post-run correction after the original rule proved unsuitable for fractional losses.
+Its five checked declarations cover three witness properties and two deterministic auxiliary facts.
+The probability bound relies on the cited sampling assumptions.
+For S13 only one model review of results is documented.
+The original single-input test on the $16$-task algorithmic bank failed its cue criterion.
+Some historical deletion labels remain provisional because the retained theorems may imply the missing statement.
+We exclude those labels from the transfer and matched witness analyses.
+S17 is a retrospective comparison using previously opened forecasts.
