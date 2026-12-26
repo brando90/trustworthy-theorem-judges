@@ -681,8 +681,8 @@ Because all $30$ tasks use \texttt{Pre := True} and expose aligned \texttt{fn\_d
 \label{supp:fig:exp85_nonscalar}
 \end{figure}
 
-\paragraph{Experiment 86: Zero-truncation full-signature wild multi-theorem audit + Python-disagreement witness filter ($N=100$ wild files, $N=40$ slice).}
-Experiment~86 removes Experiment~82's truncation and zero-execution bottlenecks by extracting all $2{,}731/2{,}731$ theorem/lemma signatures across all $100$ wild agent Lean files ($0$ omitted; $1/100$ statement vacuous \texttt{: True} \texttt{item093}, $0/100$ custom \texttt{axiom}, $5/100$ proof-body-only \texttt{sorry}) and running $119/120$ valid reference-free calls on a stratified $N=40$ slice ($20$ low-rated $\le 4.5$ vs.\ $20$ $5.0$-rated controls, $8/20$ same-task; $1/40$ genuine $300$~s timeout on Carbon \texttt{item011} reported on $39/40$ available-case; \cref{supp:fig:exp86_wild}).
+\paragraph{Experiment 86: Named theorem signatures and Python disagreement ($N=100$ wild files, $N=40$ slice).}
+Experiment~86 removes Experiment~82's truncation and zero-execution bottlenecks by extracting $2{,}731$ named theorem and lemma signatures across $100$ files (anonymous examples excluded; $1/100$ statement vacuous \texttt{: True} \texttt{item093}, $0/100$ custom \texttt{axiom}, $5/100$ proof-body-only \texttt{sorry}) and running $119/120$ valid reference-free calls on a stratified $N=40$ slice ($20$ low-rated $\le 4.5$ vs.\ $20$ $5.0$-rated controls, $8/20$ same-task; $1/40$ genuine $300$~s timeout on Carbon \texttt{item011} reported on $39/40$ available-case; \cref{supp:fig:exp86_wild}).
 On the histogram version of RPS, Opus scored $0.0620$.
 Its difference from the within-slice leave-one-task-out constant was $-0.0368$ $[-0.0771,-0.0073]$.
 Neon's difference was $-0.0348$ $[-0.0874,0.0016]$.
@@ -809,3 +809,71 @@ The constant therefore varies across files and can have negative correlation mec
 The source histogram in the transfer comparison is identical for all target files.
 The lower two blocks reuse selected files from the newer cohort and cannot be pooled as additional ratings.
 \clearpage
+\subsection{Experiment 88. What survives refitting and statement-level checks?}
+\label{supp:sec:88}
+
+\paragraph{Sensitivity to the training data.}
+Each source omission leaves 24 tasks in the original folds of sizes $4,5,5,5,5$ in some order.
+The five penalties are selected by validation RPS with equal file weights.
+The 25 target omissions reuse the fitted predictions.
+All $5{,}408$ optimizer calls reported success, including the full-data reproduction.
+The two directions hold the task identifiers apart but may share reviewers, solvers and related problems.
+
+\begin{table}[H]
+\centering\small
+\caption{Each difference subtracts the second forecast's RPS from the first.
+Ranges span all 625 paired omissions per direction.
+The last two columns count changes of sign relative to the original ordering.}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Target & Contrast & Range & Training only (/25) & Both (/625)\\
+\midrule
+New & RPS fit vs.\ average & $[0.2898,0.4456]$ & 0 & 0\\
+Old & RPS fit vs.\ average & $[0.0242,0.0520]$ & 0 & 0\\
+New & Mixture vs.\ average & $[0.0112,0.0221]$ & 0 & 0\\
+Old & Mixture vs.\ average & $[0.0065,0.0131]$ & 0 & 0\\
+New & RPS fit vs.\ fitted Pearson & $[-0.0394,0.0693]$ & 4 & 103\\
+Old & RPS fit vs.\ fitted Pearson & $[-0.0149,0.0186]$ & 2 & 56\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Separating two decisions.}
+We paired the gold-aware text forecasts of Experiment~79 with raw witness responses and verified indicators from Experiment~80 by model and item.
+All three variants of each task stayed together in $10{,}000$ paired bootstrap draws.
+The comparison between prompts changes the instructions and includes argument types.
+The transition from a witness response to a verified flag holds the prompt fixed.
+The one lost flag at this second step was an Opus incompleteness claim.
+For Astra, the change from text to verified flags was $-2/24$ on equivalent rewrites (rate difference interval $[-0.208,0]$) and $-1/48$ on defects ($[-0.0625,0]$).
+A policy that sets validity probability to zero on a checked defect and otherwise retains the text forecast changes zero binary decisions at $0.5$.
+All verified defects were already below that threshold.
+
+\paragraph{All flagged files in Experiment 86.}
+We used the saved input and output for each disagreement.
+The three graph proposals returned no order for either the chain $0\to1\to2$ or the single edge $1\to0$.
+The original examples require $[0,1,2]$ and $[1,0]$ respectively.
+The named theorems do not mention the sorter.
+The original file fails elaboration, including an order variable declared as a natural number and then used as a list.
+Our first full-file construction failed.
+In an exploratory follow-up we retained the example propositions, named them and replaced their proofs.
+A lookup function passes all fourteen, yet returns no order for five isolated vertices.
+Lean verifies that $[0,1,2,3,4]$ satisfies the reference order relation on that graph.
+A control returning no order everywhere fails the first example.
+
+Six disagreements involved missing sorters.
+In the array case we retained the entire candidate, including $38$ helper theorems.
+In the list case we changed proof steps in one indexing lemma, retaining all $20$ statements.
+The list helpers use integers, so we exhibit the error on nonnegative inputs common to the natural-number reference.
+An identity extension violates the reference ordering requirement in each case.
+These extensions are audit constructions independent of the proposed Python programs.
+
+The two remaining disagreements concern the same file rated $5$ by each of two reviewers.
+Its precondition requires $0<n\leq |\{k<44: F_k\text{ is prime}\}|$, where $F_k$ is Fibonacci number $k$.
+Bounding the count above by ten suffices to exclude $11$.
+We prove the strict domain difference from the definitions alone.
+The whole file fails a separate proof step.
+A separate audit construction returns zero on every input.
+It satisfies the four conjuncts of the reference postcondition in isolation.
+The primality, positivity and strict increase requirements have success guards, and zero is a Fibonacci number.
+It violates the reference example requiring $2$ on input $1$.
+The full reference therefore excludes this construction.

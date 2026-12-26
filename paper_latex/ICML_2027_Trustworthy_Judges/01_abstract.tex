@@ -1,15 +1,15 @@
 % !TEX root = 00_main.tex
 % Sources: 50 Stage A, 78 family B, 81/85 witness receipts, 86 and 87 matched analyses.
+% Sources: 87 summary.json, 88 deletion study, graph and precondition checks.
 \begin{abstract}
 A proof can establish every property a programmer stated while leaving a crucial requirement unspecified.
-Can language models judge whether a formal specification covers the intended behavior?
-We evaluate two kinds of evidence, forecasts of human coverage ratings and machine-checked witnesses of specification defects.
+We evaluate language models that predict human ratings of formal specification coverage or propose evidence of a missing requirement.
 Across 449 ratings of 175 Lean files, averaging three judges improves on a cohort-specific constant under ranked probability score.
-Fitting an ordinal model on one cohort and testing on the other increases loss relative to averaging in both directions.
-The excess loss ranges from 0.038 to 0.365 across the two transfers.
-At a 15\% risk target, a conservative rule selects a threshold on only 120 of 1,000 human-panel splits.
+When we train an ordinal model on one cohort and test on the other, it loses to averaging in both directions, even after deleting any one training and one test task.
+At a 15\% risk target the acceptance rule selects a threshold on only 120 of 1,000 human-panel splits.
 On 70 controlled tasks, models supply checkable witnesses for all 140 seeded defects.
-Text judgments already classify every case correctly when given the aligned implementation.
-On real model-written files, a Python disagreement check flags only three of twenty lower-rated files for two judges.
-These results distinguish agreement with reviewers from evidence that a specification admits a wrong program.
+Text judgments already classify every case correctly given the aligned implementation.
+On unedited files, three proposed counterexamples contradict examples omitted from the prompt.
+In another file, both reviewers gave full credit, yet Lean proves the candidate precondition excludes an input admitted by the reference.
+These cases show why human agreement and executable disagreement each need a separate check against the stated requirements.
 \end{abstract}

@@ -53,8 +53,9 @@ Archive ID & Section & Models, Harnesses, and Verification Scope\\
 \texttt{S13} & \Cref{sec:pillar3} & Multi-domain 40-task (14 safety-critical domains) bank: $280/280$ Lean~4.22.0 proofs, $4{,}400/4{,}400$ Python--Lean differential checks, $100\%$ trusted controls, $720/720$ reference-free calls across 3 frontier companies.\\
 \texttt{S14} & \Cref{sec:pillar3} & Real wild agent Lean audit (truncated): deterministic structural scan of $100/100$ new-cohort files + $96/96$ reference-free calls on the stratified $N=32$ wild slice (16 low-rated $\le 4.0$ vs.\ 16 matched $5.0$ controls).\\
 \texttt{S15} & \Cref{sec:pillar3} & Non-scalar 30-task bank (6 data-structure families: \texttt{List Nat}, \texttt{List Int}, \texttt{Option Nat}, \texttt{Nat}$\times$\texttt{Nat}, \texttt{BTree}, \texttt{List(Nat$\times$Nat)}): $210/210$ Lean~4.22.0 proofs, $3{,}300/3{,}300$ Python--Lean differential checks, $100\%$ trusted controls, $540/540$ valid reference-free calls (Opus 5.5, Gemini 4 Neon, Gemini 4 Carbon), $270/270$ receipts.\\
-\texttt{S16} & \Cref{sec:pillar3} & Zero-truncation wild multi-theorem audit ($100/100$ files, $2{,}731/2{,}731$ theorems visible, $0$ omitted) + isolated Python-disagreement filter on stratified $N=40$ slice ($20$ low $\le 4.5$ vs.\ $20$ $5.0$ controls, $8/20$ same-task; $119/120$ valid calls, $1/40$ $300$~s Carbon timeout).\\
+\texttt{S16} & \Cref{sec:pillar3} & Named-signature audit ($100/100$ files, $2{,}731/2{,}731$ named signatures, anonymous examples excluded) + isolated Python-disagreement filter on stratified $N=40$ slice ($20$ low $\le 4.5$ vs.\ $20$ $5.0$ controls, $8/20$ same-task; $119/120$ valid calls, $1/40$ $300$~s Carbon timeout).\\
 \texttt{S17} & \Cref{sec:pillar1,sec:pillar3} & Two transfers across $25$-task cohorts, paired Opus forecasts on $40$ unedited files and a binary-decision audit on $630$ model--item pairs.\\
+\texttt{S18} & \Cref{sec:pillar1,sec:pillar3} & Source and target task deletions, paired defect flags and Lean~4.22.0 checks of obligations in four previously flagged files.\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -70,3 +71,6 @@ The original single-input test on the $16$-task algorithmic bank failed its cue 
 Some historical deletion labels remain provisional because the retained theorems may imply the missing statement.
 We exclude those labels from the transfer and matched witness analyses.
 S17 is a retrospective comparison using previously opened forecasts.
+S18 reuses the same ratings and forecasts.
+Its selective replay includes a proof repair in a derived copy, an example-only construction and an extracted precondition comparison.
+None changes a reference or a human rating.

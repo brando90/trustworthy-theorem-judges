@@ -15,7 +15,9 @@ We have no sealed confirmation on unseen task families, solvers and raters.
 The controlled banks provide an aligned function, unrestricted preconditions and a specification that can be checked against that function.
 A proof of disagreement with the supplied definition cannot establish the user's intent.
 Unedited Lean files often split obligations across many definitions and theorems.
-Our Python check leaves their joint satisfaction unresolved.
+The four files we audited come from a rating-selected sample.
+A proof about extracted preconditions can establish a coverage gap even if an unrelated proof fails.
+A failed compilation alone cannot establish such a gap.
 Choosing files by rating also prevents estimating the population frequency of specification defects.
 
 \section{Conclusion}
@@ -25,4 +27,5 @@ A useful coverage judge should improve on both a constant forecast and a simple 
 The unfitted average was a strong baseline across our two cohorts.
 Training by ranked probability score improved on a fixed mapping of correlation scores, but its advantage over fitted Pearson scores was uncertain.
 For controlled defects, verification made rejections independently checkable even when classification was already perfect.
-The open problem is to produce that evidence for the missing requirements in ordinary model-written specifications.
+On unedited files, the strongest evidence came from comparing the exact input domains.
+Automating that comparison while retaining every relevant obligation remains open.
