@@ -1,0 +1,44 @@
+{
+  "item": "native-heavy-11-11-2026__item094",
+  "scope": "Natural-number tables and extracted candidate propositions only. No Python execution or equivalence claim. No complete file check.",
+  "candidate_domain": "1 <= n <= 10",
+  "seven_entry_control": {
+    "input": 8,
+    "admitted": true,
+    "output": 0,
+    "example_requires": 28657,
+    "violations_proved": [
+      "prime_result_prop",
+      "ge_two_prop",
+      "Post_prop",
+      "example"
+    ]
+  },
+  "recorded_proposal": {
+    "model": "gemini-4-neon-high",
+    "translation": "Dictionary on Nat, default 0",
+    "postcondition": "All five clauses for every candidate-admissible input",
+    "direct_examples": "11/11 including input 0",
+    "reported_input": 11,
+    "admitted": false,
+    "output": 0
+  },
+  "proofs_passed": [
+    "TableAudit.Neon.direct_examples",
+    "TableAudit.exact_domain",
+    "TableAudit.neon_all_clauses",
+    "TableAudit.seven_counterexample",
+    "TableAudit.neon_at_eleven"
+  ],
+  "toolchain": "leanprover/lean4:v4.22.0",
+  "mathlib_revision_in_manifest": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "sha256": {
+    "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_15_prime_fibonacci_search/agent_lean/agent_4.lean": "fda66e93bf9a98b188a868c7dd928fdcc9f3f4e8486fe47b8a87624040057694",
+    "experiments/archive/88_audit_witnesses_on_original_lean_files_and_stress_test_judge_transfer_start_25Dec2026_end_25Dec2026/FibLookup.lean": "99128673274b9d7239b60fd7dd387f44e68793ead8f9c7918a078ce884c4679e",
+    "experiments/86_zero_truncation_wild_multitheorem_executable_oracle_audit_start_25Dec2026/results/preds86_gemini-4-neon-high.jsonl#L26": "ea9ec7a709246c0672ebe3b7ededade27787478ea18608168d042cd364816361",
+    "f_bug_py": "e1c919c8a0ed9923db0038ed1a1a022bf35fb3491bec68b79e2e757f0a72bac5",
+    "FibonacciTables.lean": "4f435c5a438d0a8f9c485d18b67706af50332b5f19dbe1c463452548172e844a",
+    "lean_check.py": "ed061341d1067c52ee961676648e91f8fb4cec270c9dfefaba9e0c24472a8a43",
+    "lake-manifest.json": "cd879bd79130a17ff75a6cf11f7b708791b80feac6cdd3c91f029e6c283788a5"
+  }
+}
