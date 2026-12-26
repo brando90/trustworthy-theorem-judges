@@ -1,6 +1,6 @@
 # Do witnesses survive the original Lean obligations, and do judge rankings survive refitting? (12-25-2026)
 
-**Doc link:** https://github.com/brando90/trustworthy-theorem-judges/tree/main/experiments/88_audit_witnesses_on_original_lean_files_and_stress_test_judge_transfer_start_25Dec2026
+**Doc link:** https://github.com/brando90/trustworthy-theorem-judges/tree/main/experiments/archive/88_audit_witnesses_on_original_lean_files_and_stress_test_judge_transfer_start_25Dec2026_end_25Dec2026
 
 This retrospective study uses the public inputs at 69a2670f. We know the previous counts and have inspected the four flagged files, including the graph examples, the two missing interfaces and the bounded search. These are targeted falsification tests. They cannot estimate prevalence. There are no new model ratings, human labels, edits to reference answers or sealed inputs.
 
@@ -32,6 +32,17 @@ python3 refit.py --self-test
 python3 refit.py --workers 3
 python3 paired_decisions.py
 python3 check_obligations.py --packet-build "$PACKET" --checker "$CHECKER" --export "$TMPDIR/lean-audit-88"
+python3 review_checks.py --packet-build "$PACKET" --checker "$CHECKER"
 ~~~
 
-Compare the regenerated JSON to the archived outputs. The negative control and three original files are expected to fail at recorded obligations. A toolchain or import failure does not qualify. Axiom checks apply to the four derived modules. The diagnostic logs for unchanged sources serve only to establish which inputs elaborate without modification.
+Compare the regenerated JSON to the archived outputs. The negative control and three original files are expected to fail at recorded obligations. A toolchain or import failure does not qualify. Axiom checks apply to the four original audit modules and the subsequent five-claim review module. The pre-archive input identifier `experiments/88_audit_witnesses_on_original_lean_files_and_stress_test_judge_transfer_start_25Dec2026/FibAudit.lean` in obligations.json refers to [the unchanged proof](FibAudit.lean) in this directory. Regeneration preserves the original identifier. The diagnostic logs for unchanged sources serve only to establish which inputs elaborate without modification.
+
+## Prompt integrity check added after the graph replay
+
+Rebuild the exact Experiment 86 prompts and require matching hashes for the 120 model–file requests. On the 40 sampled inputs, count lines starting with the anonymous example keyword followed by a colon and count the extractor's explicit helper cut markers. Compare source and displayed Lean text only. This is a lexical diagnostic. It does not count elaborated declarations or say whether the same behavior appeared in Python. The prompt allowed a demonstration of a gap as an alternative to a satisfying wrong program. The full-file certificate criterion is deliberately stronger.
+
+## Exploratory tests following independent review, 12-25-2026
+
+* Does the Fibonacci postcondition plus every base-function example rule out a search that stops returning answers after seven successes? Vary only the tested function. Require a Lean proof for every positive input, all seven example equalities and both negative examples, and zero at input 8. A failed obligation defeats this construction. Compare the source at 8 independently. This would test the isolated properties and examples, leaving the helper identities and the equivalence to the optimized function outside the claim.
+* Does the reference graph order relation force deterministic agreement? Check both permutations of two isolated vertices against its extracted definition. Require both and inequality. This tests the relation alone.
+* Count lines with a visible single-line example proof by native_decide in frozen excerpts. Report literal counts separately from full logical obligations. Count retries by distinct model and item. Check whether even zero loss could pass the Experiment 83 rule at 25 tasks by comparing the analytic minimum with the implemented function at each risk target. Report conditional conclusions only.

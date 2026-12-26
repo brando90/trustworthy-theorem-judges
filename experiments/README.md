@@ -8,7 +8,7 @@
 
 | Home | Purpose and status |
 | --- | --- |
-| [88. Witnesses on original Lean files and transfer after refitting](88_audit_witnesses_on_original_lean_files_and_stress_test_judge_transfer_start_25Dec2026/results.md) | In progress on public evidence, 12-25-2026. |
+| [88. Witnesses on original Lean files and transfer after refitting](archive/88_audit_witnesses_on_original_lean_files_and_stress_test_judge_transfer_start_25Dec2026_end_25Dec2026/results.md) | A top-rated specification excludes a reference input. Averaging beat both RPS fits under all paired omissions. The prompt audit corrects the scope of Experiment 86. Completed 12-25-2026. |
 | [85_non_scalar_hard_algorithmic_reffree_dual_witness_start_25Dec2026](85_non_scalar_hard_algorithmic_reffree_dual_witness_start_25Dec2026/results.md) | Checked witnesses for 180/180 model–defect pairs on 30 structured tasks. Aligned text classifications were already perfect. |
 | [86_zero_truncation_wild_multitheorem_executable_oracle_audit_start_25Dec2026](86_zero_truncation_wild_multitheorem_executable_oracle_audit_start_25Dec2026/results.md) | On 40 selected files the Python disagreement filter changed no flags on top-rated controls. No Lean satisfaction claim. |
 | [87. Specification judges across cohorts and matched controls](archive/87_compare_specification_judges_across_human_cohorts_and_matched_witness_controls_start_25Dec2026_end_25Dec2026/results.md) | The three-judge average beat fitted alternatives on both 25-task targets. Matched verification added proof evidence and changed no seeded classifications. Completed 12-25-2026. |

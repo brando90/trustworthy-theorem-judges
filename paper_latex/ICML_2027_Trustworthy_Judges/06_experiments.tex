@@ -125,6 +125,10 @@ Task-clustered LTT holds finite-population miscoverage to $0.0030$, $0.0010$, an
 On fixed panels sampled without replacement, naive artifact-level held-out exceedance on the $50$-task human cohort (Astra scores, $n=25$ tuning tasks) reaches $0.1200$, $0.1430$, and $0.1970$ ($2.4\times$--$3.9\times$ above $\delta$).
 For the clustered rule the corresponding rates are $0.0000$, $0.0000$, and $0.0110$ ($11/1{,}000$).
 The rule selects a threshold on $0/1{,}000$ splits at $\alpha\in\{0.05,0.10\}$ and $120/1{,}000$ splits at $\alpha=0.15$ ($59.5\%$ conditional and $7.1\%$ unconditional acceptance).
+% Experiment 88 review_checks.py, zero_loss, and 83 run_exp83.py.
+At zero loss the minimum attainable $p$-value is $(1-\alpha)^{25}$.
+It is $0.2774$ and $0.0718$ at the two lower targets, above $\delta=0.05$ even for a perfect judge.
+Only the $15\%$ target permits selection here.
 Among the splits with a selected threshold, exceedance is $11/120=0.0917$ (Wilson $95\%$ $[0.0520,0.1567]$).
 On the $40$-task scalar panel it selects $1{,}000/1{,}000$ splits at $\alpha=0.15$ with $0/1{,}000$ exceedance ($33.3\%$ acceptance), while $10/12$ primary real pairs have zero selections (including $0\%$ on the $24$-task and $16$-task [$63/64$ available-case] specification splits).
 The other three primary real panels showed no held-out exceedance for the artifact-level rule.
@@ -165,7 +169,7 @@ They supplied verified wrong programs for $22$--$23$ of $24$ incomplete specific
 Astra's two false alarms on rewrites disappear in the raw witness responses, before any verification.
 The new prompt also loses one of $48$ defect flags per model, all on the same ambiguous rendering.
 Verification removes one additional true flag for Opus.
-Requiring a certificate thus leaves some defects unresolved even when the text judge identified them.
+No model reduced false alarms without losing a defect flag.
 
 \begin{figure*}[t]
   \centering
@@ -195,9 +199,13 @@ Failure to find a witness leaves validity unresolved.
 
 % Provenance: 82, 86 receipts and 87 natural file joins.
 \paragraph{Unedited model-written files.}
-We extracted $2{,}731$ named theorem and lemma signatures from $100$ files, omitting proof bodies and anonymous examples.
-The models rated a selected subset of $40$ files, half with mean ratings at most $4.5$ and half rated $5$.
-Of $120$ requests, one Carbon request timed out.
+We extracted $2{,}731$ named theorem and lemma signatures from $100$ files.
+The extractor retained single-line example proofs using \texttt{native\_decide} in $24/40$ sampled files.
+The judges saw Python and extracted Lean text without the reference and rated a selected subset of $40$ files, half with mean ratings at most $4.5$ and half rated $5$.
+We reproduced the prompt hashes for all $120$ model--file pairs ($124$ attempts, one unresolved Carbon timeout).
+Of $1{,}077$ source lines beginning with \texttt{example} followed by a colon, the Lean excerpts contained $457$.
+In $37/40$ files the excerpts contained fewer such lines.
+These lexical counts do not establish the number of distinct obligations.
 The Python check establishes disagreement on an input.
 It cannot show that the proposed wrong implementation satisfies all candidate statements.
 
@@ -210,7 +218,7 @@ Requiring a named symbol retained only one of the three lower-rated flags for bo
 \paragraph{A paired comparison on the same files.}
 We compared two Opus configurations on the same $98$ ratings from $21$ tasks (\cref{fig:reffree_wild}).
 One saw complete files including the gold specification and proofs.
-The other saw Python and candidate signatures and proposed witnesses.
+The other saw Python and candidate excerpts and proposed witnesses.
 The former scored $0.0438$ versus $0.0820$ for the latter.
 Removing all files from the three sorting tasks leaves $35$ files and an interval that includes zero.
 The different prompts, proof visibility and harnesses prevent attributing the contrast to gold access alone.
@@ -227,7 +235,8 @@ A large gap between mean ratings of flagged and unflagged files can therefore co
 \paragraph{Checking all eleven positive disagreements.}
 Eleven flags across four files survived the Python check.
 In topological sorting, each proposed program returns no order on a graph for which the file explicitly requires an order.
-The input to the judges contained $26$ named theorems and omitted $14$ anonymous examples.
+The Lean excerpt contained $26$ named theorem signatures and omitted all $14$ anonymous examples.
+The Python input still showed the chain behavior.
 A lookup function we constructed passes all $14$ examples and fails the reference requirement on five isolated vertices.
 The original file has ill-typed helper declarations, so this result covers the examples alone.
 Two heap-sort files never define the sorter.
@@ -245,4 +254,6 @@ It leaves open whether the proposed programs satisfy every candidate statement.
 The reference also warrants scrutiny.
 Its isolated postcondition permits an always-zero function because three requirements have success guards and zero is a Fibonacci number.
 A separate reference example excludes that function.
+Yet a lookup function matching the first seven answers satisfies all four clauses and all nine base-function examples.
+It returns zero at input $8$, where the source test requires $28{,}657$.
 Across all four files we established no complete certificate for an original model proposal.

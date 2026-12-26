@@ -682,7 +682,7 @@ Because all $30$ tasks use \texttt{Pre := True} and expose aligned \texttt{fn\_d
 \end{figure}
 
 \paragraph{Experiment 86: Named theorem signatures and Python disagreement ($N=100$ wild files, $N=40$ slice).}
-Experiment~86 removes Experiment~82's truncation and zero-execution bottlenecks by extracting $2{,}731$ named theorem and lemma signatures across $100$ files (anonymous examples excluded; $1/100$ statement vacuous \texttt{: True} \texttt{item093}, $0/100$ custom \texttt{axiom}, $5/100$ proof-body-only \texttt{sorry}) and running $119/120$ valid reference-free calls on a stratified $N=40$ slice ($20$ low-rated $\le 4.5$ vs.\ $20$ $5.0$-rated controls, $8/20$ same-task; $1/40$ genuine $300$~s timeout on Carbon \texttt{item011} reported on $39/40$ available-case; \cref{supp:fig:exp86_wild}).
+Experiment~86 extracted $2{,}731$ named theorem and lemma signatures across $100$ files ($1/100$ statement vacuous \texttt{: True} \texttt{item093}, $0/100$ custom \texttt{axiom}, $5/100$ proof-body-only \texttt{sorry}) and obtained $119/120$ valid reference-free responses on a stratified $N=40$ slice ($20$ low-rated $\le 4.5$ vs.\ $20$ $5.0$-rated controls, $8/20$ same-task; $1/40$ genuine $300$~s timeout on Carbon \texttt{item011} reported on $39/40$ available-case; \cref{supp:fig:exp86_wild}).
 On the histogram version of RPS, Opus scored $0.0620$.
 Its difference from the within-slice leave-one-task-out constant was $-0.0368$ $[-0.0771,-0.0073]$.
 Neon's difference was $-0.0348$ $[-0.0874,0.0016]$.
@@ -695,14 +695,25 @@ For Neon and Carbon the intervals included zero.
 The item-level permutation criterion passed under the original prompt interpretation but failed when a nonempty symbol was required.
 The task bootstrap excluded draws without both groups, namely $395$, $105$ and $121$ of $10{,}000$ for Opus, Neon and Carbon respectively.
 
-\begin{figure}[htbp]
+% Experiment 86 summary86.json by_model. Use each model's own available-case constant.
+\begin{table}[htbp]
 \centering
-\includegraphics[width=.88\linewidth,height=.23\textheight,keepaspectratio]{figures/fig_exp86_zero_truncation_wild_oracle.pdf}
-\caption{Experiment~86 on $40$ selected files, with $119/120$ valid responses.
-A proposed Python implementation can disagree with the source even when it violates the Lean specification.
-A flag therefore does not certify incompleteness.}
+\caption{Experiment~86 on $40$ selected files.
+We compare histogram RPS with a leave-one-task-out constant on each model's available files.
+Flag counts show proposed defects before and after checking Python disagreement.
+The two strata have human means of at most $4.5$ and exactly $5$.}
 \label{supp:fig:exp86_wild}
-\end{figure}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Judge & RPS & Constant & Lower stratum & Highest stratum\\
+\midrule
+Opus 5.5 & $0.0620$ & $0.0989$ & $4/20\to3/20$ & $0/20\to0/20$\\
+Gemini 4 Neon & $0.0641$ & $0.0989$ & $4/20\to3/20$ & $1/20\to1/20$\\
+Gemini 4 Carbon & $0.0657$ & $0.0998$ & $3/19\to3/19$ & $1/20\to1/20$\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{table}[t]
 \caption{Summary of stress tests and decision rules (Experiments 70--86; mixed evidence, clipped CE at $\varepsilon=10^{-6}$).}
@@ -727,7 +738,7 @@ Exp & Focus ($N$) & Opus 5.5 & GPT-6 Astra & Gemini 4 Neon & Key Verified Verdic
 82 & Wild agent audit ($100$/$32$) & $5/16$ vs $2/16$ ($-1.07$) & $7/16$ vs $7/16$ ($-0.32$) & $6/16$ vs $2/16$ ($-1.48^*$) & $5$ \texttt{sorry}, $1$ \texttt{: True}; Gemini Holm $p{=}0.0068$; H82a/b n.c.\\
 83 & Clustered LTT (Amend.\ 03) & \multicolumn{3}{c}{Finite-pop.\ $\le 0.007$ vs.\ naive $0.067$--$0.145$; Human uncond.\ $\le 0.011$ (cond.\ $0.092$) vs.\ naive $0.120$--$0.197$} & $5/5$ Lean~4.22.0 deterministic decls; $10/12$ real pairs $0\%$ sel.\\
 85 & Non-scalar dual wit.\ ($30$) & $0/30$; $30/30$; $30/30$ & Carbon: $0/30$; $60/60$ & Neon: $0/30$; $60/60$ & $6$ non-scalar families; $180/180$ cert., $0/90$ FA; H85a n.c.\ (ceiling)\\
-86 & Zero-trunc.\ wild ($100$/$40$) & $3/20$ vs $0/20$ ($-3.31$) & Carbon: $3/19$ vs $1/20$ & Neon: $3/20$ vs $1/20$ & $2{,}731$ thms visible; H86a n.c.\ ($1/3$); H86b prompt-cons.\ $3/3$, strict n.c.\\
+86 & Lean excerpts ($100$/$40$) & $3/20$ vs $0/20$ ($-3.31$) & Carbon: $3/19$ vs $1/20$ & Neon: $3/20$ vs $1/20$ & $2{,}731$ signatures extracted; H86a n.c.\ ($1/3$); H86b prompt-cons.\ $3/3$, strict n.c.\\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -817,6 +828,8 @@ Each source omission leaves 24 tasks in the original folds of sizes $4,5,5,5,5$ 
 The five penalties are selected by validation RPS with equal file weights.
 The 25 target omissions reuse the fitted predictions.
 All $5{,}408$ optimizer calls reported success, including the full-data reproduction.
+Omitting selection sort from the older training set changed the contrast against fitted Pearson from $-0.0060$ to $+0.0659$ on the full newer cohort.
+Reconstructing every joint sign change from the saved ranges requires rerunning the fits.
 The two directions hold the task identifiers apart but may share reviewers, solvers and related problems.
 
 \begin{table}[H]
@@ -838,15 +851,47 @@ Old & RPS fit vs.\ fitted Pearson & $[-0.0149,0.0186]$ & 2 & 56\\
 \end{tabular}
 \end{table}
 
+\paragraph{When can the risk rule select a threshold?}
+% Experiment 88 review_checks.json, zero_loss. Experiment 83 hb_pvalue.
+For $0\leq\hat R<\alpha$, both terms of the Hoeffding--Bentkus test are nondecreasing in $\hat R$.
+At zero loss, the first term is $(1-\alpha)^n$ and the second is $e(1-\alpha)^n$.
+Selection therefore requires at least $\lceil\log(\delta)/\log(1-\alpha)\rceil$ tuning tasks.
+At $\delta=0.05$ this gives $59$, $29$ and $19$ tasks for $5\%$, $10\%$ and $15\%$ risk.
+We checked the implemented rule at each boundary and one task below it.
+This minimum cannot guarantee selection or accuracy among accepted files.
+
 \paragraph{Separating two decisions.}
 We paired the gold-aware text forecasts of Experiment~79 with raw witness responses and verified indicators from Experiment~80 by model and item.
 All three variants of each task stayed together in $10{,}000$ paired bootstrap draws.
-The comparison between prompts changes the instructions and includes argument types.
+The witness prompt changed the instructions and included argument types.
+The recorded probabilities were \texttt{p\_sound} for text and \texttt{p\_valid} for the witness request.
+We treated each value below $0.5$ as a raw flag.
+No judge reduced false alarms without losing a true flag.
 The transition from a witness response to a verified flag holds the prompt fixed.
 The one lost flag at this second step was an Opus incompleteness claim.
 For Astra, the change from text to verified flags was $-2/24$ on equivalent rewrites (rate difference interval $[-0.208,0]$) and $-1/48$ on defects ($[-0.0625,0]$).
 A policy that sets validity probability to zero on a checked defect and otherwise retains the text forecast changes zero binary decisions at $0.5$.
 All verified defects were already below that threshold.
+
+% Avoid vertically stretching the last paragraphs before the next large table.
+\raggedbottom
+\paragraph{Which obligations reached the judge?}
+% Experiment 88 review_checks.json, exposure, and Experiment 86 run_exp86.py.
+The Experiment~86 prompt described the Lean signatures as complete.
+We regenerated the user text and matched its recorded hash for all $120$ requests.
+The source had lines starting with \texttt{example} followed by a colon in $38/40$ files.
+The extracted text retained $457$ such lines versus $1{,}077$ in the source, with a lower count in $37$ files.
+The extractor did not recognize anonymous examples as declaration boundaries.
+A helper block could therefore include example proofs, and the $25$-line cap could cut through one.
+We counted $351$ lines containing both an example start and the proof \texttt{by native\_decide} in $24/40$ excerpts.
+In the Fibonacci excerpt $22$ of $27$ example starts had this exact single-line form, with other proofs split across lines.
+The graph excerpt contained none.
+The extractor also left a helper truncation marker in $21/40$ files.
+Opus made $43$ attempts for $40$ successes, Neon $40$ for $40$, and Carbon $41$ for $39$.
+The Python source could convey related information.
+No matched full-input rerun isolates the effect of these omissions.
+The prompt allowed a program demonstrating a gap.
+Our full-file certificate test imposes a stronger requirement.
 
 \paragraph{All flagged files in Experiment 86.}
 We used the saved input and output for each disagreement.
@@ -877,3 +922,15 @@ It satisfies the four conjuncts of the reference postcondition in isolation.
 The primality, positivity and strict increase requirements have success guards, and zero is a Fibonacci number.
 It violates the reference example requiring $2$ on input $1$.
 The full reference therefore excludes this construction.
+
+% Experiment 88 review_checks.json and FibLookup.lean. Separate follow-up after review.
+\paragraph{Are the examples sufficient alongside the postcondition?}
+A second audit function returns $2,3,5,13,89,233,1597$ at inputs $1$ through $7$, and zero otherwise.
+Keeping the four reference clauses unchanged, Lean verifies their conjunction for every positive input.
+It also verifies all seven positive examples and both negated examples for the base function.
+At input $8$ the function returns zero, which is not prime.
+The source test explicitly requires $28{,}657$.
+The reference clauses and base-function examples together therefore permit behavior rejected by the source tests.
+We have not proved equivalence to the optimized implementation or satisfaction of the entire reference file.
+Separately, Lean verifies that both permutations of two isolated vertices satisfy the reference topological order relation.
+The relation alone cannot justify rejecting one of them on the basis of deterministic disagreement.

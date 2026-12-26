@@ -2,10 +2,10 @@
 
 **Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/paper_latex/ICML_2027_Trustworthy_Judges/CHANGELOG_12-25-2026.md>
 
-**TLDR:** The draft moved from a 33-page single PDF to an 11-page main-plus-core-appendix PDF and a 39-page supplementary PDF, while preserving the full evidence, integrating Experiments 78–80, and narrowing claims to their actual denominators and receipt status.
+**TLDR:** The initial compact draft replaced the earlier 33-page manuscript. The current 12-page paper and 46-page extended version incorporate Experiments 87 and 88 and the subsequent review corrections.
 
 **Date:** 12-25-2026  
-**Last updated:** 12-25-2026 14:25 CST
+**Last updated:** 12-25-2026 21:19 CST
 
 ## Layout and builds
 
@@ -16,12 +16,12 @@
 - Verified 33 main labels and 60 supplementary-only labels with no duplicates. Both integrated builds compile without overfull boxes, undefined references, or duplicate destinations.
 - Rebuilt the separate 37-result, 69-page mega report. Recent fragments 23 and 68–80 have no overfull warnings of 20 pt or more; the remaining severe warnings are confined to older Experiments 40–45.
 
-## Page map
+## Page map following the transfer and Lean audits
 
 | PDF | Total pages | Main narrative and statements | References | Core appendix | Supplementary evidence |
 |---|---:|---|---|---|---|
-| `00_main.pdf` | 11 | pp. 1-8 | pp. 8-9 | pp. 10-11 | not included |
-| `00_main_supplementary.pdf` | 39 | pp. 1-8 | pp. 8-9 | pp. 10-11 | pp. 12-39 |
+| `00_main.pdf` | 12 | pp. 1-8 | pp. 8-10 | pp. 11-12 | not included |
+| `00_main_supplementary.pdf` | 46 | pp. 1-8 | pp. 8-10 | pp. 11-12 | pp. 13-46 |
 
 The pre-restructure source backup is private scratch evidence, not a submission artifact. The earlier `CHANGELOG_12-07-2026.md` is unchanged.
 

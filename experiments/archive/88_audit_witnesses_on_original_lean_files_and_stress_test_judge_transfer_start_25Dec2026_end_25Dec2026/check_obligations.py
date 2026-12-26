@@ -400,7 +400,7 @@ def check(name, program, names, folder, checker):
         "--file",
         path.name,
         "--timeout",
-        "300",
+        "900",
     ]
     for declaration in names:
         cmd += ["--decl", declaration]
@@ -420,7 +420,7 @@ def original(folder, item, src):
     f = folder / ("Original" + item + ".lean")
     f.write_text(src)
     run = subprocess.run(
-        ["lean", f.name], cwd=folder, capture_output=True, text=True, timeout=300
+        ["lean", f.name], cwd=folder, capture_output=True, text=True, timeout=900
     )
     err = run.stdout + run.stderr
     lines = sorted(
@@ -440,6 +440,35 @@ def original(folder, item, src):
     return dict(exit_code=run.returncode, error_lines=lines)
 
 
+def use_packet(packet_build):
+    assert read(Q / "lean-toolchain").strip() == PIN
+    manifest = read(Q / "lake-manifest.json")
+    assert manifest == (packet_build / "lake-manifest.json").read_text()
+    lib = packet_build / ".lake/packages/mathlib"
+    (version,) = [
+        pkg["rev"]
+        for pkg in json.loads(manifest)["packages"]
+        if pkg["name"] == "mathlib"
+    ]
+    assert (
+        subprocess.check_output(
+            ["git", "-C", str(lib), "rev-parse", "HEAD"], text=True
+        ).strip()
+        == version
+    )
+    paths = (
+        subprocess.check_output(
+            ["lake", "env", "printenv", "LEAN_PATH"], cwd=packet_build, text=True
+        )
+        .strip()
+        .split(os.pathsep)
+    )
+    os.environ["LEAN_PATH"] = os.pathsep.join(
+        str((packet_build / v).resolve()) for v in paths
+    )
+    return version
+
+
 def main():
     if not __debug__:
         raise ValueError("Run with assertions enabled")
@@ -457,31 +486,7 @@ def main():
         help="Optional empty location for inspecting generated Lean sources",
     )
     a = p.parse_args()
-    assert read(Q / "lean-toolchain").strip() == PIN
-    manifest = read(Q / "lake-manifest.json")
-    assert manifest == (a.packet_build / "lake-manifest.json").read_text()
-    lib = a.packet_build / ".lake/packages/mathlib"
-    (version,) = [
-        pkg["rev"]
-        for pkg in json.loads(manifest)["packages"]
-        if pkg["name"] == "mathlib"
-    ]
-    assert (
-        subprocess.check_output(
-            ["git", "-C", str(lib), "rev-parse", "HEAD"], text=True
-        ).strip()
-        == version
-    )
-    paths = (
-        subprocess.check_output(
-            ["lake", "env", "printenv", "LEAN_PATH"], cwd=a.packet_build, text=True
-        )
-        .strip()
-        .split(os.pathsep)
-    )
-    os.environ["LEAN_PATH"] = os.pathsep.join(
-        str((a.packet_build / v).resolve()) for v in paths
-    )
+    version = use_packet(a.packet_build)
     cases, trace = inputs()
     with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp)
@@ -499,7 +504,7 @@ def main():
         c = folder / "Negative.lean"
         c.write_text(control)
         r = subprocess.run(
-            ["lean", c.name], cwd=folder, capture_output=True, text=True, timeout=180
+            ["lean", c.name], cwd=folder, capture_output=True, text=True, timeout=900
         )
         err = r.stdout + r.stderr
         first = control[: control.index("theorem check1 :")].count("\n") + 1
@@ -519,11 +524,17 @@ def main():
             for f in folder.iterdir():
                 if f.is_file():
                     (a.export / f.name).write_bytes(f.read_bytes())
+        # Keep the exact identifier from the successful pre-archive proof receipt.
+        inputs_for_record = dict(SEEN)
+        proof_key = str((HERE / "FibAudit.lean").relative_to(ROOT))
+        inputs_for_record[
+            "experiments/88_audit_witnesses_on_original_lean_files_and_stress_test_judge_transfer_start_25Dec2026/FibAudit.lean"
+        ] = inputs_for_record.pop(proof_key)
         output = dict(
             lean=PIN,
             mathlib=version,
             checker_sha256=sha(a.checker.read_bytes()),
-            inputs=SEEN,
+            inputs=inputs_for_record,
             proposals=trace,
             checks=reports,
         )

@@ -19,7 +19,7 @@ Brando, 12-03-2026 (voice): "the one part that cannot be made automatically by L
 
 As of 12-25-2026, [Experiment 87](experiments/archive/87_compare_specification_judges_across_human_cohorts_and_matched_witness_controls_start_25Dec2026_end_25Dec2026/README.md) found that the unfitted three-judge average transferred better than the fitted models in both directions. See the [ICML draft](paper_latex/ICML_2027_Trustworthy_Judges/00_main.pdf) and [matched comparisons](experiments/archive/87_compare_specification_judges_across_human_cohorts_and_matched_witness_controls_start_25Dec2026_end_25Dec2026/results.md).
 
-As of 12-25-2026, [Experiment 88](experiments/88_audit_witnesses_on_original_lean_files_and_stress_test_judge_transfer_start_25Dec2026/README.md) tests which proposed defects survive the actual Lean obligations and which coverage-judge rankings survive task deletion and refitting.
+On 12-25-2026, [Experiment 88](experiments/archive/88_audit_witnesses_on_original_lean_files_and_stress_test_judge_transfer_start_25Dec2026_end_25Dec2026/results.md) proved that a file rated five twice excludes a valid input. The simple average still beat the six-feature RPS fit and the fitted mixture after every paired task omission on two previously examined cohorts.
 
 ## Three efforts to track
 

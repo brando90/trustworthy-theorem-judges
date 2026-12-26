@@ -1,0 +1,64 @@
+%% title: What survives checking the original obligations and refitting across cohorts? (12-25-2026)
+%% result-date: 12-25-2026
+%% result-time: 20:47
+%% experiment: 88_audit_witnesses_on_original_lean_files_and_stress_test_judge_transfer_start_25Dec2026_end_25Dec2026
+%% headline: A file rated five twice excludes a reference input. Simple averaging wins all paired task omissions against the six-feature fit and the mixture.
+
+\begingroup
+\small
+\paragraph{Checking witnesses against the original obligations.}
+Among 119 completed model--file pairs (120 planned, 124 attempts), 11 on four files passed the Python check.
+None had a full-file Lean certificate.
+Only one of these four files compiled unchanged.
+We matched all 120 prompt hashes.
+In $37/40$ files the Lean excerpt contained fewer anonymous example lines than the source, while $24/40$ showed single-line example proofs.
+Lean 4.22.0 checked the following derived claims.
+
+\begin{itemize}
+\item All three graph outputs contradict examples missing from the Lean excerpt.
+A separate lookup function passes the 14 examples yet returns no order on five isolated vertices.
+The helper section fails to elaborate, so the proof covers the examples alone.
+\item Six proposals concern two files missing their sorter.
+An added identity function violates sortedness while retaining 38 and 20 helper theorems.
+One derived copy required a proof repair.
+\item Both human raters gave the prime Fibonacci file full credit.
+The candidate precondition admits 1 and excludes 11.
+The reference admits both.
+A lookup function satisfies all four reference clauses and nine base-function examples.
+It returns zero at 8, where the Python test requires 28,657.
+Other reference theorems remain outside this test.
+\end{itemize}
+
+\paragraph{Can one training task explain the result?}
+After each source deletion we repeat five-fold penalty selection and refit.
+We also drop one target task.
+Positive differences favor the second forecast.
+The 625 combinations in each direction reuse the same two 25-task cohorts, 175 files and 449 ratings.
+The ranges measure sensitivity to task omission.
+
+
+\FitWidth{\begin{tabular}{@{}llrrr@{}}
+\toprule
+Target & Difference in ranked probability score & Original & Deletion range & Reversals\\
+\midrule
+New & Six features minus average & $+0.3651$ & $[0.2898,0.4456]$ & $0/625$\\
+Old & Six features minus average & $+0.0377$ & $[0.0242,0.0520]$ & $0/625$\\
+New & Fitted mixture minus average & $+0.0164$ & $[0.0112,0.0221]$ & $0/625$\\
+Old & Fitted mixture minus average & $+0.0095$ & $[0.0065,0.0131]$ & $0/625$\\
+New & RPS fit minus fitted Pearson & $-0.0060$ & $[-0.0394,0.0693]$ & $103/625$\\
+Old & RPS fit minus fitted Pearson & $+0.0082$ & $[-0.0149,0.0186]$ & $56/625$\\
+\bottomrule
+\end{tabular}}
+
+\paragraph{Paired decisions on 24 seeded tasks from Experiments 79 and 80.}
+All three text judges flagged $48/48$ defects.
+Requiring a proof retained $46/48$ for Opus, $47/48$ for Neon and $47/48$ for Astra.
+Astra's two false flags disappeared when the prompt changed, before verification.
+Verification removed one further true flag for Opus. No judge reduced false flags while preserving recall.
+At the two lowest risk targets, even zero loss on 25 tuning tasks cannot pass the test in Experiment 83.
+
+
+\href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/archive/88_audit_witnesses_on_original_lean_files_and_stress_test_judge_transfer_start_25Dec2026_end_25Dec2026/results.md}{Analysis and reproduction}
+\quad\href{https://docs.google.com/document/d/18U1hNokkwgCBwLJvwHhYU-PKSnF6u5qcQb7KubMvTTw/edit}{Dated report}
+\quad\href{https://github.com/brando90/trustworthy-theorem-judges/commit/fcc4bd97}{Proof audit}
+\endgroup
