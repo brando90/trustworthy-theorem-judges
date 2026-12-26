@@ -1,0 +1,44 @@
+**Verdict: FAIL.** I read the files and re-derived values without editing anything. Every number and denominator in `results.md` matches `summary86.json`. The problems are elsewhere: the **H86b = CONFIRMED** headline does not hold under the preregistration's own definition, and the description of the command-line (CLI) fix is wrong on the facts.
+
+### (1) Numbers, confidence intervals (CI) and denominators: pass
+- All rows match the JSON after rounding: ranked probability score (RPS), ΔRPS, cross-entropy (CE), total variation distance (TVD), the defect counts, mean human rating, ΔHuman with its task-bootstrap CI, and the Holm-adjusted p-values.
+- **gemini-4-carbon-high, 39/40:** `n_valid=39`, `n_low=19`, and the missing item is `item011`. The raw prediction file shows 2 failed attempts on that item, each about 300 s. The low-stratum cells correctly use /19 and nothing is imputed.
+- **Stale text in the Mega Tech Report fragment** (`paper_latex/mega_tech_report/results/86_…tex`, untracked): the headline and body still say "120/120 valid calls", and the column header says "(/20)" while the Carbon cell shows 3/19. The hardcoded strings are in `scripts/analyze86.py:309-314`.
+
+### (2) Hypothesis verdicts
+- **H86a = NOT_CONFIRMED is correct for the baseline the code uses** (leave-one-task-out (LOTO) constant computed on the 40-item slice). Only Opus has a CI upper bound below 0.
+  - The amendment added a second baseline (LOTO on all 100 files) but never said which one is primary.
+  - Against that 100-file baseline, Neon's CI is [−0.1005, **−0.0026**], so 2 of 3 models would pass and H86a would flip to CONFIRMED.
+  - `results.md` prints only the point estimate for that baseline, so the reader cannot see this. It needs to be disclosed.
+- **H86b = CONFIRMED does not hold as preregistered.**
+  - The preregistration requires a `PY_DISAGREE_VERIFIED` flag to have its "cited theorem symbols verified in untruncated AST". But `sandbox_oracle86.py:87` only rejects a citation that is present and wrong; an empty citation still gets flagged.
+  - 4 of the 11 flags have an empty `cited_symbol` (`symbol_match=False`): Opus on item065 and item069, Neon on item065 and item069.
+  - With the rule enforced, Opus keeps only item031 (1 flag) and Neon keeps item031 plus item094, a 5.0-rated item. Only Carbon would still clearly pass, so H86b would very likely be about 1/3, i.e. NOT_CONFIRMED. This is my estimate; I did not rerun the analysis.
+- **The second part of H86b is never tested.** The preregistration also requires a lower false-flag rate on the 5.0-rated controls than Experiment 82's proxy. No comparison with Experiment 82 appears anywhere.
+- **The disagreement between the permutation test and the bootstrap CI is not flagged in the text.**
+  - The unclustered permutation test gives Holm p = 0.0008 for both Gemini models, but their task-cluster bootstrap CIs cross 0: Neon [−3.578, +0.404], Carbon [−3.573, +0.312].
+  - The CI is in the table, but the verdict line says CONFIRMED with no caveat.
+  - The flagged sets are also nearly the same 3 items (031, 065, 069) for every model. So "2 of 3 models" is really one finding repeated, not independent replication.
+
+### (3) Claim boundaries: partial pass
+- **Python versus Lean:** the text correctly says `PY_DISAGREE_VERIFIED` is Python disagreement, not a Lean kernel proof.
+  - It does not say how weak that check is. Two of the witnesses (Opus and Neon on item031) are just `f_bug` returning `None`, and Carbon's item031 can also return `None`.
+  - The filter removed only one raw "defective" verdict per model (the `item011` execution timeout for Opus and Neon). So the separation in ratings is essentially the models' own verdicts.
+- **Recall of 3/20 is not called conservative or low.**
+  - The low-rated group is `mean_human ≤ 4.5` (changed by the amendment from the preregistered ≤ 4.0), and `results.md` never defines it.
+  - The three files caught have human means of 1.0, 1.0 and 1.33. None of the 17 files rated 3.0–4.5 were caught.
+- **A known defect was missed and not reported.** item093 has a vacuous `: True` statement found by the deterministic check and is in the slice (human mean 3.0). All 3 models called it adequate. Because `STATEMENT_DEFECT_VERIFIED` is only assigned when the model also says "defective", that status count is 0.
+
+### (4) Provenance of the "transport-only" CLI fix: fail
+- **"For the 3 longest signatures" is false.** The retried items (item070, item015, item011) rank 12, 17 and 38 by signature length out of 40. The longest are item046, item017 and item091.
+- **"Zero prompt changes" overstates it.** The prompt hashes are identical before and after the retry, so the prompt text did not change. But `--system-prompt` replaces Claude Code's default system prompt, so those 3 Opus items ran under a different system prompt from the other 37.
+- **Undisclosed retries:** 17 of 40 successful Opus predictions needed a 2nd or 3rd attempt (the retry loop at `run_exp86.py:147`). The other 3 needed the separate CLI-fix rerun above.
+- **Nothing is committed yet.** The CLI change in `run_exp86.py` and the edits to `analyze86.py` are uncommitted, and all results files are untracked. The fix is currently recorded only in the working tree and the `meta.tool_audit_note` field of the prediction files.
+
+### What needs doing before this can land
+1. Rerun the analysis with the citation rule enforced, or write an amendment explaining why empty citations are allowed. Then redo the H86b verdict. [p 10/10]
+2. Correct the provenance line: the real ranks of the 3 items, the system-prompt change, and the in-call retries. [p 9/10]
+3. Add caveats to `results.md`: the Gemini CI crossing 0, H86a flipping on the 100-file baseline, the ≤ 4.5 definition and low recall, the item093 miss, the trivial `None` witnesses, and the missing Experiment 82 comparison. [p 8/10]
+4. Fix the stale "120/120" and "(/20)" text in `analyze86.py`, then regenerate the report fragment. [p 7/10]
+
+**TLDR-end:** [trustworthy-theorem-judges: Exp 86 results QA] **FAIL.** The numbers all match, but H86b = CONFIRMED depends on 4 flags that break the preregistered citation rule and drops half of the H86b test. The CLI-fix note misstates which items were retried and what changed. H86a's verdict depends on an unstated choice of baseline.
