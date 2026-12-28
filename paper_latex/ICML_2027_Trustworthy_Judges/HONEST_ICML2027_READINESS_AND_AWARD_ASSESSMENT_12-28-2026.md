@@ -1,0 +1,26 @@
+# Honest ICML 2027 Readiness & Award Assessment (`12-28-2026`)
+
+**Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/paper_latex/ICML_2027_Trustworthy_Judges/HONEST_ICML2027_READINESS_AND_AWARD_ASSESSMENT_12-28-2026.md>
+
+**As of:** 12-28-2026 (after integrating Experiments 87, 88, 89, and pre-registered Experiment 90 into `00_main.pdf`, `00_main_supplementary.pdf`, and `mega_tech_report.pdf`).
+
+## Bottom-Line Honest Verdict (Brando's Question)
+
+> *"Honestly, what is the state of this project? Do you think it's ready to be submitted (given the results, knowing the manuscript might need more work) to ICML 2027 (or its true target venue)? Or to be an award paper? Be as honest as possible."*
+
+| Criterion | Honest Assessment (`12-28-2026`) | Rationale |
+|---|---|---|
+| **ICML 2027 Main Track — Ready TODAY?** | **Borderline (`3.5–3.8 / 6`, ~35%–45% Accept chance; HOLD unless Wave-2 sealed human cohort lands or target shifts)** | Much stronger and far cleaner than the earlier `2.5–3.25/6` drafts: Exps 87–90 fixed every framing/overclaim trap, added cross-cohort & unseen-family transfer (`87–89`), proved the Fibonacci shared-input boundary violation (`89`), and replaced `N=1` with a preregistered full-population audit of all `58/58` unanimous-`5/5` wild files (`Exp 90`, confirming `2/58 = 3.45%` `[0.42%, 11.91%]` Lean-verified statement defects across two distinct failure modes + screener disagreement $\kappa = 0.383$). However, **two structural ICML blockers remain**: (1) **no sealed Wave-2 disjoint human cohort** (`T/A/H` disjoint confirmation still pending; all human analyses are on the opened `50`-task / `449`-rating panel with `0/13` human non-inferiority); and (2) **on controlled reference-free banks (`Exps 81, 85`), Stage 2 matches text-only `M1_equiv` at `100%` ceiling** rather than delivering a measured accuracy separation. |
+| **ICML 2027 Oral / Best Paper Award?** | **NO (`< 1%` Award, `~2%–4%` Oral)** | Award papers at ICML require either a breakthrough method that clearly beats strong baselines on a sealed benchmark or a broad general phenomenon validated across diverse unseen tasks/raters. Here the strongest findings are negative/diagnostic (unfitted averaging beats fitting on 2 historical cohorts; clustered LTT abstains on 10/12 small-$n$ real pairs; 2/58 Lean-verified top-rated wild defects). |
+| **Best Realistic Target Venue RIGHT NOW (without Wave-2 human collection)** | **TMLR (strong accept likelihood `~70%–80%`), NeurIPS/ICML Datasets & Benchmarks or Formal-Verification/FM-Verification Workshops (`~75%–85%`), or ICML 2027 Main Track ONLY AFTER Wave-2 sealed human collection (`m >= 51` tasks)** | TMLR explicitly rewards rigorous negative/diagnostic findings, thorough provenance, and zero-overclaim empirical audits — where this paper's exact strengths (cross-cohort transfer, Murphy decomposition, Lean-checked counterexamples, and 58-file full-population prevalence audit) shine without being penalized for lacking a winning new training algorithm or large sealed benchmark. |
+
+## What Improved Since the 12-25 (`3.25/6`) and 12-26 (`Weak Reject`) Reviews
+
+1. **Replaced `N = 1` anecdote with full-population `58/58` prevalence (`Exp 90`, preregistered `c444f4de`):** Screened every unanimous-`5/5` wild file (`19` tasks, `150` ratings, zero truncation) with two frontier families (`116/116` valid) and Lean 4.22.0, confirming **`2/58 = 3.45%` `[0.42%, 11.91%]`** (`2/19` tasks) have Lean-verified strict statement defects across **two distinct failure mechanisms** (domain narrowing in `item094` + an unconditionally false Base32 concatenation example in `item034` rated `[5,5,5]` and missed by Claude Opus 5.5), plus `2/4` Astra false flags on outside-`Pre` `max_element [] = 0` defaults where `source.py` raises `IndexError` ($\kappa = 0.383$).
+2. **Closed every framing/scope/compliance defect from Claude (`task-3027`) and Antigravity (`final_qa_exps85_86_agy.txt`):** Exp 83 post-run Amendment 03 status and `1/4` real-panel naive exceedance fully disclosed; unused stale `fig_exp83` regenerated without `"Theorem 1, Ours"`; Exp 86 non-causal slice comparison removed; `05_data.tex` VeriBench phrasing neutralized (`We evaluate VeriBench...`); abstract trimmed to `165` words; main body strictly `8.0` pages.
+3. **Stronger empirical transfer core (`Exps 87–89`):** Proved unfitted 3-judge averaging beats every fitted model in both cross-cohort transfer directions (`625/625` paired task deletions, `10/10` newer and `7/8` older unseen families), while RPS vs. fitted Pearson flips under single-task deletions (`103/625` and `56/625`).
+
+## Remaining Human-Gated / Structural Blockers (What Separates `3.8/6` from `4.5+/6` Clear Accept at ICML 2027)
+
+1. **Human-gated (requires Brando):** Collect the **sealed Wave-2 `T/A/H`-disjoint human cohort** (`Exp 39`, `m = 51` task families for 80% power) and resolve historical compensation/consent/oversight disclosures (`App. C`) plus a complete anonymous reproduction archive.
+2. **Research-gated:** Demonstrate a non-trivial realistic specification regime where Lean witness verification strictly outperforms text-only LLM judging on classification accuracy/FA (not only certification) on unedited multi-theorem files without relying on `int`/`Nat` type ambiguities.

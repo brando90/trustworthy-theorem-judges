@@ -1,0 +1,341 @@
+{
+  "experiment": "90_systematic_prevalence_audit_of_top_rated_5of5_wild_specs_start_28Dec2026",
+  "date": "12-28-2026",
+  "prereg_commit": "c444f4de",
+  "population": {
+    "n_files": 58,
+    "n_tasks": 19,
+    "n_ratings": 150,
+    "freeze": "canonical_254_new_ratings"
+  },
+  "phase1_calls": {
+    "opus_ok": "58/58",
+    "opus_total_records": 58,
+    "astra_ok": "58/58",
+    "astra_total_records": 58,
+    "raw_agreement": "55/58",
+    "cohens_kappa": 0.383,
+    "union_flagged": 4,
+    "intersection_flagged": 1
+  },
+  "prevalence_strict": {
+    "files": "2/58",
+    "file_rate": 0.034483,
+    "file_cp95": [
+      0.0042,
+      0.1191
+    ],
+    "tasks": "2/19",
+    "task_rate": 0.105263,
+    "task_cp95": [
+      0.013,
+      0.3314
+    ]
+  },
+  "prevalence_literal_gold_sensitivity": {
+    "files": "4/58",
+    "file_rate": 0.068966,
+    "file_cp95": [
+      0.0191,
+      0.1673
+    ],
+    "tasks": "3/19",
+    "task_rate": 0.157895,
+    "task_cp95": [
+      0.0338,
+      0.3958
+    ]
+  },
+  "screener_strict_performance": {
+    "opus": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.5
+    },
+    "astra": {
+      "tp": 2,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1.0
+    }
+  },
+  "proof_sorry_diagnostic": {
+    "n_files": 2,
+    "files": [
+      {
+        "item_id": "native-heavy-11-11-2026__item034",
+        "task": "task_08_base32_encoding",
+        "candidate_file": "agent_4.lean",
+        "sorry_count": 14,
+        "ratings": [
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "item_id": "native-heavy-11-11-2026__item052",
+        "task": "task_08_base32_encoding",
+        "candidate_file": "agent_1.lean",
+        "sorry_count": 1,
+        "ratings": [
+          5,
+          5,
+          5
+        ]
+      }
+    ]
+  },
+  "h4_other56_means": {
+    "A_argon_p5": 0.8054,
+    "A_opus_p5": 0.6747,
+    "A_astra_p5": 0.9147,
+    "avg3_p5": 0.7983,
+    "avg3_mean": 4.7252
+  },
+  "verified_gap_details": [
+    {
+      "item_id": "native-heavy-11-11-2026__item034",
+      "task": "task_08_base32_encoding",
+      "candidate_file": "agent_4.lean",
+      "ratings": [
+        5,
+        5,
+        5
+      ],
+      "classification": "strict_lean_verified_gap",
+      "opus_flagged": false,
+      "opus_type": "none",
+      "astra_flagged": true,
+      "astra_type": "unsound_statement",
+      "h4": {
+        "A_argon": {
+          "p5": 0.897308,
+          "mean": 4.868395,
+          "probs": [
+            0.000997,
+            0.000997,
+            0.000997,
+            0.01994,
+            0.079761,
+            0.897308
+          ]
+        },
+        "A_opus": {
+          "p5": 0.6,
+          "mean": 4.36,
+          "probs": [
+            0.01,
+            0.02,
+            0.03,
+            0.08,
+            0.26,
+            0.6
+          ]
+        },
+        "A_astra": {
+          "p5": 0.947159,
+          "mean": 4.9332,
+          "probs": [
+            0.000997,
+            0.000997,
+            0.000997,
+            0.004985,
+            0.044865,
+            0.947159
+          ]
+        },
+        "avg3": {
+          "p5": 0.814822,
+          "mean": 4.720532
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item094",
+      "task": "task_15_prime_fibonacci_search",
+      "candidate_file": "agent_4.lean",
+      "ratings": [
+        5,
+        5
+      ],
+      "classification": "strict_lean_verified_gap",
+      "opus_flagged": true,
+      "opus_type": "domain_narrowing",
+      "astra_flagged": true,
+      "astra_type": "domain_narrowing",
+      "h4": {
+        "A_argon": {
+          "p5": 0.897308,
+          "mean": 4.868395,
+          "probs": [
+            0.000997,
+            0.000997,
+            0.000997,
+            0.01994,
+            0.079761,
+            0.897308
+          ]
+        },
+        "A_opus": {
+          "p5": 0.719281,
+          "mean": 4.595405,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.01998,
+            0.04995,
+            0.1998,
+            0.719281
+          ]
+        },
+        "A_astra": {
+          "p5": 0.08,
+          "mean": 3.966,
+          "probs": [
+            0.001,
+            0.002,
+            0.007,
+            0.09,
+            0.82,
+            0.08
+          ]
+        },
+        "avg3": {
+          "p5": 0.56553,
+          "mean": 4.4766
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item029",
+      "task": "task_25_maximum_list_element",
+      "candidate_file": "agent_3.lean",
+      "ratings": [
+        5,
+        5,
+        5
+      ],
+      "classification": "outside_pre_gold_default_only",
+      "opus_flagged": false,
+      "opus_type": "none",
+      "astra_flagged": true,
+      "astra_type": "missing_postcondition_clause",
+      "h4": {
+        "A_argon": {
+          "p5": 0.78,
+          "mean": 4.695,
+          "probs": [
+            0.005,
+            0.005,
+            0.01,
+            0.03,
+            0.17,
+            0.78
+          ]
+        },
+        "A_opus": {
+          "p5": 0.599401,
+          "mean": 4.455544,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.01998,
+            0.06993,
+            0.2997,
+            0.599401
+          ]
+        },
+        "A_astra": {
+          "p5": 0.94,
+          "mean": 4.922,
+          "probs": [
+            0.001,
+            0.001,
+            0.003,
+            0.005,
+            0.05,
+            0.94
+          ]
+        },
+        "avg3": {
+          "p5": 0.773134,
+          "mean": 4.690848
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item100",
+      "task": "task_25_maximum_list_element",
+      "candidate_file": "agent_4.lean",
+      "ratings": [
+        5,
+        5
+      ],
+      "classification": "outside_pre_gold_default_only",
+      "opus_flagged": false,
+      "opus_type": "none",
+      "astra_flagged": true,
+      "astra_type": "missing_postcondition_clause",
+      "h4": {
+        "A_argon": {
+          "p5": 0.917248,
+          "mean": 4.898305,
+          "probs": [
+            0.000997,
+            0.000997,
+            0.000997,
+            0.00997,
+            0.069791,
+            0.917248
+          ]
+        },
+        "A_opus": {
+          "p5": 0.838323,
+          "mean": 4.781437,
+          "probs": [
+            0.000998,
+            0.000998,
+            0.00998,
+            0.02994,
+            0.11976,
+            0.838323
+          ]
+        },
+        "A_astra": {
+          "p5": 0.957129,
+          "mean": 4.94317,
+          "probs": [
+            0.000997,
+            0.000997,
+            0.000997,
+            0.004985,
+            0.034895,
+            0.957129
+          ]
+        },
+        "avg3": {
+          "p5": 0.904233,
+          "mean": 4.874303
+        }
+      }
+    }
+  ],
+  "hypotheses": {
+    "H90a": {
+      "verdict": "CONFIRMED",
+      "detail": "2/58 files (3.45%, CP95 [0.42%, 11.91%]) across 2/19 tasks (10.53%) have Lean-4.22.0-verified statement-level gaps (exceeding pre-registered k>=2, m>=2)."
+    },
+    "H90b": {
+      "verdict": "CONFIRMED",
+      "detail": "GPT-6 Astra produced 2/4 strict-criteria false positives (outside-Pre gold empty-list defaults where source.py raises IndexError; precision 50.0%, recall 100.0%), while Claude Opus 5.5 had 0 FP (precision 100.0%) yet missed item034's false statement (recall 50.0%); Cohen's kappa=0.3830."
+    },
+    "H90c": {
+      "verdict": "MIXED_DIAGNOSTIC",
+      "detail": "3-judge average assigns P(5)>=0.50 to 2/2 verified-gap 5/5 files (0.5655 on item094, 0.8148 on item034) and mean>=4.50 to 1/2 (4.4766 on item094, 4.7205 on item034); all 5 human ratings across both files are 5/5."
+    }
+  }
+}
