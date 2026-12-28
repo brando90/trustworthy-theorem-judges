@@ -1,27 +1,28 @@
-%% title: Task-clustered vs. naive artifact-level selective risk control (Lean 4.22 lemmas + 1,000-trial validation, 12-25-2026)
+%% title: Task-clustered vs. naive artifact-level selective risk control (Amendment 03 literal-ceiling, 12-25-2026)
 %% result-date: 12-25-2026
 %% result-time: 15:02
 %% experiment: 83_finite_sample_task_clustered_selective_risk_control_lean_and_empirical_start_25Dec2026
-%% headline: 5/5 Lean 4.22 algebraic/combinatorial lemmas (0 sorry, standard/empty axioms) + 1,000-trial validation: Task-Clustered LTT holds exact population miscoverage <= 0.0020 <= delta=0.05 (45.1--64.2\% accept at alpha=0.10--0.15) while Naive Artifact-Level LTT violates delta=0.05 on both exact population DGP (0.0620--0.1420) and Exp 50 held-out splits (0.1140--0.2190).
+%% headline: Post-run Amendment 03 literal-ceiling update (superseding invalidated floor rule): 5/5 deterministic Lean 4.22.0 declarations (no probability bound proved); on 1,000 splits (delta=0.05), Task-Clustered LTT passes unconditional H83a 12/12 (via abstention: 10/12 real pairs 0\% selection; Exp50 alpha=0.15 unconditional 0.0110, conditional 11/120=0.0917) while Naive LTT fails H83b on 1/4 real panels (Exp50 0.1200--0.1970) and finite-population HighICC (0.0670--0.1450 vs clustered 0.0010--0.0070).
 
 \subsection*{Bottom line}
-Experiment~83 upgrades Experiment~72's diagnostic pointwise Clopper--Pearson screen to a formal \textbf{Task-Clustered Selective Risk-Control} framework combining $5/5$ Lean~4.22.0 kernel-verified deterministic algebraic/combinatorial lemmas (\texttt{lean/ClusteredRiskControl.lean}, zero \texttt{sorry}, standard/empty axioms only: zero-false-alarm soundness of Channel~1, Channel~2 reference-free wrong-program witnesses, unified dual-channel witnesses, bounded cluster-sum aggregation, and fixed-sequence first-unsafe-index reduction) with the published Hoeffding--Bentkus UCB (Bates et al., 2021; Angelopoulos et al., 2025).
-Over $1{,}000$ independent $100$-task calibration draws evaluated against a $20{,}000$-task population oracle (\texttt{HighICC\_Clustered\_100x6\_Pop}, $\delta=0.05$), Task-Clustered LTT maintains exact population miscoverage $\le 0.0020$ ($100\%$ selection and $45.1\%$--$64.2\%$ acceptance at $\alpha\in\{0.10, 0.15\}$), whereas Naive Artifact-Level LTT violates $\delta=0.05$ across all $\alpha$ ($0.1040$, $0.0620$, $0.1420$).
-On Experiment~50's finite 50-task human panel (50/50 held-out split exceedance), Task-Clustered LTT stays $\le 0.0150$ while Naive Artifact-Level LTT reaches $0.1200$--$0.2190$ ($2.3\times$--$4.4\times$ above $0.05$).
+Experiment~83 evaluates \textbf{Task-Clustered Selective Risk-Control} combining $5/5$ Lean~4.22.0 kernel-verified deterministic declarations (\texttt{lean/ClusteredRiskControl.lean}, zero \texttt{sorry}, standard/empty axioms; no independence or probability bound Lean-proved) with published LTT Proposition~1 literal-ceiling Hoeffding--Bentkus p-values (Bates et al., 2021; Angelopoulos et al., 2025; Amendment~03 post-review erratum superseding the invalidated Amendment~02 floor rule, whose exact counterexample rejects at $0.0756 > 0.05$).
+Across $1{,}000$ independent $100$-task draws on the secondary finite-population benchmark (\texttt{FinitePopulation\_Clustered\_100x6\_Secondary}, $\delta=0.05$), Task-Clustered LTT holds miscoverage at $0.0030$, $0.0010$, and $0.0070$ ($45.9\%$--$64.7\%$ acceptance at $\alpha\in\{0.10,0.15\}$), whereas Naive Artifact-Level LTT exceeds $\delta=0.05$ across all $\alpha$ ($0.1030$, $0.0670$, $0.1450$).
+On the four real panels (post-run unconditional H83a PASS $12/12$; H83b FAIL $1/4$ panels), Task-Clustered LTT passes mainly by abstaining ($10/12$ pairs have $0\%$ selection; \texttt{Exp50} at $\alpha=0.15$ has unconditional $0.0110$ on $120/1{,}000$ selections but conditional $11/120=0.0917$), while Naive Artifact-Level LTT exceeds $0.05$ on \texttt{Exp50} ($0.1200$, $0.1430$, $0.1970$) and stays $0.0000$ on \texttt{Exp68}, \texttt{Exp70} ($63/64$ available-case), and \texttt{Exp81}.
 
-\subsection*{Results ($1{,}000$ Trials, $\delta=0.05$)}
+\subsection*{Results ($1{,}000$ Trials, Amendment 03 Literal-Ceiling, $\delta=0.05$)}
 \FitWidth{\begin{tabular}{@{}l l r r r r r r@{}}
 \toprule
 Benchmark & Metric & Tasks/Arts & $\alpha$ & Clustered Rate & Clust.\ Sel./Uncond.\ (Cond.) & Naive Art.\ Rate & Naive Sel./Uncond.\ (Cond.) \\ \midrule
-\texttt{Exp50\_Human449\_Astra} & Heldout Exc. & 50/175 & 0.10 & \textbf{0.0000} & 0.000 / 0.000 (0.000) & 0.1140 & 0.307 / 0.186 (0.607) \\
-\texttt{Exp50\_Human449\_Astra} & Heldout Exc. & 50/175 & 0.15 & \textbf{0.0150} & 0.122 / 0.074 (0.607) & 0.2190 & 0.843 / 0.544 (0.646) \\
-\texttt{HighICC\_Clustered\_100x6\_Pop} & Pop.\ Miscov. & 100/600 & 0.05 & \textbf{0.0000} & 0.812 / 0.187 (0.230) & 0.1040 & 1.000 / 0.420 (0.420) \\
-\texttt{HighICC\_Clustered\_100x6\_Pop} & Pop.\ Miscov. & 100/600 & 0.10 & \textbf{0.0010} & 1.000 / 0.451 (0.451) & 0.0620 & 1.000 / 0.656 (0.656) \\
-\texttt{HighICC\_Clustered\_100x6\_Pop} & Pop.\ Miscov. & 100/600 & 0.15 & \textbf{0.0020} & 1.000 / 0.642 (0.642) & 0.1420 & 1.000 / 0.815 (0.815) \\
+\texttt{Exp50\_Human449\_Astra} & Heldout Exc. & 50/175 & 0.05 & \textbf{0.0000} & 0.000 / 0.000 (n/a) & 0.1200 & 0.120 / 0.071 (0.595) \\
+\texttt{Exp50\_Human449\_Astra} & Heldout Exc. & 50/175 & 0.10 & \textbf{0.0000} & 0.000 / 0.000 (n/a) & 0.1430 & 0.334 / 0.200 (0.599) \\
+\texttt{Exp50\_Human449\_Astra} & Heldout Exc. & 50/175 & 0.15 & \textbf{0.0110} & 0.120 / 0.071 (0.595) & 0.1970 & 0.837 / 0.534 (0.638) \\
+\texttt{FinitePopulation\_100x6} & Pop.\ Miscov. & 100/600 & 0.05 & \textbf{0.0030} & 0.826 / 0.197 (0.238) & 0.1030 & 1.000 / 0.427 (0.427) \\
+\texttt{FinitePopulation\_100x6} & Pop.\ Miscov. & 100/600 & 0.10 & \textbf{0.0010} & 1.000 / 0.459 (0.459) & 0.0670 & 1.000 / 0.662 (0.662) \\
+\texttt{FinitePopulation\_100x6} & Pop.\ Miscov. & 100/600 & 0.15 & \textbf{0.0070} & 1.000 / 0.647 (0.647) & 0.1450 & 1.000 / 0.821 (0.821) \\
 \bottomrule
 \end{tabular}}
 
 \subsection*{Appendix: methods, harness and model}
 \begin{itemize}
-  \item Deterministic CPU Python + Lean~4.22.0 (\texttt{no model}, $\$0.00$). Audited by Codex Results QA (\texttt{AMENDMENT\_01} resolved all 4 findings). Vector figure: \texttt{fig\_exp83\_clustered\_selective\_risk\_control.pdf}. \href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/83_finite_sample_task_clustered_selective_risk_control_lean_and_empirical_start_25Dec2026/results.md}{Full results}.
+  \item Deterministic CPU Python + Lean~4.22.0 (\texttt{no model}, $\$0.00$). Post-run Amendment~03 + post-review erratum verified by $14/14$ tests, $450$ binary + $7{,}920$ fractional numerical checks, and independent \texttt{agy} light QA (ACCEPT).\\Vector figure: {\footnotesize\texttt{fig\_exp83\_clustered\_selective\_risk\_control.pdf}}. \href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/83_finite_sample_task_clustered_selective_risk_control_lean_and_empirical_start_25Dec2026/results.md}{Full results}.
 \end{itemize}

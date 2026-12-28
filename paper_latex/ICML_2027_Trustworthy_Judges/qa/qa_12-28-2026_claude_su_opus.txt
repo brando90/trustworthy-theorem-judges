@@ -1,0 +1,76 @@
+Warning: this sign-in ends between 2027-01-01 and 2027-01-04 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+**TLDR-start:** [trustworthy-theorem-judges: read-only audit of Exp 90, the paper and the README] Verify the Experiment 90 receipts, Lean files and statistics, the paper's claims and limits, and the readiness documents.
+
+## VERDICT: FIX_REQUIRED
+
+There is one major framing problem. Every number is correct, but the paper describes the new Base32 defect as something that needed a separate Lean check. In fact, Lean already rejects the original file. The fix is about three sentences. Everything else passes or has minor notes.
+
+During the audit another session landed this worktree on `main` (`c5340c65 Land Exp 90 …`). The worktree now matches `origin/main`, so these findings apply to what is on `main`. I edited no repository files; scratch files are only in `/tmp/audit90/`.
+
+## What I verified
+
+**Experiment 90** (`experiments/90_systematic_prevalence_audit_of_top_rated_5of5_wild_specs_start_28Dec2026/`)
+
+| Check | Result |
+|---|---|
+| Preregistration came before any model call | Pass. Commit `c444f4de` is at 18:19:24 UTC; the first Opus call is at 18:19:43 UTC. |
+| `manifest58.json` | Pass. All 174 SHA-256 hashes match (58 files × candidate, reference and Python). Every rating is 5. There are 150 ratings and 19 tasks. The largest file set is 98,943 bytes. |
+| Population: 58 unanimous-5/5 files | Pass. I recounted it independently from Experiment 86's 100-file receipt and got the same 58 files. |
+| Screener logs | Pass. Each model has 58/58 rows with status `ok`, all on the first attempt. Opus flagged item094 only. Astra flagged item029, item034, item094 and item100. |
+| Cohen's κ (agreement beyond chance) | Pass. I recomputed 0.383 from the 2×2 table (1/0/3/54). |
+| Clopper–Pearson 95% intervals (CP95), checked with scipy | Pass. 2/58 gives [0.42%, 11.91%]; 2/19 gives [1.30%, 33.14%]; 4/58 gives [1.91%, 16.73%]; 3/19 gives [3.38%, 39.58%]. |
+| H4 three-judge averages | Pass. The 56 other files give P(5)=0.7983 and mean 4.7252; Argon 0.8054, Opus 0.6747, Astra 0.9147. item094 is 0.5655 / 4.4766 and item034 is 0.8148 / 4.7205. |
+| `Base32UnsoundExample.lean` | Pass. It is a verbatim copy of `agent_4.lean` lines 22–101 (diff is empty). It compiles on Lean 4.22.0 with 7/7 declarations, axioms `[propext, Quot.sound]` and no `sorry`. |
+| `MaxElementEmptyDefault.lean` | Pass. It compiles with 3/3 declarations that use no axioms. |
+| Tests | Pass. `tests/test_exp90.py` runs 4/4. |
+| Experiment 89's `FibonacciBoundary.lean` (behind item094) | **Not re-checked.** It imports `FibonacciTables`, which needs Mathlib, and no built Mathlib exists on this Mac. I relied on its recorded hash `ef15b601…`. |
+
+**Paper** (`paper_latex/ICML_2027_Trustworthy_Judges/`)
+- Every Experiment 90 number in `01_abstract.tex:12`, `02_introduction.tex:53`, `06_experiments.tex:302-306`, `07_limits_conclusion.tex:14,21`, `10_appendix.tex:67,86` and `11_supplementary_experiments.tex:1077-1096` matches `summary90.json`.
+- `05_data.tex:6` reads neutrally ("We evaluate VeriBench~\citep{…} tasks…").
+- The text of `fig_exp83` no longer contains "Theorem 1, Ours" (it now says "Prop. 1"). Neither PDF contains that string.
+- The main body ends on page 8, and the Impact Statement starts page 9. The PDFs were built after the last `.tex` edit.
+- The abstract is about 129 words, within the 180 limit.
+
+## Findings
+
+**CRITICAL:** none.
+
+**MAJOR**
+1. **Lean rejects the original item034 file, but the paper never says so.**
+   - The false example at `agent_4.lean:718-722` is proved with `native_decide`, not `sorry`. I ran those exact lines on the verbatim definitions. Lean reports: *"tactic 'native_decide' evaluated that the proposition … is false"*.
+   - So `agent_4.lean` fails to compile. This defect needs only ordinary Lean compilation to catch; it is not a spec Lean accepts while the guarantee is wrong. The file also has 14 `sorry`s.
+   - The finding that three raters gave a non-compiling file 5/5 still stands, and it is a strong finding. But "demonstrating why kernel verification is needed" (`02_introduction.tex:53`) and "two distinct failure mechanisms" overstate it, and reviewers checking the paper's "what Lean cannot catch" thesis will notice.
+   - **Fix:** disclose this at `01_abstract.tex:12`, `02_introduction.tex:53`, `06_experiments.tex:304`, `07_limits_conclusion.tex:21`, `11_supplementary_experiments.tex:1085`, `results.md:21` and the readiness doc. Then reframe the result: one new defect beyond Experiment 89, and it is a file Lean would reject.
+
+**MINOR**
+2. **H90c is softer than the preregistered test.** `PREREG.md:47` requires both mean ≥ 4.5 and P(5) ≥ 0.50 on a majority of the broken files. Only 1/2 files meet both, so strictly the test is not confirmed. `results.md:14` labels it "MIXED (DIAGNOSTIC)".
+3. **Only one defect is new.** H90a's k ≥ 2 is met by just one file beyond Experiment 89 (item034). The text should say "one new" plainly.
+4. **The CP95 upper limit is not an upper bound on true prevalence.** The paper correctly calls 2/58 a lower bound. But the 11.91% upper limit at `06_experiments.tex:304` ignores how many defects the screeners missed, so it should not be read as "at most 11.91%".
+5. **The max-element Lean file never touches the candidate files.** `MaxElementEmptyDefault.lean` uses toy `fBug`/`trueMax` definitions. The phrase "satisfies `Pre := l ≠ []`" at `11_supplementary_experiments.tex:1086` overstates what it proves. This is harmless, because both of those flags are classed as non-defects.
+6. **Calling item029 and item100 false alarms is a judgment call.** Under the literal preregistered test (a function that passes the candidate but violates a `reference.lean` clause), they would count. The preregistered "reference over-specification" category does cover this choice, and the 4/58 sensitivity figure is disclosed.
+7. **Stale or optimistic figures in the documents.**
+   - The readiness doc (line 20) says the abstract is 165 words; it is about 129.
+   - `README.md:30` claims a 35–45% chance of acceptance at 3.5–3.8/6. That is optimistic; see the scores below.
+8. **Errors in Experiment 86's receipt (older, but it feeds Experiment 90).**
+   - It records `proof_native_decide_count: 0` for item034, which has dozens of `native_decide` calls.
+   - It totals 250 ratings across 100 files against the canonical 254. Four items (item026, item043, item055, item074) are missing a rating. Experiment 90 correctly uses the 254 total.
+
+## Honest ICML 2027 area chair assessment
+
+- **Score:** 3.0–3.25 out of 6 (weak reject to borderline).
+  - It is rigorous, with preregistered and reproducible receipts.
+  - But the headline findings are diagnostic, and the human-rating evidence is the opened 449-rating panel with no sealed set.
+  - On the controlled banks, text-only judging is already at ceiling.
+  - Experiment 90 adds one new defect, and Lean already rejects that file.
+- **Chance of acceptance:** about 20–30% today.
+- **Chance of an oral:** about 1–2%. **Chance of an award:** under 0.5%.
+- **Venue:** TMLR (Transactions on Machine Learning Research) is the honest target now, at about 60–70%. A formal-methods or evaluation workshop is about 80%. The ICML main track becomes realistic only after the sealed second-wave human ratings (Experiment 39) land.
+
+## Next steps
+- Make the item034 disclosure and reframing across the seven locations listed in finding 1 [p 9/10].
+- Soften the H90c label and say "one new" for H90a [p 7/10].
+- Fix the 165-word figure and the 35–45% acceptance claim in the README and readiness doc [p 5/10].
+- Re-check `FibonacciBoundary.lean` on a machine with Mathlib, such as SNAP (the Stanford Network Analysis Project cluster) [p 5/10].
+
+**TLDR-end:** [trustworthy-theorem-judges: read-only audit of Exp 90, the paper and the README] FIX_REQUIRED, because of one major framing problem: item034's own `native_decide` proof fails, so Lean already rejects that file, and the paper doesn't say so. All Exp 90 statistics, hashes and the two new Lean files check out, and the page and abstract limits pass. My honest score is about 3.0–3.25/6 (20–30% acceptance, under 0.5% award), and TMLR is the realistic venue today.

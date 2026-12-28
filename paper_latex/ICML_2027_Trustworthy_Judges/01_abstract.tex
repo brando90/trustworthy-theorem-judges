@@ -9,5 +9,5 @@ Across $449$ ratings of $175$ Lean files, averaging three frontier judges beats 
 % Experiments 81 and 85, aligned inputs.
 On $70$ controlled tasks, models produce checkable witnesses for all $140$ seeded defects, though text judgments already classify every case given the same implementation.
 % Experiments 89 and 90: boundary violation + 58-file unanimous-5/5 prevalence audit.
-Auditing all $58$ unanimous-$5/5$ wild files ($19$ tasks, $150$ ratings) with two frontier families and Lean~4.22.0 confirms statement-level defects in $2/58$ files ($3.45\%$, $2/19$ tasks): a prime-Fibonacci domain gap whose boundary breaks a shared-input reference guarantee, and an unconditionally false Base32 concatenation statement rated $5/5$ by three experts, while unverified screeners disagree ($\kappa=0.38$).
+Auditing all $58$ unanimous-$5/5$ wild files ($19$ tasks, $150$ ratings) with two frontier families and Lean~4.22.0 confirms statement-level defects in $2/58$ files ($3.45\%$, $2/19$ tasks): the prime-Fibonacci domain gap and one new unconditionally false Base32 concatenation example rated $5/5$ by three experts (which Lean rejects via failing \texttt{native\_decide}, alongside $14$ \texttt{sorry}s), while unverified screeners disagree ($\kappa=0.38$).
 \end{abstract}

@@ -5,9 +5,9 @@
 %% headline: Across 40 unedited files, all three models flagged the same three low-rated sorting cases after checking. The Python check removed no flags on top-rated controls.
 
 \subsection*{Bottom line}
-Experiment~86 removes Experiment~82's truncation and zero-execution limitations by extracting all $2731/2731$ theorem signatures across all $100$ wild agent-generated Lean files (zero files truncated, separating statement defects from proof-body \texttt{sorry}) and evaluating $119/120$ reference-free calls across $3$ frontier models on a stratified $N=40$ slice ($20$ low-rated $\le 4.5$ vs.\ $20$ $5.0$-rated controls, $8/20$ same-task; Carbon $39/40$ available-case after $1$ $300$s timeout). Python-disagreement filtering certifies \texttt{source.py(x) != f\_bug(x)} only (not Lean~4.22.0 kernel satisfaction), flags $3/20$ lower-rated files ($3/19$ for Carbon), and leaves flags on controls rated $5.0$ unchanged at $0/20$ (Opus) and $1/20$ (Gemini).
+Experiment~86 extracts $2{,}731$ named theorem signatures across $100$ wild agent-generated Lean files (as audited in Experiment~88, prompt excerpts omit $620/1{,}077$ anonymous \texttt{example :} declarations across $37/40$ files and retain helper truncation markers in $21/40$, separating statement signatures from proof-body \texttt{sorry}) and evaluates $119/120$ reference-free calls across $3$ frontier models on a stratified $N=40$ slice ($20$ low-rated $\le 4.5$ vs.\ $20$ $5.0$-rated controls, $8/20$ same-task; Carbon $39/40$ available-case after $1$ $300$s timeout). Python-disagreement filtering certifies \texttt{source.py(x) != f\_bug(x)} only (not Lean~4.22.0 kernel satisfaction), flags $3/20$ lower-rated files ($3/19$ for Carbon, all sorting), and leaves flags on controls rated $5.0$ unchanged at $0/20$ (Opus) and $1/20$ (Gemini).
 
-\subsection*{Results ($N=40$ Zero-Truncation Wild Slice, $119/120$ Reference-Free Calls)}
+\subsection*{Results ($N=40$ Named-Signature Wild Slice, $119/120$ Reference-Free Calls)}
 \FitWidth{\begin{tabular}{@{}l r r r r r@{}}
 \toprule
 Model (Valid) & 6-Bin RPS & $\Delta$RPS vs.\ slice40 [95\% CI] & Low Flag & High Flag & $\Delta$Human [Task-Boot CI] (Holm $p$) \\ \midrule

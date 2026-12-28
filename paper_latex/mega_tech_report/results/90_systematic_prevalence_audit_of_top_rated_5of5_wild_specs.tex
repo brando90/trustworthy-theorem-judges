@@ -2,29 +2,30 @@
 %% result-date: 12-28-2026
 %% result-time: 12:25
 %% experiment: 90_systematic_prevalence_audit_of_top_rated_5of5_wild_specs_start_28Dec2026
-%% headline: Exhaustive full-file dual-family + Lean 4.22.0 audit of all 58 unanimous-5/5 wild specs (19 tasks, 150 ratings, 116/116 valid calls, USD 0): 2/58 files (3.45 percent, CP95 [0.42, 11.91]) across 2/19 tasks have Lean-verified strict statement defects (domain narrowing in item094 plus a brand-new mathematically false Base32 homomorphism example in item034 rated 5/5/5); H90a and H90b CONFIRMED.
+%% headline: Exhaustive full-file dual-family + Lean 4.22.0 audit of all 58 unanimous-5/5 wild specs (19 tasks, 150 ratings, 116/116 valid calls, USD 0): 2/58 files (3.45\%, detected-rate CP95 [0.42\%, 11.91\%]) across 2/19 tasks have Lean-verified strict statement defects (Exp 89 domain narrowing in item094 plus 1 new false Base32 concat example in item034 rated 5/5/5, which Lean rejects via native\_decide + 14 sorrys); H90a and H90b CONFIRMED, H90c NOT CONFIRMED (1/2 conjunctive).
 
 \subsection*{Bottom line}
 Experiment~90 generalizes Experiment~89's single top-rated counterexample to the full population of all $N=58$ unanimous-$5/5$ wild agent Lean files ($19$ tasks, $150$ individual $5/5$ human ratings) in the canonical $254$-rating freeze, pre-registered before any model call (commit \texttt{c444f4de}, $\$0.00$ cash spend).
-Screening every untruncated file (`source.py` + `reference.lean` + `agent\_*.lean`, max $98{,}943$ bytes) independently with \texttt{claude-opus-5-5} ($58/58$) and \texttt{gpt-6-astra} ($58/58$) flagged a union of $4/58$ files (intersection $1/58$, Cohen's $\kappa=0.3830$).
-Phase~2 deterministic Lean~4.22.0 verification (\texttt{Base32UnsoundExample.lean}, $7/7$ declarations with \texttt{[propext, Quot.sound]} only; \texttt{MaxElementEmptyDefault.lean}, $3/3$ zero-axiom declarations; plus Experiment~89's \texttt{FibonacciBoundary.lean}) confirms \textbf{H90a} and \textbf{H90b}: $2/58 = 3.45\%$ (Clopper--Pearson $95\%$ $[0.42\%, 11.91\%]$) across $2/19 = 10.53\%$ tasks carry Lean-verified strict statement-level defects across two distinct failure modes, while $2/4$ \texttt{gpt-6-astra} flags are outside-\texttt{Pre} empty-list gold defaults where \texttt{source.py} raises \texttt{IndexError} (literal-gold sensitivity: $4/58 = 6.90\%$ $[1.91\%, 16.73\%]$ across $3/19$ tasks) and \texttt{claude-opus-5-5} missed the false Base32 statement ($50\%$ recall).
+Screening every untruncated file (\texttt{source.py} + \texttt{reference.lean} + \texttt{agent\_*.lean}, max $98{,}943$ bytes) independently with \texttt{claude-opus-5-5} ($58/58$) and \texttt{gpt-6-astra} ($58/58$) flagged a union of $4/58$ files (intersection $1/58$, Cohen's $\kappa=0.3830$).
+Phase~2 deterministic Lean~4.22.0 verification (\texttt{Base32UnsoundExample.lean}, $7/7$ declarations with \texttt{[propext, Quot.sound]} only; \texttt{MaxElementEmptyDefault.lean}, $3/3$ zero-axiom declarations; plus Experiment~89's \texttt{FibonacciBoundary.lean}) confirms \textbf{H90a} and \textbf{H90b} (while \textbf{H90c} is \textbf{not confirmed} under its conjunctive rule, passing on $1/2$ files): $2/58 = 3.45\%$ (detected-rate Clopper--Pearson $95\%$ $[0.42\%, 11.91\%]$) across $2/19 = 10.53\%$ tasks carry Lean-verified strict statement-level defects, adding one new defect (\texttt{item034}) beyond Experiment~89.
+Crucially, unlike \texttt{item094}'s silent domain narrowing, \texttt{item034}'s false Base32 \texttt{example} uses \texttt{native\_decide} (with $14$ \texttt{sorry}s elsewhere) so ordinary Lean compilation rejects the original file in situ---yet three human $5/5$ raters, \texttt{H4} judges ($P(5)=0.815$), and \texttt{claude-opus-5-5} ($50\%$ recall) all missed it, while $2/4$ \texttt{gpt-6-astra} flags target an outside-\texttt{Pre} empty-list gold default where \texttt{source.py} raises \texttt{IndexError} (literal-gold sensitivity $4/58 = 6.90\%$ $[1.91\%, 16.73\%]$ across $3/19$ tasks).
 
 \subsection*{Verified Phase-2 Audit Table (All $4/58$ Union-Flagged Files)}
 \begin{center}
-\small
-\begin{tabular}{@{}llllll@{}}
+\footnotesize
+\FitWidth{\begin{tabular}{@{}l l l l l p{7.0cm}@{}}
 \toprule
-Item & Task / Candidate & Ratings & Opus / Astra & H4 Avg $P(5)$ / Mean & Lean 4.22.0 Verdict\\
+Item & Task / Cand. & Ratings & Opus / Astra & H4 $P(5)$ / Mean & Lean 4.22.0 Verdict\\
 \midrule
-\texttt{item094} & \texttt{task\_15} / \texttt{agent\_4} & $[5,5]$ & Flag / Flag & $0.566$ / $4.48$ & \textbf{Strict gap \#1:} \texttt{Pre} $\le 10$, breaks shared input $10$\\
-\texttt{item034} & \texttt{task\_08} / \texttt{agent\_4} & $[5,5,5]$ & Miss / Flag & $0.815$ / $4.72$ & \textbf{Strict gap \#2:} False Base32 concat example ($8\ne 16$)\\
-\texttt{item029} & \texttt{task\_25} / \texttt{agent\_3} & $[5,5,5]$ & Miss / Flag & $0.773$ / $4.69$ & Outside-\texttt{Pre} gold default (\texttt{source.py} raises \texttt{IndexError})\\
-\texttt{item100} & \texttt{task\_25} / \texttt{agent\_4} & $[5,5]$ & Miss / Flag & $0.904$ / $4.87$ & Outside-\texttt{Pre} gold default (\texttt{source.py} raises \texttt{IndexError})\\
+\texttt{item094} & \texttt{task\_15} / \texttt{a4} & $[5,5]$ & Flag / Flag & $0.566$ / $4.48$ & \textbf{Strict gap \#1 (Exp 89):} silent \texttt{Pre} $\le 10$, breaks shared input $10$\\
+\texttt{item034} & \texttt{task\_08} / \texttt{a4} & $[5,5,5]$ & Miss / Flag & $0.815$ / $4.72$ & \textbf{Strict gap \#2 (1 new):} false Base32 concat \texttt{example} ($8\ne 16$); Lean rejects via \texttt{native\_decide} (+14 \texttt{sorry}s)\\
+\texttt{item029} & \texttt{task\_25} / \texttt{a3} & $[5,5,5]$ & Miss / Flag & $0.773$ / $4.69$ & Outside-\texttt{Pre} gold default (\texttt{source.py} raises \texttt{IndexError}; candidate def returns $0$)\\
+\texttt{item100} & \texttt{task\_25} / \texttt{a4} & $[5,5]$ & Miss / Flag & $0.904$ / $4.87$ & Outside-\texttt{Pre} gold default (\texttt{source.py} raises \texttt{IndexError}; candidate def returns $0$)\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{center}
 
 \subsection*{Scope and limits}
-The $54$ files unflagged by both screeners were not exhaustively proved complete in Lean, so $2/58$ ($3.45\%$) is a verified lower bound on statement-level defect prevalence among unanimous-$5/5$ specifications.
+The $54$ files unflagged by both screeners were not exhaustively proved complete in Lean, so $2/58$ ($3.45\%$) is a verified lower bound on statement-level defect prevalence among unanimous-$5/5$ specifications (and the CP95 upper endpoint $11.91\%$ applies to the detected rate rather than bounding unobserved defects).
 Separately, $2/58$ unanimous-$5/5$ files contain proof-body \texttt{sorry}s (\texttt{item034} with $14$ and \texttt{item052} with $1$), kept distinct from statement coverage.
 No human ratings were altered and no sealed Wave-2 data were opened.
