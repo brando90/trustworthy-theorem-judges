@@ -8,6 +8,6 @@ We evaluate rating forecasts and verify proposed defect witnesses against formal
 Across $449$ ratings of $175$ Lean files, averaging three frontier judges beats a cohort-specific constant under ranked probability score (RPS); an ordinal model trained on one cohort loses to averaging on the other in both directions, even excluding shared task families.
 % Experiments 81 and 85, aligned inputs.
 On $70$ controlled tasks, models produce checkable witnesses for all $140$ seeded defects, though text judgments already classify every case given the same implementation.
-% Experiments 89 and 90: boundary violation + 58-file unanimous-5/5 prevalence audit.
-Auditing all $58$ unanimous-$5/5$ wild files ($19$ tasks, $150$ ratings) with two frontier families and Lean~4.22.0 confirms statement-level defects in $2/58$ files ($3.45\%$, $2/19$ tasks): the prime-Fibonacci domain gap and one new unconditionally false Base32 concatenation example rated $5/5$ by three experts (which Lean rejects via failing \texttt{native\_decide}, alongside $14$ \texttt{sorry}s), while unverified screeners disagree ($\kappa=0.38$).
+% Experiments 89, 90 and 91: full 100/100 wild-cohort prevalence & Lean 4.22.0 audit.
+Auditing all $100$ unedited wild files ($25$ tasks, $254$ ratings) with two frontier families and Lean~4.22.0 confirms statement defects in $7/100$ files ($6/100$ silent), rising from $2/58$ ($3.45\%$) on unanimous-$5/5$ to $4/13$ ($30.77\%$) on $\le 3.99$ (Holm $p=0.037$), yet still hitting $3/86$ files given $5/5$ by at least one expert while Lean eliminates all $4/11$ unverified screener false positives ($\kappa=0.68$).
 \end{abstract}

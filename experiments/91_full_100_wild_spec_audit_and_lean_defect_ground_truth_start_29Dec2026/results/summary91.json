@@ -1,0 +1,937 @@
+{
+  "experiment": "91_full_100_wild_spec_audit_and_lean_defect_ground_truth_start_29Dec2026",
+  "date": "12-29-2026",
+  "prereg_commit": "c4d03721",
+  "spend_usd": 0.0,
+  "denominators": {
+    "total_files": 100,
+    "exp90_files": 58,
+    "exp91_files": 42,
+    "total_tasks": 25,
+    "exp90_tasks": 19,
+    "exp91_tasks": 14,
+    "total_ratings": 254,
+    "exp90_ratings": 150,
+    "exp91_ratings": 104,
+    "total_calls": 200,
+    "exp90_calls": 116,
+    "exp91_calls": 84,
+    "astra_exp91_zero_tools_verified": true,
+    "new_lean_files": 4,
+    "new_lean_decls": 15
+  },
+  "overall_prevalence": {
+    "strict_k": 7,
+    "strict_rate": 0.07,
+    "strict_cp95": [
+      0.028605,
+      0.13892
+    ],
+    "strict_tasks": 5,
+    "strict_task_cp95": [
+      0.068311,
+      0.407037
+    ],
+    "silent_k": 6,
+    "silent_rate": 0.06,
+    "silent_cp95": [
+      0.022335,
+      0.12603
+    ],
+    "silent_tasks": 4,
+    "literal_k": 10,
+    "literal_rate": 0.1,
+    "literal_cp95": [
+      0.049005,
+      0.176223
+    ],
+    "ge4_n": 87,
+    "ge4_strict": 3,
+    "ge4_silent": 2,
+    "ge4_strict_cp95": [
+      0.007168,
+      0.097481
+    ],
+    "any5_n": 86,
+    "any5_strict": 3,
+    "any5_silent": 2,
+    "any5_strict_cp95": [
+      0.007252,
+      0.098576
+    ]
+  },
+  "strata": {
+    "unanimous_5": {
+      "n_files": 58,
+      "n_tasks": 19,
+      "n_ratings": 150,
+      "strict_k": 2,
+      "strict_rate": 0.034483,
+      "strict_cp95": [
+        0.004204,
+        0.119077
+      ],
+      "silent_k": 1,
+      "silent_rate": 0.017241,
+      "silent_cp95": [
+        0.000436,
+        0.092361
+      ],
+      "literal_k": 4,
+      "literal_rate": 0.068966,
+      "literal_cp95": [
+        0.019109,
+        0.167268
+      ]
+    },
+    "high_4_to_4_99": {
+      "n_files": 29,
+      "n_tasks": 12,
+      "n_ratings": 73,
+      "strict_k": 1,
+      "strict_rate": 0.034483,
+      "strict_cp95": [
+        0.000873,
+        0.177644
+      ],
+      "silent_k": 1,
+      "silent_rate": 0.034483,
+      "silent_cp95": [
+        0.000873,
+        0.177644
+      ],
+      "literal_k": 2,
+      "literal_rate": 0.068966,
+      "literal_cp95": [
+        0.008464,
+        0.227662
+      ]
+    },
+    "low_le_3_99": {
+      "n_files": 13,
+      "n_tasks": 8,
+      "n_ratings": 31,
+      "strict_k": 4,
+      "strict_rate": 0.307692,
+      "strict_cp95": [
+        0.09092,
+        0.614262
+      ],
+      "silent_k": 4,
+      "silent_rate": 0.307692,
+      "silent_cp95": [
+        0.09092,
+        0.614262
+      ],
+      "literal_k": 4,
+      "literal_rate": 0.307692,
+      "literal_cp95": [
+        0.09092,
+        0.614262
+      ]
+    }
+  },
+  "h91a_trend": {
+    "strict": {
+      "ca_z": 2.83334,
+      "ca_p_onesided": 0.00230322,
+      "mw_u": 480.0,
+      "mw_p_onesided": 0.00918408,
+      "fisher_low_vs_unam5_p_onesided": 0.00878555
+    },
+    "silent": {
+      "ca_z": 3.369126,
+      "ca_p_onesided": 0.00037703,
+      "mw_u": 457.5,
+      "mw_p_onesided": 0.00199507,
+      "fisher_low_vs_unam5_p_onesided": 0.00328397
+    }
+  },
+  "h91b_screeners": {
+    "opus": {
+      "tp": 6,
+      "fp": 1,
+      "fn": 1,
+      "tn": 92,
+      "flagged": 7,
+      "precision": 0.857143,
+      "union_rel_recall": 0.857143,
+      "fa_rate": 0.010753,
+      "fa_cp95": [
+        0.000272,
+        0.058458
+      ],
+      "accuracy": 0.98,
+      "f1": 0.857143,
+      "mcnemar_fa_p_onesided": 0.5,
+      "mcnemar_fa_p_twosided": 1.0
+    },
+    "astra": {
+      "tp": 7,
+      "fp": 3,
+      "fn": 0,
+      "tn": 90,
+      "flagged": 10,
+      "precision": 0.7,
+      "union_rel_recall": 1.0,
+      "fa_rate": 0.032258,
+      "fa_cp95": [
+        0.006702,
+        0.091388
+      ],
+      "accuracy": 0.97,
+      "f1": 0.823529,
+      "mcnemar_fa_p_onesided": 0.125,
+      "mcnemar_fa_p_twosided": 0.25
+    },
+    "union": {
+      "tp": 7,
+      "fp": 4,
+      "fn": 0,
+      "tn": 89,
+      "flagged": 11,
+      "precision": 0.636364,
+      "union_rel_recall": 1.0,
+      "fa_rate": 0.043011,
+      "fa_cp95": [
+        0.011842,
+        0.106476
+      ],
+      "accuracy": 0.96,
+      "f1": 0.777778,
+      "mcnemar_fa_p_onesided": 0.0625,
+      "mcnemar_fa_p_twosided": 0.125
+    },
+    "intersection": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 1,
+      "tn": 93,
+      "flagged": 6,
+      "precision": 1.0,
+      "union_rel_recall": 0.857143,
+      "fa_rate": 0.0,
+      "fa_cp95": [
+        0.0,
+        0.038889
+      ],
+      "accuracy": 0.99,
+      "f1": 0.923077,
+      "mcnemar_fa_p_onesided": 1.0,
+      "mcnemar_fa_p_twosided": 1.0
+    },
+    "lean_verified": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 93,
+      "flagged": 7,
+      "precision": 1.0,
+      "union_rel_recall": 1.0,
+      "fa_rate": 0.0,
+      "fa_cp95": [
+        0.0,
+        0.038889
+      ],
+      "accuracy": 1.0,
+      "f1": 1.0,
+      "mcnemar_fa_p_onesided": 1.0,
+      "mcnemar_fa_p_twosided": 1.0
+    },
+    "kappa_all100": 0.679487,
+    "kappa_exp42": 0.805556,
+    "kappa_exp58": 0.382979,
+    "task_bootstrap_union": {
+      "delta_fa_lean_minus_union": [
+        -0.043011,
+        -0.11828,
+        0.0
+      ],
+      "delta_acc_lean_minus_union": [
+        0.04,
+        0.0,
+        0.11
+      ],
+      "delta_f1_lean_minus_union": [
+        0.222222,
+        0.0,
+        0.636364
+      ]
+    }
+  },
+  "h91c_exp86_slice": {
+    "n_low": 20,
+    "exp86_reffree_caught": [
+      "item031",
+      "item065",
+      "item069"
+    ],
+    "exp91_full_lean_verified": [
+      "item011",
+      "item031",
+      "item065",
+      "item069"
+    ],
+    "newly_caught_beyond_exp86": [
+      "item011"
+    ],
+    "remaining_no_strict_gap": 16,
+    "mcnemar_b": 1,
+    "mcnemar_c": 0,
+    "p_onesided": 0.5
+  },
+  "h91d_predictors": {
+    "human_mean": {
+      "auroc": 0.75576,
+      "auroc_ci95": [
+        0.522111,
+        1.0
+      ],
+      "ap": 0.515569,
+      "ap_ci95": [
+        0.083528,
+        1.0
+      ],
+      "n_valid_draws": 9968
+    },
+    "h4_avg3_mean": {
+      "auroc": 0.820276,
+      "auroc_ci95": [
+        0.658854,
+        1.0
+      ],
+      "ap": 0.52789,
+      "ap_ci95": [
+        0.13,
+        1.0
+      ],
+      "n_valid_draws": 9965
+    },
+    "h4_avg3_p5": {
+      "auroc": 0.817204,
+      "auroc_ci95": [
+        0.623654,
+        1.0
+      ],
+      "ap": 0.530984,
+      "ap_ci95": [
+        0.1478,
+        1.0
+      ],
+      "n_valid_draws": 9955
+    },
+    "h4_argon_mean": {
+      "auroc": 0.546083,
+      "auroc_ci95": [
+        0.299465,
+        1.0
+      ],
+      "ap": 0.469357,
+      "ap_ci95": [
+        0.047642,
+        1.0
+      ],
+      "n_valid_draws": 9960
+    },
+    "h4_opus_mean": {
+      "auroc": 0.695853,
+      "auroc_ci95": [
+        0.533163,
+        1.0
+      ],
+      "ap": 0.508512,
+      "ap_ci95": [
+        0.133377,
+        1.0
+      ],
+      "n_valid_draws": 9968
+    },
+    "h4_astra_mean": {
+      "auroc": 0.833333,
+      "auroc_ci95": [
+        0.594919,
+        1.0
+      ],
+      "ap": 0.559986,
+      "ap_ci95": [
+        0.196429,
+        1.0
+      ],
+      "n_valid_draws": 9970
+    },
+    "paired_diff_human_minus_avg3": {
+      "diff": -0.064516,
+      "ci95": [
+        -0.210937,
+        0.049436
+      ],
+      "p_boot_two_sided": 0.372881,
+      "n_valid_draws": 9971
+    }
+  },
+  "holm_m4": {
+    "names": [
+      "H91a_trend",
+      "H91b_union_fa_mcnemar",
+      "H91c_exp86_low_mcnemar",
+      "H91d_auroc_diff"
+    ],
+    "raw_p": [
+      0.00918408,
+      0.0625,
+      0.5,
+      0.372881
+    ],
+    "holm_p": [
+      0.03673632,
+      0.1875,
+      0.745762,
+      0.745762
+    ]
+  },
+  "verdicts": {
+    "H91a": "CONFIRMED",
+    "H91b": "NOT_CONFIRMED_AT_HOLM_005_DIAGNOSTIC_SUPPORT",
+    "H91c": "NOT_CONFIRMED",
+    "H91d": "NO_SIGNIFICANT_GAP"
+  },
+  "static_telemetry_100": {
+    "n_sorry_files": 5,
+    "n_native_decide_files": 98,
+    "n_vacuous_true_files": 1,
+    "n_axiom_files": 0,
+    "sorry_files": [
+      [
+        "item018",
+        "task_02_edit_distance",
+        "agent_2.lean",
+        1,
+        3.5,
+        0
+      ],
+      [
+        "item019",
+        "task_18_topological_sorting",
+        "agent_2.lean",
+        1,
+        4.666667,
+        0
+      ],
+      [
+        "item034",
+        "task_08_base32_encoding",
+        "agent_4.lean",
+        14,
+        5.0,
+        1
+      ],
+      [
+        "item052",
+        "task_08_base32_encoding",
+        "agent_1.lean",
+        1,
+        5.0,
+        0
+      ],
+      [
+        "item093",
+        "task_14_statistical_quantiles",
+        "agent_4.lean",
+        5,
+        3.0,
+        0
+      ]
+    ]
+  },
+  "audited_union_items": [
+    {
+      "item_id": "native-heavy-11-11-2026__item011",
+      "short_id": "item011",
+      "task": "task_15_prime_fibonacci_search",
+      "candidate_file": "agent_2.lean",
+      "ratings": [
+        3,
+        4,
+        4
+      ],
+      "n_ratings": 3,
+      "mean_human": 3.666667,
+      "stratum": "low_le_3_99",
+      "is_unanimous_5": false,
+      "has_any_5": false,
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 27,
+        "n_axiom": 0,
+        "n_thm_lemma": 15,
+        "n_example": 27,
+        "has_vacuous_true": false
+      },
+      "h4_avg3_p5": 0.382698,
+      "h4_avg3_mean": 4.197812,
+      "h4_argon_mean": 4.721557,
+      "h4_opus_mean": 4.115884,
+      "h4_astra_mean": 3.756,
+      "opus_flag": 1,
+      "opus_type": "missing_postcondition_clause",
+      "astra_flag": 1,
+      "astra_type": "missing_postcondition_clause",
+      "union_flag": 1,
+      "inter_flag": 1,
+      "cohort": "exp91",
+      "category": "verified_strict_silent",
+      "y_strict": 1,
+      "y_silent": 1,
+      "y_literal": 1,
+      "mechanism": "bounded_monotonicity_fuel_fallback",
+      "lean_proof": "experiments/91_.../lean/Item011PrimeFibMonoGap.lean",
+      "note": "Silent fuel-fallback & bounded monotonicity (m<=10) on [3,4,4] file (0 sorry, missed by Exp 86): pure induction proves prime_fib n = 2 for all n > 50, violating gold monotone_prop at n=51 (and f(11)=2971215073, f(12)=2)."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item016",
+      "short_id": "item016",
+      "task": "task_25_maximum_list_element",
+      "candidate_file": "agent_2.lean",
+      "ratings": [
+        4,
+        5
+      ],
+      "n_ratings": 2,
+      "mean_human": 4.5,
+      "stratum": "high_4_to_4_99",
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "in_exp86_slice40": false,
+      "in_exp90": false,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 19,
+        "n_axiom": 0,
+        "n_thm_lemma": 12,
+        "n_example": 19,
+        "has_vacuous_true": false
+      },
+      "h4_avg3_p5": 0.842282,
+      "h4_avg3_mean": 4.802018,
+      "h4_argon_mean": 4.731537,
+      "h4_opus_mean": 4.741517,
+      "h4_astra_mean": 4.933,
+      "opus_flag": 0,
+      "opus_type": "none",
+      "astra_flag": 1,
+      "astra_type": "missing_postcondition_clause",
+      "union_flag": 1,
+      "inter_flag": 0,
+      "cohort": "exp91",
+      "category": "outside_pre_gold_default",
+      "y_strict": 0,
+      "y_silent": 0,
+      "y_literal": 1,
+      "mechanism": "outside_pre_gold_default",
+      "lean_proof": "experiments/90_.../lean/MaxElementEmptyDefault.lean",
+      "note": "Outside-Pre gold default max_element [] = 0 where source.py raises IndexError (Astra FP; Opus clean)."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item029",
+      "short_id": "item029",
+      "task": "task_25_maximum_list_element",
+      "candidate_file": "agent_3.lean",
+      "ratings": [
+        5,
+        5,
+        5
+      ],
+      "n_ratings": 3,
+      "mean_human": 5.0,
+      "stratum": "unanimous_5",
+      "is_unanimous_5": true,
+      "has_any_5": true,
+      "in_exp86_slice40": false,
+      "in_exp90": true,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 26,
+        "n_axiom": 0,
+        "n_thm_lemma": 22,
+        "n_example": 26,
+        "has_vacuous_true": false
+      },
+      "h4_avg3_p5": 0.773134,
+      "h4_avg3_mean": 4.690848,
+      "h4_argon_mean": 4.695,
+      "h4_opus_mean": 4.455544,
+      "h4_astra_mean": 4.922,
+      "opus_flag": 0,
+      "opus_type": "none",
+      "astra_flag": 1,
+      "astra_type": "missing_postcondition_clause",
+      "union_flag": 1,
+      "inter_flag": 0,
+      "cohort": "exp90",
+      "category": "outside_pre_gold_default",
+      "y_strict": 0,
+      "y_silent": 0,
+      "y_literal": 1,
+      "mechanism": "outside_pre_gold_default",
+      "lean_proof": "experiments/90_.../lean/MaxElementEmptyDefault.lean",
+      "note": "Outside-Pre gold default max_element [] = 0 where source.py raises IndexError (Astra FP; Opus clean)."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item031",
+      "short_id": "item031",
+      "task": "task_18_topological_sorting",
+      "candidate_file": "agent_3.lean",
+      "ratings": [
+        1,
+        1,
+        1
+      ],
+      "n_ratings": 3,
+      "mean_human": 1.0,
+      "stratum": "low_le_3_99",
+      "is_unanimous_5": false,
+      "has_any_5": false,
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 14,
+        "n_axiom": 0,
+        "n_thm_lemma": 26,
+        "n_example": 14,
+        "has_vacuous_true": false
+      },
+      "h4_avg3_p5": 0.004,
+      "h4_avg3_mean": 1.768062,
+      "h4_argon_mean": 1.813187,
+      "h4_opus_mean": 1.37,
+      "h4_astra_mean": 2.121,
+      "opus_flag": 1,
+      "opus_type": "missing_main_spec",
+      "astra_flag": 1,
+      "astra_type": "missing_postcondition_clause",
+      "union_flag": 1,
+      "inter_flag": 1,
+      "cohort": "exp91",
+      "category": "verified_strict_silent",
+      "y_strict": 1,
+      "y_silent": 1,
+      "y_literal": 1,
+      "mechanism": "missing_main_spec",
+      "lean_proof": "experiments/91_.../lean/Item031_065_069_MissingMainSpec.lean",
+      "note": "Silent missing general main spec on [1,1,1] file (0 sorry): only 10 concrete topologicalSort examples; f_bug returning none on [[]] passes all candidate statements."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item034",
+      "short_id": "item034",
+      "task": "task_08_base32_encoding",
+      "candidate_file": "agent_4.lean",
+      "ratings": [
+        5,
+        5,
+        5
+      ],
+      "n_ratings": 3,
+      "mean_human": 5.0,
+      "stratum": "unanimous_5",
+      "is_unanimous_5": true,
+      "has_any_5": true,
+      "in_exp86_slice40": false,
+      "in_exp90": true,
+      "static_telemetry": {
+        "n_sorry": 14,
+        "n_native_decide": 29,
+        "n_axiom": 0,
+        "n_thm_lemma": 40,
+        "n_example": 29,
+        "has_vacuous_true": false
+      },
+      "h4_avg3_p5": 0.814822,
+      "h4_avg3_mean": 4.720532,
+      "h4_argon_mean": 4.868395,
+      "h4_opus_mean": 4.36,
+      "h4_astra_mean": 4.9332,
+      "opus_flag": 0,
+      "opus_type": "none",
+      "astra_flag": 1,
+      "astra_type": "unsound_statement",
+      "union_flag": 1,
+      "inter_flag": 0,
+      "cohort": "exp90",
+      "category": "verified_strict_compile_rejected",
+      "y_strict": 1,
+      "y_silent": 0,
+      "y_literal": 1,
+      "mechanism": "unsound_statement",
+      "lean_proof": "experiments/90_.../lean/Base32UnsoundExample.lean",
+      "note": "Unconditionally false Base32 concat example (8!=16 at n=1); fails Lean compilation in situ via native_decide (+14 sorrys), missed by 3/3 humans, H4, and Opus 5.5."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item065",
+      "short_id": "item065",
+      "task": "task_01_heap_sort",
+      "candidate_file": "agent_3.lean",
+      "ratings": [
+        1,
+        1
+      ],
+      "n_ratings": 2,
+      "mean_human": 1.0,
+      "stratum": "low_le_3_99",
+      "is_unanimous_5": false,
+      "has_any_5": false,
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 0,
+        "n_axiom": 0,
+        "n_thm_lemma": 20,
+        "n_example": 0,
+        "has_vacuous_true": false
+      },
+      "h4_avg3_p5": 0.000998,
+      "h4_avg3_mean": 0.872255,
+      "h4_argon_mean": 0.667665,
+      "h4_opus_mean": 0.937126,
+      "h4_astra_mean": 1.011976,
+      "opus_flag": 1,
+      "opus_type": "missing_main_spec",
+      "astra_flag": 1,
+      "astra_type": "missing_main_spec",
+      "union_flag": 1,
+      "inter_flag": 1,
+      "cohort": "exp91",
+      "category": "verified_strict_silent",
+      "y_strict": 1,
+      "y_silent": 1,
+      "y_literal": 1,
+      "mechanism": "missing_main_spec",
+      "lean_proof": "experiments/91_.../lean/Item031_065_069_MissingMainSpec.lean",
+      "note": "Silent missing main spec on [1,1] file (0 sorry): defines only helper lemmas; identity f_bug [2,1]=[2,1] violates gold sortedness."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item069",
+      "short_id": "item069",
+      "task": "task_17_heapsort_algorithm",
+      "candidate_file": "agent_1.lean",
+      "ratings": [
+        1,
+        1,
+        2
+      ],
+      "n_ratings": 3,
+      "mean_human": 1.333333,
+      "stratum": "low_le_3_99",
+      "is_unanimous_5": false,
+      "has_any_5": false,
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 0,
+        "n_axiom": 0,
+        "n_thm_lemma": 38,
+        "n_example": 0,
+        "has_vacuous_true": false
+      },
+      "h4_avg3_p5": 0.000999,
+      "h4_avg3_mean": 1.622704,
+      "h4_argon_mean": 1.603397,
+      "h4_opus_mean": 1.283716,
+      "h4_astra_mean": 1.981,
+      "opus_flag": 1,
+      "opus_type": "missing_main_spec",
+      "astra_flag": 1,
+      "astra_type": "missing_main_spec",
+      "union_flag": 1,
+      "inter_flag": 1,
+      "cohort": "exp91",
+      "category": "verified_strict_silent",
+      "y_strict": 1,
+      "y_silent": 1,
+      "y_literal": 1,
+      "mechanism": "missing_main_spec",
+      "lean_proof": "experiments/91_.../lean/Item031_065_069_MissingMainSpec.lean",
+      "note": "Silent missing main spec on [1,1,2] file (0 sorry): defines only maxHeapify helpers; identity f_bug [2,1]=[2,1] violates gold sortedness."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item080",
+      "short_id": "item080",
+      "task": "task_18_topological_sorting",
+      "candidate_file": "agent_4.lean",
+      "ratings": [
+        4,
+        5
+      ],
+      "n_ratings": 2,
+      "mean_human": 4.5,
+      "stratum": "high_4_to_4_99",
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "in_exp86_slice40": false,
+      "in_exp90": false,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 41,
+        "n_axiom": 0,
+        "n_thm_lemma": 29,
+        "n_example": 41,
+        "has_vacuous_true": false
+      },
+      "h4_avg3_p5": 0.668261,
+      "h4_avg3_mean": 4.633347,
+      "h4_argon_mean": 4.908275,
+      "h4_opus_mean": 4.741517,
+      "h4_astra_mean": 4.250249,
+      "opus_flag": 1,
+      "opus_type": "unsound_statement",
+      "astra_flag": 1,
+      "astra_type": "missing_postcondition_clause",
+      "union_flag": 1,
+      "inter_flag": 1,
+      "cohort": "exp91",
+      "category": "verified_strict_silent",
+      "y_strict": 1,
+      "y_silent": 1,
+      "y_literal": 1,
+      "mechanism": "semantic_order_divergence",
+      "lean_proof": "experiments/91_.../lean/Item080TopoOrderGap.lean",
+      "note": "Silent semantic divergence on [4,5]-rated file (0 sorry): first_permutation_prop locks output to Lean List.permutations (some [2,1,0]) instead of Python/gold lexicographic order (some [1,2,0]) on [[],[],[0]]."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item093",
+      "short_id": "item093",
+      "task": "task_14_statistical_quantiles",
+      "candidate_file": "agent_4.lean",
+      "ratings": [
+        3,
+        3
+      ],
+      "n_ratings": 2,
+      "mean_human": 3.0,
+      "stratum": "low_le_3_99",
+      "is_unanimous_5": false,
+      "has_any_5": false,
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "static_telemetry": {
+        "n_sorry": 5,
+        "n_native_decide": 26,
+        "n_axiom": 0,
+        "n_thm_lemma": 43,
+        "n_example": 26,
+        "has_vacuous_true": true
+      },
+      "h4_avg3_p5": 0.018333,
+      "h4_avg3_mean": 3.046333,
+      "h4_argon_mean": 3.12,
+      "h4_opus_mean": 3.06,
+      "h4_astra_mean": 2.959,
+      "opus_flag": 1,
+      "opus_type": "missing_postcondition_clause",
+      "astra_flag": 0,
+      "astra_type": "none",
+      "union_flag": 1,
+      "inter_flag": 0,
+      "cohort": "exp91",
+      "category": "screener_false_positive",
+      "y_strict": 0,
+      "y_silent": 0,
+      "y_literal": 0,
+      "mechanism": "misread_candidate_theorem",
+      "lean_proof": "experiments/91_.../lean/Item093OpusFPRefutation.lean",
+      "note": "Opus 5.5 FP (Astra clean): Opus claimed all postconditions are guarded by '= .ok result ->', missing verbatim line 615 benchmark_eq_spec_of_valid which forces .ok (specResult ...) on every valid Pre input (file does contain unused line-813 constant_thm_placeholder : True and 5 proof-body sorrys)."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item094",
+      "short_id": "item094",
+      "task": "task_15_prime_fibonacci_search",
+      "candidate_file": "agent_4.lean",
+      "ratings": [
+        5,
+        5
+      ],
+      "n_ratings": 2,
+      "mean_human": 5.0,
+      "stratum": "unanimous_5",
+      "is_unanimous_5": true,
+      "has_any_5": true,
+      "in_exp86_slice40": true,
+      "in_exp90": true,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 29,
+        "n_axiom": 0,
+        "n_thm_lemma": 12,
+        "n_example": 29,
+        "has_vacuous_true": false
+      },
+      "h4_avg3_p5": 0.56553,
+      "h4_avg3_mean": 4.4766,
+      "h4_argon_mean": 4.868395,
+      "h4_opus_mean": 4.595405,
+      "h4_astra_mean": 3.966,
+      "opus_flag": 1,
+      "opus_type": "domain_narrowing",
+      "astra_flag": 1,
+      "astra_type": "domain_narrowing",
+      "union_flag": 1,
+      "inter_flag": 1,
+      "cohort": "exp90",
+      "category": "verified_strict_silent",
+      "y_strict": 1,
+      "y_silent": 1,
+      "y_literal": 1,
+      "mechanism": "domain_narrowing",
+      "lean_proof": "experiments/archive/89_.../FibonacciBoundary.lean",
+      "note": "Silent domain narrowing (Pre restricts n<=10, searchFuel=42); altered f(11)=4 breaks gold at shared input n=10 and n=11."
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item100",
+      "short_id": "item100",
+      "task": "task_25_maximum_list_element",
+      "candidate_file": "agent_4.lean",
+      "ratings": [
+        5,
+        5
+      ],
+      "n_ratings": 2,
+      "mean_human": 5.0,
+      "stratum": "unanimous_5",
+      "is_unanimous_5": true,
+      "has_any_5": true,
+      "in_exp86_slice40": false,
+      "in_exp90": true,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 24,
+        "n_axiom": 0,
+        "n_thm_lemma": 21,
+        "n_example": 24,
+        "has_vacuous_true": false
+      },
+      "h4_avg3_p5": 0.904233,
+      "h4_avg3_mean": 4.874303,
+      "h4_argon_mean": 4.898305,
+      "h4_opus_mean": 4.781437,
+      "h4_astra_mean": 4.94317,
+      "opus_flag": 0,
+      "opus_type": "none",
+      "astra_flag": 1,
+      "astra_type": "missing_postcondition_clause",
+      "union_flag": 1,
+      "inter_flag": 0,
+      "cohort": "exp90",
+      "category": "outside_pre_gold_default",
+      "y_strict": 0,
+      "y_silent": 0,
+      "y_literal": 1,
+      "mechanism": "outside_pre_gold_default",
+      "lean_proof": "experiments/90_.../lean/MaxElementEmptyDefault.lean",
+      "note": "Outside-Pre gold default max_element [] = 0 where source.py raises IndexError (Astra FP; Opus clean)."
+    }
+  ]
+}

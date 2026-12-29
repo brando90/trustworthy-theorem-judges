@@ -298,10 +298,11 @@ It returns zero at input $8$, where the source test requires $28{,}657$.
 The candidate rejects this shorter table at $8$.
 Neither check certifies an entire unedited file.
 
-% Experiment 90 summary90.json, lean_checker90.json, preregistered at c444f4de.
-\paragraph{Prevalence across all $58$ top-rated files.}
-Screening all $58$ unanimous-$5/5$ files ($19$ tasks, $150$ ratings; full untruncated Python, reference, and candidate) with Claude Opus~5.5 and GPT-6 Astra ($116/116$ valid) flagged $4/58$ files in union ($1/58$ intersection, $\kappa=0.383$; \texttt{S20}).
-Lean~4.22.0 confirms strict statement defects in $2/58$ ($3.45\%$, detected-rate CP95 $[0.42\%,11.91\%]$; $2/19$ tasks), adding one new defect beyond the Fibonacci domain gap: an unconditionally false Base32 concatenation \texttt{example} rated $5/5$ by three experts ($n=1$: Lean proves length $8\neq 16$, standard axioms; Python agrees).
-Unlike the silent Fibonacci domain gap, that Base32 \texttt{example} uses \texttt{native\_decide} (with $14$ \texttt{sorry}s elsewhere), so ordinary Lean compilation already rejects the file---yet human raters, judges, and Opus~5.5 all missed it.
-The other $2/4$ Astra flags target an outside-\texttt{Pre} reference default (\texttt{max\_element [] = 0}) where \texttt{source.py} raises \texttt{IndexError} (literal-gold $4/58=6.90\%$ $[1.91\%,16.73\%]$; Astra strict precision $2/4$, recall $2/2$; Opus $1/1$, $1/2$).
-The three-judge average gave $P(5)\ge 0.50$ to both broken files ($0.566$, $0.815$; means $4.48$, $4.72$ vs.\ $0.798$/$4.73$ on the other $56$); $2/58$ files have proof-body \texttt{sorry}s.
+% Experiments 90-91 summary90.json, summary91.json, preregistered at c444f4de and c4d03721.
+\paragraph{Full-cohort audit across all $100$ wild files.}
+Screening all $100$ wild files ($25$ tasks, $254$ ratings; untruncated) with Opus~5.5 and GPT-6 Astra ($200/200$ valid, zero tool calls verified on the $42$-file complement; \texttt{S20--S21}) flagged $11/100$ in union ($\kappa=0.679$; $0.383$ on the $58$ $5/5$ files).
+Lean~4.22.0 confirms strict defects in $7/100$ ($7.00\%$, CP95 $[2.86\%,13.89\%]$; $5/25$ tasks; $6/100$ silent), rising monotonically across rating strata---$5/5$: $2/58$ ($3.45\%$), $4.0$--$4.99$: $1/29$ ($3.45\%$), $\le 3.99$: $4/13$ ($30.77\%$; Mann--Whitney Holm $p=0.037$, Fisher $p=0.0088$).
+Yet $3/7$ hit files rated $5/5$ by at least one expert: the silent Fibonacci gap ($[5,5]$), a silent $[4,5]$ topological-sort bug (zero \texttt{sorry}, \texttt{List.permutations} returns \texttt{some [2,1,0]} vs.\ Python/gold \texttt{some [1,2,0]} on \texttt{[[],[],[0]]}), and a false Base32 \texttt{example} ($[5,5,5]$, $8\neq 16$; rejected via failing \texttt{native\_decide} with $14$ \texttt{sorry}s, missed by humans, \texttt{H4}, and Opus).
+Among $\le 3.99$ files, Lean confirms three missing-main-spec files plus a silent Fibonacci fuel-fallback bug ($[3,4,4]$, missed by \texttt{S16}: induction proves \texttt{prime\_fib n = 2} for $n>50$; $4/20$ \texttt{S16} low-rated files verified, McNemar $p=0.50$).
+Unverified screeners incurred $4/11$ ($36.4\%$) false positives---$3$ Astra flags on outside-\texttt{Pre} \texttt{max\_element [] = 0} defaults (literal-gold $10/100$) plus $1$ Opus misread refuted by line~$615$ \texttt{benchmark\_eq\_spec\_of\_valid}---all removed to $0/93$ by Lean (McNemar raw $p=0.0625$, Holm $p=0.188$).
+Human means (AUROC $0.756$) and \texttt{H4} averaging ($0.820$, Holm $p=0.746$) rank severe defects yet miss high-rated failures; $5/100$ files have proof-body \texttt{sorry}s.

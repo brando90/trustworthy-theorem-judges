@@ -65,6 +65,7 @@ Archive ID & Section & Models, Harnesses, and Verification Scope\\
 \texttt{S18} & \Cref{sec:pillar1,sec:pillar3} & Source and target task deletions, paired defect flags and Lean~4.22.0 checks of obligations in four previously flagged files.\\
 \texttt{S19} & \Cref{sec:pillar1,sec:pillar3} & Fixed forecast subsets, Opus 5.5 High in Antigravity 1.6.4 and Lean 4.22.0 domain and implication checks.\\
 \texttt{S20} & \Cref{sec:pillar3} & Preregistered full-file dual-family screen (Opus 5.5 + GPT-6 Astra, $116/116$ valid) across all $58$ unanimous-$5/5$ files ($19$ tasks, $150$ ratings) + Lean 4.22.0 verification ($10$ new declarations, standard/empty axioms).\\
+\texttt{S21} & \Cref{sec:pillar3} & Preregistered complement screen (Opus 5.5 + GPT-6 Astra with verified zero-tool JSON telemetry, $84/84$ new $\to$ $200/200$ total calls) completing all $100/100$ wild files ($25$ tasks, $254$ ratings) + standalone Core Lean 4.22.0 verification ($4$ files, $15$ declarations, zero Mathlib).\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -83,7 +84,7 @@ S17 is a retrospective comparison using previously opened forecasts.
 S18 reuses the same ratings and forecasts.
 It includes a proof repair on a copy, a domain comparison and tests of examples and reference clauses.
 S19 uses the existing ratings with new forecasts and a second derived proof repair.
-S20 was preregistered prior to Phase~1 execution across all $58$ unanimous-$5/5$ files in the canonical $254$-rating freeze ($116/116$ valid calls) and machine-checks every union-flagged file in Lean~4.22.0.
+S20 and S21 were each preregistered prior to Phase~1 execution, together covering all $100/100$ wild files in the canonical $254$-rating freeze ($200/200$ valid calls; $42/42$ Astra complement calls logging zero runtime tool calls) and machine-checking every union-flagged file in Lean~4.22.0.
 None changes a reference or a human rating.
 
 \clearpage
@@ -147,4 +148,4 @@ The reference admits both $10$ and $11$, while the candidate admits only $10$ of
 At $10$, even a checker restricted to the common domain must account for the reference's use of the next output.
 A gate that inspects only the value returned on the current input would see the same value from both functions.
 Neither the table nor the altered function is a certificate for every declaration in the original file.
-This single example establishes a logical failure for the selected clauses; Study~S20 (\cref{sec:pillar3}) audits the full $58$-file unanimous-$5/5$ cohort.
+This single example establishes a logical failure for the selected clauses; Studies~S20--S21 (\cref{sec:pillar3}) audit the full $100$-file wild cohort.

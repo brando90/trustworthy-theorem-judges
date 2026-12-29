@@ -9,13 +9,13 @@ Repeated splits reuse the same $50$ tasks, and task bootstrap intervals conditio
 We have no sealed confirmation on unseen task families, solvers and raters.
 
 \paragraph{Where verification applies.}
-The controlled banks supply an aligned function, unrestricted preconditions and checkable specifications; disagreement with a supplied definition cannot prove user intent.
-Unedited Lean files split obligations across many definitions and theorems, and our all-input equality covers extracted Lean definitions rather than a Python runtime or complete file.
-The four \texttt{S18} files came from a rating-selected sample; in our $58$-file unanimous-$5/5$ audit (\texttt{S20}), the $54$ unflagged files were not proved complete in Lean, so $2/58$ ($3.45\%$) is a verified lower bound and its CP95 interval does not bound unobserved defects.
+Controlled banks supply an aligned function, unrestricted preconditions, and checkable specifications; disagreement with a supplied definition cannot prove user intent.
+Unedited Lean files split obligations across definitions and theorems, and all-input equality covers extracted Lean definitions rather than a full file.
+In our $100$-file wild audit (\texttt{S20--S21}), the $89$ files unflagged by both screeners were not proved complete in Lean, so $7/100$ ($6/100$ silent) is a verified lower bound and union-relative recall does not bound unobserved defects.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-A coverage judge should beat both a constant forecast and a simple average of available judges; the unfitted average beat every fitted model across both cohorts, and RPS training's edge over fitted Pearson remained uncertain.
+A coverage judge should beat both a constant forecast and a simple average of available judges; unfitted averaging beat every fitted model across both cohorts, and RPS training's edge over fitted Pearson remained uncertain.
 On controlled defects, witnesses made rejections checkable even at classification ceiling.
-Across all $58$ unanimous-$5/5$ wild files, top human ratings and high judge $P(5)$ scores still missed at least $2/58$ Lean-verified statement defects---a silent domain-narrowing gap and one new false Base32 statement that ordinary Lean compilation rejects via \texttt{native\_decide}---while unverified screeners missed the falsehood or over-flagged outside-\texttt{Pre} defaults, showing audits must combine Lean compilation with obligation checks.
+Across all $100$ wild files, Lean-verified defects rose sharply on lower-rated files ($30.8\%$ at $\le 3.99$ vs.\ $3.45\%$ on $5/5$, Holm $p=0.037$) yet still hit $3/86$ files rated $5/5$ by an expert while Lean removed all $4/11$ screener false positives, showing audits must combine Lean compilation with obligation checks.
