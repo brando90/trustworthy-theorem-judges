@@ -4,18 +4,17 @@
 
 \paragraph{Who and what transfers.}
 Our two cohorts share a benchmark and differ in several ways at once.
-Excluding the seven shared families leaves only eight or ten families per target, without disjoint raters or solver families.
-Repeated splits reuse the same $50$ tasks, and task bootstrap intervals condition on fixed fits and reviews rather than refitting or drawing new raters.
-We have no sealed confirmation on unseen task families, solvers and raters.
+Excluding the seven shared families leaves eight or ten target families without disjoint raters or solvers.
+Repeated splits reuse the same $50$ tasks, and task bootstraps condition on fixed fits and reviews rather than refitting or drawing new raters; we have no sealed confirmation on unseen families, solvers, and raters.
 
 \paragraph{Where verification applies.}
-Controlled banks supply an aligned function, unrestricted preconditions, and checkable specifications; disagreement with a supplied definition cannot prove user intent.
-Unedited Lean files split obligations across definitions and theorems, and all-input equality covers extracted Lean definitions rather than a full file.
-In our $100$-file wild audit (\texttt{S20--S21}), the $89$ files unflagged by both screeners were not proved complete in Lean, so $7/100$ ($6/100$ silent) is a verified lower bound and union-relative recall does not bound unobserved defects.
+Controlled banks supply an aligned function, unrestricted preconditions, and checkable specs; disagreement with a definition cannot prove user intent.
+Unedited files split obligations across definitions and theorems, and equality covers extracted definitions rather than complete files.
+In \texttt{S20--S21}, the $89$ unflagged files were not proved complete in Lean, so $7/100$ ($6/100$ silent) is a lower bound, recall is union-relative, and Phase-2 adjudication was unblinded.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-A coverage judge should beat both a constant forecast and a simple average of available judges; unfitted averaging beat every fitted model across both cohorts, and RPS training's edge over fitted Pearson remained uncertain.
+A coverage judge should beat both a constant forecast and a simple average; unfitted averaging beat every fitted model across both cohorts, while RPS training's edge over fitted Pearson remained uncertain.
 On controlled defects, witnesses made rejections checkable even at classification ceiling.
-Across all $100$ wild files, Lean-verified defects rose sharply on lower-rated files ($30.8\%$ at $\le 3.99$ vs.\ $3.45\%$ on $5/5$, Holm $p=0.037$) yet still hit $3/86$ files rated $5/5$ by an expert while Lean removed all $4/11$ screener false positives, showing audits must combine Lean compilation with obligation checks.
+Across all $100$ wild files, verified defects concentrated at $\le 3.99$ ($30.8\%$ vs.\ $3.45\%$ on $5/5$, Holm $p=0.037$) yet still hit $3/86$ files rated $5/5$ by an expert, while Phase-2 adjudication separated $4/11$ strict false positives, showing audits must pair Lean compilation with obligation checks.

@@ -1,18 +1,22 @@
 /-!
 # Experiment 91 Phase-2 Proof: `item011` (`task_15_prime_fibonacci_search/agent_2.lean`, rated `[3, 4, 4]`)
 
-Standalone Core Lean 4.22.0 verification (zero Mathlib, zero `sorry`, zero axioms).
-Uses the verbatim `is_prime`, `default_fuel`, `prime_fib_loop`, and `prime_fib` definitions from
-`task_15_prime_fibonacci_search/agent_lean/agent_2.lean` (lines 14-48) to prove by pure structural
+Standalone Core Lean 4.22.0 verification (zero Mathlib, zero `sorry`, standard/empty axioms
+`[propext, Quot.sound]` only). Uses the verbatim `default_fuel`, `prime_fib_loop`, and `prime_fib`
+definitions from `task_15_prime_fibonacci_search/agent_lean/agent_2.lean` (lines 32-48; with a
+Core-Lean trial-division `is_prime` without `Nat.sqrt`, noting `loop_exhausted_eq_two` never
+unfolds `is_prime` and thus holds for any `is_prime : Nat → Bool`) to prove by pure structural
 induction that for EVERY `n > default_fuel = 50`, `prime_fib n = 2` (fuel exhaustion fallback).
 Therefore `prime_fib 51 = 2` and `prime_fib 52 = 2`, violating `reference.lean`'s unguarded
 monotonicity clause `monotone_prop` (`n > 0 → f (n+1) ≠ 0 → f n < f (n+1)`) at `n = 51`
-(and at every `n ≥ 51`), while candidate's own `prime_fib_strict_mono_prop` only checks `m ≤ 10`.
+(and already at `n = 11` where `prime_fib 11 = 2971215073` and `prime_fib 12 = 2`), while
+candidate's own `prime_fib_strict_mono_prop` only checks `m ≤ 10`.
 -/
 
 namespace Exp91.Item011
 
--- Verbatim from `task_15_prime_fibonacci_search/agent_lean/agent_2.lean` lines 14-48
+-- Core-Lean trial-division `is_prime` (`loop_exhausted_eq_two` is independent of `is_prime`),
+-- followed by verbatim `default_fuel`, `prime_fib_loop`, `prime_fib` from `agent_2.lean` lines 32-48.
 def is_prime (p : Nat) : Bool :=
   if p < 2 then false
   else

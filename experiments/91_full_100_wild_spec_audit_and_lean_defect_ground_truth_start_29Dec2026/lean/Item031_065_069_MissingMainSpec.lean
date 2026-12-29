@@ -4,8 +4,9 @@
 Standalone Core Lean 4.22.0 verification (zero Mathlib, zero `sorry`, zero axioms).
 Proves concrete wrong implementations `f_bug` satisfy all extracted candidate obligations on the
 missing-main-spec files while violating `reference.lean`'s main guarantees:
-1. `item031` (`task_18_topological_sorting/agent_3.lean`, `[1, 1, 1]`): `f_bug` matches all 10
-   candidate `topologicalSort` example graphs yet returns `none` on `[[]]` (where `[0]` is a valid
+1. `item031` (`task_18_topological_sorting/agent_3.lean`, `[1, 1, 1]`): `f_bug` matches all 11
+   candidate `topologicalSort` example graphs (lines 97-134 of `agent_3.lean`, including
+   `[[2], [], []] -> some [0, 1, 2]`) yet returns `none` on `[[]]` (where `[0]` is a valid
    topological order), violating GOLD completeness.
 2. `item065` (`task_01_heap_sort/agent_3.lean`, `[1, 1]`) and `item069`
    (`task_17_heapsort_algorithm/agent_1.lean`, `[1, 1, 2]`): candidate never defines or specifies
@@ -16,12 +17,13 @@ missing-main-spec files while violating `reference.lean`'s main guarantees:
 namespace Exp91.MissingMainSpec
 
 -- Part 1: `item031` (`task_18_topological_sorting/agent_3.lean`)
--- All 10 concrete `topologicalSort` example graphs in `agent_3.lean` (lines 45-62)
+-- All 11 concrete `topologicalSort` example graphs in `agent_3.lean` (lines 97-134)
 def item031_fbug (g : List (List Nat)) : Option (List Nat) :=
   if g == [[1], [2], []] then some [0, 1, 2]
   else if g == [[1, 2], [3], [3], []] then some [0, 1, 2, 3]
   else if g == [] then some []
   else if g == [[], [], []] then some [0, 1, 2]
+  else if g == [[2], [], []] then some [0, 1, 2]
   else if g == [[], [0]] then some [1, 0]
   else if g == [[], [], [1]] then some [0, 2, 1]
   else if g == [[1, 1], []] then some [0, 1]
@@ -32,6 +34,7 @@ def item031_all_examples (f : List (List Nat) → Option (List Nat)) : Prop :=
   f [[1, 2], [3], [3], []] = some [0, 1, 2, 3] ∧
   f [] = some [] ∧
   f [[], [], []] = some [0, 1, 2] ∧
+  f [[2], [], []] = some [0, 1, 2] ∧
   f [[1], [0]] = none ∧
   f [[0]] = none ∧
   f [[2]] = none ∧

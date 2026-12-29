@@ -10,7 +10,7 @@ requirement `TopologicalSort.topologicalSort [[], [], [0]] = some [1, 2, 0]`.
 
 namespace Exp91.Item080
 
--- Exact Mathlib/Batteries definition of `List.permutations` in Core Lean 4.22.0
+-- Standalone Core-Lean copy of Mathlib/Batteries `List.permutations` (`agent_4.lean` imports Mathlib)
 def pAux2 {α β : Type} (t : α) (ts : List α) (r : List β) :
     List α → (List α → β) → List α × List β
   | [], _ => (ts, r)
@@ -32,7 +32,9 @@ decreasing_by
 def listPermutations {α : Type} (l : List α) : List (List α) :=
   l :: pAux l []
 
--- Verbatim core definitions from `task_18_topological_sorting/agent_lean/agent_4.lean`
+-- Core-Lean model of `task_18_topological_sorting/agent_lean/agent_4.lean`
+-- (`is_topological_order` checks `order.length == n` instead of `mergeSort`, which is extensionally
+-- identical to `agent_4.lean` on every permutation in `listPermutations (List.range n)`)
 def pre (graph : List (List Nat)) : Bool :=
   let n := graph.length
   graph.all (fun neighbors => neighbors.all (fun v => v < n))

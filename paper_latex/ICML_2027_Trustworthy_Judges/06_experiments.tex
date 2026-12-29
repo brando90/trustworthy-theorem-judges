@@ -283,26 +283,15 @@ Disagreement with Python alone would miss the logical issue.
 
 % Experiment 89 FibonacciBoundary.lean, both counterexample theorems.
 \paragraph{A violation on a shared input.}
-We change the table's output at $11$ to four and leave every other value fixed.
-Lean verifies that the altered function still satisfies all five candidate clauses at every admitted input and all eleven direct examples.
-The reference requires nonzero results to be prime, so four fails at $11$.
-More subtly, at $10$ the reference requires the output to increase if the next value is nonzero.
-This would require $433{,}494{,}437 < 4$.
-Thus the candidate's obligations fail to imply the reference even at an input both admit.
-The altered function is our construction (\cref{app:boundary}).
-\paragraph{What the reference permits.}
-Its isolated postcondition permits an always-zero function because three requirements have success guards and zero is a Fibonacci number.
-A separate reference example excludes that function.
-Yet a lookup function matching the first seven answers satisfies all four clauses and all nine base-function examples.
-It returns zero at input $8$, where the source test requires $28{,}657$.
-The candidate rejects this shorter table at $8$.
-Neither check certifies an entire unedited file.
+Changing the table's output at $11$ to four leaves every other value fixed.
+Lean verifies that the altered function still satisfies all five candidate clauses at every admitted input and all eleven direct examples, while failing reference primality at $11$ and monotonicity ($433{,}494{,}437<4$) at the shared input $10$ (\cref{app:boundary}).
+The reference's isolated postcondition permits an always-zero function, and even with its nine base examples a seven-entry table still passes while returning zero at $8$ (rejected by the candidate); neither check certifies an entire unedited file.
 
-% Experiments 90-91 summary90.json, summary91.json, preregistered at c444f4de and c4d03721.
+% Experiments 90-91 summary90.json, summary91.json, full 100-file wild audit.
 \paragraph{Full-cohort audit across all $100$ wild files.}
 Screening all $100$ wild files ($25$ tasks, $254$ ratings; untruncated) with Opus~5.5 and GPT-6 Astra ($200/200$ valid, zero tool calls verified on the $42$-file complement; \texttt{S20--S21}) flagged $11/100$ in union ($\kappa=0.679$; $0.383$ on the $58$ $5/5$ files).
-Lean~4.22.0 confirms strict defects in $7/100$ ($7.00\%$, CP95 $[2.86\%,13.89\%]$; $5/25$ tasks; $6/100$ silent), rising monotonically across rating strata---$5/5$: $2/58$ ($3.45\%$), $4.0$--$4.99$: $1/29$ ($3.45\%$), $\le 3.99$: $4/13$ ($30.77\%$; Mann--Whitney Holm $p=0.037$, Fisher $p=0.0088$).
-Yet $3/7$ hit files rated $5/5$ by at least one expert: the silent Fibonacci gap ($[5,5]$), a silent $[4,5]$ topological-sort bug (zero \texttt{sorry}, \texttt{List.permutations} returns \texttt{some [2,1,0]} vs.\ Python/gold \texttt{some [1,2,0]} on \texttt{[[],[],[0]]}), and a false Base32 \texttt{example} ($[5,5,5]$, $8\neq 16$; rejected via failing \texttt{native\_decide} with $14$ \texttt{sorry}s, missed by humans, \texttt{H4}, and Opus).
-Among $\le 3.99$ files, Lean confirms three missing-main-spec files plus a silent Fibonacci fuel-fallback bug ($[3,4,4]$, missed by \texttt{S16}: induction proves \texttt{prime\_fib n = 2} for $n>50$; $4/20$ \texttt{S16} low-rated files verified, McNemar $p=0.50$).
-Unverified screeners incurred $4/11$ ($36.4\%$) false positives---$3$ Astra flags on outside-\texttt{Pre} \texttt{max\_element [] = 0} defaults (literal-gold $10/100$) plus $1$ Opus misread refuted by line~$615$ \texttt{benchmark\_eq\_spec\_of\_valid}---all removed to $0/93$ by Lean (McNemar raw $p=0.0625$, Holm $p=0.188$).
+Phase-2 Lean~4.22.0 adjudication confirms strict defects in $7/100$ ($7.00\%$, CP95 $[2.86\%,13.89\%]$; $5/25$ tasks; $6/100$ silent), concentrated in the lowest rating band ($5/5$: $2/58=3.45\%$; $4.0$--$4.99$: $1/29=3.45\%$; $\le 3.99$: $4/13=30.77\%$; asymptotic Mann--Whitney Holm $p=0.037$, Fisher $p=0.0088$; $3/4$ low-band cases are $1/5$-rated missing-main-spec files).
+Yet $3/7$ hit files rated $5/5$ by an expert: the silent Fibonacci gap ($[5,5]$), a silent $[4,5]$ topological-sort bug (zero \texttt{sorry}, \texttt{List.permutations} returns \texttt{some [2,1,0]} vs.\ Python/gold \texttt{some [1,2,0]} on \texttt{[[],[],[0]]}), and a false Base32 \texttt{example} ($[5,5,5]$, $8\neq 16$; rejected via \texttt{native\_decide} with $14$ \texttt{sorry}s, missed by humans, \texttt{H4}, and Opus).
+Among $\le 3.99$ files, Lean adds one silent Fibonacci fuel-fallback bug ($[3,4,4]$, missed by \texttt{S16}: induction proves \texttt{prime\_fib n = 2} for $n>50$; $4/20$ \texttt{S16} low-rated verified, McNemar $p=0.50$).
+Phase-2 adjudication separates $4/11$ ($36.4\%$) strict union false positives: $3$ Astra outside-\texttt{Pre} \texttt{max\_element [] = 0} defaults (policy exclusion; literal-gold Astra $10/10$, union $10/11$) plus $1$ Opus misread refuted by line~$615$ \texttt{benchmark\_eq\_spec\_of\_valid} (McNemar raw $p=0.0625$, Holm $p=0.188$).
 Human means (AUROC $0.756$) and \texttt{H4} averaging ($0.820$, Holm $p=0.746$) rank severe defects yet miss high-rated failures; $5/100$ files have proof-body \texttt{sorry}s.

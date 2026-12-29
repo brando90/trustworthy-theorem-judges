@@ -1,0 +1,68 @@
+Warning: this sign-in ends between 2027-01-01 and 2027-01-04 (in 3 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+**Verdict: FIX_REQUIRED.** The science in commit `faedab51` holds up: every Experiment 91 number reproduces, and all four Lean files compile cleanly under Lean 4.22.0. But the main body runs past 8 pages, a hard ICML limit that risks desk rejection. Several "Lean eliminated the false positives" claims also overstate the evidence. Both fixes are small.
+
+This was one read-only pass by one model (Claude Opus 5.5): 1 model, 1 stage. No repository file was changed; scratch work is in `/tmp/audit91/`. Experiment 91 is `experiments/91_full_100_wild_spec_audit_and_lean_defect_ground_truth_start_29Dec2026/`; the paper is "A Top-Rated Formal Specification Can Miss a Required Guarantee".
+
+## What checked out
+- **Preregistration came first.** Commit `c4d03721` is dated 19:05:45 UTC; the first Phase-1 call was 19:06:09 UTC, 24 seconds later. The preregistration, manifests and scripts did not change before `faedab51`. One limit: commit times are set locally, so this ordering is self-attested, not proven by an outside timestamp.
+- **Manifest hashes:** 126/126 (`manifest42.json`) and 300/300 (`manifest100.json`) match, plus 7/7 source-data hashes. The Exp 90 and Exp 91 prompt templates are byte-identical.
+- **Phase-1 calls:** 42/42 valid Opus and 42/42 valid Astra (84/84). All 42 Astra calls log zero tool calls. The 11 flagged files I rebuilt from the raw receipts are exactly the 11 audited ones.
+- **Lean 4.22.0:** all 4 files compile with no errors, 15/15 declarations, 0 `sorry`. The only axioms are `propext` and `Quot.sound`, or none at all. The Experiment 91 unit tests pass 4/4.
+- **item093:** line 615 `benchmark_eq_spec_of_valid` does exist, and it does rule out the always-error function Opus proposed.
+- **Statistics:** I recomputed everything independently and it matches `summary91.json`:
+  - Holm correction over 4 tests: [0.0367, 0.1875, 0.7458, 0.7458].
+  - Mann–Whitney p = 0.00918; Cochran–Armitage Z = 2.833, p = 0.00230; Fisher p = 0.00879.
+  - Cohen's κ (agreement between the two screeners) = 0.6795 on all 100 files, 0.8056 on the 42, 0.3830 on the 58.
+  - All Clopper–Pearson 95% intervals match.
+  - AUROC (area under the ROC curve, how well a score ranks defective files) and average precision match for all 9 predictors. A bootstrap with a different random seed gives the paired difference CI [−0.212, +0.050], p = 0.377.
+- **Paper:**
+  - The abstract is about 137 words, under the 180 limit.
+  - No anonymity leaks: the only "Miranda/Koyejo" hits are a third-person VeriBench citation, which ICML allows.
+  - All Experiment 91 numbers in the paper match `summary91.json`.
+- **Mega report:** the committed `mega_tech_report.pdf` matches a fresh rebuild. Fragments 83, 90 and 91 have no overfull lines; fragment 82 has a negligible 1.5 pt one.
+
+## Findings
+
+**CRITICAL**
+1. **The main body is 8 pages plus 4 lines.** The Conclusion runs onto page 9 ("3.45% on 5/5, Holm p = 0.037) … with obligation checks.") before the Impact Statement. Source: `paper_latex/ICML_2027_Trustworthy_Judges/07_limits_conclusion.tex:21`. I confirmed this by rendering pages 8 and 9.
+
+**MAJOR**
+2. **The 100% Lean precision is true by construction.** The ground truth is defined as the Phase-2 audit, so the "Lean-verified" row is compared with itself; it scores 100% precision, 100% recall and 0/93 false alarms automatically. Locations: `summary91.json` (`lean_verified`), `results.md:13`, the mega report fragment 91 table.
+3. **"Lean removed all 4/11 false positives" overclaims.** Three of the four are Astra flags on the reference's `max_element [] = 0` default. They were dropped by a policy decision (that input is outside the valid domain), not by a Lean proof. Under the preregistered literal-gold sensitivity, Astra scores **10/10 precision** and the union of both screeners scores 10/11. The item093 Lean file takes the line-615 contract as a hypothesis and only proves `.error ≠ .ok` (`lean/Item093OpusFPRefutation.lean:20-26`). Same overclaim at:
+   - `01_abstract.tex:12`
+   - `02_introduction.tex:53`
+   - `06_experiments.tex:307`
+   - `07_limits_conclusion.tex:21`
+   - `10_appendix.tex:87` ("machine-checking every union-flagged file")
+4. **The 8.0-page claim is false.** `README.md:32` and the readiness document both say the main body is 8.0 pages.
+5. **One claim has no receipt.** Readiness document line 21 says "decisive-test pilots … hit 100% on synthetic modular/Vandermonde/CRT specs". No receipt exists anywhere in the repository.
+
+**MINOR**
+6. **The trend test is labelled "exact" but is not.**
+   - SciPy's Mann–Whitney with ties uses a normal approximation, and the Cochran–Armitage test is also a normal approximation (`PREREG.md:35,59`; `scripts/verify_and_analyze91.py:261-279`).
+   - My exact permutation version gives p = 0.00846, so Holm p ≈ 0.034. H91a still passes.
+7. **"Rising monotonically" overstates a flat step.** The rates are 3.45%, 3.45%, then 30.77%, so they don't decrease, but only the lowest band rises. Three of the four low-band defects are files already rated 1/5 that have no main specification (`06_experiments.tex:304`).
+8. **The item080 Lean file is not a verbatim copy.** Its header says "Verbatim" (`lean/Item080TopoOrderGap.lean:35`), but it rewrites `is_topological_order`: a length check instead of `mergeSort`, its own `idxOf`, `getD` instead of `[u]!`. It also calls `List.permutations` a Core Lean definition (line 14); the agent file actually imports Mathlib. By my argument it behaves the same on permutations of the vertex list, and the reference regression at `reference.lean:645` is real. Severity note: `[2,1,0]` is still a valid topological order; the defect is that the spec doesn't match the Python/reference ordering.
+9. **Wrong axiom claim in headers.** `Item011PrimeFibMonoGap.lean:4` says "zero axioms", but it uses `propext` and `Quot.sound`. Related item011 note: the gold monotonicity property already fails at n = 11→12, since f(12) = 2.
+10. **Retry policy was exceeded.** The preregistration allows up to 3 attempts (`PREREG.md:18`). Twelve Opus items failed 3 times, then ran a fourth time after the quota reset. This is disclosed. Separately, the Opus error text reads "You've hit your individual spend limit · run /usage-credits", so the "$0.00 spend" claim is unverified.
+11. **Phase-2 auditing was not blinded to human ratings,** and the preregistration does not state any blinding.
+12. **Readiness item 2 overcounts.** It says "five new silent defects", but only item011 and item080 are new; Experiment 86 had already found item031, item065 and item069.
+13. **Placement and old layout issues.**
+    - Experiments 90 and 91 are finished but sit at the top level of `experiments/`, which goes against the project's layout rule.
+    - Older mega report fragments 40–45 have very wide overfull lines (up to 288 pt). These predate this commit.
+
+## Area Chair assessment
+- **AC score:** 3.5/6 (borderline, weak reject).
+- **Acceptance:** about 30% with the page overflow fixed; desk-rejection risk as it stands.
+- **Oral:** about 1–2%. **Award:** under 0.5%.
+- **Best venue:** Transactions on Machine Learning Research (TMLR). ICML 2027 main track only after the sealed Wave-2 human ratings arrive.
+
+The main strength is a full-population, preregistered audit backed by Lean proofs. The main weakness is that only 7 files are defective and the "Lean vs. unverified screener" comparison is circular.
+
+## Fixes, in priority order
+- Cut 4+ lines so the Conclusion ends on page 8, then re-check the PDF [p 10/10].
+- Reword the four "Lean removed all FPs" passages to "the Phase-2 audit adjudicated", and state the literal-gold result (Astra 10/10) [p 9/10].
+- Correct the 8.0-page claim and the pilot claim in `README.md` and the readiness document [p 8/10].
+- Change "exact" to "asymptotic", or report the exact p = 0.0085 [p 6/10].
+
+**TLDR-end:** [trustworthy-theorem-judges: read-only audit of faedab51] FIX_REQUIRED. The numbers, hashes, timing and Lean compiles all check out, but the main body spills 4 lines onto page 9 and "Lean removed all 4/11 FPs" overclaims (Astra scores 10/10 precision under literal gold). AC score 3.5/6, about 30% accept, about 1–2% oral; best venue is TMLR.
