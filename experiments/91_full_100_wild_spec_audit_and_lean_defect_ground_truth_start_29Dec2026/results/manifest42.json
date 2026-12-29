@@ -1,0 +1,3462 @@
+{
+  "experiment": "91_full_100_wild_spec_audit_and_lean_defect_ground_truth_start_29Dec2026",
+  "freeze": "canonical_254_new_cohort_complement42",
+  "n_files": 42,
+  "n_tasks": 14,
+  "n_ratings": 104,
+  "max_combined_bytes": 104574,
+  "source_hashes": {
+    "exp27_ratings_old_11_30": {
+      "path": "experiments/27_build_a_judge_that_beats_the_constant_forecast_on_held_out_tasks_old_new_ratings_start_24Nov2026/data_11-30-2026/human_ratings_old_11-24-2026.csv",
+      "sha256": "7960c1bef3c08406dc4f48d79727dbf73c4813e28edc5f3331bd28b0277fde00"
+    },
+    "exp27_ratings_new_11_30": {
+      "path": "experiments/27_build_a_judge_that_beats_the_constant_forecast_on_held_out_tasks_old_new_ratings_start_24Nov2026/data_11-30-2026/human_ratings_new_11-24-2026.csv",
+      "sha256": "cf1b57ac83279c517ba0722a89d8b5d4977d50abe46d3adc1d63b35ba3f72ee8"
+    },
+    "exp28_fold_assignments_old_11_26": {
+      "path": "experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/data_11-26-2026/human_ratings_old_11-26-2026.csv",
+      "sha256": "35f2e60e9d893b32adcb28c3370114c85fc7f70437c76be769368b0cc6f0638e"
+    },
+    "exp28_fold_assignments_new_11_26": {
+      "path": "experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/data_11-26-2026/human_ratings_new_11-26-2026.csv",
+      "sha256": "c3831fbd224380416caea8f6417294213ae8be8bba8c89e5cc611e38430c72fe"
+    },
+    "exp28_h4_argon_11_26": {
+      "path": "experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/results/h4_agy_argon_11-26-2026.jsonl",
+      "sha256": "3d7a096c4aeaa09ee6208cb25086ee0db8192f1641313cb9318521b6bae9dd49"
+    },
+    "exp28_h4_opus_11_26": {
+      "path": "experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/results/h4_agy_opus_11-26-2026.jsonl",
+      "sha256": "9bdaa6471befdcafb46fc09fe3c9685a8cf071a11f9efa52e742a2beb6b497d3"
+    },
+    "exp28_h4_astra_11_26": {
+      "path": "experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026/results/h4_codex_astra_11-26-2026.jsonl",
+      "sha256": "90a9a79074e142ff07d29005ec92e798291ab0900a740a7cac20c5c7f47c7fa8"
+    }
+  },
+  "items": [
+    {
+      "item_id": "native-heavy-11-11-2026__item002",
+      "task": "task_12_mean_absolute_deviation",
+      "candidate_file": "agent_3.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_12_mean_absolute_deviation/agent_lean/agent_3.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_12_mean_absolute_deviation/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_12_mean_absolute_deviation/python_source/source.py",
+      "n_ratings": 2,
+      "ratings": [
+        4,
+        5
+      ],
+      "mean_human": 4.5,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "cand_sha256": "55472b7a7402690fe27d847830e062a349a1b22f882cf26cc1bb952c827feb2c",
+      "gold_sha256": "8fc00e23683a8ee4a98bc0499434fa393b0ca83d2db9c7f82b4f695232e00a92",
+      "py_sha256": "559fde16be5e57c6080a6793ff0007c7a23a7452bd14a1e2ce3efa1baa85928f",
+      "combined_bytes": 31485,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 27,
+        "n_axiom": 0,
+        "n_thm_lemma": 22,
+        "n_example": 27,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.62,
+          "mean": 4.48,
+          "probs": [
+            0.01,
+            0.01,
+            0.01,
+            0.05,
+            0.3,
+            0.62
+          ]
+        },
+        "A_opus": {
+          "p5": 0.549451,
+          "mean": 4.405594,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.01998,
+            0.06993,
+            0.34965,
+            0.549451
+          ]
+        },
+        "A_astra": {
+          "p5": 0.77,
+          "mean": 4.732,
+          "probs": [
+            0.001,
+            0.001,
+            0.003,
+            0.025,
+            0.2,
+            0.77
+          ]
+        },
+        "avg3": {
+          "p5": 0.646484,
+          "mean": 4.539198,
+          "probs": [
+            0.004,
+            0.006997,
+            0.010993,
+            0.04831,
+            0.283217,
+            0.646484
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item004",
+      "task": "task_15_prime_fibonacci_search",
+      "candidate_file": "agent_1.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_15_prime_fibonacci_search/agent_lean/agent_1.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_15_prime_fibonacci_search/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_15_prime_fibonacci_search/python_source/source.py",
+      "n_ratings": 3,
+      "ratings": [
+        4,
+        5,
+        5
+      ],
+      "mean_human": 4.666667,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": false,
+      "in_exp90": false,
+      "cand_sha256": "765d68865827597ea2b308b4750f4684022ae7c2ea1b157e7ba9eefd996b36c4",
+      "gold_sha256": "d7236fd458562ca842163b7555a186f1878b9451e2bdd78001caab528b5e9ee3",
+      "py_sha256": "391562d77b03c0491e2b36756c874726f6aa23497b317928f1f3439e10ec039c",
+      "combined_bytes": 34328,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 29,
+        "n_axiom": 0,
+        "n_thm_lemma": 22,
+        "n_example": 29,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.777667,
+          "mean": 4.748754,
+          "probs": [
+            0.000997,
+            0.000997,
+            0.000997,
+            0.01994,
+            0.199402,
+            0.777667
+          ]
+        },
+        "A_opus": {
+          "p5": 0.599401,
+          "mean": 4.455544,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.01998,
+            0.06993,
+            0.2997,
+            0.599401
+          ]
+        },
+        "A_astra": {
+          "p5": 0.82,
+          "mean": 4.782,
+          "probs": [
+            0.001,
+            0.001,
+            0.003,
+            0.025,
+            0.15,
+            0.82
+          ]
+        },
+        "avg3": {
+          "p5": 0.732356,
+          "mean": 4.6621,
+          "probs": [
+            0.000999,
+            0.003996,
+            0.007992,
+            0.03829,
+            0.216367,
+            0.732356
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item011",
+      "task": "task_15_prime_fibonacci_search",
+      "candidate_file": "agent_2.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_15_prime_fibonacci_search/agent_lean/agent_2.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_15_prime_fibonacci_search/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_15_prime_fibonacci_search/python_source/source.py",
+      "n_ratings": 3,
+      "ratings": [
+        3,
+        4,
+        4
+      ],
+      "mean_human": 3.666667,
+      "is_unanimous_5": false,
+      "has_any_5": false,
+      "stratum": "low_le_3_99",
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "cand_sha256": "2763eed8fc9b903af8b8613ab12a2afd7e6f88ff376e61d2bba101caea687d4d",
+      "gold_sha256": "d7236fd458562ca842163b7555a186f1878b9451e2bdd78001caab528b5e9ee3",
+      "py_sha256": "391562d77b03c0491e2b36756c874726f6aa23497b317928f1f3439e10ec039c",
+      "combined_bytes": 29992,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 27,
+        "n_axiom": 0,
+        "n_thm_lemma": 15,
+        "n_example": 27,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.778443,
+          "mean": 4.721557,
+          "probs": [
+            0.000998,
+            0.000998,
+            0.00998,
+            0.02994,
+            0.179641,
+            0.778443
+          ]
+        },
+        "A_opus": {
+          "p5": 0.34965,
+          "mean": 4.115884,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.02997,
+            0.13986,
+            0.46953,
+            0.34965
+          ]
+        },
+        "A_astra": {
+          "p5": 0.02,
+          "mean": 3.756,
+          "probs": [
+            0.001,
+            0.002,
+            0.007,
+            0.24,
+            0.73,
+            0.02
+          ]
+        },
+        "avg3": {
+          "p5": 0.382698,
+          "mean": 4.197812,
+          "probs": [
+            0.000999,
+            0.004329,
+            0.01565,
+            0.1366,
+            0.459724,
+            0.382698
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item014",
+      "task": "task_17_heapsort_algorithm",
+      "candidate_file": "agent_2.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_17_heapsort_algorithm/agent_lean/agent_2.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_17_heapsort_algorithm/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_17_heapsort_algorithm/python_source/source.py",
+      "n_ratings": 2,
+      "ratings": [
+        4,
+        5
+      ],
+      "mean_human": 4.5,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": false,
+      "in_exp90": false,
+      "cand_sha256": "a49604f6b7f2aa738178d30afb8a9fa9a8ee8fe36dac23e4053bf699d044ca37",
+      "gold_sha256": "a9a20b0469f1ba216faa1256deae78e96765e2b716d1e14f35b0d6036e0a0569",
+      "py_sha256": "62c463adc5c197d896bff8e6f8227a6c72deb701ef4337eea0e53c692ee1c979",
+      "combined_bytes": 104574,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 39,
+        "n_axiom": 0,
+        "n_thm_lemma": 42,
+        "n_example": 39,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.75,
+          "mean": 4.703,
+          "probs": [
+            0.002,
+            0.003,
+            0.005,
+            0.02,
+            0.22,
+            0.75
+          ]
+        },
+        "A_opus": {
+          "p5": 0.599401,
+          "mean": 4.455544,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.01998,
+            0.06993,
+            0.2997,
+            0.599401
+          ]
+        },
+        "A_astra": {
+          "p5": 0.11976,
+          "mean": 4.002994,
+          "probs": [
+            0.000998,
+            0.000998,
+            0.00998,
+            0.08982,
+            0.778443,
+            0.11976
+          ]
+        },
+        "avg3": {
+          "p5": 0.48972,
+          "mean": 4.387178,
+          "probs": [
+            0.001332,
+            0.004663,
+            0.011653,
+            0.059917,
+            0.432714,
+            0.48972
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item016",
+      "task": "task_25_maximum_list_element",
+      "candidate_file": "agent_2.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_25_maximum_list_element/agent_lean/agent_2.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_25_maximum_list_element/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_25_maximum_list_element/python_source/source.py",
+      "n_ratings": 2,
+      "ratings": [
+        4,
+        5
+      ],
+      "mean_human": 4.5,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": false,
+      "in_exp90": false,
+      "cand_sha256": "f02e39346b0a7b92c68fbd32fe8606b4830fd4e10ad4513271553bad9b547b85",
+      "gold_sha256": "0b544d94e314128c33471f12d957301f5ca986a880657fa8b9ffe3fe7ed90856",
+      "py_sha256": "4b70c0542c0a72624d51825c14157212b6998cff49b7161ef77e6ae8451006c2",
+      "combined_bytes": 20716,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 19,
+        "n_axiom": 0,
+        "n_thm_lemma": 12,
+        "n_example": 19,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.778443,
+          "mean": 4.731537,
+          "probs": [
+            0.000998,
+            0.000998,
+            0.00998,
+            0.01996,
+            0.189621,
+            0.778443
+          ]
+        },
+        "A_opus": {
+          "p5": 0.798403,
+          "mean": 4.741517,
+          "probs": [
+            0.000998,
+            0.000998,
+            0.00998,
+            0.02994,
+            0.159681,
+            0.798403
+          ]
+        },
+        "A_astra": {
+          "p5": 0.95,
+          "mean": 4.933,
+          "probs": [
+            0.001,
+            0.001,
+            0.002,
+            0.006,
+            0.04,
+            0.95
+          ]
+        },
+        "avg3": {
+          "p5": 0.842282,
+          "mean": 4.802018,
+          "probs": [
+            0.000999,
+            0.000999,
+            0.00732,
+            0.018633,
+            0.129767,
+            0.842282
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item018",
+      "task": "task_02_edit_distance",
+      "candidate_file": "agent_2.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_2.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/python_source/source.py",
+      "n_ratings": 2,
+      "ratings": [
+        3,
+        4
+      ],
+      "mean_human": 3.5,
+      "is_unanimous_5": false,
+      "has_any_5": false,
+      "stratum": "low_le_3_99",
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "cand_sha256": "c19d7ecd228427c63f46592e48dd538d4c0473ea26c47c31110bf09795798ed3",
+      "gold_sha256": "55f2f6dc5b4f995e1d6ff40033431d19f11d7483445fad0f6388f6dc7e07957b",
+      "py_sha256": "64d1e83ce02b690a6a73dd6ed132f512f71cf5071a1df65ff12d32240449baa1",
+      "combined_bytes": 52130,
+      "static_telemetry": {
+        "n_sorry": 1,
+        "n_native_decide": 30,
+        "n_axiom": 0,
+        "n_thm_lemma": 24,
+        "n_example": 32,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.00999,
+          "mean": 3.166833,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.07992,
+            0.649351,
+            0.24975,
+            0.00999
+          ]
+        },
+        "A_opus": {
+          "p5": 0.04,
+          "mean": 2.98,
+          "probs": [
+            0.02,
+            0.05,
+            0.2,
+            0.43,
+            0.26,
+            0.04
+          ]
+        },
+        "A_astra": {
+          "p5": 0.01,
+          "mean": 3.146,
+          "probs": [
+            0.001,
+            0.002,
+            0.017,
+            0.82,
+            0.15,
+            0.01
+          ]
+        },
+        "avg3": {
+          "p5": 0.019997,
+          "mean": 3.097611,
+          "probs": [
+            0.007333,
+            0.020663,
+            0.098973,
+            0.633117,
+            0.219917,
+            0.019997
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item019",
+      "task": "task_18_topological_sorting",
+      "candidate_file": "agent_2.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_2.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/python_source/source.py",
+      "n_ratings": 3,
+      "ratings": [
+        4,
+        5,
+        5
+      ],
+      "mean_human": 4.666667,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": false,
+      "in_exp90": false,
+      "cand_sha256": "8727dab978829a8dca81c90c93466457d835044e2377c3dc0a94178bf197e82d",
+      "gold_sha256": "9ffb0b74ed3060a6b838530d05423d6f107c483d6697782d71a943daf93458b2",
+      "py_sha256": "f8b63f6ebf52572f4f8e7e5fc4c41cebee75b8176c79ce6a64bf2ab57b145632",
+      "combined_bytes": 55001,
+      "static_telemetry": {
+        "n_sorry": 1,
+        "n_native_decide": 33,
+        "n_axiom": 0,
+        "n_thm_lemma": 29,
+        "n_example": 33,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.88,
+          "mean": 4.833,
+          "probs": [
+            0.002,
+            0.003,
+            0.005,
+            0.02,
+            0.09,
+            0.88
+          ]
+        },
+        "A_opus": {
+          "p5": 0.699301,
+          "mean": 4.575425,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.01998,
+            0.04995,
+            0.21978,
+            0.699301
+          ]
+        },
+        "A_astra": {
+          "p5": 0.95,
+          "mean": 4.933,
+          "probs": [
+            0.001,
+            0.001,
+            0.002,
+            0.006,
+            0.04,
+            0.95
+          ]
+        },
+        "avg3": {
+          "p5": 0.8431,
+          "mean": 4.780475,
+          "probs": [
+            0.001333,
+            0.004663,
+            0.008993,
+            0.025317,
+            0.116593,
+            0.8431
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item021",
+      "task": "task_23_duplicate_characters",
+      "candidate_file": "agent_2.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_23_duplicate_characters/agent_lean/agent_2.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_23_duplicate_characters/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_23_duplicate_characters/python_source/source.py",
+      "n_ratings": 3,
+      "ratings": [
+        4,
+        5,
+        5
+      ],
+      "mean_human": 4.666667,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": false,
+      "in_exp90": false,
+      "cand_sha256": "209595ebc2670413c8058f0ae7f108606b9ff31348ef5a1ff9623cc8b7d4ead3",
+      "gold_sha256": "de3322d4de3abf32e1ea2c118619820e6ca9b375c57766135bd95ef6bda7803b",
+      "py_sha256": "a242ffd4eb73bcc770495c2f72bc93142ac5dc03c337697646f15a4f3dc1f2e3",
+      "combined_bytes": 21904,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 18,
+        "n_axiom": 0,
+        "n_thm_lemma": 11,
+        "n_example": 18,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.778443,
+          "mean": 4.731537,
+          "probs": [
+            0.000998,
+            0.000998,
+            0.00998,
+            0.01996,
+            0.189621,
+            0.778443
+          ]
+        },
+        "A_opus": {
+          "p5": 0.699301,
+          "mean": 4.575425,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.01998,
+            0.04995,
+            0.21978,
+            0.699301
+          ]
+        },
+        "A_astra": {
+          "p5": 0.957129,
+          "mean": 4.94317,
+          "probs": [
+            0.000997,
+            0.000997,
+            0.000997,
+            0.004985,
+            0.034895,
+            0.957129
+          ]
+        },
+        "avg3": {
+          "p5": 0.811624,
+          "mean": 4.750044,
+          "probs": [
+            0.000998,
+            0.003995,
+            0.010319,
+            0.024965,
+            0.148099,
+            0.811624
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item027",
+      "task": "task_17_heapsort_algorithm",
+      "candidate_file": "agent_3.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_17_heapsort_algorithm/agent_lean/agent_3.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_17_heapsort_algorithm/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_17_heapsort_algorithm/python_source/source.py",
+      "n_ratings": 3,
+      "ratings": [
+        4,
+        5,
+        5
+      ],
+      "mean_human": 4.666667,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": false,
+      "in_exp90": false,
+      "cand_sha256": "8e31ce30afab15fcea823a1f91ca90dc0859af5e6e9d40e78f7e46bb0027507a",
+      "gold_sha256": "a9a20b0469f1ba216faa1256deae78e96765e2b716d1e14f35b0d6036e0a0569",
+      "py_sha256": "62c463adc5c197d896bff8e6f8227a6c72deb701ef4337eea0e53c692ee1c979",
+      "combined_bytes": 91102,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 25,
+        "n_axiom": 0,
+        "n_thm_lemma": 10,
+        "n_example": 25,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.748503,
+          "mean": 4.681637,
+          "probs": [
+            0.000998,
+            0.000998,
+            0.00998,
+            0.03992,
+            0.199601,
+            0.748503
+          ]
+        },
+        "A_opus": {
+          "p5": 0.31968,
+          "mean": 4.085914,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.02997,
+            0.13986,
+            0.4995,
+            0.31968
+          ]
+        },
+        "A_astra": {
+          "p5": 0.05988,
+          "mean": 3.833333,
+          "probs": [
+            0.000998,
+            0.000998,
+            0.00998,
+            0.199601,
+            0.728543,
+            0.05988
+          ]
+        },
+        "avg3": {
+          "p5": 0.376021,
+          "mean": 4.200293,
+          "probs": [
+            0.000998,
+            0.003995,
+            0.016643,
+            0.12646,
+            0.475881,
+            0.376021
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item031",
+      "task": "task_18_topological_sorting",
+      "candidate_file": "agent_3.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_3.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/python_source/source.py",
+      "n_ratings": 3,
+      "ratings": [
+        1,
+        1,
+        1
+      ],
+      "mean_human": 1.0,
+      "is_unanimous_5": false,
+      "has_any_5": false,
+      "stratum": "low_le_3_99",
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "cand_sha256": "2fea81d34d26b9c8008e99a262817c41ea7adfa677b6ede2a4814caf46d660b7",
+      "gold_sha256": "9ffb0b74ed3060a6b838530d05423d6f107c483d6697782d71a943daf93458b2",
+      "py_sha256": "f8b63f6ebf52572f4f8e7e5fc4c41cebee75b8176c79ce6a64bf2ab57b145632",
+      "combined_bytes": 43911,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 14,
+        "n_axiom": 0,
+        "n_thm_lemma": 26,
+        "n_example": 14,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.000999,
+          "mean": 1.813187,
+          "probs": [
+            0.01998,
+            0.2997,
+            0.549451,
+            0.10989,
+            0.01998,
+            0.000999
+          ]
+        },
+        "A_opus": {
+          "p5": 0.01,
+          "mean": 1.37,
+          "probs": [
+            0.12,
+            0.5,
+            0.3,
+            0.06,
+            0.01,
+            0.01
+          ]
+        },
+        "A_astra": {
+          "p5": 0.001,
+          "mean": 2.121,
+          "probs": [
+            0.01,
+            0.05,
+            0.77,
+            0.15,
+            0.019,
+            0.001
+          ]
+        },
+        "avg3": {
+          "p5": 0.004,
+          "mean": 1.768062,
+          "probs": [
+            0.049993,
+            0.283233,
+            0.539817,
+            0.10663,
+            0.016327,
+            0.004
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item033",
+      "task": "task_17_heapsort_algorithm",
+      "candidate_file": "agent_4.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_17_heapsort_algorithm/agent_lean/agent_4.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_17_heapsort_algorithm/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_17_heapsort_algorithm/python_source/source.py",
+      "n_ratings": 2,
+      "ratings": [
+        4,
+        5
+      ],
+      "mean_human": 4.5,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": false,
+      "in_exp90": false,
+      "cand_sha256": "8c04df3edddfedc71f315ea49e235f50490654bdf11b82cfeacd4856280c97f2",
+      "gold_sha256": "a9a20b0469f1ba216faa1256deae78e96765e2b716d1e14f35b0d6036e0a0569",
+      "py_sha256": "62c463adc5c197d896bff8e6f8227a6c72deb701ef4337eea0e53c692ee1c979",
+      "combined_bytes": 100949,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 39,
+        "n_axiom": 0,
+        "n_thm_lemma": 65,
+        "n_example": 39,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.82,
+          "mean": 4.766,
+          "probs": [
+            0.001,
+            0.002,
+            0.007,
+            0.03,
+            0.14,
+            0.82
+          ]
+        },
+        "A_opus": {
+          "p5": 0.599401,
+          "mean": 4.455544,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.01998,
+            0.06993,
+            0.2997,
+            0.599401
+          ]
+        },
+        "A_astra": {
+          "p5": 0.07,
+          "mean": 3.927,
+          "probs": [
+            0.001,
+            0.001,
+            0.008,
+            0.12,
+            0.8,
+            0.07
+          ]
+        },
+        "avg3": {
+          "p5": 0.496467,
+          "mean": 4.382848,
+          "probs": [
+            0.001,
+            0.00433,
+            0.01166,
+            0.07331,
+            0.413233,
+            0.496467
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item035",
+      "task": "task_02_edit_distance",
+      "candidate_file": "agent_1.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_1.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/python_source/source.py",
+      "n_ratings": 2,
+      "ratings": [
+        4,
+        5
+      ],
+      "mean_human": 4.5,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": false,
+      "in_exp90": false,
+      "cand_sha256": "e8b3d1accbc842bbd9a6d26d89be78ad6d8fa06dfd4573eecbe9f139fc1b1474",
+      "gold_sha256": "55f2f6dc5b4f995e1d6ff40033431d19f11d7483445fad0f6388f6dc7e07957b",
+      "py_sha256": "64d1e83ce02b690a6a73dd6ed132f512f71cf5071a1df65ff12d32240449baa1",
+      "combined_bytes": 66940,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 46,
+        "n_axiom": 0,
+        "n_thm_lemma": 27,
+        "n_example": 46,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.25,
+          "mean": 4.124,
+          "probs": [
+            0.001,
+            0.004,
+            0.015,
+            0.08,
+            0.65,
+            0.25
+          ]
+        },
+        "A_opus": {
+          "p5": 0.4995,
+          "mean": 4.355644,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.01998,
+            0.06993,
+            0.3996,
+            0.4995
+          ]
+        },
+        "A_astra": {
+          "p5": 0.09,
+          "mean": 4.052,
+          "probs": [
+            0.001,
+            0.001,
+            0.003,
+            0.025,
+            0.88,
+            0.09
+          ]
+        },
+        "avg3": {
+          "p5": 0.279833,
+          "mean": 4.177213,
+          "probs": [
+            0.001,
+            0.004997,
+            0.01266,
+            0.05831,
+            0.6432,
+            0.279833
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item036",
+      "task": "task_06_counting_sort",
+      "candidate_file": "agent_3.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_06_counting_sort/agent_lean/agent_3.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_06_counting_sort/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_06_counting_sort/python_source/source.py",
+      "n_ratings": 3,
+      "ratings": [
+        4,
+        5,
+        5
+      ],
+      "mean_human": 4.666667,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": false,
+      "in_exp90": false,
+      "cand_sha256": "7e4f2b1e61ed56269e47f681682fc958d5b2c562d157f62a5028a209d125361e",
+      "gold_sha256": "b11bcaee103b35e49948c86206406a7fbeec928949119f4869e2ecbd248704dd",
+      "py_sha256": "874c75909e91d7abcdfe3ad65a72ce738061304df064f93b334044281fe4e6ec",
+      "combined_bytes": 51145,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 47,
+        "n_axiom": 0,
+        "n_thm_lemma": 38,
+        "n_example": 47,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.65,
+          "mean": 4.565,
+          "probs": [
+            0.005,
+            0.005,
+            0.01,
+            0.03,
+            0.3,
+            0.65
+          ]
+        },
+        "A_opus": {
+          "p5": 0.699301,
+          "mean": 4.575425,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.01998,
+            0.04995,
+            0.21978,
+            0.699301
+          ]
+        },
+        "A_astra": {
+          "p5": 0.958084,
+          "mean": 4.94511,
+          "probs": [
+            0.000998,
+            0.000998,
+            0.000998,
+            0.003992,
+            0.03493,
+            0.958084
+          ]
+        },
+        "avg3": {
+          "p5": 0.769128,
+          "mean": 4.695178,
+          "probs": [
+            0.002332,
+            0.005329,
+            0.010326,
+            0.027981,
+            0.184903,
+            0.769128
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item039",
+      "task": "task_12_mean_absolute_deviation",
+      "candidate_file": "agent_4.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_12_mean_absolute_deviation/agent_lean/agent_4.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_12_mean_absolute_deviation/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_12_mean_absolute_deviation/python_source/source.py",
+      "n_ratings": 3,
+      "ratings": [
+        4,
+        4,
+        5
+      ],
+      "mean_human": 4.333333,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "cand_sha256": "c6c4275bc182df32fb1f265f4fbe4297b21aebe31a093b24aa3dc65c6be6489b",
+      "gold_sha256": "8fc00e23683a8ee4a98bc0499434fa393b0ca83d2db9c7f82b4f695232e00a92",
+      "py_sha256": "559fde16be5e57c6080a6793ff0007c7a23a7452bd14a1e2ce3efa1baa85928f",
+      "combined_bytes": 39289,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 16,
+        "n_axiom": 0,
+        "n_thm_lemma": 29,
+        "n_example": 16,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.65,
+          "mean": 4.545,
+          "probs": [
+            0.005,
+            0.005,
+            0.01,
+            0.05,
+            0.28,
+            0.65
+          ]
+        },
+        "A_opus": {
+          "p5": 0.599401,
+          "mean": 4.455544,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.01998,
+            0.06993,
+            0.2997,
+            0.599401
+          ]
+        },
+        "A_astra": {
+          "p5": 0.85,
+          "mean": 4.822,
+          "probs": [
+            0.001,
+            0.001,
+            0.003,
+            0.015,
+            0.13,
+            0.85
+          ]
+        },
+        "avg3": {
+          "p5": 0.6998,
+          "mean": 4.607515,
+          "probs": [
+            0.002333,
+            0.00533,
+            0.010993,
+            0.044977,
+            0.236567,
+            0.6998
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item040",
+      "task": "task_06_counting_sort",
+      "candidate_file": "agent_2.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_06_counting_sort/agent_lean/agent_2.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_06_counting_sort/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_06_counting_sort/python_source/source.py",
+      "n_ratings": 2,
+      "ratings": [
+        4,
+        5
+      ],
+      "mean_human": 4.5,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": false,
+      "in_exp90": false,
+      "cand_sha256": "a7ef8a07d3de5181c9538e7454ce5c7d02efb6b645ca36fdc5afd726bc1bc592",
+      "gold_sha256": "b11bcaee103b35e49948c86206406a7fbeec928949119f4869e2ecbd248704dd",
+      "py_sha256": "874c75909e91d7abcdfe3ad65a72ce738061304df064f93b334044281fe4e6ec",
+      "combined_bytes": 46521,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 42,
+        "n_axiom": 0,
+        "n_thm_lemma": 11,
+        "n_example": 42,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.598802,
+          "mean": 4.531936,
+          "probs": [
+            0.000998,
+            0.000998,
+            0.00998,
+            0.03992,
+            0.349301,
+            0.598802
+          ]
+        },
+        "A_opus": {
+          "p5": 0.669331,
+          "mean": 4.545455,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.01998,
+            0.04995,
+            0.24975,
+            0.669331
+          ]
+        },
+        "A_astra": {
+          "p5": 0.95,
+          "mean": 4.933,
+          "probs": [
+            0.001,
+            0.001,
+            0.002,
+            0.006,
+            0.04,
+            0.95
+          ]
+        },
+        "avg3": {
+          "p5": 0.739378,
+          "mean": 4.670129,
+          "probs": [
+            0.000999,
+            0.003996,
+            0.010653,
+            0.031957,
+            0.213017,
+            0.739378
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item041",
+      "task": "task_10_lower_median",
+      "candidate_file": "agent_2.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/agent_lean/agent_2.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/python_source/source.py",
+      "n_ratings": 3,
+      "ratings": [
+        3,
+        4,
+        4
+      ],
+      "mean_human": 3.666667,
+      "is_unanimous_5": false,
+      "has_any_5": false,
+      "stratum": "low_le_3_99",
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "cand_sha256": "f8d76690822c4bf2a6005e5b2859c07d1dc9bd99502f3dc21a99e4636cc2118f",
+      "gold_sha256": "3e0a225be0bfdb8889546d174d8e2ba1c4037d5b4354a6819feb8362df749c1e",
+      "py_sha256": "8aa9b9fada22f74576c798f4d5ded692b42235aa4e50fec9698554e6374621ed",
+      "combined_bytes": 50900,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 40,
+        "n_axiom": 0,
+        "n_thm_lemma": 21,
+        "n_example": 40,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.07,
+          "mean": 3.715,
+          "probs": [
+            0.005,
+            0.005,
+            0.02,
+            0.28,
+            0.62,
+            0.07
+          ]
+        },
+        "A_opus": {
+          "p5": 0.14985,
+          "mean": 3.736264,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.03996,
+            0.2997,
+            0.4995,
+            0.14985
+          ]
+        },
+        "A_astra": {
+          "p5": 0.01996,
+          "mean": 3.214571,
+          "probs": [
+            0.000998,
+            0.000998,
+            0.00998,
+            0.778443,
+            0.189621,
+            0.01996
+          ]
+        },
+        "avg3": {
+          "p5": 0.079937,
+          "mean": 3.555277,
+          "probs": [
+            0.002332,
+            0.005329,
+            0.023313,
+            0.452714,
+            0.436374,
+            0.079937
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item042",
+      "task": "task_11_html_escaping",
+      "candidate_file": "agent_1.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_11_html_escaping/agent_lean/agent_1.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_11_html_escaping/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_11_html_escaping/python_source/source.py",
+      "n_ratings": 3,
+      "ratings": [
+        4,
+        5,
+        5
+      ],
+      "mean_human": 4.666667,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": false,
+      "in_exp90": false,
+      "cand_sha256": "232f238550952a8b602632ad053747ed3ef81d98fb8ebfe1f964ff9922f4b129",
+      "gold_sha256": "9e17161c558cb9d5d3e9d4a81b64a4848b8260d1181958cbc4fea896e220a745",
+      "py_sha256": "6f39b1bd6ebfb76f6d189a05ae0700a231d1b9101eb6a96388a335736485a04c",
+      "combined_bytes": 39271,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 36,
+        "n_axiom": 0,
+        "n_thm_lemma": 35,
+        "n_example": 36,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.82,
+          "mean": 4.735,
+          "probs": [
+            0.005,
+            0.005,
+            0.01,
+            0.03,
+            0.13,
+            0.82
+          ]
+        },
+        "A_opus": {
+          "p5": 0.62,
+          "mean": 4.41,
+          "probs": [
+            0.01,
+            0.01,
+            0.03,
+            0.08,
+            0.25,
+            0.62
+          ]
+        },
+        "A_astra": {
+          "p5": 0.8,
+          "mean": 4.772,
+          "probs": [
+            0.001,
+            0.001,
+            0.003,
+            0.015,
+            0.18,
+            0.8
+          ]
+        },
+        "avg3": {
+          "p5": 0.746667,
+          "mean": 4.639,
+          "probs": [
+            0.005333,
+            0.005333,
+            0.014333,
+            0.041667,
+            0.186667,
+            0.746667
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item045",
+      "task": "task_01_heap_sort",
+      "candidate_file": "agent_1.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_01_heap_sort/agent_lean/agent_1.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_01_heap_sort/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_01_heap_sort/python_source/source.py",
+      "n_ratings": 3,
+      "ratings": [
+        4,
+        4,
+        5
+      ],
+      "mean_human": 4.333333,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "cand_sha256": "1ad2381f14a2fe89dde8f61f28bc940973b4e45e89a20da2192b09d7c251205d",
+      "gold_sha256": "789925333502774c6ccff395ce69fb857d677df48e3efb4b72725b7ce2b642c8",
+      "py_sha256": "9194b262a2b0d0ed6195687c4fdfef67b287f28605d2b3c8ac3cd63a6bfc2fbd",
+      "combined_bytes": 43146,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 32,
+        "n_axiom": 0,
+        "n_thm_lemma": 12,
+        "n_example": 32,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.45,
+          "mean": 4.345,
+          "probs": [
+            0.005,
+            0.005,
+            0.01,
+            0.05,
+            0.48,
+            0.45
+          ]
+        },
+        "A_opus": {
+          "p5": 0.31968,
+          "mean": 4.065934,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.02997,
+            0.15984,
+            0.47952,
+            0.31968
+          ]
+        },
+        "A_astra": {
+          "p5": 0.01,
+          "mean": 3.154,
+          "probs": [
+            0.001,
+            0.004,
+            0.025,
+            0.79,
+            0.17,
+            0.01
+          ]
+        },
+        "avg3": {
+          "p5": 0.259893,
+          "mean": 3.854977,
+          "probs": [
+            0.002333,
+            0.00633,
+            0.021657,
+            0.33328,
+            0.376507,
+            0.259893
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item047",
+      "task": "task_01_heap_sort",
+      "candidate_file": "agent_4.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_01_heap_sort/agent_lean/agent_4.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_01_heap_sort/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_01_heap_sort/python_source/source.py",
+      "n_ratings": 2,
+      "ratings": [
+        4,
+        5
+      ],
+      "mean_human": 4.5,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": false,
+      "in_exp90": false,
+      "cand_sha256": "d53107398c0d7dcdf930f55122419493b5b0bb4472d08ae01f1a614171411ecd",
+      "gold_sha256": "789925333502774c6ccff395ce69fb857d677df48e3efb4b72725b7ce2b642c8",
+      "py_sha256": "9194b262a2b0d0ed6195687c4fdfef67b287f28605d2b3c8ac3cd63a6bfc2fbd",
+      "combined_bytes": 46349,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 37,
+        "n_axiom": 0,
+        "n_thm_lemma": 36,
+        "n_example": 37,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.42,
+          "mean": 4.305,
+          "probs": [
+            0.005,
+            0.005,
+            0.01,
+            0.06,
+            0.5,
+            0.42
+          ]
+        },
+        "A_opus": {
+          "p5": 0.2997,
+          "mean": 4.045954,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.02997,
+            0.15984,
+            0.4995,
+            0.2997
+          ]
+        },
+        "A_astra": {
+          "p5": 0.01,
+          "mean": 3.166,
+          "probs": [
+            0.001,
+            0.002,
+            0.017,
+            0.8,
+            0.17,
+            0.01
+          ]
+        },
+        "avg3": {
+          "p5": 0.243233,
+          "mean": 3.838983,
+          "probs": [
+            0.002333,
+            0.005663,
+            0.01899,
+            0.339947,
+            0.389833,
+            0.243233
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item050",
+      "task": "task_12_mean_absolute_deviation",
+      "candidate_file": "agent_1.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_12_mean_absolute_deviation/agent_lean/agent_1.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_12_mean_absolute_deviation/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_12_mean_absolute_deviation/python_source/source.py",
+      "n_ratings": 2,
+      "ratings": [
+        3,
+        4
+      ],
+      "mean_human": 3.5,
+      "is_unanimous_5": false,
+      "has_any_5": false,
+      "stratum": "low_le_3_99",
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "cand_sha256": "790bdb84d099400138967f339e14fdd07ede6a7a22b6e38060a2d6b1f0372d83",
+      "gold_sha256": "8fc00e23683a8ee4a98bc0499434fa393b0ca83d2db9c7f82b4f695232e00a92",
+      "py_sha256": "559fde16be5e57c6080a6793ff0007c7a23a7452bd14a1e2ce3efa1baa85928f",
+      "combined_bytes": 31507,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 16,
+        "n_axiom": 0,
+        "n_thm_lemma": 24,
+        "n_example": 16,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.68,
+          "mean": 4.51,
+          "probs": [
+            0.01,
+            0.01,
+            0.02,
+            0.06,
+            0.22,
+            0.68
+          ]
+        },
+        "A_opus": {
+          "p5": 0.649351,
+          "mean": 4.505495,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.01998,
+            0.06993,
+            0.24975,
+            0.649351
+          ]
+        },
+        "A_astra": {
+          "p5": 0.828343,
+          "mean": 4.796407,
+          "probs": [
+            0.000998,
+            0.000998,
+            0.00499,
+            0.01497,
+            0.149701,
+            0.828343
+          ]
+        },
+        "avg3": {
+          "p5": 0.719231,
+          "mean": 4.603967,
+          "probs": [
+            0.003999,
+            0.006996,
+            0.01499,
+            0.0483,
+            0.206484,
+            0.719231
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item051",
+      "task": "task_07_transport_layer_security_downgrade",
+      "candidate_file": "agent_1.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_07_transport_layer_security_downgrade/agent_lean/agent_1.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_07_transport_layer_security_downgrade/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_07_transport_layer_security_downgrade/python_source/source.py",
+      "n_ratings": 2,
+      "ratings": [
+        3,
+        5
+      ],
+      "mean_human": 4.0,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "cand_sha256": "174cc513555766aeda88b92fa05ee4cd589f4f8ea081bc20b4c68729e20b6641",
+      "gold_sha256": "dfd2086abdc63ee9996da5725501de0717d4bcb646844f61059a6584e671e457",
+      "py_sha256": "3362ddd9ccf29cab0fca41509bda5ce0657eca8bb8aaca4ef1e9311f32babee7",
+      "combined_bytes": 30891,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 26,
+        "n_axiom": 0,
+        "n_thm_lemma": 20,
+        "n_example": 26,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.7,
+          "mean": 4.555,
+          "probs": [
+            0.005,
+            0.005,
+            0.02,
+            0.07,
+            0.2,
+            0.7
+          ]
+        },
+        "A_opus": {
+          "p5": 0.699301,
+          "mean": 4.575425,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.01998,
+            0.04995,
+            0.21978,
+            0.699301
+          ]
+        },
+        "A_astra": {
+          "p5": 0.85,
+          "mean": 4.822,
+          "probs": [
+            0.001,
+            0.001,
+            0.003,
+            0.015,
+            0.13,
+            0.85
+          ]
+        },
+        "avg3": {
+          "p5": 0.749767,
+          "mean": 4.650808,
+          "probs": [
+            0.002333,
+            0.00533,
+            0.014327,
+            0.044983,
+            0.18326,
+            0.749767
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item053",
+      "task": "task_23_duplicate_characters",
+      "candidate_file": "agent_3.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_23_duplicate_characters/agent_lean/agent_3.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_23_duplicate_characters/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_23_duplicate_characters/python_source/source.py",
+      "n_ratings": 2,
+      "ratings": [
+        4,
+        5
+      ],
+      "mean_human": 4.5,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": false,
+      "in_exp90": false,
+      "cand_sha256": "bfd41e8e30f23ee2ccbded0b3115bc1aa245dc796a69e4a2cab6ca3067c062fb",
+      "gold_sha256": "de3322d4de3abf32e1ea2c118619820e6ca9b375c57766135bd95ef6bda7803b",
+      "py_sha256": "a242ffd4eb73bcc770495c2f72bc93142ac5dc03c337697646f15a4f3dc1f2e3",
+      "combined_bytes": 25719,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 21,
+        "n_axiom": 0,
+        "n_thm_lemma": 26,
+        "n_example": 21,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.778443,
+          "mean": 4.721557,
+          "probs": [
+            0.000998,
+            0.000998,
+            0.00998,
+            0.02994,
+            0.179641,
+            0.778443
+          ]
+        },
+        "A_opus": {
+          "p5": 0.699301,
+          "mean": 4.575425,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.01998,
+            0.04995,
+            0.21978,
+            0.699301
+          ]
+        },
+        "A_astra": {
+          "p5": 0.958084,
+          "mean": 4.94511,
+          "probs": [
+            0.000998,
+            0.000998,
+            0.000998,
+            0.003992,
+            0.03493,
+            0.958084
+          ]
+        },
+        "avg3": {
+          "p5": 0.811943,
+          "mean": 4.747364,
+          "probs": [
+            0.000998,
+            0.003995,
+            0.010319,
+            0.027961,
+            0.144784,
+            0.811943
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item057",
+      "task": "task_05_factorial",
+      "candidate_file": "agent_1.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_05_factorial/agent_lean/agent_1.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_05_factorial/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_05_factorial/python_source/source.py",
+      "n_ratings": 3,
+      "ratings": [
+        4,
+        5,
+        5
+      ],
+      "mean_human": 4.666667,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": false,
+      "in_exp90": false,
+      "cand_sha256": "fcd55bd4e8af38a3a8bcf3cf22101cdd663b779941dc8aa186c8d9b065bd98a8",
+      "gold_sha256": "d294c441d83a43bb3f3aa02a25533a4b6d120913f38c9440da56eebe8c3e928f",
+      "py_sha256": "e4c85d4c44a69827a816d7b67e22b1fb7e22e0cab18c99427daaba80a22780d7",
+      "combined_bytes": 26893,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 32,
+        "n_axiom": 0,
+        "n_thm_lemma": 27,
+        "n_example": 32,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.3996,
+          "mean": 4.285714,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.00999,
+            0.05994,
+            0.519481,
+            0.3996
+          ]
+        },
+        "A_opus": {
+          "p5": 0.2997,
+          "mean": 4.065934,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.02997,
+            0.13986,
+            0.519481,
+            0.2997
+          ]
+        },
+        "A_astra": {
+          "p5": 0.85,
+          "mean": 4.822,
+          "probs": [
+            0.001,
+            0.001,
+            0.003,
+            0.015,
+            0.13,
+            0.85
+          ]
+        },
+        "avg3": {
+          "p5": 0.516433,
+          "mean": 4.391216,
+          "probs": [
+            0.000999,
+            0.006993,
+            0.01432,
+            0.0716,
+            0.389654,
+            0.516433
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item059",
+      "task": "task_06_counting_sort",
+      "candidate_file": "agent_1.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_06_counting_sort/agent_lean/agent_1.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_06_counting_sort/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_06_counting_sort/python_source/source.py",
+      "n_ratings": 2,
+      "ratings": [
+        4,
+        5
+      ],
+      "mean_human": 4.5,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": false,
+      "in_exp90": false,
+      "cand_sha256": "84c7edf89caa5414f589c23d06d90e268007def2c52f4f3970dd62ca94a53d7b",
+      "gold_sha256": "b11bcaee103b35e49948c86206406a7fbeec928949119f4869e2ecbd248704dd",
+      "py_sha256": "874c75909e91d7abcdfe3ad65a72ce738061304df064f93b334044281fe4e6ec",
+      "combined_bytes": 57059,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 37,
+        "n_axiom": 0,
+        "n_thm_lemma": 42,
+        "n_example": 37,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.75,
+          "mean": 4.62,
+          "probs": [
+            0.01,
+            0.01,
+            0.01,
+            0.04,
+            0.18,
+            0.75
+          ]
+        },
+        "A_opus": {
+          "p5": 0.618762,
+          "mean": 4.541916,
+          "probs": [
+            0.000998,
+            0.000998,
+            0.00998,
+            0.0499,
+            0.319361,
+            0.618762
+          ]
+        },
+        "A_astra": {
+          "p5": 0.947159,
+          "mean": 4.9332,
+          "probs": [
+            0.000997,
+            0.000997,
+            0.000997,
+            0.004985,
+            0.044865,
+            0.947159
+          ]
+        },
+        "avg3": {
+          "p5": 0.771974,
+          "mean": 4.698371,
+          "probs": [
+            0.003998,
+            0.003998,
+            0.006992,
+            0.031628,
+            0.181409,
+            0.771974
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item061",
+      "task": "task_25_maximum_list_element",
+      "candidate_file": "agent_1.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_25_maximum_list_element/agent_lean/agent_1.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_25_maximum_list_element/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_25_maximum_list_element/python_source/source.py",
+      "n_ratings": 3,
+      "ratings": [
+        4,
+        5,
+        5
+      ],
+      "mean_human": 4.666667,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": false,
+      "in_exp90": false,
+      "cand_sha256": "646f49fbca39c06dd7191162aac04ae51689a0f60c00706d46598a2009e6ddf0",
+      "gold_sha256": "0b544d94e314128c33471f12d957301f5ca986a880657fa8b9ffe3fe7ed90856",
+      "py_sha256": "4b70c0542c0a72624d51825c14157212b6998cff49b7161ef77e6ae8451006c2",
+      "combined_bytes": 18184,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 17,
+        "n_axiom": 0,
+        "n_thm_lemma": 7,
+        "n_example": 17,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.797607,
+          "mean": 4.768694,
+          "probs": [
+            0.000997,
+            0.000997,
+            0.000997,
+            0.01994,
+            0.179462,
+            0.797607
+          ]
+        },
+        "A_opus": {
+          "p5": 0.669331,
+          "mean": 4.545455,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.01998,
+            0.04995,
+            0.24975,
+            0.669331
+          ]
+        },
+        "A_astra": {
+          "p5": 0.85,
+          "mean": 4.822,
+          "probs": [
+            0.001,
+            0.001,
+            0.003,
+            0.015,
+            0.13,
+            0.85
+          ]
+        },
+        "avg3": {
+          "p5": 0.772313,
+          "mean": 4.71205,
+          "probs": [
+            0.000999,
+            0.003996,
+            0.007992,
+            0.028297,
+            0.186404,
+            0.772313
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item062",
+      "task": "task_05_factorial",
+      "candidate_file": "agent_3.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_05_factorial/agent_lean/agent_3.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_05_factorial/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_05_factorial/python_source/source.py",
+      "n_ratings": 3,
+      "ratings": [
+        4,
+        5,
+        5
+      ],
+      "mean_human": 4.666667,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": false,
+      "in_exp90": false,
+      "cand_sha256": "5d3b7678f175e49eb9afac634395961cd371e9113566da16aab797cc887a2bbe",
+      "gold_sha256": "d294c441d83a43bb3f3aa02a25533a4b6d120913f38c9440da56eebe8c3e928f",
+      "py_sha256": "e4c85d4c44a69827a816d7b67e22b1fb7e22e0cab18c99427daaba80a22780d7",
+      "combined_bytes": 17874,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 26,
+        "n_axiom": 0,
+        "n_thm_lemma": 10,
+        "n_example": 26,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.1,
+          "mean": 3.74,
+          "probs": [
+            0.01,
+            0.01,
+            0.03,
+            0.23,
+            0.62,
+            0.1
+          ]
+        },
+        "A_opus": {
+          "p5": 0.34965,
+          "mean": 4.155844,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.01998,
+            0.11988,
+            0.4995,
+            0.34965
+          ]
+        },
+        "A_astra": {
+          "p5": 0.65,
+          "mean": 4.566,
+          "probs": [
+            0.001,
+            0.002,
+            0.007,
+            0.06,
+            0.28,
+            0.65
+          ]
+        },
+        "avg3": {
+          "p5": 0.36655,
+          "mean": 4.153947,
+          "probs": [
+            0.004,
+            0.00733,
+            0.018993,
+            0.136627,
+            0.4665,
+            0.36655
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item063",
+      "task": "task_14_statistical_quantiles",
+      "candidate_file": "agent_3.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_3.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/python_source/source.py",
+      "n_ratings": 2,
+      "ratings": [
+        3,
+        4
+      ],
+      "mean_human": 3.5,
+      "is_unanimous_5": false,
+      "has_any_5": false,
+      "stratum": "low_le_3_99",
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "cand_sha256": "7ed4098d22cbe1864e061c87d081ae4833edf99bbf57701f1c11d66fd5bbcd38",
+      "gold_sha256": "cae68029f17aee0418e70fba0c062ac9ea478b1b6f3b21b420c9bacd4dad720e",
+      "py_sha256": "ec7999fdd36f74110c5cb04c4aa0befbd056975b34bb685e94c0bb5dda3818f9",
+      "combined_bytes": 72383,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 35,
+        "n_axiom": 0,
+        "n_thm_lemma": 29,
+        "n_example": 35,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.02,
+          "mean": 3.31,
+          "probs": [
+            0.01,
+            0.01,
+            0.06,
+            0.52,
+            0.38,
+            0.02
+          ]
+        },
+        "A_opus": {
+          "p5": 0.07,
+          "mean": 3.45,
+          "probs": [
+            0.01,
+            0.02,
+            0.07,
+            0.38,
+            0.45,
+            0.07
+          ]
+        },
+        "A_astra": {
+          "p5": 0.005,
+          "mean": 3.071,
+          "probs": [
+            0.001,
+            0.002,
+            0.012,
+            0.9,
+            0.08,
+            0.005
+          ]
+        },
+        "avg3": {
+          "p5": 0.031667,
+          "mean": 3.277,
+          "probs": [
+            0.007,
+            0.010667,
+            0.047333,
+            0.6,
+            0.303333,
+            0.031667
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item065",
+      "task": "task_01_heap_sort",
+      "candidate_file": "agent_3.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_01_heap_sort/agent_lean/agent_3.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_01_heap_sort/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_01_heap_sort/python_source/source.py",
+      "n_ratings": 2,
+      "ratings": [
+        1,
+        1
+      ],
+      "mean_human": 1.0,
+      "is_unanimous_5": false,
+      "has_any_5": false,
+      "stratum": "low_le_3_99",
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "cand_sha256": "81d02a00cf052b593d537569abf80373e2b53f6fefec055713ae2935d4002e61",
+      "gold_sha256": "789925333502774c6ccff395ce69fb857d677df48e3efb4b72725b7ce2b642c8",
+      "py_sha256": "9194b262a2b0d0ed6195687c4fdfef67b287f28605d2b3c8ac3cd63a6bfc2fbd",
+      "combined_bytes": 28003,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 0,
+        "n_axiom": 0,
+        "n_thm_lemma": 20,
+        "n_example": 0,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.000998,
+          "mean": 0.667665,
+          "probs": [
+            0.399202,
+            0.548902,
+            0.03992,
+            0.00998,
+            0.000998,
+            0.000998
+          ]
+        },
+        "A_opus": {
+          "p5": 0.000998,
+          "mean": 0.937126,
+          "probs": [
+            0.249501,
+            0.598802,
+            0.11976,
+            0.02994,
+            0.000998,
+            0.000998
+          ]
+        },
+        "A_astra": {
+          "p5": 0.000998,
+          "mean": 1.011976,
+          "probs": [
+            0.02994,
+            0.938124,
+            0.02495,
+            0.00499,
+            0.000998,
+            0.000998
+          ]
+        },
+        "avg3": {
+          "p5": 0.000998,
+          "mean": 0.872255,
+          "probs": [
+            0.226214,
+            0.695276,
+            0.061543,
+            0.01497,
+            0.000998,
+            0.000998
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item066",
+      "task": "task_01_heap_sort",
+      "candidate_file": "agent_2.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_01_heap_sort/agent_lean/agent_2.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_01_heap_sort/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_01_heap_sort/python_source/source.py",
+      "n_ratings": 3,
+      "ratings": [
+        3,
+        4,
+        5
+      ],
+      "mean_human": 4.0,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "cand_sha256": "66109b444ed89cbe50ae192cf2b796b1c1e9cb7a117ec403b7bb3f1ae6aa37c2",
+      "gold_sha256": "789925333502774c6ccff395ce69fb857d677df48e3efb4b72725b7ce2b642c8",
+      "py_sha256": "9194b262a2b0d0ed6195687c4fdfef67b287f28605d2b3c8ac3cd63a6bfc2fbd",
+      "combined_bytes": 64745,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 34,
+        "n_axiom": 0,
+        "n_thm_lemma": 12,
+        "n_example": 34,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.41958,
+          "mean": 4.305694,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.00999,
+            0.05994,
+            0.4995,
+            0.41958
+          ]
+        },
+        "A_opus": {
+          "p5": 0.31968,
+          "mean": 4.065934,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.02997,
+            0.15984,
+            0.47952,
+            0.31968
+          ]
+        },
+        "A_astra": {
+          "p5": 0.00998,
+          "mean": 3.164671,
+          "probs": [
+            0.000998,
+            0.000998,
+            0.01996,
+            0.798403,
+            0.169661,
+            0.00998
+          ]
+        },
+        "avg3": {
+          "p5": 0.249747,
+          "mean": 3.84543,
+          "probs": [
+            0.000999,
+            0.006993,
+            0.019973,
+            0.339394,
+            0.382894,
+            0.249747
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item067",
+      "task": "task_14_statistical_quantiles",
+      "candidate_file": "agent_1.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_1.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/python_source/source.py",
+      "n_ratings": 2,
+      "ratings": [
+        3,
+        3
+      ],
+      "mean_human": 3.0,
+      "is_unanimous_5": false,
+      "has_any_5": false,
+      "stratum": "low_le_3_99",
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "cand_sha256": "6971708781e513f11d9a80e2384f1b18849c47bcff7c279c33927f4d40d7e8a3",
+      "gold_sha256": "cae68029f17aee0418e70fba0c062ac9ea478b1b6f3b21b420c9bacd4dad720e",
+      "py_sha256": "ec7999fdd36f74110c5cb04c4aa0befbd056975b34bb685e94c0bb5dda3818f9",
+      "combined_bytes": 68355,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 23,
+        "n_axiom": 0,
+        "n_thm_lemma": 39,
+        "n_example": 23,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.03,
+          "mean": 3.24,
+          "probs": [
+            0.01,
+            0.02,
+            0.07,
+            0.55,
+            0.32,
+            0.03
+          ]
+        },
+        "A_opus": {
+          "p5": 0.04995,
+          "mean": 3.286713,
+          "probs": [
+            0.000999,
+            0.01998,
+            0.0999,
+            0.4995,
+            0.32967,
+            0.04995
+          ]
+        },
+        "A_astra": {
+          "p5": 0.005,
+          "mean": 3.042,
+          "probs": [
+            0.001,
+            0.001,
+            0.018,
+            0.92,
+            0.055,
+            0.005
+          ]
+        },
+        "avg3": {
+          "p5": 0.028317,
+          "mean": 3.18957,
+          "probs": [
+            0.004,
+            0.01366,
+            0.062633,
+            0.6565,
+            0.23489,
+            0.028317
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item069",
+      "task": "task_17_heapsort_algorithm",
+      "candidate_file": "agent_1.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_17_heapsort_algorithm/agent_lean/agent_1.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_17_heapsort_algorithm/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_17_heapsort_algorithm/python_source/source.py",
+      "n_ratings": 3,
+      "ratings": [
+        1,
+        1,
+        2
+      ],
+      "mean_human": 1.333333,
+      "is_unanimous_5": false,
+      "has_any_5": false,
+      "stratum": "low_le_3_99",
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "cand_sha256": "5fb846cbb69097de36931351eeef9720713398f0bdf4af310f46defa93231c02",
+      "gold_sha256": "a9a20b0469f1ba216faa1256deae78e96765e2b716d1e14f35b0d6036e0a0569",
+      "py_sha256": "62c463adc5c197d896bff8e6f8227a6c72deb701ef4337eea0e53c692ee1c979",
+      "combined_bytes": 88380,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 0,
+        "n_axiom": 0,
+        "n_thm_lemma": 38,
+        "n_example": 0,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.000999,
+          "mean": 1.603397,
+          "probs": [
+            0.02997,
+            0.3996,
+            0.519481,
+            0.03996,
+            0.00999,
+            0.000999
+          ]
+        },
+        "A_opus": {
+          "p5": 0.000999,
+          "mean": 1.283716,
+          "probs": [
+            0.11988,
+            0.549451,
+            0.26973,
+            0.04995,
+            0.00999,
+            0.000999
+          ]
+        },
+        "A_astra": {
+          "p5": 0.001,
+          "mean": 1.981,
+          "probs": [
+            0.005,
+            0.09,
+            0.83,
+            0.07,
+            0.004,
+            0.001
+          ]
+        },
+        "avg3": {
+          "p5": 0.000999,
+          "mean": 1.622704,
+          "probs": [
+            0.051617,
+            0.34635,
+            0.539737,
+            0.053303,
+            0.007993,
+            0.000999
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item070",
+      "task": "task_10_lower_median",
+      "candidate_file": "agent_3.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/agent_lean/agent_3.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/python_source/source.py",
+      "n_ratings": 2,
+      "ratings": [
+        3,
+        4
+      ],
+      "mean_human": 3.5,
+      "is_unanimous_5": false,
+      "has_any_5": false,
+      "stratum": "low_le_3_99",
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "cand_sha256": "889b178e1fbbaffd9ccb235a4079a7049767ca0145c775fa4b2a53a3e4261f4b",
+      "gold_sha256": "3e0a225be0bfdb8889546d174d8e2ba1c4037d5b4354a6819feb8362df749c1e",
+      "py_sha256": "8aa9b9fada22f74576c798f4d5ded692b42235aa4e50fec9698554e6374621ed",
+      "combined_bytes": 54872,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 34,
+        "n_axiom": 0,
+        "n_thm_lemma": 28,
+        "n_example": 38,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.0998,
+          "mean": 3.873253,
+          "probs": [
+            0.000998,
+            0.000998,
+            0.01996,
+            0.179641,
+            0.698603,
+            0.0998
+          ]
+        },
+        "A_opus": {
+          "p5": 0.24975,
+          "mean": 3.996004,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.02997,
+            0.15984,
+            0.549451,
+            0.24975
+          ]
+        },
+        "A_astra": {
+          "p5": 0.65,
+          "mean": 4.466,
+          "probs": [
+            0.001,
+            0.002,
+            0.007,
+            0.16,
+            0.18,
+            0.65
+          ]
+        },
+        "avg3": {
+          "p5": 0.333183,
+          "mean": 4.111752,
+          "probs": [
+            0.000999,
+            0.004329,
+            0.018977,
+            0.166494,
+            0.476018,
+            0.333183
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item071",
+      "task": "task_12_mean_absolute_deviation",
+      "candidate_file": "agent_2.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_12_mean_absolute_deviation/agent_lean/agent_2.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_12_mean_absolute_deviation/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_12_mean_absolute_deviation/python_source/source.py",
+      "n_ratings": 2,
+      "ratings": [
+        4,
+        4
+      ],
+      "mean_human": 4.0,
+      "is_unanimous_5": false,
+      "has_any_5": false,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "cand_sha256": "44ca39b32b09877b0da37cde96e46fd4f519dcf8ce33dc0fa68d2ee5403a5464",
+      "gold_sha256": "8fc00e23683a8ee4a98bc0499434fa393b0ca83d2db9c7f82b4f695232e00a92",
+      "py_sha256": "559fde16be5e57c6080a6793ff0007c7a23a7452bd14a1e2ce3efa1baa85928f",
+      "combined_bytes": 47859,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 22,
+        "n_axiom": 0,
+        "n_thm_lemma": 43,
+        "n_example": 22,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.25,
+          "mean": 4.02,
+          "probs": [
+            0.01,
+            0.01,
+            0.03,
+            0.1,
+            0.6,
+            0.25
+          ]
+        },
+        "A_opus": {
+          "p5": 0.25974,
+          "mean": 3.966034,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.02997,
+            0.1998,
+            0.4995,
+            0.25974
+          ]
+        },
+        "A_astra": {
+          "p5": 0.02994,
+          "mean": 3.683633,
+          "probs": [
+            0.000998,
+            0.000998,
+            0.01996,
+            0.299401,
+            0.648703,
+            0.02994
+          ]
+        },
+        "avg3": {
+          "p5": 0.179893,
+          "mean": 3.889888,
+          "probs": [
+            0.003999,
+            0.006996,
+            0.026643,
+            0.199734,
+            0.582734,
+            0.179893
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item073",
+      "task": "task_05_factorial",
+      "candidate_file": "agent_2.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_05_factorial/agent_lean/agent_2.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_05_factorial/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_05_factorial/python_source/source.py",
+      "n_ratings": 3,
+      "ratings": [
+        4,
+        4,
+        5
+      ],
+      "mean_human": 4.333333,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "cand_sha256": "dc1600c1dd855fa8e33b0b54d47d9a510abdc46fc9cc4dac45433ccdb6a5e435",
+      "gold_sha256": "d294c441d83a43bb3f3aa02a25533a4b6d120913f38c9440da56eebe8c3e928f",
+      "py_sha256": "e4c85d4c44a69827a816d7b67e22b1fb7e22e0cab18c99427daaba80a22780d7",
+      "combined_bytes": 29444,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 49,
+        "n_axiom": 0,
+        "n_thm_lemma": 30,
+        "n_example": 49,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.3996,
+          "mean": 4.255744,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.01998,
+            0.06993,
+            0.4995,
+            0.3996
+          ]
+        },
+        "A_opus": {
+          "p5": 0.579421,
+          "mean": 4.435564,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.01998,
+            0.06993,
+            0.31968,
+            0.579421
+          ]
+        },
+        "A_astra": {
+          "p5": 0.778443,
+          "mean": 4.721557,
+          "probs": [
+            0.000998,
+            0.000998,
+            0.00998,
+            0.02994,
+            0.179641,
+            0.778443
+          ]
+        },
+        "avg3": {
+          "p5": 0.585821,
+          "mean": 4.470954,
+          "probs": [
+            0.000999,
+            0.006993,
+            0.016647,
+            0.0566,
+            0.33294,
+            0.585821
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item075",
+      "task": "task_02_edit_distance",
+      "candidate_file": "agent_4.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_4.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/python_source/source.py",
+      "n_ratings": 2,
+      "ratings": [
+        4,
+        5
+      ],
+      "mean_human": 4.5,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": false,
+      "in_exp90": false,
+      "cand_sha256": "84bb90a3c0c0ee8d6bcbbfd99b561c8354bf6f12aa237d210eb4912055e8ba22",
+      "gold_sha256": "55f2f6dc5b4f995e1d6ff40033431d19f11d7483445fad0f6388f6dc7e07957b",
+      "py_sha256": "64d1e83ce02b690a6a73dd6ed132f512f71cf5071a1df65ff12d32240449baa1",
+      "combined_bytes": 67379,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 34,
+        "n_axiom": 0,
+        "n_thm_lemma": 40,
+        "n_example": 34,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.718563,
+          "mean": 4.671657,
+          "probs": [
+            0.000998,
+            0.000998,
+            0.00998,
+            0.01996,
+            0.249501,
+            0.718563
+          ]
+        },
+        "A_opus": {
+          "p5": 0.649351,
+          "mean": 4.515485,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.01998,
+            0.05994,
+            0.25974,
+            0.649351
+          ]
+        },
+        "A_astra": {
+          "p5": 0.94,
+          "mean": 4.923,
+          "probs": [
+            0.001,
+            0.001,
+            0.002,
+            0.006,
+            0.05,
+            0.94
+          ]
+        },
+        "avg3": {
+          "p5": 0.769305,
+          "mean": 4.703381,
+          "probs": [
+            0.000999,
+            0.003996,
+            0.010653,
+            0.028633,
+            0.186414,
+            0.769305
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item078",
+      "task": "task_18_topological_sorting",
+      "candidate_file": "agent_1.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_1.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/python_source/source.py",
+      "n_ratings": 3,
+      "ratings": [
+        4,
+        5,
+        5
+      ],
+      "mean_human": 4.666667,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": false,
+      "in_exp90": false,
+      "cand_sha256": "d5f15098a3b6075e9a3e114fd26b0fc240d4640939fd11ddb6268dde6f022252",
+      "gold_sha256": "9ffb0b74ed3060a6b838530d05423d6f107c483d6697782d71a943daf93458b2",
+      "py_sha256": "f8b63f6ebf52572f4f8e7e5fc4c41cebee75b8176c79ce6a64bf2ab57b145632",
+      "combined_bytes": 44631,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 34,
+        "n_axiom": 0,
+        "n_thm_lemma": 12,
+        "n_example": 33,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.717846,
+          "mean": 4.678963,
+          "probs": [
+            0.000997,
+            0.000997,
+            0.000997,
+            0.02991,
+            0.249252,
+            0.717846
+          ]
+        },
+        "A_opus": {
+          "p5": 0.649351,
+          "mean": 4.515485,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.01998,
+            0.05994,
+            0.25974,
+            0.649351
+          ]
+        },
+        "A_astra": {
+          "p5": 0.858283,
+          "mean": 4.826347,
+          "probs": [
+            0.000998,
+            0.000998,
+            0.00499,
+            0.01497,
+            0.11976,
+            0.858283
+          ]
+        },
+        "avg3": {
+          "p5": 0.741827,
+          "mean": 4.673596,
+          "probs": [
+            0.000998,
+            0.003995,
+            0.008656,
+            0.03494,
+            0.209584,
+            0.741827
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item080",
+      "task": "task_18_topological_sorting",
+      "candidate_file": "agent_4.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/agent_lean/agent_4.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_18_topological_sorting/python_source/source.py",
+      "n_ratings": 2,
+      "ratings": [
+        4,
+        5
+      ],
+      "mean_human": 4.5,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": false,
+      "in_exp90": false,
+      "cand_sha256": "1a4c1fcbb35037dcf17c4a670d479c667d6ef719bee75f1ec8577119558036d2",
+      "gold_sha256": "9ffb0b74ed3060a6b838530d05423d6f107c483d6697782d71a943daf93458b2",
+      "py_sha256": "f8b63f6ebf52572f4f8e7e5fc4c41cebee75b8176c79ce6a64bf2ab57b145632",
+      "combined_bytes": 65572,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 41,
+        "n_axiom": 0,
+        "n_thm_lemma": 29,
+        "n_example": 41,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.927218,
+          "mean": 4.908275,
+          "probs": [
+            0.000997,
+            0.000997,
+            0.000997,
+            0.00997,
+            0.059821,
+            0.927218
+          ]
+        },
+        "A_opus": {
+          "p5": 0.798403,
+          "mean": 4.741517,
+          "probs": [
+            0.000998,
+            0.000998,
+            0.00998,
+            0.02994,
+            0.159681,
+            0.798403
+          ]
+        },
+        "A_astra": {
+          "p5": 0.279163,
+          "mean": 4.250249,
+          "probs": [
+            0.000997,
+            0.000997,
+            0.000997,
+            0.01994,
+            0.697906,
+            0.279163
+          ]
+        },
+        "avg3": {
+          "p5": 0.668261,
+          "mean": 4.633347,
+          "probs": [
+            0.000997,
+            0.000997,
+            0.003991,
+            0.01995,
+            0.305803,
+            0.668261
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item085",
+      "task": "task_02_edit_distance",
+      "candidate_file": "agent_3.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/agent_lean/agent_3.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_02_edit_distance/python_source/source.py",
+      "n_ratings": 3,
+      "ratings": [
+        3,
+        3,
+        4
+      ],
+      "mean_human": 3.333333,
+      "is_unanimous_5": false,
+      "has_any_5": false,
+      "stratum": "low_le_3_99",
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "cand_sha256": "210ac19f286b794bbedd909ed5bbd2fc00a4606b4f20903b9be6ecce5b4d9280",
+      "gold_sha256": "55f2f6dc5b4f995e1d6ff40033431d19f11d7483445fad0f6388f6dc7e07957b",
+      "py_sha256": "64d1e83ce02b690a6a73dd6ed132f512f71cf5071a1df65ff12d32240449baa1",
+      "combined_bytes": 70811,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 68,
+        "n_axiom": 0,
+        "n_thm_lemma": 34,
+        "n_example": 68,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.04995,
+          "mean": 3.536464,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.03996,
+            0.3996,
+            0.4995,
+            0.04995
+          ]
+        },
+        "A_opus": {
+          "p5": 0.1,
+          "mean": 3.5,
+          "probs": [
+            0.01,
+            0.02,
+            0.06,
+            0.38,
+            0.43,
+            0.1
+          ]
+        },
+        "A_astra": {
+          "p5": 0.03,
+          "mean": 3.237,
+          "probs": [
+            0.001,
+            0.001,
+            0.008,
+            0.77,
+            0.19,
+            0.03
+          ]
+        },
+        "avg3": {
+          "p5": 0.059983,
+          "mean": 3.424487,
+          "probs": [
+            0.004,
+            0.01033,
+            0.035987,
+            0.516533,
+            0.373167,
+            0.059983
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item088",
+      "task": "task_06_counting_sort",
+      "candidate_file": "agent_4.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_06_counting_sort/agent_lean/agent_4.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_06_counting_sort/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_06_counting_sort/python_source/source.py",
+      "n_ratings": 3,
+      "ratings": [
+        4,
+        5,
+        5
+      ],
+      "mean_human": 4.666667,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": false,
+      "in_exp90": false,
+      "cand_sha256": "cd7496b3295d8af3649e0590baff3e3fe7f3b39c2ad5efb3bd7cd57249092f3b",
+      "gold_sha256": "b11bcaee103b35e49948c86206406a7fbeec928949119f4869e2ecbd248704dd",
+      "py_sha256": "874c75909e91d7abcdfe3ad65a72ce738061304df064f93b334044281fe4e6ec",
+      "combined_bytes": 54640,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 34,
+        "n_axiom": 0,
+        "n_thm_lemma": 45,
+        "n_example": 34,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.72,
+          "mean": 4.635,
+          "probs": [
+            0.005,
+            0.005,
+            0.01,
+            0.03,
+            0.23,
+            0.72
+          ]
+        },
+        "A_opus": {
+          "p5": 0.719281,
+          "mean": 4.595405,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.01998,
+            0.04995,
+            0.1998,
+            0.719281
+          ]
+        },
+        "A_astra": {
+          "p5": 0.948104,
+          "mean": 4.93513,
+          "probs": [
+            0.000998,
+            0.000998,
+            0.000998,
+            0.003992,
+            0.04491,
+            0.948104
+          ]
+        },
+        "avg3": {
+          "p5": 0.795795,
+          "mean": 4.721845,
+          "probs": [
+            0.002332,
+            0.005329,
+            0.010326,
+            0.027981,
+            0.158237,
+            0.795795
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item091",
+      "task": "task_10_lower_median",
+      "candidate_file": "agent_4.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/agent_lean/agent_4.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_10_lower_median/python_source/source.py",
+      "n_ratings": 2,
+      "ratings": [
+        3,
+        4
+      ],
+      "mean_human": 3.5,
+      "is_unanimous_5": false,
+      "has_any_5": false,
+      "stratum": "low_le_3_99",
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "cand_sha256": "67256a3b1f67bfd4fcee1e6c3fa0a252dfb5844ba0a7dce682e72f03562f6354",
+      "gold_sha256": "3e0a225be0bfdb8889546d174d8e2ba1c4037d5b4354a6819feb8362df749c1e",
+      "py_sha256": "8aa9b9fada22f74576c798f4d5ded692b42235aa4e50fec9698554e6374621ed",
+      "combined_bytes": 70661,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 26,
+        "n_axiom": 0,
+        "n_thm_lemma": 56,
+        "n_example": 26,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.04,
+          "mean": 3.645,
+          "probs": [
+            0.005,
+            0.005,
+            0.03,
+            0.3,
+            0.62,
+            0.04
+          ]
+        },
+        "A_opus": {
+          "p5": 0.1998,
+          "mean": 3.926074,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.02997,
+            0.17982,
+            0.579421,
+            0.1998
+          ]
+        },
+        "A_astra": {
+          "p5": 0.02994,
+          "mean": 3.204591,
+          "probs": [
+            0.000998,
+            0.000998,
+            0.00998,
+            0.798403,
+            0.159681,
+            0.02994
+          ]
+        },
+        "avg3": {
+          "p5": 0.089913,
+          "mean": 3.591888,
+          "probs": [
+            0.002332,
+            0.005329,
+            0.023317,
+            0.426074,
+            0.453034,
+            0.089913
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item093",
+      "task": "task_14_statistical_quantiles",
+      "candidate_file": "agent_4.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/agent_lean/agent_4.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_14_statistical_quantiles/python_source/source.py",
+      "n_ratings": 2,
+      "ratings": [
+        3,
+        3
+      ],
+      "mean_human": 3.0,
+      "is_unanimous_5": false,
+      "has_any_5": false,
+      "stratum": "low_le_3_99",
+      "in_exp86_slice40": true,
+      "in_exp90": false,
+      "cand_sha256": "c12a2ed99c2997d313e2828a48bc17a9a453c54ad71c9e542741b42278d0a1d1",
+      "gold_sha256": "cae68029f17aee0418e70fba0c062ac9ea478b1b6f3b21b420c9bacd4dad720e",
+      "py_sha256": "ec7999fdd36f74110c5cb04c4aa0befbd056975b34bb685e94c0bb5dda3818f9",
+      "combined_bytes": 69485,
+      "static_telemetry": {
+        "n_sorry": 5,
+        "n_native_decide": 26,
+        "n_axiom": 0,
+        "n_thm_lemma": 43,
+        "n_example": 26,
+        "has_vacuous_true": true
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.02,
+          "mean": 3.12,
+          "probs": [
+            0.01,
+            0.01,
+            0.09,
+            0.65,
+            0.22,
+            0.02
+          ]
+        },
+        "A_opus": {
+          "p5": 0.03,
+          "mean": 3.06,
+          "probs": [
+            0.01,
+            0.03,
+            0.17,
+            0.5,
+            0.26,
+            0.03
+          ]
+        },
+        "A_astra": {
+          "p5": 0.005,
+          "mean": 2.959,
+          "probs": [
+            0.001,
+            0.004,
+            0.075,
+            0.88,
+            0.035,
+            0.005
+          ]
+        },
+        "avg3": {
+          "p5": 0.018333,
+          "mean": 3.046333,
+          "probs": [
+            0.007,
+            0.014667,
+            0.111667,
+            0.676667,
+            0.171667,
+            0.018333
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "native-heavy-11-11-2026__item098",
+      "task": "task_23_duplicate_characters",
+      "candidate_file": "agent_4.lean",
+      "rel_candidate": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_23_duplicate_characters/agent_lean/agent_4.lean",
+      "rel_gold": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_23_duplicate_characters/gold_lean/reference.lean",
+      "rel_python": "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026/rating_task_packet/main_rating_task/task_23_duplicate_characters/python_source/source.py",
+      "n_ratings": 2,
+      "ratings": [
+        4,
+        5
+      ],
+      "mean_human": 4.5,
+      "is_unanimous_5": false,
+      "has_any_5": true,
+      "stratum": "high_4_to_4_99",
+      "in_exp86_slice40": false,
+      "in_exp90": false,
+      "cand_sha256": "6d7af6401cbfabccee1f2b10348bce527c94b1734e567f424cadcce4c11a5f43",
+      "gold_sha256": "de3322d4de3abf32e1ea2c118619820e6ca9b375c57766135bd95ef6bda7803b",
+      "py_sha256": "a242ffd4eb73bcc770495c2f72bc93142ac5dc03c337697646f15a4f3dc1f2e3",
+      "combined_bytes": 28579,
+      "static_telemetry": {
+        "n_sorry": 0,
+        "n_native_decide": 22,
+        "n_axiom": 0,
+        "n_thm_lemma": 31,
+        "n_example": 24,
+        "has_vacuous_true": false
+      },
+      "h4_forecasts": {
+        "A_argon": {
+          "p5": 0.847458,
+          "mean": 4.818544,
+          "probs": [
+            0.000997,
+            0.000997,
+            0.000997,
+            0.01994,
+            0.129611,
+            0.847458
+          ]
+        },
+        "A_opus": {
+          "p5": 0.719281,
+          "mean": 4.595405,
+          "probs": [
+            0.000999,
+            0.00999,
+            0.01998,
+            0.04995,
+            0.1998,
+            0.719281
+          ]
+        },
+        "A_astra": {
+          "p5": 0.95,
+          "mean": 4.933,
+          "probs": [
+            0.001,
+            0.001,
+            0.002,
+            0.006,
+            0.04,
+            0.95
+          ]
+        },
+        "avg3": {
+          "p5": 0.838913,
+          "mean": 4.782317,
+          "probs": [
+            0.000999,
+            0.003996,
+            0.007659,
+            0.025297,
+            0.123137,
+            0.838913
+          ]
+        }
+      }
+    }
+  ]
+}
