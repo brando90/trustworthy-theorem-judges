@@ -198,3 +198,53 @@ def test_supplement_round_trip(tmp_path):
     assert (tmp_path / "bounds.json").read_bytes() == (
         HERE / "bounds.json"
     ).read_bytes()
+
+
+def test_all_curve_endpoints_by_task_dynamic_programming():
+    """No sorting. Enumerate allowed labels separately inside each 4-file task."""
+    rows = a.inputs()
+    receipt = json.loads((HERE / "bounds.json").read_text())
+    tasks = sorted({r["task"] for r in rows.values()})
+
+    # Compute ranks by pairwise comparisons, counting all ties including self.
+    def rank(i, key):
+        x = rows[i][key]
+        return 1 + sum(2 * (r[key] < x) + (r[key] == x) for r in rows.values())
+
+    human = {i: rank(i, "human") for i in rows}
+    judge = {i: rank(i, "judge") for i in rows}
+    gap = {i: judge[i] - human[i] for i in rows}
+    pos = [i for i, r in rows.items() if r["positive"]]
+    for mode, results in receipt["modes"].items():
+        for name, costs in [("human", human), ("judge", judge), ("gap", gap)]:
+            for side, extreme in [("lo", min), ("hi", max)]:
+                best = {0: sum(costs[i] for i in pos)}
+                for task in tasks:
+                    choices = [
+                        i
+                        for i, r in rows.items()
+                        if r["task"] == task
+                        and i not in pos
+                        and (mode == "relaxed" or not r["flagged"])
+                    ]
+                    limit = min(1, len(choices)) if mode == "distinct" else len(choices)
+                    options = [
+                        (k, sum(costs[i] for i in comb))
+                        for k in range(limit + 1)
+                        for comb in combinations(choices, k)
+                    ]
+                    updated = {}
+                    for old, score in best.items():
+                        for add, weight in options:
+                            total = score + weight
+                            updated[old + add] = extreme(
+                                total, updated.get(old + add, total)
+                            )
+                    best = updated
+                best.pop(len(rows) - len(pos), None)
+                assert set(best) == set(range(len(results["curve"])))
+                for k, total in best.items():
+                    p = len(pos) + k
+                    offset = 0 if name == "gap" else p * (p + 1)
+                    expected = F(total - offset, 2 * p * (len(rows) - p))
+                    assert results["curve"][k][name + "_" + side] == float(expected)

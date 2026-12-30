@@ -1,6 +1,6 @@
 # Experiment 92 (12-30-2026)
 Created: 12-30-2026 15:33 CST
-Last updated: 12-30-2026 16:03 CST
+Last updated: 12-30-2026 16:10 CST
 
 ## Goal
 Test whether missed specification defects change the ranking of review priorities.
@@ -26,3 +26,4 @@ Verify consent, compensation and oversight before submission.
 12-30-2026 15:46 CST -- Kernel-checked the budget lemma and the separate Experiment 93 implication. Switched to one replay worker after timeouts on 001-004. No retries.
 12-30-2026 15:58 CST -- Drafted Appendix H and the conditional comparison. Project checks passed. Partial replay receipts preserved, including later timeouts.
 12-30-2026 16:03 CST -- Pushed manuscript revision ba13deb3, reproduced the anonymous Appendix H package in isolation with 74 Lean dependency checks. Replay remains active.
+12-30-2026 16:10 CST -- All 1,254 exact endpoints matched the taskwise enumeration. Updated the companion Doc and verified its values.

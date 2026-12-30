@@ -927,6 +927,103 @@
       "rc": null,
       "warnings": null,
       "errors": []
+    },
+    "item061": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item062": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item063": {
+      "status": "timeout",
+      "rc": null,
+      "warnings": null,
+      "errors": []
+    },
+    "item064": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item065": {
+      "status": "error",
+      "rc": 1,
+      "warnings": 9,
+      "errors": [
+        {
+          "line": 229,
+          "message": "failed to synthesize\n  GetElem? ℕ ℕ ?m.18799 LT.lt\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        },
+        {
+          "line": 228,
+          "message": "unsolved goals\na : List ℤ\ni j k : ℕ\nhk : k < a.length\nhi : i < a.length\nhj : j < a.length\nhk' : k < ((a.set i a[j]).set j a[i]).length\n⊢ ((a.set i a[j]).set j a[i])[k]! = ((a.set i a[j]).set j a[i])[k]",
+          "false_eval": false
+        },
+        {
+          "line": 234,
+          "message": "unsolved goals\ncase pos\na : List ℤ\ni j k : ℕ\nhk : k < a.length\nhi : i < a.length\nhj : j < a.length\nhk' : k < ((a.set i a[j]).set j a[i]).length\nhki : k = i\nhkj : k = j\n⊢ j = i → a[i] = a[j]",
+          "false_eval": false
+        },
+        {
+          "line": 235,
+          "message": "unsolved goals\ncase neg\na : List ℤ\ni j k : ℕ\nhk : k < a.length\nhi : i < a.length\nhj : j < a.length\nhk' : k < ((a.set i a[j]).set j a[i]).length\nhki : k = i\nhkj : ¬k = j\n⊢ j = i → a[i] = a[j]",
+          "false_eval": false
+        },
+        {
+          "line": 237,
+          "message": "unsolved goals\ncase pos\na : List ℤ\ni j k : ℕ\nhk : k < a.length\nhi : i < a.length\nhj : j < a.length\nhk' : k < ((a.set i a[j]).set j a[i]).length\nhki : ¬k = i\nhkj : k = j\n⊢ a[i] = if j = i then a[j]! else a[i]",
+          "false_eval": false
+        },
+        {
+          "line": 238,
+          "message": "unsolved goals\ncase neg\na : List ℤ\ni j k : ℕ\nhk : k < a.length\nhi : i < a.length\nhj : j < a.length\nhk' : k < ((a.set i a[j]).set j a[i]).length\nhki : ¬k = i\nhkj : ¬k = j\n⊢ (if j = k then a[i] else if i = k then a[j] else a[k]) = if True then a[k] else a[k]",
+          "false_eval": false
+        }
+      ]
+    },
+    "item066": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item067": {
+      "status": "error",
+      "rc": 1,
+      "warnings": 0,
+      "errors": [
+        {
+          "line": 608,
+          "message": "failed to synthesize\n  Decidable ((∃ x ∈ [7, -2, 5 / 2, 5 / 2, 11, 0], x ≤ q) ∧ ∃ y ∈ [7, -2, 5 / 2, 5 / 2, 11, 0], q ≤ y)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        }
+      ]
+    },
+    "item068": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 3,
+      "errors": []
+    },
+    "item069": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 2,
+      "errors": []
+    },
+    "item070": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
     }
   }
 }

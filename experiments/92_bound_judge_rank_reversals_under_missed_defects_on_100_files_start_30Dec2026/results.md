@@ -2,17 +2,17 @@
 
 **Doc link:** https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/92_bound_judge_rank_reversals_under_missed_defects_on_100_files_start_30Dec2026/results.md
 
-**TLDR:** A single missed defect could reverse the ordering of forecasts and human ratings. A [proof of coverage for that file](../93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026/results.md) rules out one explanation for the reversal. [Dated notes](https://docs.google.com/document/d/1TgQybJdr1_5gZq0szhU2mi1xyD_rhWrx2plfNyoT2jc/edit).
+**TLDR:** A single missed defect could reverse the ordering of forecasts and human ratings. A [proof of coverage for that file](../93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026/results.md) rules out one explanation for the reversal. [Dated notes](https://docs.google.com/document/d/1TgQybJdr1_5gZq0szhU2mi1xyD_rhWrx2plfNyoT2jc/edit?tab=t.vky9e2cigzmv).
 
 **Status:** RUNNING (started 12-30-2026 15:33 CST)
-**Last updated:** 12-30-2026 16:03 CST
+**Last updated:** 12-30-2026 16:10 CST
 
 | Phase | Status | Evidence |
 |---|---|---|
 | Design | DONE | [Pre-analysis plan](PREREG.md) on the opened 100-file panel |
 | Sharp bounds | DONE | [All scenarios](bounds.json), one reversal and one tie in 89 single-miss scenarios |
 | Within-task comparison | DONE | Two exact tests with Holm correction |
-| Original Lean files | IN PROGRESS | Both controls passed. 60/100 attempted as of this checkpoint. Retain every timeout separately. |
+| Original Lean files | IN PROGRESS | Both controls passed. 70/100 attempted as of this checkpoint. Retain every timeout separately. |
 | Paper and review | DRAFT | Conclusion on page 8, Appendix H on page 14. Review pending. |
 
 ## What changes when both screeners miss a defect?
@@ -67,7 +67,7 @@ Replay is in progress. Two early automatic timeouts and two manual terminations 
 
 ### Methods and scope
 
-We reused the two high-effort full-file screens (Opus 5.5 and GPT-6 Astra), human means and stored three-judge forecast means. Lower means give higher defect risk. [Code](analysis92.py) computes exact fractions and [tests](test_exp92.py) compare to independent pair counting and direct enumeration. No fitting, rescoring of human judgments, hidden data, new scientific model calls or new predictive-loss contrasts were involved. The 11 adjudications are assumptions in the main analysis. Verification was selective and unblinded, so seven is a lower bound. New paid API spend was $0.00.
+We reused the two high-effort full-file screens (Opus 5.5 and GPT-6 Astra), human means and stored three-judge forecast means. Lower means give higher defect risk. [Code](analysis92.py) computes exact fractions and [tests](test_exp92.py) compare to independent pair counting and direct enumeration. A second implementation enumerates the allowed subsets within each task, then combines the extreme sums by dynamic programming. It matches all 1,254 endpoints across 209 scenarios, three objectives and both directions. No fitting, rescoring of human judgments, hidden data, new scientific model calls or new predictive-loss contrasts were involved. The 11 adjudications are assumptions in the main analysis. Verification was selective and unblinded, so seven is a lower bound. New paid API spend was $0.00.
 
 [Pre-analysis plan and ICML form response](PREREG.md) · [Numerical receipt commit](https://github.com/brando90/trustworthy-theorem-judges/commit/8f784d89) · [Lean checks](https://github.com/brando90/trustworthy-theorem-judges/commit/6b92b897) · [Isolated reproduction package](https://github.com/brando90/trustworthy-theorem-judges/blob/main/paper_latex/ICML_2027_Trustworthy_Judges/appendix_h.zip)
 
