@@ -1,7 +1,7 @@
 %% title: How missed defects affect the comparison with human ratings (12-30-2026)
 %% result-date: 12-30-2026
 %% result-time: 15:38
-%% experiment: 92_bound_judge_rank_reversals_under_missed_defects_on_100_files_start_30Dec2026
+%% experiment: 92_bound_judge_rank_reversals_under_missed_defects_on_100_files_start_30Dec2026_end_30Dec2026
 %% headline: One of 89 hypothetical misses reverses the ranking and a second ties it. Only four tasks inform the conditional rating trend.
 
 \subsection*{What can the screens establish?}
@@ -35,6 +35,14 @@ Lean checks this minimum conditional on the rank vector.
 For a different goal, ruling out even one hidden positive at the $5\%$ level after zero discoveries, uniform sampling without replacement requires $85$ perfect audits.
 Neither review was carried out.
 
+\newpage
+\subsection*{Which files deserve a closer look?}
+\includegraphics[width=\linewidth]{../ICML_2027_Trustworthy_Judges/figures/fig_missed_defects.pdf}
+
+The left panel gives the possible range for each number of misses.
+Each point on the right places a single additional defect in one file.
+The two lowest points identify the only files that could individually erase the observed advantage.
+The next experiment checks the contract of the lower one.
 \subsection*{Rating trend within tasks}
 Assign $0,1,2$ to the three bands in descending order of rating.
 Conditioning on each task's defect count yields upper tails $120/2{,}304$ for the full cohort and $12/24$ after excluding all three tasks with missing main specifications.
@@ -43,12 +51,20 @@ Only $4/25$ and $1/22$ tasks contribute variable sums.
 The two Holm-adjusted values ($0.1042$, $0.5000$) temper the earlier pooled result ($0.0367$).
 Exchangeability within tasks can fail because generators differ and raters overlap.
 
-% REPLAY
+\subsection*{Original-file replay}
+The $100$ original files gave $77$ runs without errors, $11$ with errors and $12$ timeouts ($120$ seconds, Lean~4.22.0).
+We retained the two manual stops after deadline.
+The only direct false evaluation repeated the known Base32 assertion.
+Among the $89$ unflagged files, $78$ finished and $11$ timed out.
+No additional false assertion was verified.
+Of the six cases coded silent, three compiled and three produced separate errors (031, 065, 094).
+The original Fibonacci file failed at line~296. Experiment~89 repaired the proof on a copy without changing the definitions.
+No compilation outcome certifies completeness.
 
 We froze the analysis after seeing Experiment~91. We reused the forecasts and all six pinned inputs, with no new ratings, model calls or paid API charges.
 
 \subsection*{Evidence}
-\href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/92_bound_judge_rank_reversals_under_missed_defects_on_100_files_start_30Dec2026/results.md}{Results and receipts}
+\href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/archive/92_bound_judge_rank_reversals_under_missed_defects_on_100_files_start_30Dec2026_end_30Dec2026/results.md}{Results and receipts}
 \quad\href{https://github.com/brando90/trustworthy-theorem-judges/commit/d01b45eb}{Frozen plan}
 \quad\href{https://github.com/brando90/trustworthy-theorem-judges/commit/6b92b897}{Proofs and checks}
-\quad\href{https://docs.google.com/document/d/1TgQybJdr1_5gZq0szhU2mi1xyD_rhWrx2plfNyoT2jc/edit}{Dated notes}
+\quad\href{https://docs.google.com/document/d/1TgQybJdr1_5gZq0szhU2mi1xyD_rhWrx2plfNyoT2jc/edit?tab=t.vky9e2cigzmv}{Dated notes}

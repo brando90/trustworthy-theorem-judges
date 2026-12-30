@@ -1,6 +1,6 @@
 # The rank-reversing file and its reference obligations (12-30-2026)
 
-**Doc link:** https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026/results.md
+**Doc link:** https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/archive/93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026_end_30Dec2026/results.md
 
 **TLDR:** On the only reversing file, the main clause determines the output for every input. [Dated notes](https://docs.google.com/document/d/1TgQybJdr1_5gZq0szhU2mi1xyD_rhWrx2plfNyoT2jc/edit?tab=t.vky9e2cigzmv) · [Proof commit](https://github.com/brando90/trustworthy-theorem-judges/commit/6b92b897).
 
@@ -11,7 +11,7 @@ The only file that could reverse the observed ranking by itself has a clause tha
 
 | Phase | Status | Evidence |
 |---|---|---|
-| Selection | DONE | [Pre-analysis plan](https://github.com/brando90/trustworthy-theorem-judges/commit/edb38494bf7a1e33051cff6020f8f6f0a8f9911e), deliberately chosen after the [89 scenarios](../92_bound_judge_rank_reversals_under_missed_defects_on_100_files_start_30Dec2026/bounds.json) |
+| Selection | DONE | [Pre-analysis plan](https://github.com/brando90/trustworthy-theorem-judges/commit/edb38494bf7a1e33051cff6020f8f6f0a8f9911e), deliberately chosen after the [89 scenarios](../92_bound_judge_rank_reversals_under_missed_defects_on_100_files_start_30Dec2026_end_30Dec2026/bounds.json) |
 | Contract | DONE | [Proof](Contract.lean), [65 dependency reports](certificate.json), [assembly](check_contract.py) |
 | Controls | DONE | Identity fails both contracts at the one-character string "a". The actual candidate satisfies the premise. |
 

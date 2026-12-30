@@ -1,18 +1,18 @@
 # Missed specification defects and judge rankings (12-30-2026)
 
-**Doc link:** https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/92_bound_judge_rank_reversals_under_missed_defects_on_100_files_start_30Dec2026/results.md
+**Doc link:** https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/archive/92_bound_judge_rank_reversals_under_missed_defects_on_100_files_start_30Dec2026_end_30Dec2026/results.md
 
-**TLDR:** A single missed defect could reverse the ordering of forecasts and human ratings. A [proof of coverage for that file](../93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026/results.md) rules out one explanation for the reversal. [Dated notes](https://docs.google.com/document/d/1TgQybJdr1_5gZq0szhU2mi1xyD_rhWrx2plfNyoT2jc/edit?tab=t.vky9e2cigzmv).
+**TLDR:** A single missed defect could reverse the ordering of forecasts and human ratings. A [proof of coverage for that file](../93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026_end_30Dec2026/results.md) rules out one explanation for the reversal. [Dated notes](https://docs.google.com/document/d/1TgQybJdr1_5gZq0szhU2mi1xyD_rhWrx2plfNyoT2jc/edit?tab=t.vky9e2cigzmv).
 
-**Status:** RUNNING (started 12-30-2026 15:33 CST)
-**Last updated:** 12-30-2026 16:18 CST
+**Status:** ANALYSIS COMPLETE, REVIEW PENDING (started 12-30-2026 15:33 CST)
+**Last updated:** 12-30-2026 16:26 CST
 
 | Phase | Status | Evidence |
 |---|---|---|
 | Design | DONE | [Pre-analysis plan](PREREG.md) on the opened 100-file panel |
 | Sharp bounds | DONE | [All scenarios](bounds.json), one reversal and one tie in 89 single-miss scenarios |
 | Within-task comparison | DONE | Two exact tests with Holm correction |
-| Original Lean files | IN PROGRESS | Both controls passed. 88/100 attempted as of this checkpoint. Retain every timeout separately. |
+| Original Lean files | DONE | 100 attempted, 88 completed and 12 timed out. [Diagnostic receipt](replay.json) |
 | Paper and review | DRAFT | Conclusion on page 8, Appendix H on page 14. Review pending. |
 
 ## What changes when both screeners miss a defect?
@@ -59,11 +59,22 @@ With P positives, a file contributes its doubled midrank difference (forecast ri
 | 84 uniform without replacement | Probability of missing the sole extra positive is 5/89, above 5%. |
 | 85 uniform without replacement | Probability is 4/89, below 5%. With more positives the probability of missing all is smaller. |
 
-The [Lean proof](RankBudget.lean) verifies the 34-file minimum conditional on the rank vector. All [nine axiom checks](proof.json) pass. The targeted goal is a positive difference for any number of remaining misses. The random goal is exclusion of even one hidden positive at a one-sided 5% level following zero discoveries. Neither set of audits took place. The narrower [string proof](../93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026/results.md) does not count as a definitive clearance.
+The [Lean proof](RankBudget.lean) verifies the 34-file minimum conditional on the rank vector. All [nine axiom checks](proof.json) pass. The targeted goal is a positive difference for any number of remaining misses. The random goal is exclusion of even one hidden positive at a one-sided 5% level following zero discoveries. Neither set of audits took place. The narrower [string proof](../93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026_end_30Dec2026/results.md) does not count as a definitive clearance.
 
 ### Original-file diagnostic
 
-Replay is in progress. Two early automatic timeouts and two manual terminations after their 120-second deadline were retained. Serial replay continued at item005 without retries.
+We replayed the 100 unmodified sources with Lean 4.22.0 and the pinned Mathlib. Each process used one Lean thread. Two workers began in item order. Items 001 and 002 timed out automatically. Items 003 and 004 were manually stopped after the 120-second deadline when the parent process stalled. We resumed serially at 005. Timeouts were never retried or counted as clean. The controls correctly accepted 2 + 2 = 4 and rejected 2 + 2 = 5.
+
+| Panel | Attempted | No errors | Errors | Timeout | Warnings on completed files |
+|---|---:|---:|---:|---:|---|
+| All files | 100 | 77 | 11 | 12 | 126 on 21 files |
+| Unflagged | 89 | 71 | 7 | 11 | 74 on 14 files |
+| Union of flags | 11 | 6 | 4 | 1 | 52 on 7 files |
+| Of which, confirmed | 7 | 3 | 4 | 0 | 40 on 6 files |
+
+The [diagnostics](replay.json) show one direct false evaluation. Line 722 of item034 asserts an invalid Base32 concatenation law over a finite list. We inspected the original proposition and matched the error to the known Experiment 90 case. It was already counted. The other compiler errors did not directly refute a closed proposition by decision. **Correction to the earlier report.** Of the six defects previously called “silent”, three original files returned without errors (011, 069, 080) and three returned separate errors (031, 065, 094). Item031 had 39 errors and item065 had six. On the top-rated Fibonacci file (094), the simplifier made no progress at line 296. Experiment 89 repaired the proof on a copy at lines 294–296, preserving the definitions. The domain failure remains valid. The earlier description that the original file compiled was incorrect. A failed proof or a possible arithmetic counterexample in a tactic message is insufficient to label a specification false.
+
+**We verified no additional false statements among the 89 unflagged files.** Only 78/89 finished within the deadline. This channel detects particular false assertions. It cannot exclude missing postconditions, interpret timeouts or certify completeness. Timeout IDs were 001, 002, 003, 004, 017, 050, 052, 054, 056, 060, 063, 093. The primary analysis remains unchanged.
 
 ### Methods and scope
 

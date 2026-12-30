@@ -144,6 +144,12 @@ def check_replay(rows):
         dict(unflagged),
         leads,
     )
+    assert leads == [("item034", 722)]
+    assert [all_files[k] for k in ("ok", "error", "timeout")] == [77, 11, 12]
+    assert [unflagged[k] for k in ("ok", "error", "timeout")] == [71, 7, 11]
+    results = (HERE / "results.md").read_text()
+    assert "| All files | 100 | 77 | 11 | 12 | 126 on 21 files |" in results
+    assert "| Unflagged | 89 | 71 | 7 | 11 | 74 on 14 files |" in results
     return all_files, unflagged, leads
 
 

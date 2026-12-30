@@ -8,6 +8,8 @@
 
 | Home | Status |
 | --- | --- |
+| [93. The sole strict reversal and its reference contract](93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026_end_30Dec2026/results.md) | Completed 12-30-2026. The selected file's character-list requirement entails all five reference clauses. Other defect types remain open. |
+| [92. Missed defects and judge rankings on 100 Lean files](92_bound_judge_rank_reversals_under_missed_defects_on_100_files_start_30Dec2026_end_30Dec2026/results.md) | Completed 12-30-2026. One reversal and one tie in 89 assignments. The rating trend weakens within tasks. Timeouts remain unresolved. |
 | [89. Task families and the effect of Lean examples](89_test_judge_transfer_to_unseen_task_families_and_effect_of_lean_examples_start_26Dec2026_end_26Dec2026/results.md) | Moved on 12-26-2026 from `experiments/89_test_judge_transfer_to_unseen_task_families_and_effect_of_lean_examples_start_26Dec2026/`. Historical family transfer, 60 new forecasts and all-input Lean equalities are complete. Independent human confirmation remains open. |
 | [88. Original Lean obligations and refitted judge transfer](88_audit_witnesses_on_original_lean_files_and_stress_test_judge_transfer_start_25Dec2026_end_25Dec2026/results.md) | The judges saw incomplete Lean excerpts. No full-file witness was established for the 11 disagreements. Averaging survived all paired task omissions. Moved from `experiments/88_audit_witnesses_on_original_lean_files_and_stress_test_judge_transfer_start_25Dec2026/` on completion 12-25-2026. |
 | [87. Specification judges across cohorts and matched controls](87_compare_specification_judges_across_human_cohorts_and_matched_witness_controls_start_25Dec2026_end_25Dec2026/results.md) | The three-judge average beat fitted alternatives on both 25-task targets. Matched verification added proof evidence and changed no seeded classifications. Completed 12-25-2026. |
@@ -159,3 +161,12 @@ The earlier placement kept supporting references, paused studies and experiment 
 ## Initial archive checks — 11-11-2026
 
 Compared all 277 archived tracked files against the pre-relocation commit: every file is byte-identical. Also verified the six experiment-15 source exports/attachments, its current public hash inventory, 104 current local links and passage anchors, the unchanged phase-0 configuration and relocated input hashes, and experiment 07’s importer entry point. The project verifier (33 tests plus design/source/style checks) and paper build passed. The paper-source edit only updates a provenance comment; rebuild-only PDF changes were discarded.
+
+## Moves on 12-30-2026
+
+The two new studies ended after their planned analyses. No rating gate changed. The pre-analysis plans remain byte-identical.
+
+| Original experiment folder | Archived record |
+|---|---|
+| 92_bound_judge_rank_reversals_under_missed_defects_on_100_files_start_30Dec2026 | [92](92_bound_judge_rank_reversals_under_missed_defects_on_100_files_start_30Dec2026_end_30Dec2026/README.md) |
+| 93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026 | [93](93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026_end_30Dec2026/README.md) |
