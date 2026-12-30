@@ -4,6 +4,8 @@
 
 As of 12-30-2026, [Experiment 92](experiments/92_bound_judge_rank_reversals_under_missed_defects_on_100_files_start_30Dec2026/PREREG.md) tests whether missed specification defects can reverse the ranking of judges used to prioritize review.
 
+[Experiment 93](experiments/93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026/PREREG.md) checks whether the sole single-file reversal could arise from a missing reference postcondition.
+
 ## What this project is and is not (Brando, 12-03-2026)
 
 **The goal in one line:** make the formal specifications that AI models write trustworthy, by building a formal-spec judge that checks a model-written spec against the human-written gold specs of VeriBench. We are not trying to beat or replace Lean.
