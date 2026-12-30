@@ -10,6 +10,8 @@
 
 [Main paper](paper_latex/ICML_2027_Trustworthy_Judges/00_main.pdf) · [Supplement](paper_latex/ICML_2027_Trustworthy_Judges/00_main_supplementary.pdf) · [Appendix H code and proofs](paper_latex/ICML_2027_Trustworthy_Judges/appendix_h.zip) · [Technical report](paper_latex/mega_tech_report/mega_tech_report.pdf) · [12-30-2026 results](https://docs.google.com/document/d/1TgQybJdr1_5gZq0szhU2mi1xyD_rhWrx2plfNyoT2jc/edit?tab=t.vky9e2cigzmv)
 
+[Review and corrections](paper_latex/ICML_2027_Trustworthy_Judges/qa/qa_12-30-2026_grok.md) · [ICML statistical analysis disclosure](paper_latex/ICML_2027_Trustworthy_Judges/README_11-24-2026.md)
+
 ## Ranked evidence · 12-30-2026
 
 Ranked by contribution to the submission. Each row links the experiment and a revision with its evidence. RPS is better when lower. Brackets denote 95% intervals. The new [sensitivity plan](https://github.com/brando90/trustworthy-theorem-judges/commit/d01b45eb) and [proof plan](https://github.com/brando90/trustworthy-theorem-judges/commit/edb38494) preceded their respective checks on previously examined material. Neither is an independent replication.

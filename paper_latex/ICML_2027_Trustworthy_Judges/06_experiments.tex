@@ -299,14 +299,15 @@ Besides the Fibonacci gap, one file specified a valid topological order that dif
 \paragraph{Does the rating gradient survive within tasks?}
 The detected counts were $2/58$ at unanimous five, $1/29$ for means in $[4,5)$ and $4/13$ below four.
 The pooled trend passed its original test (Holm $p=0.037$).
-Only four tasks can change the trend statistic when we permute the detected labels within tasks.
+Only four tasks can change the statistic when we permute detected labels within tasks.
+Generator differences, shared raters and selective verification can violate exchangeability.
 The exact upper tail is $120/2{,}304$ (Holm $p=0.104$).
 After excluding three tasks with missing main specifications, one informative task remains ($p=0.50$).
 
 % S22--S23. Experiment 92, paired gap, and Experiment 93, Transfer.covers.
 \paragraph{Which file could reverse a comparison?}
-We rank files by decreasing risk, taking lower predicted or observed mean ratings to indicate higher risk.
-For the seven detected defects, the area under the receiver operating characteristic curve (AUROC) is $0.820$ for averaging and $0.756$ for humans.
+Lower predicted or observed mean ratings indicate higher risk.
+For the seven detected defects, the area under the receiver operating characteristic curve (AUROC) is $0.8203$ for averaging and $0.7558$ for humans.
 The difference is uncertain ($95\%$ task bootstrap $[-0.049,0.211]$).
 Allowing one missed defect among the $89$ unflagged files gives a sharp difference range of $[-0.017,0.123]$ (\cref{app:missed}).
 One allocation ties and one reverses the ranking.
@@ -314,4 +315,4 @@ The reversal requires a defect in a string-duplication file.
 Lean proves its character-list clause entails all five reference postconditions for any implementation.
 Thus a missing main guarantee in that file cannot explain a reversal.
 To protect the sign against \emph{any} number of missed defects, at least $34$ specifically chosen files would need definitive negative audits.
-The string proof addresses only one type of defect.
+The string proof checks only the main contract.

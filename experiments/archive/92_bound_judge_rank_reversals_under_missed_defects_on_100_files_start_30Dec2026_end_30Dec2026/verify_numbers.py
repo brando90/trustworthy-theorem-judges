@@ -175,6 +175,10 @@ def check_pdfs():
             assert "??" not in text
             for xref, ext, typ, *_ in {font for p in doc for font in p.get_fonts()}:
                 assert typ != "Type3" and ext != "n/a", (xref, typ, ext)
+            abstract = " ".join(pages[0].split())
+            assert "one ties the rankings and one reverses them" in abstract
+            assert "Other defects could still" in pages[0]
+            assert "exchangeability" in pages[7]
             assert "7. Conclusion" in pages[7] and "Impact Statement" in pages[8]
             assert not any("Impact Statement" in p for p in pages[:8])
             assert all(
@@ -183,8 +187,8 @@ def check_pdfs():
                     "0.037",
                     "0.104",
                     "0.50",
-                    "0.820",
-                    "0.756",
+                    "0.8203",
+                    "0.7558",
                     "−0.017, 0.123",
                     "at least 34",
                 )
@@ -195,6 +199,9 @@ def check_pdfs():
                 main = pages
             else:
                 assert pages[:8] == main[:8]
+                assert "survives Lean compilation" not in text
+                assert "simplifier makes no progress at line 296" in text
+                assert "12 timed out" in text and "11 timed out" in text
                 assert all(
                     t in text
                     for t in (

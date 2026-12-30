@@ -6,8 +6,8 @@
 
 [How much does the comparison depend on missed defects?](RESULTS_missed_defects.md)
 
-**Status:** ANALYSIS COMPLETE, REVIEW PENDING (started 12-30-2026 15:33 CST)
-**Last updated:** 12-30-2026 16:26 CST
+**Status:** COMPLETE WITH 12 REPLAY TIMEOUTS (started 12-30-2026 15:33 CST)
+**Last updated:** 12-30-2026 16:33 CST
 
 | Phase | Status | Evidence |
 |---|---|---|
@@ -15,7 +15,7 @@
 | Sharp bounds | DONE | [All scenarios](bounds.json), one reversal and one tie in 89 single-miss scenarios |
 | Within-task comparison | DONE | Two exact tests with Holm correction |
 | Original Lean files | DONE | 100 attempted, 88 completed and 12 timed out. [Diagnostic receipt](replay.json) |
-| Paper and review | DRAFT | Conclusion on page 8, Appendix H on page 14. Review pending. |
+| Paper and review | DONE | Conclusion on page 8, Appendix H on page 14. See the review record below. |
 
 ## What changes when both screeners miss a defect?
 
@@ -83,5 +83,9 @@ The [diagnostics](replay.json) show one direct false evaluation. Line 722 of ite
 We reused the two high-effort full-file screens (Opus 5.5 and GPT-6 Astra), human means and stored three-judge forecast means. Lower means give higher defect risk. [Code](analysis92.py) computes exact fractions and [tests](test_exp92.py) compare to independent pair counting and direct enumeration. A second implementation enumerates the allowed subsets within each task, then combines the extreme sums by dynamic programming. It matches all 1,254 endpoints across 209 scenarios, three objectives and both directions. No fitting, rescoring of human judgments, hidden data, new scientific model calls or new predictive-loss contrasts were involved. The 11 adjudications are assumptions in the main analysis. Verification was selective and unblinded, so seven is a lower bound. New paid API spend was $0.00.
 
 [Pre-analysis plan and ICML form response](PREREG.md) · [Numerical receipt commit](https://github.com/brando90/trustworthy-theorem-judges/commit/8f784d89) · [Lean checks](https://github.com/brando90/trustworthy-theorem-judges/commit/6b92b897) · [Isolated reproduction package](https://github.com/brando90/trustworthy-theorem-judges/blob/main/paper_latex/ICML_2027_Trustworthy_Judges/appendix_h.zip)
+
+## Verification · 12-30-2026
+
+[Completed analysis and replay](https://github.com/brando90/trustworthy-theorem-judges/commit/39df11d07972317f2a6dcaba43ed83ed84604c21) · [Review and corrections](https://github.com/brando90/trustworthy-theorem-judges/blob/main/paper_latex/ICML_2027_Trustworthy_Judges/qa/qa_12-30-2026_grok.md). The Stanford client hit its quota before review. Grok 4.7 High completed the requested Light QA (1 model, 1 stage). We narrowed the abstract, added the possible tie and the exchangeability caveat, and matched the area estimates to four decimals. The numerical, proof, test and PDF checks passed.
 
 **TLDR-end:** [trustworthy-theorem-judges: Wave 3] The observed lead fails the one-miss robustness check. Neither conditional trend clears 0.05.

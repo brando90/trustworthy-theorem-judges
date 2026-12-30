@@ -6,8 +6,8 @@
 
 [What exactly did the proof rule out?](RESULTS_contract_coverage.md)
 
-**Status:** PROOF VERIFIED, PAPER AND REVIEW PENDING (started 12-30-2026 15:43 CST)
-**Last updated:** 12-30-2026 16:03 CST
+**Status:** COMPLETE (started 12-30-2026 15:43 CST)
+**Last updated:** 12-30-2026 16:33 CST
 
 The only file that could reverse the observed ranking by itself has a clause that fixes the answer for every Lean string. Its candidate specification entails **5/5 reference postconditions**. This rules out a missing main postcondition on that file as the source of a strict one-miss reversal. It leaves a tie elsewhere, other kinds of defect, and multiple misses unresolved.
 
@@ -24,5 +24,9 @@ In the duplicate-characters task (item098), the first clause of the candidate's 
 The pinned inputs compiled with Lean 4.22.0 and the Experiment 09 Mathlib revision. Scratch copies omit evaluation commands. The candidate's 24 anonymous examples retain their propositions and use kernel decision in place of native decision where needed. Every checked declaration (10 transfer and control results, 31 named candidate theorems, 24 candidate examples) depends on at most the standard axioms. Three linter warnings in the reference source remain in the receipt. The initial dependency query dropped a trailing question mark from dupList_get? and returned 64 reports. Preserving the identifier yielded 65/65 and an identical repeat. No statement or benchmark file changed.
 
 This is a logical implication on one selected case, with no sampling interval or p-value. We did not reclassify the file, rerank the judges or certify alignment between the reference and all user requirements. New paid API cost was $0.00.
+
+## Verification · 12-30-2026
+
+[Completed analysis and replay](https://github.com/brando90/trustworthy-theorem-judges/commit/39df11d07972317f2a6dcaba43ed83ed84604c21) · [Review and corrections](https://github.com/brando90/trustworthy-theorem-judges/blob/main/paper_latex/ICML_2027_Trustworthy_Judges/qa/qa_12-30-2026_grok.md). The Stanford client hit its quota before review. Grok 4.7 High completed the requested Light QA (1 model, 1 stage). We narrowed the abstract, added the possible tie and the exchangeability caveat, and matched the area estimates to four decimals. The numerical, proof, test and PDF checks passed.
 
 **TLDR-end:** [trustworthy-theorem-judges: Wave 3] One selected file, all five reference clauses covered. No population accuracy claim.
