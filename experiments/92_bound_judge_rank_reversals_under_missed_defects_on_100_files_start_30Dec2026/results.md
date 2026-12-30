@@ -2,15 +2,17 @@
 
 **Doc link:** https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/92_bound_judge_rank_reversals_under_missed_defects_on_100_files_start_30Dec2026/results.md
 
+**TLDR:** A single missed defect could reverse the ordering of forecasts and human ratings. A [proof of coverage for that file](../93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026/results.md) rules out one explanation for the reversal. [Dated notes](https://docs.google.com/document/d/1TgQybJdr1_5gZq0szhU2mi1xyD_rhWrx2plfNyoT2jc/edit).
+
 **Status:** RUNNING (started 12-30-2026 15:33 CST)
-**Last updated:** 12-30-2026 15:58 CST
+**Last updated:** 12-30-2026 16:03 CST
 
 | Phase | Status | Evidence |
 |---|---|---|
 | Design | DONE | [Pre-analysis plan](PREREG.md) on the opened 100-file panel |
 | Sharp bounds | DONE | [All scenarios](bounds.json), one reversal and one tie in 89 single-miss scenarios |
 | Within-task comparison | DONE | Two exact tests with Holm correction |
-| Original Lean files | IN PROGRESS | Both controls passed. 53/100 attempted as of this checkpoint. Retain every timeout separately. |
+| Original Lean files | IN PROGRESS | Both controls passed. 60/100 attempted as of this checkpoint. Retain every timeout separately. |
 | Paper and review | DRAFT | Conclusion on page 8, Appendix H on page 14. Review pending. |
 
 ## What changes when both screeners miss a defect?
@@ -19,11 +21,54 @@ The [plan](https://github.com/brando90/trustworthy-theorem-judges/commit/d01b45e
 
 The three-judge average has greater area under the receiver operating characteristic curve (AUROC) than the human mean for ranking the seven detected defects, 0.8203 versus 0.7558. The paired difference of +0.0645 has a 95% task-bootstrap interval of [−0.0494, +0.2109] from Experiment 91 (9,971 valid draws of 10,000). That interval holds the detection labels fixed. Allowing one more positive among 89 unflagged files gives a sharp difference range of [−0.0170, +0.1230]. Item 098 would reverse the ranking and item 019 would tie it. These are counterfactuals. No file was relabeled.
 
+### How far could the rankings move?
+
+| Extra positives | Three-judge AUROC | Human AUROC | Paired difference |
+|---:|---:|---:|---:|
+| 0 | 0.8203 | 0.7558 | +0.0645 |
+| 1 | 0.7174 to 0.8451 | 0.6977 to 0.7887 | −0.0170 to +0.1230 |
+| 2 | 0.6374 to 0.8645 | 0.6520 to 0.8138 | −0.0665 to +0.1685 |
+| 5 | 0.4773 to 0.9034 | 0.5582 to 0.8613 | −0.1463 to +0.2543 |
+| 8 | 0.3812 to 0.9271 | 0.4988 to 0.8941 | −0.1827 to +0.3035 |
+
+**H92a fails.** The same extra positive must apply to both rankings. Of 89 assignments, 87 preserve the sign, one ties it and one reverses it. For the reversal the two areas are 0.7432 and 0.7602. These are sharp ranges without a probability model. They differ from the Experiment 91 paired task bootstrap (Holm p = 0.7458). That study reports human minus forecast, so we reverse both the sign and interval order.
+
+The first possible AUROC of at most 0.5 occurs at five misses for the forecasts and eight for the human mean. The counts and the single reversal survive restricting misses to one per task. If even the four rejected flags can hide a different defect, the lower bound at one miss falls to −0.0306 at item016. That file's flag concerned a default outside the precondition. See [all 90 primary, 26 distinct-task and 93 expanded scenarios](bounds.json), including zero misses and excluding the undefined all-positive case. The first adverse choices are in each mode's “first” field.
+
+Deleting one task at a time, the observed difference stays positive in 25/25 cases (+0.0088 to +0.1110). In all 25, the lower endpoint for one miss is negative (−0.0880 to −0.0028). The corresponding upper endpoints are +0.0935 to +0.1778. These comparisons reuse files. A stable sign under deletion does not protect against missed labels.
+
+### Does the rating trend hold within tasks?
+
 | Within-task test | Files / tasks | Positive files | Informative tasks | Score vs null mean | Exact upper tail | Holm p |
 |---|---:|---:|---:|---:|---:|---:|
 | All files | 100 / 25 | 7 | 4 | 9 vs 6.5 | 120 / 2,304 | 0.1042 |
 | Exclude tasks with missing main specifications | 88 / 22 | 3 | 1 | 2 vs 1.5 | 12 / 24 | 0.5000 |
 
-The [Lean budget proof](RankBudget.lean) verifies the 34-file minimum conditional on the rank differences. Its [nine axiom checks](proof.json) and the [separate targeted contract proof](../93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026/results.md) passed. Two early automatic timeouts and two manual terminations after their 120-second deadline were retained. Serial replay continued at item005.
+**Neither H92b nor H92c passes at 0.05.** Relative to the task-conditioned mean, the excess risk scores per positive are 0.357 and 0.167 bands. The exact raw tails are 0.05208 and 0.5000. We used Holm for these two comparisons. The original pooled analysis used a different family of four tests (Holm p = 0.0367). The conditional results provide little precision about the existence or size of a within-task trend.
+
+We used 0 for unanimous five, 1 for other means at least four and 2 for lower means. The reference model permutes detected labels within the four files of each task, fixing each task's positive count. Summing over all placements gives the tails above. Solver differences and shared raters can undermine exchangeability. Removing tasks 01, 17 and 18 also removes a fourth positive on a task with a missing main specification. Only prime Fibonacci still has a variable score.
+
+### How much review could resolve the sign?
+
+With P positives, a file contributes its doubled midrank difference (forecast risk minus human risk) to a numerator over 2P(100−P). The observed numerator is 84. Item098 contributes −109 and item019 contributes −84. With any number of misses, every remaining negative contribution could enter. Clearing the most negative differences first maximizes the lower bound, because exchanging a selected entry for a more negative one cannot worsen it.
+
+| Perfect negative audits | What would follow |
+|---|---|
+| Best 33 targeted | A numerator of −9 would remain possible. |
+| Best 34 targeted | Minimum +4. The [ordered list](bounds.json) is under “audit”, field “ids”. |
+| 84 uniform without replacement | Probability of missing the sole extra positive is 5/89, above 5%. |
+| 85 uniform without replacement | Probability is 4/89, below 5%. With more positives the probability of missing all is smaller. |
+
+The [Lean proof](RankBudget.lean) verifies the 34-file minimum conditional on the rank vector. All [nine axiom checks](proof.json) pass. The targeted goal is a positive difference for any number of remaining misses. The random goal is exclusion of even one hidden positive at a one-sided 5% level following zero discoveries. Neither set of audits took place. The narrower [string proof](../93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026/results.md) does not count as a definitive clearance.
+
+### Original-file diagnostic
+
+Replay is in progress. Two early automatic timeouts and two manual terminations after their 120-second deadline were retained. Serial replay continued at item005 without retries.
+
+### Methods and scope
+
+We reused the two high-effort full-file screens (Opus 5.5 and GPT-6 Astra), human means and stored three-judge forecast means. Lower means give higher defect risk. [Code](analysis92.py) computes exact fractions and [tests](test_exp92.py) compare to independent pair counting and direct enumeration. No fitting, rescoring of human judgments, hidden data, new scientific model calls or new predictive-loss contrasts were involved. The 11 adjudications are assumptions in the main analysis. Verification was selective and unblinded, so seven is a lower bound. New paid API spend was $0.00.
+
+[Pre-analysis plan and ICML form response](PREREG.md) · [Numerical receipt commit](https://github.com/brando90/trustworthy-theorem-judges/commit/8f784d89) · [Lean checks](https://github.com/brando90/trustworthy-theorem-judges/commit/6b92b897) · [Isolated reproduction package](https://github.com/brando90/trustworthy-theorem-judges/blob/main/paper_latex/ICML_2027_Trustworthy_Judges/appendix_h.zip)
 
 **TLDR-end:** [trustworthy-theorem-judges: Wave 3] The observed lead fails the one-miss robustness check. Neither conditional trend clears 0.05.

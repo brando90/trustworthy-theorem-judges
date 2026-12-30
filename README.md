@@ -8,7 +8,7 @@
 
 **#1 blocker experiment** — [Experiment 39](experiments/39_lock_wave2_disjoint_roster_plan_and_production_candidate_sha256_start_01Dec2026/README.md), a sealed test with 51 planned held-out task-family groups and disjoint solvers and raters. Keep the roster closed pending sign-off and harness checks. Require the frozen evaluation to establish a gain on new ratings before claiming prospective transfer. If it does not, restrict that claim to the two previously examined cohorts. The new analyses establish neither a general defect detector nor superiority to human review.
 
-[Main paper](paper_latex/ICML_2027_Trustworthy_Judges/00_main.pdf) · [Supplement](paper_latex/ICML_2027_Trustworthy_Judges/00_main_supplementary.pdf) · [Technical report](paper_latex/mega_tech_report/mega_tech_report.pdf) · [12-30-2026 results](https://docs.google.com/document/d/1TgQybJdr1_5gZq0szhU2mi1xyD_rhWrx2plfNyoT2jc/edit)
+[Main paper](paper_latex/ICML_2027_Trustworthy_Judges/00_main.pdf) · [Supplement](paper_latex/ICML_2027_Trustworthy_Judges/00_main_supplementary.pdf) · [Appendix H code and proofs](paper_latex/ICML_2027_Trustworthy_Judges/appendix_h.zip) · [Technical report](paper_latex/mega_tech_report/mega_tech_report.pdf) · [12-30-2026 results](https://docs.google.com/document/d/1TgQybJdr1_5gZq0szhU2mi1xyD_rhWrx2plfNyoT2jc/edit)
 
 ## Ranked evidence · 12-30-2026
 

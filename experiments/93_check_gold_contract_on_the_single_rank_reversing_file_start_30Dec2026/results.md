@@ -2,8 +2,10 @@
 
 **Doc link:** https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026/results.md
 
+**TLDR:** On the only reversing file, the main clause determines the output for every input. [Dated notes](https://docs.google.com/document/d/1TgQybJdr1_5gZq0szhU2mi1xyD_rhWrx2plfNyoT2jc/edit) · [Proof commit](https://github.com/brando90/trustworthy-theorem-judges/commit/6b92b897).
+
 **Status:** PROOF VERIFIED, PAPER AND REVIEW PENDING (started 12-30-2026 15:43 CST)
-**Last updated:** 12-30-2026 15:46 CST
+**Last updated:** 12-30-2026 16:03 CST
 
 The only file that could reverse the observed ranking by itself has a clause that fixes the answer for every Lean string. Its candidate specification entails **5/5 reference postconditions**. This rules out a missing main postcondition on that file as the source of a strict one-miss reversal. It leaves a tie elsewhere, other kinds of defect, and multiple misses unresolved.
 

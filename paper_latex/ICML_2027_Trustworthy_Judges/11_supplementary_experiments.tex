@@ -1103,7 +1103,10 @@ To extend screening to the full $254$-rating cohort, we preregistered (\texttt{S
 Using the byte-identical Experiment~90 prompt template and zero human-rating disclosure, \texttt{claude-opus-5-5} ($42/42$, zero-tool flag; $30/42$ prior to and $12/42$ immediately after a 5-hour quota reset) and \texttt{gpt-6-astra} ($42/42$, \texttt{--disable shell\_tool --disable unified\_exec --json} logging zero runtime tool calls on $42/42$) completed $84/84$ new calls ($\$0.00$ cash spend), combining with Experiment~90 into $200/200$ homogeneous calls across all $100/100$ wild files ($25/25$ tasks).
 
 Across the $100$ files, the two screeners flagged $11/100$ files in union ($6/100$ intersection, Cohen's $\kappa=0.6795$; $\kappa=0.8056$ on the $42$ complement and $0.3830$ on the $58$ unanimous-$5/5$ files).
-Phase~2 standalone Core Lean~4.22.0 verification ($4$ new zero-Mathlib files, $15/15$ declarations, zero \texttt{sorry}, standard/empty axioms only; \cref{supp:fig:exp91_full100}) confirms strict statement defects in $7/100=7.00\%$ of files (detected-rate CP95 $[2.86\%,13.89\%]$; $5/25=20.00\%$ of tasks $[6.83\%,40.70\%]$), of which $6/100$ ($6.00\%$, $[2.23\%,12.60\%]$) are silent and $1/100$ (\texttt{item034}) is compile-rejected.
+Phase~2 standalone Core Lean~4.22.0 verification ($4$ new zero-Mathlib files, $15/15$ declarations, zero \texttt{sorry}, standard/empty axioms only; \cref{supp:fig:exp91_full100}) confirms strict statement defects in $7/100=7.00\%$ of files (detected-rate CP95 $[2.86\%,13.89\%]$; $5/25=20.00\%$ of tasks $[6.83\%,40.70\%]$), of which $6/100$ ($6.00\%$, $[2.23\%,12.60\%]$) were coded as silent and one (\texttt{item034}) directly fails a checked assertion.
+The original silent label concerns the particular specification gap.
+It does not establish that the whole file compiles.
+For example, the missing general specification in \texttt{item031} coexists with separate compiler errors (Experiment~92).
 In addition to Experiment~90's two defects (\texttt{item094} and \texttt{item034}), Phase~2 confirms five silent defects in the $42$-file complement (all zero-\texttt{sorry} files):
 (i)~\texttt{item080} (topological sorting, rated $[4,5]$, mean $4.50$---given $5/5$ by one human expert): \texttt{first\_permutation\_prop} locks \texttt{topological\_sort} to Lean's non-lexicographic \texttt{List.permutations}, which Core Lean~4.22.0 proves returns \texttt{some [2,1,0]} on \texttt{[[],[],[0]]} whereas Python \texttt{itertools.permutations} and \texttt{reference.lean}'s regression example require \texttt{some [1,2,0]} ($6/6$ declarations);
 (ii)~\texttt{item011} (prime-Fibonacci search, rated $[3,4,4]$, missed by Experiment~86's $5$~s timeout): candidate monotonicity is restricted to $m\le 10$, while pure structural induction in Core Lean~4.22.0 proves \texttt{prime\_fib n = 2} for every $n>50$ (\texttt{default\_fuel = 50}), violating \texttt{reference.lean}'s \texttt{monotone\_prop} at $n=51$ (and evaluation shows $f(11)=2{,}971{,}215{,}073$, $f(12)=2$; $5/5$ declarations); and
@@ -1121,7 +1124,7 @@ Twelve \texttt{claude-opus-5-5} items ran a fourth post-reset attempt beyond the
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.98\linewidth]{figures/fig_exp91_full100_wild_audit.pdf}
-\caption{Experiment~91 complete $100/100$ wild VeriBench audit ($25$ tasks, $254$ ratings, $200/200$ frontier calls, Core Lean~4.22.0). (a)~Strict ($7/100$) and silent ($6/100$) verified statement-defect prevalence is concentrated in the lowest human rating stratum (Holm $p=0.037$). (b)~Unverified screeners disagree ($\kappa=0.68$) and incur $4/11$ ($36.4\%$) strict union false positives under Phase-2 adjudication ($3$ outside-\texttt{Pre} defaults plus $1$ Opus misread; under literal-gold sensitivity Astra reaches $10/10$). (c)~$25$-task cluster-bootstrapped AUROC for predicting the $7/100$ verified defects.}
+\caption{Experiment~91 complete $100/100$ wild VeriBench audit ($25$ tasks, $254$ ratings, $200/200$ frontier calls, Core Lean~4.22.0). (a)~Strict ($7/100$) and silent ($6/100$) detected statement-defect frequency is highest in the lowest human rating stratum (Holm $p=0.037$). (b)~Unverified screeners disagree ($\kappa=0.68$) and incur $4/11$ ($36.4\%$) strict union false positives under Phase-2 adjudication ($3$ outside-\texttt{Pre} defaults plus $1$ Opus misread; under literal-gold sensitivity Astra reaches $10/10$). (c)~$25$-task cluster-bootstrapped AUROC for predicting the $7/100$ verified defects.}
 \label{supp:fig:exp91_full100}
 \end{figure}
 
@@ -1133,6 +1136,9 @@ We matched all $200$ successful screen records to the same $100$ files and check
 For the primary bounds we treat the four rejected flags as fixed negatives and vary only the $89$ double negatives.
 We reuse the mean rating and the mean of three rating forecasts at their stored precision.
 Neither ranking uses a newly fitted estimator.
+The Appendix~H package reproduces the bounds and conditional tests from doubled ranks and rating bands.
+It also includes the two new proof checks.
+It does not reproduce the original judgments or the screening process.
 
 \paragraph{Conditioning on the task.}
 Give the three rating groups, from highest to lowest, weights $0,1,2$.

@@ -144,3 +144,57 @@ def test_lean_constants_are_the_actual_doubled_midranks():
         set(v) <= {"propext", "Quot.sound", "Classical.choice"}
         for v in receipt["axioms"].values()
     )
+
+
+def test_replay_identifies_direct_failures_only():
+    diagnostics = [
+        {"data": text, "severity": severity, "pos": {"line": num}}
+        for num, (text, severity) in enumerate(
+            [
+                (
+                    "tactic 'decide' proved that the proposition\n  1 = 2\nis false",
+                    "error",
+                ),
+                (
+                    "tactic 'native_decide' evaluated that the proposition\n  False\nis false",
+                    "error",
+                ),
+                (
+                    "tactic 'decide' failed for proposition\n False\ninstance did not reduce",
+                    "error",
+                ),
+                ("expected Boolean false", "error"),
+                ("declaration uses sorry", "warning"),
+            ],
+            1,
+        )
+    ]
+    parsed = replay.parse("\n".join(map(json.dumps, diagnostics)), 1)
+    assert parsed["warnings"] == 1
+    assert [e["line"] for e in parsed["errors"] if e["false_eval"]] == [1, 2]
+
+
+def test_timeout_does_not_become_a_negative(monkeypatch):
+    def late(*args, **kwargs):
+        raise replay.subprocess.TimeoutExpired(cmd="lean", timeout=120)
+
+    monkeypatch.setattr(replay.subprocess, "run", late)
+    result = replay.run({}, code="example : True := trivial")
+    assert result == dict(status="timeout", rc=None, warnings=None, errors=[])
+
+
+def test_supplement_round_trip(tmp_path):
+    import make_appendix
+    import subprocess
+    from zipfile import ZipFile
+
+    bundle = tmp_path / "appendix_h.zip"
+    make_appendix.build(bundle)
+    assert bundle.read_bytes() == make_appendix.DEST.read_bytes()
+    with ZipFile(bundle) as z:
+        assert all(Path(n).name == n for n in z.namelist())
+        z.extractall(tmp_path)
+    subprocess.run([sys.executable, "-I", "verify.py"], check=True, cwd=tmp_path)
+    assert (tmp_path / "bounds.json").read_bytes() == (
+        HERE / "bounds.json"
+    ).read_bytes()
