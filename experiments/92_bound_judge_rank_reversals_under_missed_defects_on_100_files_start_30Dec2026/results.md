@@ -3,7 +3,7 @@
 **Doc link:** https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/92_bound_judge_rank_reversals_under_missed_defects_on_100_files_start_30Dec2026/results.md
 
 **Status:** RUNNING (started 12-30-2026 15:33 CST)
-**Last updated:** 12-30-2026 15:38 CST
+**Last updated:** 12-30-2026 15:46 CST
 
 | Phase | Status | Evidence |
 |---|---|---|
@@ -23,5 +23,7 @@ The three-judge average has greater area under the receiver operating characteri
 |---|---:|---:|---:|---:|---:|---:|
 | All files | 100 / 25 | 7 | 4 | 9 vs 6.5 | 120 / 2,304 | 0.1042 |
 | Exclude tasks with missing main specifications | 88 / 22 | 3 | 1 | 2 vs 1.5 | 12 / 24 | 0.5000 |
+
+The [Lean budget proof](RankBudget.lean) verifies the 34-file minimum conditional on the rank differences. Its [nine axiom checks](proof.json) and the [separate targeted contract proof](../93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026/results.md) passed. Two early automatic timeouts and two manual terminations after their 120-second deadline were retained. Serial replay continued at item005.
 
 **TLDR-end:** [trustworthy-theorem-judges: Wave 3] The observed lead fails the one-miss robustness check. Neither conditional trend clears 0.05.

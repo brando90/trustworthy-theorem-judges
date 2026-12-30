@@ -1,6 +1,6 @@
 # Contract check (12-30-2026)
 Created: 12-30-2026 15:43 CST
-Last updated: 12-30-2026 15:43 CST
+Last updated: 12-30-2026 15:46 CST
 
 ## Goal
 Check the main coverage implication on the unique strict reversal case.
@@ -9,16 +9,17 @@ Check the main coverage implication on the unique strict reversal case.
 Selected item098 from 8f784d89. Codex owns this step within Wave 3, sharing the Experiment 92 checkout, review and notifications. CPU only.
 
 ## Results
-None yet.
+5/5 clauses and 65/65 axiom checks passed. The initial truncated query was fixed. No labels changed.
 
 ## Stuck / blocked
 None.
 
 ## Next steps
-1. Verify the plan with git show HEAD:experiments/93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026/PREREG.md, then compile the universal implication and controls.
+1. Run python3 -m pytest -q experiments/93* and integrate the result with Experiment 92.
 
 ## Brando to-do
 None for the proof.
 
 ## Log
 12-30-2026 15:43 CST -- Froze the proof audit after selection, before execution.
+12-30-2026 15:46 CST -- edb38494 on main before execution. Rechecked the 65 dependency reports.

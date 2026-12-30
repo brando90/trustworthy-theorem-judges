@@ -1,14 +1,12 @@
 # Experiment 92 (12-30-2026)
 Created: 12-30-2026 15:33 CST
-Last updated: 12-30-2026 15:38 CST
+Last updated: 12-30-2026 15:46 CST
 
 ## Goal
 Test whether missed specification defects change the ranking of review priorities.
 
 ## What ran
-Checked Wave 2 at 27773588 and froze the design. No pending cluster job in that handoff.
-Codex owns the detached ~/.worktrees/trustworthy-theorem-judges/wave3-53c7 checkout, cleanup and notices. Leave ~/trustworthy-theorem-judges untouched.
-Local CPU only. No GPU, paid calls or scientific inference. Stanford Claude Light QA reserved, allowance unknown.
+Checked Wave 2 at 27773588. Local CPU, no cluster jobs or paid calls. Codex owns cleanup of ~/.worktrees/trustworthy-theorem-judges/wave3-53c7 and notices, leaving ~/trustworthy-theorem-judges untouched. Replay began with two workers. The background parent was starved, so 003 and 004 were manually terminated after their deadlines. Resumed at 005 with one worker.
 
 ## Results
 Among 89 single misses, one reverses and one ties the observed +0.0645 area gap. Exact within-task Holm p = 0.1042 and 0.500. No new labels.
@@ -25,3 +23,4 @@ Verify consent, compensation and oversight before submission.
 ## Log
 12-30-2026 15:33 CST -- Froze the design before new computations. No outstanding job ID.
 12-30-2026 15:38 CST -- Preregistration d01b45eb verified on main. Both inference tests and exact bounds complete, original-file replay in progress.
+12-30-2026 15:46 CST -- Kernel-checked the budget lemma and the separate Experiment 93 implication. Switched to one replay worker after timeouts on 001-004. No retries.

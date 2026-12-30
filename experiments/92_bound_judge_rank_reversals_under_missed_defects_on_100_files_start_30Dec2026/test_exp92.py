@@ -1,4 +1,5 @@
 """Exhaustive small-instance oracles. No inference calls."""
+
 from fractions import Fraction as F
 from itertools import combinations, product
 import json
@@ -13,14 +14,18 @@ import replay
 
 
 def small(h, j):
-    return {i: dict(task=i//2, human=x, judge=y, positive=i == 0, flagged=i in (0, 3))
-            for i, (x, y) in enumerate(zip(h,j))}
+    return {
+        i: dict(task=i // 2, human=x, judge=y, positive=i == 0, flagged=i in (0, 3))
+        for i, (x, y) in enumerate(zip(h, j))
+    }
 
 
 def test_ties_perfect_and_constant():
-    for v, expected in [(0, F(1,2)), (1, 1), (-1, 0)]:
+    for v, expected in [(0, F(1, 2)), (1, 1), (-1, 0)]:
         rows = small([v, 0], [v, 0])
-        assert a.direct(rows, "judge", []) == expected == a.bounds(rows)[0][0]["judge_lo"]
+        assert (
+            a.direct(rows, "judge", []) == expected == a.bounds(rows)[0][0]["judge_lo"]
+        )
 
 
 def test_every_binary_score_pair_and_all_tied_allocations():
@@ -32,21 +37,28 @@ def test_every_binary_score_pair_and_all_tied_allocations():
 
 def check_brute(rows, mode):
     curve = a.bounds(rows, mode)[0]
-    allowed = [i for i,r in rows.items() if not r["positive"] and (mode == "relaxed" or not r["flagged"])]
-    for k in range(len(allowed)+1):
+    allowed = [
+        i
+        for i, r in rows.items()
+        if not r["positive"] and (mode == "relaxed" or not r["flagged"])
+    ]
+    for k in range(len(allowed) + 1):
         pairs = []
         for add in combinations(allowed, k):
             if mode == "distinct" and len({rows[i]["task"] for i in add}) < k:
                 continue
             if k + sum(r["positive"] for r in rows.values()) == len(rows):
                 continue
-            h,j = (a.direct(rows, key, add) for key in ("human", "judge"))
-            pairs.append((h,j,j-h))
+            h, j = (a.direct(rows, key, add) for key in ("human", "judge"))
+            pairs.append((h, j, j - h))
         if not pairs:
             assert k >= len(curve)
             continue
         for name, values in zip(("human", "judge", "gap"), zip(*pairs)):
-            assert (min(values), max(values)) == (curve[k][name+"_lo"], curve[k][name+"_hi"])
+            assert (min(values), max(values)) == (
+                curve[k][name + "_lo"],
+                curve[k][name + "_hi"],
+            )
 
 
 def test_task_cap_actually_binds():
@@ -56,39 +68,79 @@ def test_task_cap_actually_binds():
 
 
 def test_conditional():
-    rows = {i: dict(task=0, positive=i==3, band=2 if i==3 else 0) for i in range(4)}
+    rows = {i: dict(task=0, positive=i == 3, band=2 if i == 3 else 0) for i in range(4)}
     tests = [a.conditional(rows)]
-    assert tests[0]["raw"] == F(1,4)
+    assert tests[0]["raw"] == F(1, 4)
     rows[3]["band"] = 0
     tests.append(a.conditional(rows))
     a.adjust(tests)
-    assert [x["holm"] for x in tests] == [F(1,2), 1]
+    assert [x["holm"] for x in tests] == [F(1, 2), 1]
 
 
 def test_published_panel_and_exact_independent_tail():
     rows = a.inputs()
-    for test in json.loads((HERE/"bounds.json").read_text())["conditional"]:
+    for test in json.loads((HERE / "bounds.json").read_text())["conditional"]:
         tasks = sorted({r["task"] for r in rows.values()})
         if test["n"] < 100:
             tasks = [t for t in tasks if t[5:7] not in ("01", "17", "18")]
         options = []
         for task in tasks:
             group = [r for r in rows.values() if r["task"] == task]
-            options.append(list(combinations([r["band"] for r in group], sum(r["positive"] for r in group))))
+            options.append(
+                list(
+                    combinations(
+                        [r["band"] for r in group], sum(r["positive"] for r in group)
+                    )
+                )
+            )
         assert math.prod(map(len, options)) == test["allocations"]
-        assert sum(sum(map(sum, x)) >= test["observed"] for x in product(*options)) == test["tail"]
+        assert (
+            sum(sum(map(sum, x)) >= test["observed"] for x in product(*options))
+            == test["tail"]
+        )
 
 
 def test_numbers():
     out = a.analyze(a.inputs())
-    assert a.encode(out) == (HERE/"bounds.json").read_text()
+    assert a.encode(out) == (HERE / "bounds.json").read_text()
     assert out["audit"]["previous_worst"] <= 0 < out["audit"]["worst_remaining"]
-    assert out["audit"]["miss"] <= F(1,20) < out["audit"]["previous_miss"]
-    assert [x["holm"] for x in out["conditional"]] == [F(5,48), F(1,2)]
-    assert sum(s["gap"] < 0 for s in out["single"]) == sum(s["gap"] == 0 for s in out["single"]) == 1
-    assert all(pair[0]["gap_lo"] > 0 > pair[1]["gap_lo"] for pair in out["remove"].values())
+    assert out["audit"]["miss"] <= F(1, 20) < out["audit"]["previous_miss"]
+    assert [x["holm"] for x in out["conditional"]] == [F(5, 48), F(1, 2)]
+    assert (
+        sum(s["gap"] < 0 for s in out["single"])
+        == sum(s["gap"] == 0 for s in out["single"])
+        == 1
+    )
+    assert all(
+        pair[0]["gap_lo"] > 0 > pair[1]["gap_lo"] for pair in out["remove"].values()
+    )
 
 
 def test_compiler_error_is_not_a_witness():
-    r = replay.parse(json.dumps({"severity":"error","data":"import failed", "pos":{"line":1}}), 1)
+    r = replay.parse(
+        json.dumps({"severity": "error", "data": "import failed", "pos": {"line": 1}}),
+        1,
+    )
     assert r["status"] == "error" and not r["errors"][0]["false_eval"]
+
+
+def test_lean_constants_are_the_actual_doubled_midranks():
+    import ast
+
+    rows = a.inputs()
+    costs = a.ranks(rows)["gap"]
+    expected = sorted(costs[i] for i in a.eligible(rows, "primary"))
+    text = (HERE / "RankBudget.lean").read_text()
+    assert (
+        ast.literal_eval(
+            text.split("def costs : List Int :=")[1].split("set_option")[0].strip()
+        )
+        == expected
+    )
+    assert sum(costs[i] for i, r in rows.items() if r["positive"]) == 84
+    receipt = json.loads((HERE / "proof.json").read_text())
+    assert receipt["outcome"] == "passed" and len(receipt["axioms"]) == 9
+    assert all(
+        set(v) <= {"propext", "Quot.sound", "Classical.choice"}
+        for v in receipt["axioms"].values()
+    )
