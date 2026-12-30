@@ -1,5 +1,9 @@
 # Can missed defects reverse the judge ranking on 100 Lean files? (12-30-2026)
 
+**Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/archive/92_bound_judge_rank_reversals_under_missed_defects_on_100_files_start_30Dec2026_end_30Dec2026/README.md>
+
+**TLDR:** See the [one-miss sensitivity analysis](RESULTS_missed_defects.md) · [Google Doc](https://docs.google.com/document/d/1TgQybJdr1_5gZq0szhU2mi1xyD_rhWrx2plfNyoT2jc/edit?tab=t.vky9e2cigzmv)
+
 **As of 12-30-2026.** This experiment tests whether prioritizing model-written specifications by predicted human coverage still finds defects relative to VeriBench when both screeners can miss them.
 
 See the [frozen analysis plan](PREREG.md), [results](results.md) and [checkpoint](CKPT_wave3.md). This analysis reuses the open panel. Human collection remains gated in Experiment 39.

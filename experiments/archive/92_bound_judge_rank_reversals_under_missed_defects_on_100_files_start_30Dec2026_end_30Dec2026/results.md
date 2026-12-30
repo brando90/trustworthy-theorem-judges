@@ -4,6 +4,8 @@
 
 **TLDR:** A single missed defect could reverse the ordering of forecasts and human ratings. A [proof of coverage for that file](../93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026_end_30Dec2026/results.md) rules out one explanation for the reversal. [Dated notes](https://docs.google.com/document/d/1TgQybJdr1_5gZq0szhU2mi1xyD_rhWrx2plfNyoT2jc/edit?tab=t.vky9e2cigzmv).
 
+[How much does the comparison depend on missed defects?](RESULTS_missed_defects.md)
+
 **Status:** ANALYSIS COMPLETE, REVIEW PENDING (started 12-30-2026 15:33 CST)
 **Last updated:** 12-30-2026 16:26 CST
 
