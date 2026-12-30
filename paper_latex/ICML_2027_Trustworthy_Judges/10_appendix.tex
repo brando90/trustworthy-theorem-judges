@@ -45,7 +45,7 @@ Obvious theorem spam lowers the score by up to 1 point for a handful and up to 2
 \label{app:harness}
 \label{app:trace}
 \begin{table}[H]
-\caption{Model harnesses and anonymized study archive identifiers for every main-text result. All witness verification and risk-control scripts use deterministic CPU Python and Lean~4.22.0 with standard axioms only.}
+\caption{Model harnesses and anonymized study archive identifiers for every main-text result. We distinguish proof certificates from diagnostics on unmodified files.}
 \label{tab:harness}
 \centering\scriptsize
 \begin{tabular}{@{}llp{9.8cm}@{}}
@@ -66,6 +66,8 @@ Archive ID & Section & Models, Harnesses, and Verification Scope\\
 \texttt{S19} & \Cref{sec:pillar1,sec:pillar3} & Fixed forecast subsets, Opus 5.5 High in Antigravity 1.6.4 and Lean 4.22.0 domain and implication checks.\\
 \texttt{S20} & \Cref{sec:pillar3} & Preregistered full-file dual-family screen (Opus 5.5 + GPT-6 Astra, $116/116$ valid) across all $58$ unanimous-$5/5$ files ($19$ tasks, $150$ ratings) + Lean 4.22.0 verification ($10$ new declarations, standard/empty axioms).\\
 \texttt{S21} & \Cref{sec:pillar3} & Preregistered complement screen (Opus 5.5 + GPT-6 Astra with verified zero-tool JSON telemetry, $84/84$ new $\to$ $200/200$ total calls) completing all $100/100$ wild files ($25$ tasks, $254$ ratings) + standalone Core Lean 4.22.0 verification ($4$ files, $15$ declarations, zero Mathlib).\\
+\texttt{S22} & \Cref{app:missed} & Exact ranking bounds and within-task tests on saved scores, original-file replay and a Lean audit-budget proof.\\
+\texttt{S23} & \Cref{app:missed} & Targeted transfer proof on the single reversal case, Lean 4.22.0 and the original Mathlib revision.\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -85,6 +87,8 @@ S18 reuses the same ratings and forecasts.
 It includes a proof repair on a copy, a domain comparison and tests of examples and reference clauses.
 S19 uses the existing ratings with new forecasts and a second derived proof repair.
 S20 and S21 were each preregistered prior to Phase~1 execution, together covering all $100/100$ wild files in the canonical $254$-rating freeze ($200/200$ valid calls; $42/42$ Astra complement calls logging zero runtime tool calls) and adjudicating every union-flagged file in Phase~2 with Lean~4.22.0 proofs for verified defects and policy/refutation records for strict false positives.
+S22 froze its analysis after S21 outcomes were known.
+S23 separately froze its proof target after S22 identified the file.
 None changes a reference or a human rating.
 
 \clearpage
@@ -149,3 +153,68 @@ At $10$, even a checker restricted to the common domain must account for the ref
 A gate that inspects only the value returned on the current input would see the same value from both functions.
 Neither the table nor the altered function is a certificate for every declaration in the original file.
 This single example establishes a logical failure for the selected clauses; Studies~S20--S21 (\cref{sec:pillar3}) audit the full $100$-file wild cohort.
+
+\clearpage
+% S22, Experiment 92. bounds.json, RankBudget.lean and proof.json.
+\section{When Could an Unseen Defect Change the Ranking?}
+\label{app:missed}
+The two screening models and the three judges forecasting human scores have different roles.
+We treat the forecasts as fixed and vary the labels that the screening procedure could have missed.
+We hold the eleven adjudications fixed and allow exactly $k$ of the other $89$ files to contain strict defects.
+The zero-miss comparison describes detected defects only.
+No independence between scores, screeners and missed labels is needed for the bounds.
+
+\paragraph{Paired bounds.}
+Give file $i$ the midranks $r_{Ji}$ and $r_{Hi}$ of its negative predicted and negative human mean rating, respectively.
+Ranks run from one for the lowest risk to $100$ for the highest, averaging ties.
+Let $D$ be the seven detected positives, $U$ the unflagged files, $B\subseteq U$ the missed positives, $P=7+|B|$, and $N=100$.
+Write $d_i=2(r_{Ji}-r_{Hi})$.
+The AUROC for a score equals the fraction of positive--negative pairs in the right order, with half credit for ties.
+Summing positive ranks counts those pairs plus the fixed within-positive contribution $P(P+1)/2$.
+That term cancels between rankings, so
+\[
+ \Delta(B)=\operatorname{AUROC}_J-\operatorname{AUROC}_H
+ =\frac{\sum_{i\in D} d_i+\sum_{i\in B} d_i}{2P(N-P)}.
+\]
+For fixed $k$, choose the $k$ smallest or largest $d_i$ in $U$ to attain the minimum or maximum.
+Exchanging any selected difference for a smaller eligible one cannot increase the numerator.
+Optimizing the two AUROCs separately could implicitly assign different labels to the same file.
+The endpoints in \cref{fig:missed} describe possible assignments, not sampling uncertainty.
+
+\paragraph{Where a proof matters.}
+The numerator starts at $84$.
+Among all $89$ one-file additions, one contributes $-109$ (reversal), one contributes $-84$ (tie), and $87$ preserve the sign.
+The largest contribution is $97$.
+Deleting each task in turn preserves the observed sign in $25/25$ comparisons, yet all $25$ admit a single-miss reversal.
+These are dependent sensitivity checks.
+
+% S23, Experiment 93. Contract.lean, Transfer.determines and Transfer.covers.
+The unique strict reversal concerns duplicating every character in a string.
+Both preconditions admit all Lean strings.
+The first conjunct of the candidate postcondition requires the output data to equal the concatenation of $[c,c]$ over successive input characters $c$.
+By list induction, this equals the right fold in the reference.
+String extensionality then forces \emph{any} satisfying function to equal the reference function.
+Transporting the reference correctness theorem yields the empty-string, double-length, singleton, membership and even-length clauses.
+The actual candidate witnesses the premise, while the identity function fails both contracts at the one-character input ``a''.
+The proof excludes this mechanism on one deliberately selected file.
+It does not certify all other assertions or resolve the possible tie on a different file.
+
+\paragraph{How many definitive negative audits would suffice?}
+For an arbitrary number of misses, the worst remaining numerator adds every negative $d_i$ left in $U$ to $84$.
+Clearing a file removes at most $\max(0,-d_i)$ of adverse contribution.
+Thus an optimal set clears the most negative entries first.
+Clearing the first $34$ leaves a minimum numerator of $+4$.
+Any $33$ or fewer still permit a numerator of at most $-9$.
+Lean verifies both claims conditional on the exported rank differences.
+This is a budget assuming every targeted file can be definitively cleared of all relevant defects.
+The narrower string proof does not count as such a clearance.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/fig_missed_defects.pdf}
+\caption{Sensitivity to missed defects.
+(a) Each bar spans the attainable extremes at a fixed number of misses, with the same labels for both rankings.
+(b) Each point places the sole extra defect in a different file.
+These scenarios have no assigned probabilities.}
+\label{fig:missed}
+\end{figure}

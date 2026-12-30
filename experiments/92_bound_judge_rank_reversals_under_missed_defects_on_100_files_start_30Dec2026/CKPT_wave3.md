@@ -1,6 +1,6 @@
 # Experiment 92 (12-30-2026)
 Created: 12-30-2026 15:33 CST
-Last updated: 12-30-2026 15:46 CST
+Last updated: 12-30-2026 15:58 CST
 
 ## Goal
 Test whether missed specification defects change the ranking of review priorities.
@@ -15,7 +15,7 @@ Among 89 single misses, one reverses and one ties the observed +0.0645 area gap.
 No execution blockers. Human collection stays sealed.
 
 ## Next steps
-1. Run python3 -m pytest -q experiments/92* and finish reading replay.json. Complete paper and one Stanford review.
+1. Finish the original-file replay, inspect all leads, rebuild both PDFs and run the requested Stanford review.
 
 ## Brando to-do
 Verify consent, compensation and oversight before submission.
@@ -24,3 +24,4 @@ Verify consent, compensation and oversight before submission.
 12-30-2026 15:33 CST -- Froze the design before new computations. No outstanding job ID.
 12-30-2026 15:38 CST -- Preregistration d01b45eb verified on main. Both inference tests and exact bounds complete, original-file replay in progress.
 12-30-2026 15:46 CST -- Kernel-checked the budget lemma and the separate Experiment 93 implication. Switched to one replay worker after timeouts on 001-004. No retries.
+12-30-2026 15:58 CST -- Drafted Appendix H and the conditional comparison. Project checks passed. Partial replay receipts preserved, including later timeouts.

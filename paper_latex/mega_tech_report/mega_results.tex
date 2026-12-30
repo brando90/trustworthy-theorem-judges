@@ -49,6 +49,8 @@
 45 & 12-26-2026 & 89 & Lean verifies a missing obligation at a shared input. Averaging beats the ordinal fit on both historical targets. Showing examples has no clear benefit. \\
 46 & 12-28-2026 & 90 & Exhaustive full-file dual-family + Lean 4.22.0 audit of all 58 unanimous-5/5 wild specs (19 tasks, 150 ratings, 116/116 valid calls, USD 0): 2/58 files (3.45\%, detected-rate CP95 [0.42\%, 11.91\%]) across 2/19 tasks have Lean-verified strict statement defects (Exp 89 domain narrowing in item094 plus 1 new false Base32 concat example in item034 rated 5/5/5, which Lean rejects via native\_decide + 14 sorrys); H90a and H90b CONFIRMED, H90c NOT CONFIRMED (1/2 conjunctive). \\
 47 & 12-29-2026 & 91 & Preregistered (c4d03721, no direct API spend, 84/84 new + 116/116 Exp 90 = 200/200 calls, 42/42 Astra tools=0 verified) full 100/100 wild audit (25 tasks, 254 ratings): 7/100 (7.0\%, 5/25 tasks; 6/100 silent) Lean-verified strict defects concentrate in the lowest rating band (5/5: 2/58=3.45\%, 4.0--4.99: 1/29=3.45\%, <=3.99: 4/13=30.77\%; H91a CONFIRMED Holm p=0.0367), adding new silent [4,5] topological-sort List.permutations ordering bug (item080) and [3,4,4] Fibonacci fuel-fallback bug (item011); unverified screeners disagree (kappa=0.679) with 4/11 (36.4\%) strict union FPs under Phase-2 adjudication (Opus 1 FP item093 + 1 FN item034; Astra 3 outside-Pre policy FPs, 10/10 under literal gold; 15/15 standalone Core Lean decls, zero Mathlib). \\
+48 & 12-30-2026 & 92 & One of 89 hypothetical misses reverses the ranking and a second ties it. Only four tasks inform the conditional rating trend. \\
+49 & 12-30-2026 & 93 & Lean proves all five reference clauses for any function satisfying the candidate's character-list requirement on the only strictly reversing file. \\
 \bottomrule
 \end{longtable}
 
@@ -286,3 +288,13 @@
 \section{Complete 100/100 wild VeriBench audit: rating--defect calibration and screener vs. Phase-2 Lean adjudication (12-29-2026)}
 \ResultMeta{47}{91}{12-29-2026 13:48}{91_full_100_wild_spec_audit_and_lean_defect_ground_truth_start_29Dec2026}
 \input{results/91_full_100_wild_spec_audit_and_lean_defect_ground_truth}
+
+\clearpage
+\section{How missed defects affect the comparison with human ratings (12-30-2026)}
+\ResultMeta{48}{92}{12-30-2026 15:38}{92_bound_judge_rank_reversals_under_missed_defects_on_100_files_start_30Dec2026}
+\input{results/92_missed_defects_and_review_priorities}
+
+\clearpage
+\section{What the string-duplication contract guarantees (12-30-2026)}
+\ResultMeta{49}{93}{12-30-2026 15:46}{93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026}
+\input{results/93_reference_guarantees_on_the_reversing_file}

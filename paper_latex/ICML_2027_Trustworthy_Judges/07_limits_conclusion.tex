@@ -10,11 +10,14 @@ Repeated splits reuse the same $50$ tasks, and task bootstraps condition on fixe
 \paragraph{Where verification applies.}
 Controlled banks supply an aligned function, unrestricted preconditions, and checkable specs; disagreement with a definition cannot prove user intent.
 Unedited files split obligations across definitions and theorems, and equality covers extracted definitions rather than complete files.
-In \texttt{S20--S21}, the $89$ unflagged files were not proved complete in Lean, so $7/100$ ($6/100$ silent) is a lower bound, recall is union-relative, and Phase-2 adjudication was unblinded.
+We adjudicated flags without blinding.
+Seven detected defects give a lower bound.
+The targeted proof leaves other failure modes and multiple misses unresolved.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
 A coverage judge should beat both a constant forecast and a simple average; unfitted averaging beat every fitted model across both cohorts, while RPS training's edge over fitted Pearson remained uncertain.
 On controlled defects, witnesses made rejections checkable even at classification ceiling.
-Across all $100$ wild files, verified defects concentrated at $\le 3.99$ ($30.8\%$ vs.\ $3.45\%$ on $5/5$, Holm $p=0.037$) yet still hit $3/86$ files rated $5/5$ by an expert, while Phase-2 adjudication separated $4/11$ strict false positives, showing audits must pair Lean compilation with obligation checks.
+On unedited files, the comparison depends on which defects the screeners missed.
+Rank differences can direct a proof effort to the files that matter most for that comparison.

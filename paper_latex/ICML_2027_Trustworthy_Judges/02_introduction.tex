@@ -50,4 +50,11 @@ There, a Python disagreement alone leaves a crucial question open.
 Does the wrong program actually satisfy the candidate's theorems?
 We revisit every positive disagreement in a 40-file study.
 The audit uncovers a gap even on a file that received two maximum ratings: changing a single output beyond the candidate's domain exposes a missing guarantee \emph{inside} that domain.
-To move beyond a single case, we audit all $100$ wild files ($25$ tasks, $254$ ratings) with two frontier families and Phase-2 Lean~4.22.0 adjudication: strict statement defects ($7/100$; $6/100$ silent) concentrate in the lowest rating band ($4/13=30.77\%$ at $\le 3.99$ vs.\ $2/58=3.45\%$ on $5/5$, Holm $p=0.037$) yet still hit $3/86$ files rated $5/5$ by an expert (two silent compiling defects---Fibonacci domain narrowing and a $[4,5]$ topological-sort ordering divergence---plus a compile-rejected Base32 falsehood), while screeners disagree ($\kappa=0.68$) and Phase-2 adjudication separates $4/11$ strict false positives ($3$ outside-\texttt{Pre} defaults; $1$ Opus misread).
+
+% Experiments 90--93. From selective verification to a targeted proof.
+Screening $100$ unedited files exposes a second difficulty.
+If both screeners overlook a defect, an audit of their flags alone cannot reveal it.
+We bound how much these unseen defects can change the comparison between human ratings and judge forecasts.
+The bounds identify one file where a single missed defect could reverse the ranking.
+For that file we prove that \emph{every} function satisfying a candidate clause satisfies the reference postcondition.
+The proof rules out one explanation for a reversal while leaving other sources of error open.

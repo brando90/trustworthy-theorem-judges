@@ -1,0 +1,38 @@
+%% title: What the string-duplication contract guarantees (12-30-2026)
+%% result-date: 12-30-2026
+%% result-time: 15:46
+%% experiment: 93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026
+%% headline: Lean proves all five reference clauses for any function satisfying the candidate's character-list requirement on the only strictly reversing file.
+
+\subsection*{Why this file?}
+Experiment~92 identified one strict reversal among $89$ hypothetical single misses on files that neither screener flagged.
+If item 098 were a missed defect, the forecast AUROC would be $0.7432$ and the human AUROC $0.7602$.
+We froze a separate proof target after seeing this result.
+
+\subsection*{Does every satisfying function meet the reference obligations?}
+Both preconditions admit all Lean strings.
+For any total function $f$ from strings to strings, the candidate's first clause requires the output characters to be the concatenation of two copies of each successive input character.
+Induction on the character list and string extensionality force equality with the reference function on every input.
+This transfers all five reference clauses to $f$: the empty string, doubled length, singleton inputs, preservation of characters and even length.
+The candidate's correctness theorem supplies an actual satisfying function.
+The identity function on the one-character input ``a'' violates both contracts.
+
+\subsection*{Proof checks and scope}
+The source, candidate and reference hashes match the frozen packet.
+The checked assembly links the clauses by definitional equality and connects the imperative implementations via their equivalence proofs.
+Lean~4.22.0 checks $10$ transfer and control declarations, $31$ candidate theorems and $24$ candidate examples.
+Temporary copies omit evaluation commands and replace native decisions with kernel checks.
+All $65$ dependency reports contain only standard axioms.
+Three reference linter warnings remain.
+A truncated identifier initially suppressed one report. Preserving its final question mark yielded identical complete receipts on repeat.
+
+The proof rules out a missing main reference guarantee as the cause of this particular reversal.
+A different defect in the file, a tie on another file and combinations of misses remain possible.
+We have neither changed labels nor tested population accuracy.
+New paid API spend was \$0.00.
+
+\subsection*{Evidence}
+\href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026/results.md}{Results and receipts}
+\quad\href{https://github.com/brando90/trustworthy-theorem-judges/commit/edb38494}{Frozen plan}
+\quad\href{https://github.com/brando90/trustworthy-theorem-judges/commit/6b92b897}{Proofs and checks}
+\quad\href{https://docs.google.com/document/d/1TgQybJdr1_5gZq0szhU2mi1xyD_rhWrx2plfNyoT2jc/edit}{Dated notes}

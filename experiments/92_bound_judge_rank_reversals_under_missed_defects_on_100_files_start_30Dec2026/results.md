@@ -3,15 +3,15 @@
 **Doc link:** https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/92_bound_judge_rank_reversals_under_missed_defects_on_100_files_start_30Dec2026/results.md
 
 **Status:** RUNNING (started 12-30-2026 15:33 CST)
-**Last updated:** 12-30-2026 15:46 CST
+**Last updated:** 12-30-2026 15:58 CST
 
 | Phase | Status | Evidence |
 |---|---|---|
 | Design | DONE | [Pre-analysis plan](PREREG.md) on the opened 100-file panel |
 | Sharp bounds | DONE | [All scenarios](bounds.json), one reversal and one tie in 89 single-miss scenarios |
 | Within-task comparison | DONE | Two exact tests with Holm correction |
-| Original Lean files | IN PROGRESS | Both controls passed. Retain every timeout separately. |
-| Paper and review | PENDING | No human collection |
+| Original Lean files | IN PROGRESS | Both controls passed. 53/100 attempted as of this checkpoint. Retain every timeout separately. |
+| Paper and review | DRAFT | Conclusion on page 8, Appendix H on page 14. Review pending. |
 
 ## What changes when both screeners miss a defect?
 

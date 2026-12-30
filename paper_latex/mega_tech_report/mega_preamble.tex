@@ -6,7 +6,8 @@
 \usepackage{booktabs,longtable,array,tabularx,makecell}
 \usepackage{xcolor}
 \usepackage{graphicx}
-\usepackage{url}
+\usepackage{xurl}
+\AtBeginDocument{\raggedright}
 \usepackage[hidelinks]{hyperref}
 \usepackage{enumitem}
 \setlist{nosep}
@@ -19,6 +20,6 @@
 % The proper scores come first in every metric table; correlations are secondary columns.
 \newcommand{\RPS}{RPS}\newcommand{\CE}{CE}\newcommand{\TVD}{TVD}
 % Circled formulation number, e.g. \F{3}, for results that name formulations 2, 3, 4.
-\newcommand{\F}[1]{\textcircled{\scriptsize #1}}
+\newcommand{\F}[1]{\mbox{\textcircled{\scriptsize #1}}}
 % Shrink a table to the text width only when it is wider: \FitWidth{\begin{tabular}...\end{tabular}}
 \newcommand{\FitWidth}[1]{\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{#1}}

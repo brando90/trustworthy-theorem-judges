@@ -1,0 +1,890 @@
+{
+  "lean": "Lean (version 4.22.0, arm64-apple-darwin23.6.0, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "mathlib": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "controls": [
+    {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    {
+      "status": "error",
+      "rc": 1,
+      "warnings": 0,
+      "errors": [
+        {
+          "line": 1,
+          "message": "tactic 'native_decide' evaluated that the proposition\n  2 + 2 = 5\nis false",
+          "false_eval": true
+        }
+      ]
+    }
+  ],
+  "files": {
+    "item001": {
+      "status": "timeout",
+      "rc": null,
+      "warnings": null,
+      "errors": []
+    },
+    "item002": {
+      "status": "timeout",
+      "rc": null,
+      "warnings": null,
+      "errors": []
+    },
+    "item003": {
+      "status": "timeout",
+      "rc": null,
+      "warnings": null,
+      "errors": []
+    },
+    "item004": {
+      "status": "timeout",
+      "rc": null,
+      "warnings": null,
+      "errors": []
+    },
+    "item005": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item006": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item007": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item008": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item009": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item010": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item011": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 6,
+      "errors": []
+    },
+    "item012": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item013": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item014": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item015": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item016": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item017": {
+      "status": "timeout",
+      "rc": null,
+      "warnings": null,
+      "errors": []
+    },
+    "item018": {
+      "status": "error",
+      "rc": 1,
+      "warnings": 8,
+      "errors": [
+        {
+          "line": 36,
+          "message": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  a ≥ 0\n  a - b ≤ -2\nwhere\n a := ↑ys.length\n b := ↑(y :: ys).length",
+          "false_eval": false
+        },
+        {
+          "line": 43,
+          "message": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  a ≥ 0\n  a - b ≤ -2\nwhere\n a := ↑xs.length\n b := ↑(x :: xs).length",
+          "false_eval": false
+        },
+        {
+          "line": 94,
+          "message": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  a ≥ 0\n  a - b ≥ 1\nwhere\n a := ↑xs.length\n b := ↑((Option.map (fun xs' => xs'.length) xs.tails.head?).getD 0)",
+          "false_eval": false
+        },
+        {
+          "line": 108,
+          "message": "unsolved goals\ncase nil\nα : Type u_1\ninst✝ : DecidableEq α\ny : α\nys : List α\n⊢ 1 + ys.length = ys.length + 1",
+          "false_eval": false
+        },
+        {
+          "line": 118,
+          "message": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  applyChar y xs (List.map (fun t => lev t ys) xs.tails)\ncase cons.intro.intro\nα : Type u_1\ninst✝ : DecidableEq α\ny : α\nys : List α\nx : α\nxs : List α\nih : applyChar y xs (List.map (fun t => lev t ys) xs.tails) = List.map (fun t => lev t (y :: ys)) xs.tails\nhrow : List.map (fun t => lev t ys) (x :: xs).tails = lev (x :: xs) ys :: List.map (fun t => lev t ys) xs.tails\nhne : List.map (fun t => lev t ys) xs.tails ≠ []\nd1 : ℕ\nds : List ℕ\nhsplit : List.map (fun t => lev t ys) xs.tails = d1 :: ds\n⊢ (have rest := applyChar y xs (d1 :: ds);\n    min (1 + rest.headD 0) (min (1 + lev (x :: xs) ys) ((if x = y then 0 else 1) + d1)) :: rest) =\n    List.map (fun t => lev t (y :: ys)) (x :: xs).tails",
+          "false_eval": false
+        },
+        {
+          "line": 201,
+          "message": "failed to synthesize\n  Decidable (editDistanceChecked (some [1, 2, 3]) (some [1, 4, 3]) = Except.ok 1)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        },
+        {
+          "line": 298,
+          "message": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  i ≥ 0\n  g ≥ 0\n  f ≥ 0\n  e ≥ 0\n  d ≥ 0\n  d - e - f ≥ 2\n  d - e - i ≤ 0\n  c ≥ 0\n  c - d + f ≥ 0\n  b ≥ 0\n  b - e - g ≤ 0\n  a ≥ 0\n  a - b - c ≥ -1\n  a - b - e ≥ 0\n  a - c - d ≥ 0\n  a - d - e ≥ 0\nwhere\n a := ↑n\n b := ↑(x :: xs).length\n c := ↑(y :: ys).length\n d := ↑xs.length\n e := ↑ys.length\n f := ↑(lev xs (y :: ys))\n g := ↑(lev (x :: xs) ys)\n i := ↑(lev xs ys)",
+          "false_eval": false
+        },
+        {
+          "line": 299,
+          "message": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  i ≥ 0\n  g ≥ 0\n  f ≥ 0\n  e ≥ 0\n  d ≥ 0\n  d - e - f ≤ 1\n  d - e - g ≥ 2\n  d - e - i ≤ 0\n  c ≥ 0\n  c - d + f ≥ 0\n  b ≥ 0\n  b - e - g ≤ 0\n  a ≥ 0\n  a - b - c ≥ -1\n  a - b - e ≥ 0\n  a - c - d ≥ 0\n  a - d - e ≥ 0\nwhere\n a := ↑n\n b := ↑(x :: xs).length\n c := ↑(y :: ys).length\n d := ↑xs.length\n e := ↑ys.length\n f := ↑(lev xs (y :: ys))\n g := ↑(lev (x :: xs) ys)\n i := ↑(lev xs ys)",
+          "false_eval": false
+        },
+        {
+          "line": 306,
+          "message": "type mismatch, term\n  hABS\nafter simplification has type\n  xs.length ≤\n    min (1 + lev xs (y :: ys)) (min (1 + lev (x :: xs) ys) ((if x = y then 0 else 1) + lev xs ys)) + ys.length : Prop\nbut is expected to have type\n  xs.length + 1 ≤\n    min (1 + lev xs (y :: ys)) (min (1 + lev (x :: xs) ys) ((if x = y then 0 else 1) + lev xs ys)) +\n      (ys.length + 1) : Prop",
+          "false_eval": false
+        },
+        {
+          "line": 328,
+          "message": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  lev (?x :: ?xs) (?y :: ?ys)\nα : Type u_1\ninst✝ : DecidableEq α\nx : α\nxs : List α\nih : ∀ (ys : List α) (b : α), lev xs ys ≤ lev xs (b :: ys) + 1\nb y : α\nys : List α\nz : ℕ := lev (x :: xs) (y :: ys)\n⊢ z ≤ 1 + lev xs (y :: ys)",
+          "false_eval": false
+        },
+        {
+          "line": 369,
+          "message": "Function expected at\n  Nat.le_min\nbut this term has type\n  ?m.14232 ≤ min ?m.14233 ?m.14234 ↔ ?m.14232 ≤ ?m.14233 ∧ ?m.14232 ≤ ?m.14234\n\nNote: Expected a function because this term is being applied to the argument\n  ?_",
+          "false_eval": false
+        },
+        {
+          "line": 370,
+          "message": "no goals to be solved",
+          "false_eval": false
+        },
+        {
+          "line": 385,
+          "message": "Application type mismatch: In the application\n  List.length_eq_zero.mp h\nthe argument\n  h\nhas type\n  Eq.{u_1 + 1} ys [] : Prop\nbut is expected to have type\n  Eq.{1} (List.length ?m.13635) 0 : Prop",
+          "false_eval": false
+        }
+      ]
+    },
+    "item019": {
+      "status": "error",
+      "rc": 1,
+      "warnings": 8,
+      "errors": [
+        {
+          "line": 201,
+          "message": "invalid `▸` notation, the equality\n  h\nhas type \n  (order.mergeSort fun a b => decide (a ≤ b)) = List.range n\nbut neither side of the equality is mentioned in the type\n  List.Perm ?m.32926 ?m.32926",
+          "false_eval": false
+        },
+        {
+          "line": 334,
+          "message": "unknown identifier 'a'",
+          "false_eval": false
+        },
+        {
+          "line": 439,
+          "message": "Type mismatch when assigning motive\n  fun v hv => False\nhas type\n  (v : ℕ) → Relation.TransGen (Edge []) v v → Prop : Type\nbut is expected to have type\n  (a : ℕ) → Relation.TransGen (Edge []) v a → Prop : Type",
+          "false_eval": false
+        },
+        {
+          "line": 445,
+          "message": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  topologicalSort []\ncase intro\no : List ℕ\nho : topologicalSort [] = some o\nhperm : o = []\n⊢ empty_prop",
+          "false_eval": false
+        },
+        {
+          "line": 624,
+          "message": "unsolved goals\ncase nil\nn : ℕ\nok : Bool\n⊢ pure ok = ok",
+          "false_eval": false
+        },
+        {
+          "line": 628,
+          "message": "unsolved goals\ncase pos\nn v : ℕ\nns : List ℕ\nih :\n  ∀ (ok : Bool),\n    (forIn ns ok fun v ok => if n ≤ v then pure (ForInStep.yield false) else pure (ForInStep.yield ok)) =\n      (ok && ns.all fun v => decide (v < n))\nok : Bool\nh : n ≤ v\n⊢ false = (ok && (decide (v < n) && ns.all fun v => decide (v < n)))",
+          "false_eval": false
+        },
+        {
+          "line": 629,
+          "message": "unsolved goals\ncase neg\nn v : ℕ\nns : List ℕ\nih :\n  ∀ (ok : Bool),\n    (forIn ns ok fun v ok => if n ≤ v then pure (ForInStep.yield false) else pure (ForInStep.yield ok)) =\n      (ok && ns.all fun v => decide (v < n))\nok : Bool\nh : ¬n ≤ v\n⊢ (ok && ns.all fun v => decide (v < n)) = (ok && (decide (v < n) && ns.all fun v => decide (v < n)))",
+          "false_eval": false
+        },
+        {
+          "line": 636,
+          "message": "unsolved goals\ncase nil\nn : ℕ\nok : Bool\n⊢ pure ok = ok",
+          "false_eval": false
+        }
+      ]
+    },
+    "item020": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item021": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item022": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 6,
+      "errors": []
+    },
+    "item023": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item024": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item025": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item026": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item027": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item028": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item029": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 12,
+      "errors": []
+    },
+    "item030": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item031": {
+      "status": "error",
+      "rc": 1,
+      "warnings": 2,
+      "errors": [
+        {
+          "line": 109,
+          "message": "failed to synthesize\n  Decidable\n    (match topologicalSort [[1, 2], [3], [3], []] with\n    | some order => (isTopologicalOrder [[1, 2], [3], [3], []] order && order.mergeSort natLeB == [0, 1, 2, 3]) = true\n    | none => false = true)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        },
+        {
+          "line": 120,
+          "message": "failed to synthesize\n  Decidable\n    (match topologicalSort [[2], [], []] with\n    | some order => (isTopologicalOrder [[2], [], []] order && decide (List.idxOf 0 order < List.idxOf 2 order)) = true\n    | none => false = true)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        },
+        {
+          "line": 159,
+          "message": "type expected, got\n  (order : List ℕ)",
+          "false_eval": false
+        },
+        {
+          "line": 159,
+          "message": "expected token",
+          "false_eval": false
+        },
+        {
+          "line": 177,
+          "message": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  decide ?m.36611 = true\ncase mp\ng : List (List ℕ)\norder : List ℕ\nh : edgesBefore g order = true\nu : ℕ\nhu : u < g.length\nv : ℕ\nhv : v ∈ g[u]\nhall : ∀ x ∈ g[u], decide (List.idxOf u order < List.idxOf x order) = true\n⊢ List.idxOf u order < List.idxOf v order",
+          "false_eval": false
+        },
+        {
+          "line": 180,
+          "message": "tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  List.all ?m.37880 ?m.37879 = true\ncase mpr\ng : List (List ℕ)\norder : List ℕ\nh : ∀ (u : ℕ) (hu : u < g.length), ∀ v ∈ g[u], List.idxOf u order < List.idxOf v order\n⊢ edgesBefore g order = true",
+          "false_eval": false
+        },
+        {
+          "line": 187,
+          "message": "Function expected at\n  IsTopologicalOrder\nbut this term has type\n  ?m.36035\n\nNote: Expected a function because this term is being applied to the argument\n  g",
+          "false_eval": false
+        },
+        {
+          "line": 190,
+          "message": "rcases tactic failed: right✝ : ∀ (u : ℕ) (hu : u < g.length),\n  ∀ v ∈ g[u], List.idxOf u order < List.idxOf v order is not an inductive datatype",
+          "false_eval": false
+        },
+        {
+          "line": 198,
+          "message": "typeclass instance problem is stuck, it is often due to metavariables\n  Trans (fun x1 x2 => ¬x1 < x2) (fun x1 x2 => ¬x1 < x2) fun x1 x2 => ¬x1 < x2",
+          "false_eval": false
+        },
+        {
+          "line": 203,
+          "message": "unsolved goals\ncase inl\na b : List ℕ\nh : a ≤ b\n⊢ a ≤ b ∨ b ≤ a",
+          "false_eval": false
+        },
+        {
+          "line": 204,
+          "message": "unsolved goals\ncase inr\na b : List ℕ\nh : b ≤ a\n⊢ a ≤ b ∨ b ≤ a",
+          "false_eval": false
+        },
+        {
+          "line": 217,
+          "message": "expected token",
+          "false_eval": false
+        },
+        {
+          "line": 217,
+          "message": "Application type mismatch: In the application\n  p ∈ lexPerms n ↔ p\nthe argument\n  p\nhas type\n  List ℕ : Type\nbut is expected to have type\n  Prop : Type",
+          "false_eval": false
+        },
+        {
+          "line": 249,
+          "message": "don't know how to synthesize implicit argument 'a''\n  @List.rel_of_pairwise_cons ℕ a l₁ (fun x1 x2 => x1 < x2) h₁ ?m.39962\ncontext:\na : ℕ\nl₁ : List ℕ\nih :\n  ∀ {l₂ : List ℕ},\n    List.Pairwise (fun x1 x2 => x1 < x2) l₁ →\n      List.Pairwise (fun x1 x2 => x1 < x2) l₂ → (∀ (x : ℕ), x ∈ l₁ ↔ x ∈ l₂) → l₁ = l₂\nh₁ : List.Pairwise (fun x1 x2 => x1 < x2) (a :: l₁)\nb : ℕ\nl₂ : List ℕ\nh₂ : List.Pairwise (fun x1 x2 => x1 < x2) (b :: l₂)\nhmem : ∀ (x : ℕ), x ∈ a :: l₁ ↔ x ∈ b :: l₂\nha : a ∈ b :: l₂\nhb : b ∈ a :: l₁\n⊢ ℕ",
+          "false_eval": false
+        },
+        {
+          "line": 249,
+          "message": "failed to infer 'have' declaration type",
+          "false_eval": false
+        },
+        {
+          "line": 279,
+          "message": "expected token",
+          "false_eval": false
+        },
+        {
+          "line": 309,
+          "message": "expected token",
+          "false_eval": false
+        },
+        {
+          "line": 325,
+          "message": "type expected, got\n  (order : List ℕ)",
+          "false_eval": false
+        },
+        {
+          "line": 321,
+          "message": "unsolved goals\ncase true.false\norder : List ℕ\nn : ℕ\nh1 : order.isPerm (List.range n) = true\nh2 : (order.mergeSort natLeB == List.range n) = false\n⊢ true = false\n\ncase true.true\norder : List ℕ\nn : ℕ\nh1 : order.isPerm (List.range n) = true\nh2 : (order.mergeSort natLeB == List.range n) = true\n⊢ true = true",
+          "false_eval": false
+        },
+        {
+          "line": 325,
+          "message": "expected token",
+          "false_eval": false
+        },
+        {
+          "line": 345,
+          "message": "unsolved goals\ncase false\np : List ℕ → Bool\na : List ℕ\nleft✝ : p a = true\nas bs : List (List ℕ)\nhall : ∀ a ∈ as, (!p a) = true\nhs : List.Pairwise (fun x y => x ≤ y) (as ++ a :: bs)\nb : List ℕ\nhpb : p b = true\nhpair : List.Pairwise (fun x y => x ≤ y) (as ++ a :: bs)\nhbas : b ∈ as\nhp : p b = false\nhnot : True\n⊢ false = false",
+          "false_eval": false
+        },
+        {
+          "line": 348,
+          "message": "unknown identifier 'a'",
+          "false_eval": false
+        },
+        {
+          "line": 352,
+          "message": "type mismatch, term\n  List.rel_of_pairwise_cons hpair\nafter simplification has type\n  ?m.43669 ∈ bs → a ≤ ?m.43669 : Prop\nbut is expected to have type\n  ∀ x ∈ bs, a ≤ x : Prop",
+          "false_eval": false
+        },
+        {
+          "line": 354,
+          "message": "Application type mismatch: In the application\n  ih (List.Pairwise.of_cons hpair)\nthe argument\n  List.Pairwise.of_cons hpair\nhas type\n  List.Pairwise (fun x y => x ≤ y) (ys.append (a :: bs)) : Prop\nbut is expected to have type\n  p ?m.45357 = true : Prop",
+          "false_eval": false
+        },
+        {
+          "line": 383,
+          "message": "expected token",
+          "false_eval": false
+        },
+        {
+          "line": 427,
+          "message": "expected token",
+          "false_eval": false
+        },
+        {
+          "line": 438,
+          "message": "type expected, got\n  (a : List ℕ)",
+          "false_eval": false
+        },
+        {
+          "line": 438,
+          "message": "expected token",
+          "false_eval": false
+        },
+        {
+          "line": 457,
+          "message": "Invalid field `idxOf`: The environment does not contain `Nat.idxOf`\n  order\nhas type\n  ℕ",
+          "false_eval": false
+        },
+        {
+          "line": 457,
+          "message": "Invalid field `idxOf`: The environment does not contain `Nat.idxOf`\n  order\nhas type\n  ℕ",
+          "false_eval": false
+        },
+        {
+          "line": 456,
+          "message": "Function expected at\n  IsTopologicalOrder\nbut this term has type\n  ?m.40019\n\nNote: Expected a function because this term is being applied to the argument\n  g",
+          "false_eval": false
+        },
+        {
+          "line": 462,
+          "message": "Invalid field `idxOf`: The environment does not contain `Nat.idxOf`\n  order\nhas type\n  ℕ",
+          "false_eval": false
+        },
+        {
+          "line": 462,
+          "message": "Invalid field `idxOf`: The environment does not contain `Nat.idxOf`\n  order\nhas type\n  ℕ",
+          "false_eval": false
+        },
+        {
+          "line": 461,
+          "message": "Function expected at\n  IsTopologicalOrder\nbut this term has type\n  ?m.40984\n\nNote: Expected a function because this term is being applied to the argument\n  g",
+          "false_eval": false
+        },
+        {
+          "line": 464,
+          "message": "unknown identifier 'idx_lt_of_hasEdge'",
+          "false_eval": false
+        },
+        {
+          "line": 465,
+          "message": "unknown identifier 'idx_lt_of_hasEdge'",
+          "false_eval": false
+        },
+        {
+          "line": 468,
+          "message": "Function expected at\n  IsTopologicalOrder\nbut this term has type\n  ?m.44447\n\nNote: Expected a function because this term is being applied to the argument\n  g",
+          "false_eval": false
+        },
+        {
+          "line": 471,
+          "message": "unknown identifier 'idx_lt_of_reach'",
+          "false_eval": false
+        },
+        {
+          "line": 468,
+          "message": "unsolved goals\ncase intro\nx✝ : Sort u_1\nIsTopologicalOrder : x✝\ng : List (List ℕ)\norder : List ℕ\nhT : sorry\nu : ℕ\nhR : Reach g u u\n⊢ False",
+          "false_eval": false
+        }
+      ]
+    },
+    "item032": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item033": {
+      "status": "error",
+      "rc": 1,
+      "warnings": 1,
+      "errors": [
+        {
+          "line": 828,
+          "message": "tactic 'apply' failed, could not unify the conclusion of `@funext`\n  ?f = ?g\nwith the goal\n  (forIn (List.range' (s + 1) m) (maxHeapify a m n) fun k a =>\n      pure (ForInStep.yield (maxHeapify a (s + (m + 1) - 1 - k) n))) =\n    forIn (List.range' (s + 1) m) (maxHeapify a m n) fun k a =>\n      pure (ForInStep.yield (maxHeapify a (s + 1 + m - 1 - k) n))\n\nNote: The full type of `@funext` is\n  ∀ {α : Sort ?u.49091} {β : α → Sort ?u.49090} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g\ncase e_x\nn m s : ℕ\na : Array ℕ\n⊢ (forIn (List.range' (s + 1) m) (maxHeapify a m n) fun k a =>\n      pure (ForInStep.yield (maxHeapify a (s + (m + 1) - 1 - k) n))) =\n    forIn (List.range' (s + 1) m) (maxHeapify a m n) fun k a =>\n      pure (ForInStep.yield (maxHeapify a (s + 1 + m - 1 - k) n))",
+          "false_eval": false
+        },
+        {
+          "line": 842,
+          "message": "tactic 'apply' failed, could not unify the conclusion of `@funext`\n  ?f = ?g\nwith the goal\n  (forIn (List.range' (s + 1) m) (maxHeapify (a.swapIfInBounds 0 (m + 1)) 0 (m + 1)) fun k a =>\n      pure (ForInStep.yield (maxHeapify (a.swapIfInBounds 0 (s + (m + 1) - k)) 0 (s + (m + 1) - k)))) =\n    forIn (List.range' (s + 1) m) (maxHeapify (a.swapIfInBounds 0 (m + 1)) 0 (m + 1)) fun k a =>\n      pure (ForInStep.yield (maxHeapify (a.swapIfInBounds 0 (s + 1 + m - k)) 0 (s + 1 + m - k)))\n\nNote: The full type of `@funext` is\n  ∀ {α : Sort ?u.50966} {β : α → Sort ?u.50965} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g\ncase e_x\nm s : ℕ\na : Array ℕ\n⊢ (forIn (List.range' (s + 1) m) (maxHeapify (a.swapIfInBounds 0 (m + 1)) 0 (m + 1)) fun k a =>\n      pure (ForInStep.yield (maxHeapify (a.swapIfInBounds 0 (s + (m + 1) - k)) 0 (s + (m + 1) - k)))) =\n    forIn (List.range' (s + 1) m) (maxHeapify (a.swapIfInBounds 0 (m + 1)) 0 (m + 1)) fun k a =>\n      pure (ForInStep.yield (maxHeapify (a.swapIfInBounds 0 (s + 1 + m - k)) 0 (s + 1 + m - k)))",
+          "false_eval": false
+        },
+        {
+          "line": 852,
+          "message": "simp made no progress",
+          "false_eval": false
+        },
+        {
+          "line": 864,
+          "message": "simp made no progress",
+          "false_eval": false
+        }
+      ]
+    },
+    "item034": {
+      "status": "error",
+      "rc": 1,
+      "warnings": 20,
+      "errors": [
+        {
+          "line": 205,
+          "message": "failed to synthesize\n  Decidable (b32decode (b32encode (bytesOf \"VeriBench\")) = Except.ok (bytesOf \"VeriBench\"))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        },
+        {
+          "line": 208,
+          "message": "failed to synthesize\n  Decidable (b32decode (bytesOf \"mzxw6ytb\") true = Except.ok (bytesOf \"fooba\"))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        },
+        {
+          "line": 211,
+          "message": "failed to synthesize\n  Decidable (b32decode (bytesOf \"MY======\") = Except.ok (bytesOf \"f\"))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        },
+        {
+          "line": 214,
+          "message": "failed to synthesize\n  Decidable (b32decodeString \"MY======\" = Except.ok (bytesOf \"f\"))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        },
+        {
+          "line": 217,
+          "message": "failed to synthesize\n  Decidable (b32decode (bytesOf \"M!\") = Except.error nonBase32Msg)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        },
+        {
+          "line": 342,
+          "message": "tactic 'subst' failed, invalid equality proof, it is not of the form (x = t) or (t = x)\n  i = v &&& 31 ∨ i ∈ []\ncase inr.inr.inr.inr.inr.inr.inr\nv i : ℕ\nh✝ : i = v &&& 31 ∨ i ∈ []\n⊢ i < 32",
+          "false_eval": false
+        },
+        {
+          "line": 368,
+          "message": "type mismatch, term\n  bytesToNat_append acc [b]\nafter simplification has type\n  bytesToNat (acc ++ [b]) = bytesToNat acc * 256 + bytesToNat [b] : Prop\nbut is expected to have type\n  bytesToNat (acc ++ [b]) = bytesToNat acc * 256 + b : Prop",
+          "false_eval": false
+        },
+        {
+          "line": 433,
+          "message": "Application type mismatch: In the application\n  mul_add_unique (256 ^ xs.length) x (bytesToNat xs) y (bytesToNat ys) hm hxlt hylt\nthe argument\n  hylt\nhas type\n  bytesToNat ys < 256 ^ ys.length : Prop\nbut is expected to have type\n  bytesToNat ys < 256 ^ xs.length : Prop",
+          "false_eval": false
+        },
+        {
+          "line": 434,
+          "message": "type mismatch\n  hl\nhas type\n  xs.length + 1 = ys.length + 1 : Prop\nbut is expected to have type\n  xs.length = ys.length : Prop",
+          "false_eval": false
+        },
+        {
+          "line": 476,
+          "message": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  h ≥ 1\n  g ≥ 0\n  f ≥ 0\n  e ≥ 0\n  e + f - h ≤ -2\n  c ≥ 0\n  b ≥ 0\n  b - e ≤ 0\n  b - e - f + g ≤ 0\n  a ≥ 0\n  a - c ≤ 0\nwhere\n a := ↑d\n b := ↑(foldBE base ds)\n c := ↑(base - 1)\n e := ↑(base ^ ds.length - 1)\n f := ↑(base - 1) * ↑(base ^ ds.length)\n g := ↑d * ↑(base ^ ds.length)\n h := ↑base * ↑(base ^ ds.length)",
+          "false_eval": false
+        },
+        {
+          "line": 508,
+          "message": "unsolved goals\nbase k n : ℕ\nhb : 0 < base\nhk : 0 < base ^ k\nq : ℕ := n / base ^ k\nr : ℕ := n % base ^ k\nhn : n = q * base ^ k + r\nhr : r < base ^ k\nhq : q % base < base\nhlow : q % base * base ^ k + r < base ^ (k + 1)\nhqdiv : q = base * (q / base) + q % base\n⊢ (base * (q / base) + q % base) * base ^ k =\n    (base * ((base * (q / base) + q % base) / base) + (base * (q / base) + q % base) % base) * base ^ k",
+          "false_eval": false
+        },
+        {
+          "line": 535,
+          "message": "tactic 'rfl' failed, the left-hand side\n  List.range k ++ [k] ++ [k + 1]\nis not definitionally equal to the right-hand side\n  0 :: (List.map (fun x => x + 1) (List.range k) ++ [k + 1])\ncase succ\nk : ℕ\nih : List.range (k + 1) = 0 :: List.map (fun x => x + 1) (List.range k)\n⊢ List.range k ++ [k] ++ [k + 1] = 0 :: (List.map (fun x => x + 1) (List.range k) ++ [k + 1])",
+          "false_eval": false
+        },
+        {
+          "line": 541,
+          "message": "tactic 'apply' failed, could not unify the conclusion of `@List.map_congr_left`\n  List.map ?f ?l = List.map ?g ?l\nwith the goal\n  List.map (fun i => n / base ^ (k - i) % base) (List.map (fun x => x + 1) (List.range k)) =\n    List.map (fun i => n / base ^ (k - 1 - i) % base) (List.range k)\n\nNote: The full type of `@List.map_congr_left` is\n  ∀ {α : Type ?u.26840} {l : List α} {α_1 : Type ?u.26839} {f g : α → α_1},\n    (∀ a ∈ l, f a = g a) → List.map f l = List.map g l\ncase e_tail\nbase k n : ℕ\nhb : 0 < base\n⊢ List.map (fun i => n / base ^ (k - i) % base) (List.map (fun x => x + 1) (List.range k)) =\n    List.map (fun i => n / base ^ (k - 1 - i) % base) (List.range k)",
+          "false_eval": false
+        },
+        {
+          "line": 550,
+          "message": "unsolved goals\ncase zero\nbase n : ℕ\nhb : 1 ≤ base\n⊢ 0 = n % 1",
+          "false_eval": false
+        },
+        {
+          "line": 568,
+          "message": "failed to synthesize\n  Fintype ℕ\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        },
+        {
+          "line": 565,
+          "message": "unsolved goals\ncase h\nv i : ℕ\nhi : i < 0 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1\nhi2 : i < (List.map (fun i => v / 32 ^ (8 - 1 - i) % 32) (List.range 8)).length\n⊢ (if h : i = 0 then v / 34359738368 % 32\n    else\n      if h : i - 1 = 0 then v / 1073741824 % 32\n      else\n        if h : i - 1 - 1 = 0 then v / 33554432 % 32\n        else\n          if h : i - 1 - 1 - 1 = 0 then v / 1048576 % 32\n          else\n            if h : i - 1 - 1 - 1 - 1 = 0 then v / 32768 % 32\n            else\n              if h : i - 1 - 1 - 1 - 1 - 1 = 0 then v / 1024 % 32\n              else\n                if h : i - 1 - 1 - 1 - 1 - 1 - 1 = 0 then v / 32 % 32\n                else\n                  if h : i - 1 - 1 - 1 - 1 - 1 - 1 - 1 = 0 then v &&& 31 else [][i - 1 - 1 - 1 - 1 - 1 - 1 - 1 - 1]) =\n    v / 2 ^ (5 * (7 - i)) % 32",
+          "false_eval": false
+        },
+        {
+          "line": 618,
+          "message": "unexpected token '#eval'; expected 'lemma'",
+          "false_eval": false
+        },
+        {
+          "line": 619,
+          "message": "failed to synthesize\n  Plausible.Testable\n    (Plausible.NamedBinder \"xs\"\n      (∀ (xs : List ℕ),\n        b32decode (b32encode (List.map (fun x => x % 256) xs)) = Except.ok (List.map (fun x => x % 256) xs)))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        },
+        {
+          "line": 624,
+          "message": "failed to synthesize\n  BEq (Except String (List ℕ))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        },
+        {
+          "line": 640,
+          "message": "Function expected at\n  List.flatMap (fun n => List.map (fun b => padOk (List.replicate n b)) (List.range 8)) (List.range 30)\nbut this term has type\n  List Bool\n\nNote: Expected a function because this term is being applied to the argument\n  .all",
+          "false_eval": false
+        },
+        {
+          "line": 654,
+          "message": "failed to synthesize\n  Plausible.Testable\n    (Plausible.NamedBinder \"xs\"\n      (∀ (xs : List ℕ),\n        b32decode (List.map asciiLower (b32encode (List.map (fun x => x % 256) xs))) true =\n          Except.ok (List.map (fun x => x % 256) xs)))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        },
+        {
+          "line": 660,
+          "message": "failed to synthesize\n  BEq (Except String (List ℕ))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        },
+        {
+          "line": 663,
+          "message": "failed to synthesize\n  Plausible.Testable\n    (Plausible.NamedBinder \"xs\"\n      (∀ (xs : List ℕ),\n        Plausible.NamedBinder \"ys\"\n          (∀ (ys : List ℕ),\n            let s := List.map (fun x => x % 256) xs;\n            let m := ys ++ [76];\n            b32decode (List.map (fun c => if c = ohByte then zeroByte else c) (b32encode s)) false (some m) =\n              Except.ok s)))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        },
+        {
+          "line": 671,
+          "message": "failed to synthesize\n  BEq (Except String (List ℕ))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        },
+        {
+          "line": 676,
+          "message": "failed to synthesize\n  Plausible.Testable\n    (Plausible.NamedBinder \"xs\"\n      (∀ (xs : List ℕ),\n        Plausible.NamedBinder \"n\"\n          (∀ (n : Fin 6),\n            b32decode (b32encode (List.map (fun x => x % 256) xs) ++ List.replicate (↑n) eqByte) =\n              Except.ok (List.map (fun x => x % 256) xs))))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        },
+        {
+          "line": 699,
+          "message": "Function expected at\n  List.flatMap (fun n => List.map (fun b => postOk (List.replicate n b)) (List.range 5)) (List.range 20)\nbut this term has type\n  List Bool\n\nNote: Expected a function because this term is being applied to the argument\n  .all",
+          "false_eval": false
+        },
+        {
+          "line": 705,
+          "message": "failed to synthesize\n  Plausible.Testable\n    (Plausible.NamedBinder \"xs\"\n      (∀ (xs : List ℕ),\n        let s := List.map (fun x => x % 256) xs ++ [33];\n        b32decode s = Except.error nonBase32Msg))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        },
+        {
+          "line": 710,
+          "message": "failed to synthesize\n  Plausible.Testable\n    (Plausible.NamedBinder \"xs\"\n      (∀ (xs : List ℕ),\n        let s := List.map (fun x => x % 256) xs;\n        let s0 := List.map (fun c => if c = zeroByte then zeroByte else c) s;\n        Plausible.NamedBinder\n          \"a._@.experiments.09_prepare_packets_and_collect_human_ratings_start_28Sep2026.rating_task_packet.main_rating_task.task_08_base32_encoding.agent_lean.agent_4._hyg.4074\"\n          (oneByte ∉ s →\n            b32decode s false (some [76]) = b32decode (List.map (fun c => if c = zeroByte then ohByte else c) s))))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        },
+        {
+          "line": 722,
+          "message": "tactic 'native_decide' evaluated that the proposition\n  ((List.range 20).all fun n =>\n      let s := List.range n;\n      let t := List.range (n % 3);\n      b32encode (s ++ t) == b32encode s ++ b32encode t) =\n    true\nis false",
+          "false_eval": true
+        },
+        {
+          "line": 732,
+          "message": "failed to synthesize\n  BEq (Except String (List ℕ))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        },
+        {
+          "line": 813,
+          "message": "failed to synthesize\n  Decidable (b32decodeImp (bytesOf \"mzxw6ytb\") true = Except.ok (bytesOf \"fooba\"))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        },
+        {
+          "line": 815,
+          "message": "failed to synthesize\n  Decidable (b32decodeImp (b32encode (bytesOf \"VeriBench\")) = Except.ok (bytesOf \"VeriBench\"))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        },
+        {
+          "line": 816,
+          "message": "failed to synthesize\n  Decidable (b32decodeImp (bytesOf \"M!\") = Except.error nonBase32Msg)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        }
+      ]
+    },
+    "item035": {
+      "status": "error",
+      "rc": 1,
+      "warnings": 6,
+      "errors": [
+        {
+          "line": 52,
+          "message": "unsolved goals\ncase cons.x_2\nα : Type\ninst✝ : DecidableEq α\nhead✝ : α\ntail✝ : List α\n⊢ head✝ :: tail✝ = [] → False",
+          "false_eval": false
+        },
+        {
+          "line": 149,
+          "message": "unsolved goals\nα : Type\ninst✝ : DecidableEq α\nxs : List α\nx : α\n⊢ xs.length ≤ xs.length + 1 + 1",
+          "false_eval": false
+        },
+        {
+          "line": 160,
+          "message": "(deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+          "false_eval": false
+        },
+        {
+          "line": 304,
+          "message": "(kernel) unknown constant 'edit_distance.editDistance_snoc_snoc'",
+          "false_eval": false
+        },
+        {
+          "line": 311,
+          "message": "(kernel) unknown constant 'edit_distance.editDistance_snoc_snoc'",
+          "false_eval": false
+        },
+        {
+          "line": 403,
+          "message": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  l ≥ 0\n  k ≥ 0\n  j ≥ 0\n  j + k - l ≤ -1\n  i ≥ 0\n  -1 ≤ i - l ≤ 1\n  h ≥ 0\n  -1 ≤ h - k ≤ 1\n  g ≥ 0\n  g - i + k ≥ 0\n  -1 ≤ g - j ≤ 1\n  f ≥ 0\n  -1 ≤ f - k ≤ 1\n  e ≥ 0\n  e - f - j ≤ 0\n  -1 ≤ e - l ≤ 1\n  d ≥ 0\n  -1 ≤ d - j ≤ 1\n  d + h - l ≥ 0\n  c ≥ 0\n  -1 ≤ c - e ≤ 1\n  c - f - g ≤ 0\n  -1 ≤ c - i ≤ 1\n  b ≥ 0\n  -1 ≤ b - d ≤ 1\n  -1 ≤ b - g ≤ 1\n  b + h - i ≥ 0\n  a ≥ 0\n  -1 ≤ a - f ≤ 1\n  -1 ≤ a - h ≤ 1\n  a + d - e ≥ 0\n  a + b - c ≥ 0\nwhere\n a := ↑(editDistance xs ys)\n b := ↑(editDistance ys zs)\n c := ↑(editDistance xs zs)\n d := ↑(editDistance ys (z :: zs))\n e := ↑(editDistance xs (z :: zs))\n f := ↑(editDistance xs (z :: ys))\n g := ↑(editDistance (z :: ys) zs)\n h := ↑(editDistance (z :: xs) ys)\n i := ↑(editDistance (z :: xs) zs)\n j := ↑(editDistance (z :: ys) (z :: zs))\n k := ↑(editDistance (z :: xs) (z :: ys))\n l := ↑(editDistance (z :: xs) (z :: zs))",
+          "false_eval": false
+        },
+        {
+          "line": 403,
+          "message": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  l ≥ 0\n  k ≥ 0\n  j ≥ 0\n  j + k - l ≤ -1\n  i ≥ 0\n  -1 ≤ i - l ≤ 1\n  h ≥ 0\n  -1 ≤ h - k ≤ 1\n  g ≥ 0\n  g - i + k ≥ 0\n  -1 ≤ g - j ≤ 1\n  f ≥ 0\n  -1 ≤ f - k ≤ 1\n  e ≥ 0\n  e - f - j ≤ 0\n  -1 ≤ e - l ≤ 1\n  d ≥ 0\n  -1 ≤ d - j ≤ 1\n  d + h - l ≥ 0\n  c ≥ 0\n  -1 ≤ c - e ≤ 1\n  c - f - g ≤ 0\n  -1 ≤ c - i ≤ 1\n  b ≥ 0\n  -1 ≤ b - d ≤ 1\n  -1 ≤ b - g ≤ 1\n  b + h - i ≥ 0\n  a ≥ 0\n  -1 ≤ a - f ≤ 1\n  -1 ≤ a - h ≤ 1\n  a + d - e ≥ 0\n  a + b - c ≥ 0\nwhere\n a := ↑(editDistance xs ys)\n b := ↑(editDistance ys zs)\n c := ↑(editDistance xs zs)\n d := ↑(editDistance ys (z :: zs))\n e := ↑(editDistance xs (z :: zs))\n f := ↑(editDistance xs (z :: ys))\n g := ↑(editDistance (z :: ys) zs)\n h := ↑(editDistance (z :: xs) ys)\n i := ↑(editDistance (z :: xs) zs)\n j := ↑(editDistance (z :: ys) (z :: zs))\n k := ↑(editDistance (z :: xs) (z :: ys))\n l := ↑(editDistance (z :: xs) (z :: zs))",
+          "false_eval": false
+        },
+        {
+          "line": 403,
+          "message": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  h ≥ 0\n  g ≥ 0\n  f ≥ 0\n  -2 ≤ f - g ≤ 0\n  e ≥ 0\n  e - f + h ≤ -1\n  e - g + h ≥ -1\n  d ≥ 0\n  -1 ≤ d - e ≤ 1\n  d - f + h ≥ 0\n  d - g + h ≥ 0\n  c ≥ 0\n  -1 ≤ c - e ≤ 1\n  c - f + h ≥ -1\n  b ≥ 0\n  b - c - h ≤ 1\n  -1 ≤ b - f ≤ 1\n  0 ≤ b - g ≤ 1\n  a ≥ 0\n  a - b + h ≥ 0\n  -1 ≤ a - c ≤ 1\n  -1 ≤ a - d ≤ 1\n  a - f + h ≥ -1\nwhere\n a := ↑(editDistance xs ys)\n b := ↑(editDistance xs zs)\n c := ↑(editDistance xs (y :: ys))\n d := ↑(editDistance (y :: xs) ys)\n e := ↑(editDistance (y :: xs) (y :: ys))\n f := if ↑(editDistance xs (z :: zs)) ≤ ↑(min (editDistance (y :: xs) zs) (editDistance xs zs)) then\n  ↑(editDistance xs (z :: zs))\nelse ↑(min (editDistance (y :: xs) zs) (editDistance xs zs))\n g := if ↑(editDistance (y :: xs) zs) ≤ ↑(editDistance xs zs) then ↑(editDistance (y :: xs) zs)\nelse ↑(editDistance xs zs)\n h := if ↑(editDistance (y :: ys) zs) ≤ ↑(editDistance ys zs) then ↑(editDistance (y :: ys) zs)\nelse ↑(editDistance ys zs)",
+          "false_eval": false
+        },
+        {
+          "line": 403,
+          "message": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  l ≥ 0\n  k ≥ 0\n  j ≥ 0\n  j + k - l ≤ -1\n  i ≥ 0\n  -1 ≤ i - l ≤ 1\n  h ≥ 0\n  -1 ≤ h - k ≤ 1\n  g ≥ 0\n  g - i + k ≥ 0\n  -1 ≤ g - j ≤ 1\n  f ≥ 0\n  -1 ≤ f - k ≤ 1\n  e ≥ 0\n  e - f - j ≤ 0\n  -1 ≤ e - l ≤ 1\n  d ≥ 0\n  -1 ≤ d - j ≤ 1\n  d + h - l ≥ 0\n  c ≥ 0\n  -1 ≤ c - e ≤ 1\n  c - f - g ≤ 0\n  -1 ≤ c - i ≤ 1\n  b ≥ 0\n  -1 ≤ b - d ≤ 1\n  -1 ≤ b - g ≤ 1\n  b + h - i ≥ 0\n  a ≥ 0\n  -1 ≤ a - f ≤ 1\n  -1 ≤ a - h ≤ 1\n  a + d - e ≥ 0\n  a + b - c ≥ 0\nwhere\n a := ↑(editDistance xs ys)\n b := ↑(editDistance ys zs)\n c := ↑(editDistance xs zs)\n d := ↑(editDistance ys (z :: zs))\n e := ↑(editDistance xs (z :: zs))\n f := ↑(editDistance xs (z :: ys))\n g := ↑(editDistance (z :: ys) zs)\n h := ↑(editDistance (z :: xs) ys)\n i := ↑(editDistance (z :: xs) zs)\n j := ↑(editDistance (z :: ys) (z :: zs))\n k := ↑(editDistance (z :: xs) (z :: ys))\n l := ↑(editDistance (z :: xs) (z :: zs))",
+          "false_eval": false
+        },
+        {
+          "line": 403,
+          "message": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  f ≥ 0\n  e ≥ 0\n  d ≥ 0\n  -2 ≤ d - e ≤ 0\n  d - f ≥ 1\n  c ≥ 0\n  -2 ≤ c - d + f ≤ 0\n  c - e + f ≥ -1\n  b ≥ 0\n  b - c - f ≤ 1\n  -1 ≤ b - d ≤ 1\n  0 ≤ b - e ≤ 1\n  a ≥ 0\n  a - b + f ≥ 0\n  -1 ≤ a - c ≤ 1\n  -1 ≤ a - d + f ≤ 1\n  a - e + f ≥ -1\nwhere\n a := ↑(editDistance ys zs)\n b := ↑(editDistance xs zs)\n c := ↑(editDistance (z :: ys) zs)\n d := if ↑(editDistance xs (z :: zs)) ≤ ↑(min (editDistance (x :: xs) zs) (editDistance xs zs)) then\n  ↑(editDistance xs (z :: zs))\nelse ↑(min (editDistance (x :: xs) zs) (editDistance xs zs))\n e := if ↑(editDistance (x :: xs) zs) ≤ ↑(editDistance xs zs) then ↑(editDistance (x :: xs) zs)\nelse ↑(editDistance xs zs)\n f := if ↑(editDistance (x :: xs) ys) ≤ ↑(editDistance xs ys) then ↑(editDistance (x :: xs) ys)\nelse ↑(editDistance xs ys)",
+          "false_eval": false
+        },
+        {
+          "line": 403,
+          "message": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  i ≥ 0\n  h ≥ 0\n  g ≥ 0\n  g - h + i ≤ -2\n  f ≥ 0\n  f - g - i ≤ 1\n  -1 ≤ f - h ≤ 1\n  e ≥ 0\n  e - f + i ≥ 0\n  -1 ≤ e - g ≤ 1\n  e - h + i ≥ -1\n  d ≥ 0\n  -1 ≤ d - h ≤ 1\n  c ≥ 0\n  c - d + i ≥ -1\n  -1 ≤ c - g ≤ 1\n  b ≥ 0\n  b - c - i ≤ 1\n  -1 ≤ b - d ≤ 1\n  -1 ≤ b - f ≤ 1\n  a ≥ 0\n  a - b + i ≥ 0\n  -1 ≤ a - c ≤ 1\n  a - d + i ≥ -1\n  -1 ≤ a - e ≤ 1\nwhere\n a := ↑(editDistance xs ys)\n b := ↑(editDistance xs zs)\n c := ↑(editDistance xs (y :: ys))\n d := ↑(editDistance xs (z :: zs))\n e := ↑(editDistance (z :: xs) ys)\n f := ↑(editDistance (z :: xs) zs)\n g := ↑(editDistance (z :: xs) (y :: ys))\n h := ↑(editDistance (z :: xs) (z :: zs))\n i := if ↑(editDistance (y :: ys) zs) ≤ ↑(editDistance ys zs) then ↑(editDistance (y :: ys) zs)\nelse ↑(editDistance ys zs)",
+          "false_eval": false
+        }
+      ]
+    },
+    "item036": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 1,
+      "errors": []
+    },
+    "item037": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item038": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 2,
+      "errors": []
+    },
+    "item039": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item040": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item041": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item042": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item043": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item044": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item045": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 1,
+      "errors": []
+    },
+    "item046": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item047": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item048": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item049": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item050": {
+      "status": "timeout",
+      "rc": null,
+      "warnings": null,
+      "errors": []
+    },
+    "item051": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    },
+    "item052": {
+      "status": "timeout",
+      "rc": null,
+      "warnings": null,
+      "errors": []
+    },
+    "item053": {
+      "status": "ok",
+      "rc": 0,
+      "warnings": 0,
+      "errors": []
+    }
+  }
+}

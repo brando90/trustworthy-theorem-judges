@@ -287,11 +287,31 @@ Changing the table's output at $11$ to four leaves every other value fixed.
 Lean verifies that the altered function still satisfies all five candidate clauses at every admitted input and all eleven direct examples, while failing reference primality at $11$ and monotonicity ($433{,}494{,}437<4$) at the shared input $10$ (\cref{app:boundary}).
 The reference's isolated postcondition permits an always-zero function, and even with its nine base examples a seven-entry table still passes while returning zero at $8$ (rejected by the candidate); neither check certifies an entire unedited file.
 
-% Experiments 90-91 summary90.json, summary91.json, full 100-file wild audit.
-\paragraph{Full-cohort audit across all $100$ wild files.}
-Screening all $100$ wild files ($25$ tasks, $254$ ratings; untruncated) with Opus~5.5 and GPT-6 Astra ($200/200$ valid, zero tool calls verified on the $42$-file complement; \texttt{S20--S21}) flagged $11/100$ in union ($\kappa=0.679$; $0.383$ on the $58$ $5/5$ files).
-Phase-2 Lean~4.22.0 adjudication confirms strict defects in $7/100$ ($7.00\%$, CP95 $[2.86\%,13.89\%]$; $5/25$ tasks; $6/100$ silent), concentrated in the lowest rating band ($5/5$: $2/58=3.45\%$; $4.0$--$4.99$: $1/29=3.45\%$; $\le 3.99$: $4/13=30.77\%$; asymptotic Mann--Whitney Holm $p=0.037$, Fisher $p=0.0088$; $3/4$ low-band cases are $1/5$-rated missing-main-spec files).
-Yet $3/7$ hit files rated $5/5$ by an expert: the silent Fibonacci gap ($[5,5]$), a silent $[4,5]$ topological-sort bug (zero \texttt{sorry}, \texttt{List.permutations} returns \texttt{some [2,1,0]} vs.\ Python/gold \texttt{some [1,2,0]} on \texttt{[[],[],[0]]}), and a false Base32 \texttt{example} ($[5,5,5]$, $8\neq 16$; rejected via \texttt{native\_decide} with $14$ \texttt{sorry}s, missed by humans, \texttt{H4}, and Opus).
-Among $\le 3.99$ files, Lean adds one silent Fibonacci fuel-fallback bug ($[3,4,4]$, missed by \texttt{S16}: induction proves \texttt{prime\_fib n = 2} for $n>50$; $4/20$ \texttt{S16} low-rated verified, McNemar $p=0.50$).
-Phase-2 adjudication separates $4/11$ ($36.4\%$) strict union false positives: $3$ Astra outside-\texttt{Pre} \texttt{max\_element [] = 0} defaults (policy exclusion; literal-gold Astra $10/10$, union $10/11$) plus $1$ Opus misread refuted by line~$615$ \texttt{benchmark\_eq\_spec\_of\_valid} (McNemar raw $p=0.0625$, Holm $p=0.188$).
-Human means (AUROC $0.756$) and \texttt{H4} averaging ($0.820$, Holm $p=0.746$) rank severe defects yet miss high-rated failures; $5/100$ files have proof-body \texttt{sorry}s.
+% S20 and S21. Experiment 91, summary91.json and individual proof receipts.
+\paragraph{What the screens found.}
+Opus~5.5 and GPT-6 Astra screened all $100$ files ($25$ tasks, $254$ ratings) and flagged $11$ in total ($\kappa=0.679$).
+Adjudication confirmed seven strict defects across five tasks.
+Three other flags concerned defaults outside the valid input domain and one overlooked a theorem.
+Of $86$ files receiving at least one maximum rating, three had defects.
+Besides the Fibonacci gap, one file specified a valid topological order that differed from the required one and another asserted a false Base32 identity.
+
+% S22. Experiment 92, bounds.json, conditional and remove.
+\paragraph{Does the rating gradient survive within tasks?}
+The detected counts were $2/58$ at unanimous five, $1/29$ for means in $[4,5)$ and $4/13$ below four.
+The pooled trend passed its original test (Holm $p=0.037$).
+Only four tasks can change the trend statistic when we permute the detected labels within tasks.
+The exact upper tail is $120/2{,}304$ (Holm $p=0.104$).
+After excluding three tasks with missing main specifications, one informative task remains ($p=0.50$).
+
+% S22--S23. Experiment 92, paired gap, and Experiment 93, Transfer.covers.
+\paragraph{Which file could reverse a comparison?}
+We rank files by decreasing risk, taking lower predicted or observed mean ratings to indicate higher risk.
+For the seven detected defects, the area under the receiver operating characteristic curve (AUROC) is $0.820$ for averaging and $0.756$ for humans.
+The difference is uncertain ($95\%$ task bootstrap $[-0.049,0.211]$).
+Allowing one missed defect among the $89$ unflagged files gives a sharp difference range of $[-0.017,0.123]$ (\cref{app:missed}).
+One allocation ties and one reverses the ranking.
+The reversal requires a defect in a string-duplication file.
+Lean proves its character-list clause entails all five reference postconditions for any implementation.
+Thus a missing main guarantee in that file cannot explain a reversal.
+To protect the sign against \emph{any} number of missed defects, at least $34$ specifically chosen files would need definitive negative audits.
+The string proof addresses only one type of defect.

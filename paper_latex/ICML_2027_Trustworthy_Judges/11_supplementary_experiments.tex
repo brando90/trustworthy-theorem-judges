@@ -1097,9 +1097,9 @@ Because the $54$ unflagged files were not exhaustively proved complete in Lean, 
 \label{supp:fig:exp90_prev}
 \end{figure}
 
-\subsection{Experiment 91. Complete $100/100$ wild cohort audit, screener false-alarm elimination, and rating--defect calibration}
+\subsection{Experiment 91. Full-cohort screening, adjudication and detected defects}
 \label{supp:sec:91}
-To complete the entire canonical $254$-rating wild cohort without selection bias, we preregistered (\texttt{S21}) a matched full-file dual-family audit of all $N=42$ complementary non-unanimous-$5/5$ files ($14$ tasks, $104$ ratings; $29$ with mean $4.0$--$4.99$ [$28/42$ rated $5/5$ by at least one human expert], $10$ with mean $3.0$--$3.99$, and $3$ with mean $<3.0$; max combined size $104{,}574$ bytes; including all $20/20$ Experiment~86 low-rated files).
+To extend screening to the full $254$-rating cohort, we preregistered (\texttt{S21}) a matched full-file dual-family audit of all $N=42$ complementary non-unanimous-$5/5$ files ($14$ tasks, $104$ ratings; $29$ with mean $4.0$--$4.99$ [$28/42$ rated $5/5$ by at least one human expert], $10$ with mean $3.0$--$3.99$, and $3$ with mean $<3.0$; max combined size $104{,}574$ bytes; including all $20/20$ Experiment~86 low-rated files).
 Using the byte-identical Experiment~90 prompt template and zero human-rating disclosure, \texttt{claude-opus-5-5} ($42/42$, zero-tool flag; $30/42$ prior to and $12/42$ immediately after a 5-hour quota reset) and \texttt{gpt-6-astra} ($42/42$, \texttt{--disable shell\_tool --disable unified\_exec --json} logging zero runtime tool calls on $42/42$) completed $84/84$ new calls ($\$0.00$ cash spend), combining with Experiment~90 into $200/200$ homogeneous calls across all $100/100$ wild files ($25/25$ tasks).
 
 Across the $100$ files, the two screeners flagged $11/100$ files in union ($6/100$ intersection, Cohen's $\kappa=0.6795$; $\kappa=0.8056$ on the $42$ complement and $0.3830$ on the $58$ unanimous-$5/5$ files).
@@ -1110,10 +1110,10 @@ In addition to Experiment~90's two defects (\texttt{item094} and \texttt{item034
 (iii)~\texttt{item031} ($[1,1,1]$), \texttt{item065} ($[1,1]$), and \texttt{item069} ($[1,1,2]$): missing general main-function specifications ($3/3$ zero-axiom declarations).
 
 Across the $m=4$ preregistered Holm--Bonferroni tests ($\alpha=0.05$):
-\textbf{H91a is confirmed} (one-sided asymptotic Mann--Whitney trend raw $p=0.0092$, Holm $p=0.0367$; exact permutation check $p=0.0085$, Holm $p=0.034$; asymptotic Cochran--Armitage $Z=2.83$, $p=0.0023$; exact Fisher $\le 3.99$ vs.\ $5/5$ $p=0.0088$): strict defects are non-decreasing across strata and concentrated in the lowest band ($5/5$: $2/58=3.45\%$; $4.0$--$4.99$: $1/29=3.45\%$; $\le 3.99$: $4/13=30.77\%$, where $3/4$ are $1/5$-rated missing-main-spec files; silent-only $Z=3.37$, $p=0.0004$), yet $3/86$ ($3.49\%$) files rated $5/5$ by at least one expert carry strict defects ($2$ silent).
+\textbf{H91a passes the pooled analysis} (one-sided asymptotic Mann--Whitney trend raw $p=0.0092$, Holm $p=0.0367$; exact permutation check $p=0.0085$, Holm $p=0.034$; asymptotic Cochran--Armitage $Z=2.83$, $p=0.0023$; exact Fisher $\le 3.99$ vs.\ $5/5$ $p=0.0088$): strict defects are non-decreasing across strata and concentrated in the lowest band ($5/5$: $2/58=3.45\%$; $4.0$--$4.99$: $1/29=3.45\%$; $\le 3.99$: $4/13=30.77\%$, where $3/4$ are $1/5$-rated missing-main-spec files; silent-only $Z=3.37$, $p=0.0004$), yet $3/86$ ($3.49\%$) files rated $5/5$ by at least one expert carry strict defects ($2$ silent).
 For \textbf{H91b} (diagnostic support; discrete McNemar raw $p=0.0625$, Holm $p=0.1875$), unblinded Phase-2 adjudication separates $4/11$ ($36.4\%$) union flags as strict false positives ($4/93=4.30\%$ FA, CP95 $[1.18\%,10.65\%]$): $3$ \texttt{gpt-6-astra} flags on outside-\texttt{Pre} \texttt{max\_element [] = 0} defaults (\texttt{item016, item029, item100}, excluded by our strict policy rule---under the preregistered literal-gold sensitivity, Astra reaches $10/10$ precision and the union $10/11$) plus $1$ genuine \texttt{claude-opus-5-5} misread on \texttt{item093} (statistical quantiles, rated $[3,3]$), where Opus claimed every postcondition is vacuously guarded by \texttt{= .ok result ->} while missing verbatim line~$615$ \texttt{benchmark\_eq\_spec\_of\_valid}, contradicting Opus's error-returning \texttt{f\_bug} (\texttt{Item093OpusFPRefutation.lean}, $1/1$ zero-axiom declaration; \texttt{item093} does contain an unused line-$813$ \texttt{constant\_thm\_placeholder : True := trivial} and $5$ proof-body \texttt{sorry}s).
-We do not evaluate Phase-2 adjudication against its own ground-truth labels; the $25$-task bootstrap compares unverified union flags against the adjudicated strict reference ($\mathrm{FA}=4/93=4.30\%$, accuracy $96/100$, F1 $0.778$).
-For \textbf{H91c} (not confirmed; McNemar raw $p=0.50$, Holm $p=0.7458$), full-file auditing confirms $4/20$ ($20.0\%$) of Experiment~86's low-rated files (\texttt{item011} beyond \texttt{item031, item065, item069}), indicating that $16/20$ reflect rubric/completeness polish rather than wrong-program-admitting functional gaps.
+Coding every unflagged file as negative gives the following detection metrics ($\mathrm{FA}=4/93=4.30\%$, accuracy $96/100$, F1 $0.778$).
+For \textbf{H91c} (not confirmed; McNemar raw $p=0.50$, Holm $p=0.7458$), full-file auditing confirms $4/20$ ($20.0\%$) of Experiment~86's low-rated files (\texttt{item011} beyond \texttt{item031, item065, item069}), leaving $16/20$ without a confirmed strict defect.
 For \textbf{H91d} ($25$-task cluster bootstrap, Holm $p=0.7458$), human mean rating achieves AUROC $0.756$ $[0.522,1.000]$ (AP $0.516$) and the saved \texttt{H4} three-judge average achieves $0.820$ $[0.659,1.000]$ (AP $0.528$; Argon $0.546$, Opus $0.696$, Astra $0.833$; paired diff $-0.065$ $[-0.211,+0.049]$).
 Static reconciliation across all $100/100$ files ($254$ ratings) confirms $5/100$ files with proof-body \texttt{sorry}s, $98/100$ with \texttt{native\_decide}, $0/100$ custom \texttt{axiom}s, and $1/100$ unused \texttt{: True} placeholder (\texttt{item093}).
 Twelve \texttt{claude-opus-5-5} items ran a fourth post-reset attempt beyond the nominal three-attempt cap after hitting a 5-hour subscription quota limit; no additional direct API billing was incurred beyond existing subscriptions.
@@ -1124,3 +1124,62 @@ Twelve \texttt{claude-opus-5-5} items ran a fourth post-reset attempt beyond the
 \caption{Experiment~91 complete $100/100$ wild VeriBench audit ($25$ tasks, $254$ ratings, $200/200$ frontier calls, Core Lean~4.22.0). (a)~Strict ($7/100$) and silent ($6/100$) verified statement-defect prevalence is concentrated in the lowest human rating stratum (Holm $p=0.037$). (b)~Unverified screeners disagree ($\kappa=0.68$) and incur $4/11$ ($36.4\%$) strict union false positives under Phase-2 adjudication ($3$ outside-\texttt{Pre} defaults plus $1$ Opus misread; under literal-gold sensitivity Astra reaches $10/10$). (c)~$25$-task cluster-bootstrapped AUROC for predicting the $7/100$ verified defects.}
 \label{supp:fig:exp91_full100}
 \end{figure}
+
+\clearpage
+\subsection{Experiment 92. Conditional trends and missed defects}
+\label{supp:sec:92}
+We fixed this analysis after observing the pooled results in Experiment~91.
+We matched all $200$ successful screen records to the same $100$ files and checked all $300$ source hashes.
+For the primary bounds we treat the four rejected flags as fixed negatives and vary only the $89$ double negatives.
+We reuse the mean rating and the mean of three rating forecasts at their stored precision.
+Neither ranking uses a newly fitted estimator.
+
+\paragraph{Conditioning on the task.}
+Give the three rating groups, from highest to lowest, weights $0,1,2$.
+Sum these weights over detected defects.
+Under the reference null, all placements of a task's observed defect count among its four files are equally likely, independently across tasks.
+We convolve their exact distributions, counting tied allocations separately.
+Task conditioning removes shifts between tasks but cannot guarantee exchangeability of generators or raters.
+We adjust the two one-sided tests together using Holm's procedure.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Panel & Files & Defects & Informative tasks & Sum (null mean) & Upper tail & Holm $p$\\
+\midrule
+Full & 100 & 7 & 4/25 & 9 (6.5) & 120/2,304 & 0.1042\\
+Excluding three tasks & 88 & 3 & 1/22 & 2 (1.5) & 12/24 & 0.5000\\
+\bottomrule
+\end{tabular}
+\end{center}
+The excess per detected defect is $0.357$ and $0.167$ bands, respectively.
+We remove whole tasks with a missing main specification, including an additional ordering defect on one of those tasks.
+Only the prime-Fibonacci task still contributes a variable sum after exclusion.
+Neither test meets $0.05$.
+The low number of informative tasks limits what these tests establish about the absence of a trend.
+
+\paragraph{Sharp sensitivity ranges.}
+The first possible AUROC at or below $0.5$ occurs at five misses for the three-judge average and eight for humans.
+Both counts persist if at most one missed file is allowed per task.
+In that case we first take the relevant extremum within each task, then select the $k$ most adverse tasks.
+If any of the other $93$ files can instead hide a defect, one miss can still reverse the ranking, but a different file attains the lower endpoint.
+Deleting one whole task gives observed differences between $0.0088$ and $0.1110$ and one-miss lower endpoints between $-0.0880$ and $-0.0028$.
+The one-miss scenario at the string file yields $0.7432$ versus $0.7602$.
+We do not infer a probability from the fraction of reversing assignments.
+
+\paragraph{Two different review goals.}
+The targeted calculation in \cref{app:missed} only protects the sign given definitive negative audits.
+To exclude even one hidden defect at a one-sided $5\%$ level after zero discoveries in a uniform sample of $n$ files without replacement, the worst-case miss probability is $(89-n)/89$.
+This falls from $5/89$ to $4/89$ between $84$ and $85$ reviews.
+Both calculations assume perfect adjudication.
+Neither set of audits was conducted.
+
+\subsection{Experiment 93. Proof scope and controls}
+We fixed the proof target after enumerating the $89$ single misses.
+The candidate's first clause and all five reference clauses were checked by definitional equality at their original functions, then compared after abstracting the output function.
+The formal implication and its premises appear in \cref{app:missed}.
+We also linked the imperative implementations using their existing equivalence proofs.
+The temporary assembly omits evaluation commands, names candidate examples and replaces native decision by kernel decision in their proofs.
+All $10$ transfer and control declarations, $31$ named candidate theorems and $24$ candidate examples use at most standard axioms.
+The three reference linter warnings do not affect these checks.
+No assertion about user intent or other files follows.
