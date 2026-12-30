@@ -5,14 +5,14 @@
 **TLDR:** A single missed defect could reverse the ordering of forecasts and human ratings. A [proof of coverage for that file](../93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026/results.md) rules out one explanation for the reversal. [Dated notes](https://docs.google.com/document/d/1TgQybJdr1_5gZq0szhU2mi1xyD_rhWrx2plfNyoT2jc/edit?tab=t.vky9e2cigzmv).
 
 **Status:** RUNNING (started 12-30-2026 15:33 CST)
-**Last updated:** 12-30-2026 16:10 CST
+**Last updated:** 12-30-2026 16:18 CST
 
 | Phase | Status | Evidence |
 |---|---|---|
 | Design | DONE | [Pre-analysis plan](PREREG.md) on the opened 100-file panel |
 | Sharp bounds | DONE | [All scenarios](bounds.json), one reversal and one tie in 89 single-miss scenarios |
 | Within-task comparison | DONE | Two exact tests with Holm correction |
-| Original Lean files | IN PROGRESS | Both controls passed. 70/100 attempted as of this checkpoint. Retain every timeout separately. |
+| Original Lean files | IN PROGRESS | Both controls passed. 88/100 attempted as of this checkpoint. Retain every timeout separately. |
 | Paper and review | DRAFT | Conclusion on page 8, Appendix H on page 14. Review pending. |
 
 ## What changes when both screeners miss a defect?
