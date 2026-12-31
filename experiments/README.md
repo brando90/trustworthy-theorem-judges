@@ -8,6 +8,7 @@
 
 | Home | Purpose and status |
 | --- | --- |
+| [95. Training on seven shared families](95_swap_training_cohorts_within_seven_shared_families_start_30Dec2026/results.md) | Planned comparison of all 128 cohort assignments on the same target files. |
 | [94. Two proposed judges across cohorts](94_test_two_judges_across_cohorts_with_12_training_families_start_30Dec2026/results.md) | Preregistered diagnostic of ratings on unseen families with matched training budgets. |
 | [93. The sole strict reversal and its reference contract](archive/93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026_end_30Dec2026/results.md) | Completed 12-30-2026. The selected file's character-list requirement entails all five reference clauses. Other defect types remain open. |
 | [92. Missed defects and judge rankings on 100 Lean files](archive/92_bound_judge_rank_reversals_under_missed_defects_on_100_files_start_30Dec2026_end_30Dec2026/results.md) | Completed 12-30-2026. One reversal and one tie in 89 assignments. The rating trend weakens within tasks. Timeouts remain unresolved. |
