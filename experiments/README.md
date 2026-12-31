@@ -8,6 +8,7 @@
 
 | Home | Purpose and status |
 | --- | --- |
+| [96. Offline Opus harness and Argon label control audit](96_audit_opus_harness_and_argon_label_control_offline_start_31Dec2026/README.md) | Retrospective receipt audit and synthetic regression fixtures for two open Experiment 39 prerequisites. |
 | [95. Training on seven shared families](archive/95_swap_training_cohorts_within_seven_shared_families_start_30Dec2026_end_30Dec2026/results.md) | Completed 12-30-2026. The switch to the other training cohort raised error on both targets. The comparison of mixed training with averaging remains unresolved. |
 | [94. Two proposed judges across cohorts](archive/94_test_two_judges_across_cohorts_with_12_training_families_start_30Dec2026_end_30Dec2026/results.md) | Completed 12-30-2026. The distributional model lost to averaging under transfer. Incomplete ordinal convergence makes the decision provisional. |
 | [93. The sole strict reversal and its reference contract](archive/93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026_end_30Dec2026/results.md) | Completed 12-30-2026. The selected file's character-list requirement entails all five reference clauses. Other defect types remain open. |
