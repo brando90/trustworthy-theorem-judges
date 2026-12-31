@@ -8,6 +8,8 @@
 
 | Home | Status |
 | --- | --- |
+| [95. Training on seven shared families](95_swap_training_cohorts_within_seven_shared_families_start_30Dec2026_end_30Dec2026/results.md) | Completed 12-30-2026. The switch to the other training cohort raised error on both targets. The comparison of mixed training with averaging remains unresolved. |
+| [94. Two proposed judges across cohorts](94_test_two_judges_across_cohorts_with_12_training_families_start_30Dec2026_end_30Dec2026/results.md) | Completed 12-30-2026. The distributional model lost to averaging under transfer. Incomplete ordinal convergence makes the decision provisional. |
 | [93. The sole strict reversal and its reference contract](93_check_gold_contract_on_the_single_rank_reversing_file_start_30Dec2026_end_30Dec2026/results.md) | Completed 12-30-2026. The selected file's character-list requirement entails all five reference clauses. Other defect types remain open. |
 | [92. Missed defects and judge rankings on 100 Lean files](92_bound_judge_rank_reversals_under_missed_defects_on_100_files_start_30Dec2026_end_30Dec2026/results.md) | Completed 12-30-2026. One reversal and one tie in 89 assignments. The rating trend weakens within tasks. Timeouts remain unresolved. |
 | [89. Task families and the effect of Lean examples](89_test_judge_transfer_to_unseen_task_families_and_effect_of_lean_examples_start_26Dec2026_end_26Dec2026/results.md) | Moved on 12-26-2026 from `experiments/89_test_judge_transfer_to_unseen_task_families_and_effect_of_lean_examples_start_26Dec2026/`. Historical family transfer, 60 new forecasts and all-input Lean equalities are complete. Independent human confirmation remains open. |

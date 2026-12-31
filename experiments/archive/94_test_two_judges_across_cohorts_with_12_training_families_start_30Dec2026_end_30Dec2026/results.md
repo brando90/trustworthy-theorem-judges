@@ -1,15 +1,15 @@
 # Training cohort and specification judge accuracy (12-30-2026)
 
-**Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/94_test_two_judges_across_cohorts_with_12_training_families_start_30Dec2026/results.md>
+**Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/archive/94_test_two_judges_across_cohorts_with_12_training_families_start_30Dec2026_end_30Dec2026/results.md>
 
-**Status:** RUNNING (started 12-30-2026 23:09 CST)
-**Last updated:** 12-30-2026 23:23 CST
+**Status:** DONE (started 12-30-2026 23:09 CST)
+**Last updated:** 12-30-2026 23:33 CST
 
 | Phase | Status | Evidence |
 |---|---|---|
 | Design | DONE | [Plan committed before fits](https://github.com/brando90/trustworthy-theorem-judges/commit/7cbfa4fe) |
 | Matched fits and full-source checks | DONE | [2,150 optimizer outcomes](fits.csv) and [7,525 prediction rows](predictions.csv) |
-| Paper and verification | IN PROGRESS | Isolated replay passed. See [checkpoint](CKPT_wave4.md) |
+| Paper and verification | DONE | Isolated replay passed. See [checkpoint](CKPT_wave4.md) |
 
 The distributional judge had a lower family-weighted ranked probability score (RPS) than averaging when fitted within the cohort (0.07009 versus 0.07955) but a higher one after transfer (0.11259). The same-cohort advantage reverses with file weighting (0.08351 versus 0.07797). Neither proposed recipe cleared the historical screen. All decisions are **provisional** under the registered convergence rule. The prospective human study remains sealed.
 
@@ -35,5 +35,11 @@ With all eligible files and both cohorts pooled, family-weighted scores were 0.0
 For fixed predictions, replacing a common fraction of every file's rating distribution by that file's most favorable alternative can erase the gap at 39.12% for ordinal and 27.94% for distributional. We average the paired loss differences across fits before choosing a label per file. This is an adversarial bound, not an estimate of rater behavior.
 
 At 51 independent families, the planning approximation gives detectable gaps of 0.02039 and 0.01157 at 80% power and two-sided 5%, or 0.02430 and 0.01379 with four comparisons. Both adjusted figures exceed 0.01 and fall below 0.0351. The original 51-family proposal targeted a constant. These are sensitivity calculations using historical family variation, not measured power for fresh ratings or evidence of sign-off.
+
+### Reproduction · 12-30-2026
+
+[Original plan](https://github.com/brando90/trustworthy-theorem-judges/blob/7cbfa4fe/experiments/94_test_two_judges_across_cohorts_with_12_training_families_start_30Dec2026/PREREG.md) · [Dated notes](https://docs.google.com/document/d/1GM-v0R-TIqbNKJSktfu-jUbgvT3zsvM3bVm3YezdcwY) · [Technical report](../../../paper_latex/mega_tech_report/mega_tech_report.pdf) · [Numerical package](../../../paper_latex/ICML_2027_Trustworthy_Judges/training_cohorts.zip)
+
+Extract the package into an empty directory. Run `python -I -B verify.py` there with Python 3.11.6, NumPy 2.2.6 and SciPy 1.16.3. The isolated run reproduced all 4,710 fits and six comparisons. In a full checkout, run `python experiments/archive/95_swap_training_cohorts_within_seven_shared_families_start_30Dec2026_end_30Dec2026/verify_numbers.py` from the repository root with PyMuPDF also installed. It independently checks the score, intervals and printed values. No API calls, cluster jobs or new human ratings. Cost $0.00.
 
 **TLDR-end:** [trustworthy-theorem-judges: Wave 4] Neither recipe passed the transfer screen. Only one converged throughout. Fresh human validation remains open.

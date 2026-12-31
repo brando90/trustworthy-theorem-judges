@@ -1,16 +1,16 @@
 # Changing the training cohort within seven shared task families (12-30-2026)
 
-**Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/95_swap_training_cohorts_within_seven_shared_families_start_30Dec2026/results.md>
+**Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/archive/95_swap_training_cohorts_within_seven_shared_families_start_30Dec2026_end_30Dec2026/results.md>
 
-**Status:** RUNNING (started 12-30-2026 23:15 CST)
+**Status:** DONE (started 12-30-2026 23:15 CST)
 
-**Last updated:** 12-30-2026 23:23 CST
+**Last updated:** 12-30-2026 23:33 CST
 
 | Phase | Status | Evidence |
 |---|---|---|
 | Design following Experiment 94 | DONE | [Plan committed before swaps](https://github.com/brando90/trustworthy-theorem-judges/commit/4865820f) |
 | Source assignments | DONE | [All 2,560 converged fits](swaps.npz) and [metrics](summary.json) |
-| Verification and paper | IN PROGRESS | Isolated replay passed. [Checkpoint](CKPT_swaps.md) |
+| Verification and paper | DONE | Isolated replay passed. [Checkpoint](CKPT_swaps.md) |
 
 The same distributional judge predicted coverage ratings less accurately when trained on the opposite cohort, even with identical training family names. The mean penalty was **+0.03263** ranked probability score (RPS), with a corrected interval of **[+0.01538, +0.05224]**. Mixing training cohorts did not reliably beat the simple average of three judges. These are previously examined files. The proposed human study stays sealed.
 
@@ -39,8 +39,14 @@ In each of 20 draws we sampled an older and a newer task within each shared fami
 
 The older target contains 27 files on nine tasks in eight families, with 75 ratings. The newer target contains 40 files on ten tasks in ten families, with 100 ratings. The two cohorts contribute equally after averaging over families within cohort. This 175-rating target comes from the 445-rating snapshot, not the later 449-rating snapshot. The baseline uses cached Argon, Opus and Astra probabilities. The fit uses the fixed distributional recipe from Experiment 39. The data include Argon's failed prompt control and two Opus clients. No new generation, outreach, GPU jobs or paid calls. The [metrics file](summary.json) also gives file-weighted RPS, natural-log loss, total variation, average ratings, bias, mean absolute error and Pearson, Spearman and Kendall correlations.
 
-Training on older examples alone gave the distributional judge 0.09523 on the older target and 0.06767 on the newer one. With newer examples alone the corresponding scores were 0.12565 and 0.03283. In particular, transfer worsens this judge relative to its own same-cohort score in both directions, yet on the older target its transfer point estimate is still slightly below the average's 0.12895. A transfer penalty does not imply that averaging always wins.
+Training on older examples alone gave the distributional judge 0.09523 on the older target and 0.06767 on the newer one. With newer examples alone the corresponding scores were 0.12564 and 0.03283. In particular, transfer worsens this judge relative to its own same-cohort score in both directions, yet on the older target its transfer point estimate is still slightly below the average's 0.12895. A transfer penalty does not imply that averaging always wins.
 
 **Scope.** This follow-up selected the convergent recipe after seeing Experiment 94. It neither revises that analysis nor provides independent replication. Matching family names and file counts still permits changes in tasks, solver behavior, rating density and raters. This is a sensitivity analysis for the proposed study, not authority to change production weights.
+
+### Reproduction · 12-30-2026
+
+[Original plan](https://github.com/brando90/trustworthy-theorem-judges/blob/4865820f/experiments/95_swap_training_cohorts_within_seven_shared_families_start_30Dec2026/PREREG.md) · [Dated notes](https://docs.google.com/document/d/1GM-v0R-TIqbNKJSktfu-jUbgvT3zsvM3bVm3YezdcwY) · [Technical report](../../../paper_latex/mega_tech_report/mega_tech_report.pdf) · [Numerical package](../../../paper_latex/ICML_2027_Trustworthy_Judges/training_cohorts.zip)
+
+Extract the package into an empty directory. Run `python -I -B verify.py` there with Python 3.11.6, NumPy 2.2.6 and SciPy 1.16.3. The isolated run reproduced all 4,710 fits and six comparisons. In a full checkout, run `python experiments/archive/95_swap_training_cohorts_within_seven_shared_families_start_30Dec2026_end_30Dec2026/verify_numbers.py` from the repository root with PyMuPDF also installed. It independently checks the score, intervals and printed values. No API calls, cluster jobs or new human ratings. Cost $0.00.
 
 **TLDR-end:** [trustworthy-theorem-judges: Wave 4] Across 18 target families the training cohort mattered. Mixing cohorts did not establish a gain over averaging.
