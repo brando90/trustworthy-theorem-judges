@@ -52,7 +52,7 @@ The $500$ splits share partitions across methods, whereas the nested evaluation 
 % Provenance: 87 summary.json transfer, selection only on the source cohort.
 \paragraph{Transfer to a different cohort.}
 We fit each model on one cohort and evaluate on the other, then reverse their roles.
-All fitted methods use the same five source-task folds and select among five penalties by validation RPS.
+The fits in \cref{tab:transfer} use five source-task folds to choose among five penalties by validation RPS.
 % Experiment 50 historical prompt exposure and Experiment 89 subset checks.
 The prompt was developed using older raters' explanations.
 The reverse transfer therefore evaluates an exposed target even though its ratings never enter fitting.
@@ -98,25 +98,23 @@ These comparisons condition on the available forecasts and fitted parameters.
 They cannot separate changes in task mix, solver behavior, rubric interpretation or raters.
 
 % Experiment 88 refit.json. Every source omission reselects and refits.
-\paragraph{Does the ranking depend on one task?}
-We delete one training task, repeat validation and fitting, then drop one target task.
-Each direction yields $25\times25$ overlapping comparisons.
-The six-feature RPS fit loses to the average in all of them, by $0.290$--$0.446$ on newer targets and $0.024$--$0.052$ on older targets.
-The fitted mixture also loses throughout.
-In contrast, the ordering of RPS training and fitted Pearson reverses in $103/625$ and $56/625$ comparisons.
-Deleting a training task alone suffices for a reversal in each direction.
-These ranges measure sensitivity to deletion on the observed cohorts.
+\paragraph{Sensitivity to task selection.}
+Dropping one source task, repeating selection and fitting, then dropping one target task gives $625$ comparisons per direction.
+Both the six-feature RPS fit and fitted mixture lose to averaging throughout.
+The ranking of RPS and fitted Pearson reverses in $103/625$ and $56/625$ comparisons.
+% Experiment 89 family.json and regroup.json.
+Removing the seven shared algorithm families from the targets leaves $40$ newer and $27$ older files.
+The mixture still loses by $0.0166$ and $0.0098$ RPS (family bootstrap intervals $[0.0051,0.0280]$ and $[0.0013,0.0199]$).
+Broader families leave the older comparison unresolved.
+Argon failed a prompt check and Opus used two clients (\cref{app:robust}).
 
-% Experiment 89 family.json, family definitions fixed in the November amendment.
-\paragraph{Removing related tasks.}
-Of $25$ algorithm families, seven appear in both cohorts.
-Excluding those seven from each target leaves $40$ newer and $27$ older files.
-The fitted mixture still loses to averaging by $0.0166$ and $0.0098$ RPS, respectively.
-The paired $95\%$ intervals from resampling whole target families are $[0.0051,0.0280]$ and $[0.0013,0.0199]$.
-The six-feature fit also loses in both directions.
-Broader family boundaries leave the mixture comparison on older files unresolved ($+0.0071$, $[-0.0008,0.0167]$).
-Argon failed a prompt check and Opus used two clients.
-Using Astra alone, fitting still increases error on newer files, but the older-file interval crosses zero (\cref{app:robust}).
+% Provenance: Experiments 94 and 95 summary.json. Separate 445-rating snapshot.
+\paragraph{Does the training cohort matter for the same families?}
+On an earlier snapshot, we train a distributional judge on three files from each of the seven shared families.
+We vary which cohort supplies each family and evaluate on the other $18$ families ($67$ files, $175$ ratings).
+Switching all seven sources from the target cohort to the opposite one increases RPS by $0.0304$ on older and $0.0348$ on newer files.
+The mean increase is $0.0326$ (paired $97.5\%$ interval $[0.0154,0.0522]$).
+Mixing sources improves on averaging for older files but hurts for newer ones, leaving the mean difference unresolved (supplement, Experiments~94--95).
 
 \begin{figure*}[t]
   \centering

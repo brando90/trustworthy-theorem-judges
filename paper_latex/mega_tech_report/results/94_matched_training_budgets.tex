@@ -1,0 +1,43 @@
+%% title: How training cohort affects two proposed coverage judges (12-30-2026)
+%% result-date: 12-30-2026
+%% result-time: 23:13
+%% experiment: 94_test_two_judges_across_cohorts_with_12_training_families_start_30Dec2026_end_30Dec2026
+%% headline: Neither recipe beat averaging under transfer. The ordinal optimizer failed to converge in 453 of 1,075 fits, so we retain the forecasts and mark decisions provisional.
+
+\subsection*{What did the training budget control?}
+Experiment~39 proposed two models for predicting human coverage ratings.
+We held out each of $25$ task families across both cohorts on the previously examined panel of $445$ ratings, $175$ files and $50$ tasks.
+We drew $12$ other families, one task per family and three files per task from each source, $20$ times.
+We fit the same two model specifications to the same files, standardizing and fitting priors on training files alone.
+Each ordinal fit mixes its prediction with $25\%$ of the training marginal.
+The distributional fit combines log probabilities and structural features.
+Both use cross-entropy.
+The comparator averages three cached forecasts from Astra, Argon and Opus.
+
+\subsection*{Which fit predicts the held family?}
+We average individual-rating ranked probability score (RPS) within file, within family and then over families, averaging losses over training draws.
+Positive differences mean higher loss on the same target files.
+
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Opposite cohort minus comparator & Mean & Adjusted interval & Positive families\\
+\midrule
+Ordinal minus average & $0.15871$ & $[0.13421,0.18454]$ & $25/25$\\
+Ordinal minus same cohort & $0.15239$ & $[0.10627,0.19670]$ & $24/25$\\
+Distributional minus average & $0.03304$ & $[0.01982,0.04865]$ & $22/25$\\
+Distributional minus same cohort & $0.04250$ & $[0.02510,0.05944]$ & $22/25$\\
+\bottomrule
+\end{tabular}
+
+\medskip
+Intervals resample target families $50{,}000$ times, with Bonferroni adjustment for four comparisons ($98.75\%$ each).
+They condition on the overlapping fits.
+With same-cohort training the distributional score of $0.07009$ beats $0.07955$ for averaging under family weighting, but loses under file weighting ($0.08351$ versus $0.07797$).
+
+\subsection*{Failure accounting and study design}
+All $1{,}075$ distributional fits converged.
+Only $498/500$ older-source and $72/500$ newer-source matched ordinal fits converged, plus $52/75$ full-data checks.
+We kept all forecasts.
+At $51$ independent families, a normal planning approximation with $80\%$ power and four comparisons gives detectable gaps of $0.01379$ for the distributional model and $0.02430$ for ordinal.
+The original sample size targeted a constant.
+These data do not establish the precision of a prospective comparison against averaging.

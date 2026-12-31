@@ -1207,3 +1207,117 @@ The temporary assembly omits evaluation commands, names candidate examples and r
 All $10$ transfer and control declarations, $31$ named candidate theorems and $24$ candidate examples use at most standard axioms.
 The three reference linter warnings do not affect these checks.
 No assertion about user intent or other files follows.
+
+\clearpage
+% Provenance: Experiment 94, PREREG.md, fits.csv, predictions.csv and summary.json.
+\subsection{Experiment 94. Do the proposed judges beat averaging with matched training budgets?}
+\label{app:traincohorts}
+
+A future test of coverage forecasts needs a comparator that can use the candidate file.
+A constant ignores the file, while an average of three judges can respond to it.
+We examined two fixed model specifications proposed for that test.
+Our diagnostic uses an earlier snapshot of the same $175$ files, with $195$ older and $250$ newer ratings.
+Four later ratings in the main $449$-rating analysis are absent here.
+The original fits, prompts and data had already been examined.
+We recorded the design before these refits and kept the prospective study closed.
+
+\paragraph{Models and splits.}
+The ordinal model uses five judge scores and four structural features, mixing its forecast with $25\%$ of the training marginal.
+The distributional model pools three log probability vectors with eight features affecting location and spread.
+Both minimize cross-entropy with fixed settings.
+The distributional model uses penalties of $0.30$ on the weights and $0.05$ on the intercepts.
+We recompute normalization and priors within each training set.
+The comparator is the same unfitted arithmetic mean as in \cref{tab:transfer}.
+Neither the differing Opus clients nor the failed Argon control has been resolved.
+
+We hold out each of $25$ families in both cohorts at once.
+Within each source cohort, each draw samples $12$ other families, one task per family and three files per task.
+The two models share these $36$ training files.
+We keep all ratings per file, giving $93$--$102$ older or $82$--$96$ newer training ratings.
+Both models predict every file in the held family on each of $20$ draws.
+We average individual-rating losses within file, then files within family, then families equally.
+We average losses across draws, so a draw is neither an independent target nor an additional judge in an ensemble.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Transferred model minus comparator & Mean RPS gap & $95\%$ interval & $98.75\%$ interval & Positive families\\
+\midrule
+Ordinal minus average & $+0.15871$ & $[0.13914,0.17891]$ & $[0.13421,0.18454]$ & $25/25$\\
+Ordinal minus same cohort & $+0.15239$ & $[0.11666,0.18700]$ & $[0.10627,0.19670]$ & $24/25$\\
+Distributional minus average & $+0.03304$ & $[0.02241,0.04485]$ & $[0.01982,0.04865]$ & $22/25$\\
+Distributional minus same cohort & $+0.04250$ & $[0.02887,0.05576]$ & $[0.02510,0.05944]$ & $22/25$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Scope of the comparisons.}
+The intervals use $50{,}000$ paired resamples of target families with the fits fixed (seed $94030$).
+The $98.75\%$ intervals apply a Bonferroni correction for four contrasts.
+The overlapping training sets limit interpretation beyond the observed forecasts.
+All $1{,}000$ distributional refits converged.
+Only $498/500$ older-source and $72/500$ newer-source ordinal fits converged.
+We retained every returned forecast and treat the decisions as provisional under the recorded rule.
+Using all eligible files for each source and for the pooled source gave $150$ further fits, with $23$ additional ordinal failures.
+The distributional model scored $0.09216$ with the opposite source and $0.07267$ with both.
+
+\paragraph{What changes the ordering?}
+With matched training budgets the distributional model scores $0.07009$ within cohort versus $0.07955$ for the average.
+Giving files equal weight instead reverses that ordering ($0.08351$ versus $0.07797$).
+With the opposite source it loses under either weighting ($0.11259$ and $0.12644$, respectively).
+For each file we also computed the paired loss at every possible rating, averaging over fitted models before choosing the most favorable rating.
+With predictions held fixed, interpolating toward that rating on every file first erases the transfer gap against averaging at $27.94\%$ replacement mass for the distributional model and $39.12\%$ for the ordinal model.
+These are worst-case changes in rating distributions, not observed changes in human behavior.
+
+\paragraph{Planning.}
+The proposed $51$ test families were sized for a comparison with a constant.
+At that size the observed standard deviations of family differences against averaging imply detectable gaps of $0.01157$ (distributional) and $0.02039$ (ordinal) under an independent-family normal approximation with $80\%$ power and two-sided size $0.05$.
+The four-comparison correction raises these to $0.01379$ and $0.02430$.
+These sensitivity calculations do not establish the power of a new study.
+
+\clearpage
+% Provenance: Experiment 95, PREREG.md, swaps.npz and summary.json.
+\subsection{Experiment 95. Swapping the training cohort within each shared family}
+\label{app:swaps}
+
+Matching the number of families leaves open whether one training set contained easier kinds of tasks.
+We therefore varied the source within each of the seven families represented in both cohorts.
+After seeing Experiment~94 we chose its consistently convergent distributional model and recorded this separate analysis before running it.
+This follow-up reuses historical ratings and cannot independently validate the selected model.
+
+\paragraph{All source assignments.}
+For each shared family we sample one task from each cohort and three files per task.
+A model sees one of the two three-file blocks from each family.
+We fit all $2^7=128$ assignments on the same sampled blocks, then repeat the design for $20$ draws in total.
+All $2{,}560$ fits converge.
+We hold out all $18$ families found in just one cohort.
+These comprise $27$ files with $75$ ratings on nine older tasks in eight families and $40$ files with $100$ ratings on ten newer tasks in ten families.
+We average within files, within families and within cohorts successively, then weight the two cohorts equally.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/training_cohorts.pdf}
+\caption{How the training source changes rating forecasts.
+Left, each point averages losses over all assignments with the indicated number of newer blocks, then over draws.
+Below zero the fitted model beats the unfitted average.
+Right, the two prespecified contrasts use paired family resampling within each target cohort.
+The intervals condition on the training families, fitted models and observed ratings.}
+\label{fig:traincohorts}
+\end{figure}
+
+\paragraph{A transfer penalty in both directions.}
+On the older target the loss rises from $0.09523$ with older training examples to $0.12565$ with newer ones.
+On the newer target it rises from $0.03283$ with newer examples to $0.06767$ with older ones.
+The penalty averages $0.03263$ ($95\%$ interval $[0.01728,0.04959]$, adjusted $97.5\%$ interval $[0.01538,0.05224]$).
+This comparison is against the same model trained within cohort.
+On the older target the transferred model still scores slightly below the average's $0.12895$.
+
+\paragraph{Can mixing sources help?}
+We average the losses of the $70$ assignments with three or four newer blocks.
+Their mean RPS is $0.11143$ on the older target and $0.04142$ on the newer one.
+Against averaging ($0.12895$ and $0.03409$), the differences have opposite signs ($-0.01752$ and $+0.00733$).
+The mean is $-0.00509$ ($95\%$ interval $[-0.01666,0.00607]$, adjusted $97.5\%$ interval $[-0.01822,0.00753]$).
+The adjusted intervals use Bonferroni correction for two questions and $50{,}000$ paired bootstrap draws of eight older and ten newer families separately (seed $951231$).
+Reusing the same training family names still permits different tasks, solver behavior, rating density and raters.
+The design cannot assign the penalty to one of those factors.

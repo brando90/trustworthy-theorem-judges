@@ -1,6 +1,6 @@
 # Training cohort and proposed judges (12-30-2026)
 Created: 12-30-2026 23:09 CST
-Last updated: 12-30-2026 23:14 CST
+Last updated: 12-30-2026 23:23 CST
 
 ## Goal
 Stress-test the Experiment 39 recipes without opening the reserved human study.
@@ -24,3 +24,4 @@ Choose the prospective claim, precision and workload before any new human collec
 12-30-2026 23:09 CST -- Checked Wave 3 on main and froze the design before new fits or tests.
 12-30-2026 23:12 CST -- 7cbfa4fe on main before all refits. Input hashes and score controls passed. Run start accepted by SMTP. First four blocks recorded.
 12-30-2026 23:14 CST -- All 25 blocks complete. Four positive conditional intervals. No new spend or jobs.
+12-30-2026 23:23 CST -- Isolated numerical package reproduced 4,710 fits, all six contrasts and all optimizer counts. Main text ends on page 8. Supplement 56 pages and report 89 pages.

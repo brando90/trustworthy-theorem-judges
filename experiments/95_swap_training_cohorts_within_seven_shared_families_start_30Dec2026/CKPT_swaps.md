@@ -1,6 +1,6 @@
 # Training on seven shared families (12-30-2026)
 Created: 12-30-2026 23:15 CST
-Last updated: 12-30-2026 23:17 CST
+Last updated: 12-30-2026 23:23 CST
 
 ## Goal
 Separate training family composition from the cohort comparison.
@@ -23,3 +23,4 @@ None for this diagnostic.
 ## Log
 12-30-2026 23:15 CST -- Froze the family-matched design after Experiment 94 and before swap calculations.
 12-30-2026 23:17 CST -- Preregistration 4865820f on main before all swaps. Both tests complete. No pending jobs.
+12-30-2026 23:23 CST -- Isolated numerical package reproduced 4,710 fits, all six contrasts and all optimizer counts. Main text ends on page 8. Supplement 56 pages and report 89 pages.

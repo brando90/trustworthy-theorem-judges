@@ -4,13 +4,13 @@
 
 **Status:** RUNNING (started 12-30-2026 23:15 CST)
 
-**Last updated:** 12-30-2026 23:17 CST
+**Last updated:** 12-30-2026 23:23 CST
 
 | Phase | Status | Evidence |
 |---|---|---|
 | Design following Experiment 94 | DONE | [Plan committed before swaps](https://github.com/brando90/trustworthy-theorem-judges/commit/4865820f) |
 | Source assignments | DONE | [All 2,560 converged fits](swaps.npz) and [metrics](summary.json) |
-| Verification and paper | IN PROGRESS | [Checkpoint](CKPT_swaps.md) |
+| Verification and paper | IN PROGRESS | Isolated replay passed. [Checkpoint](CKPT_swaps.md) |
 
 The same distributional judge predicted coverage ratings less accurately when trained on the opposite cohort, even with identical training family names. The mean penalty was **+0.03263** ranked probability score (RPS), with a corrected interval of **[+0.01538, +0.05224]**. Mixing training cohorts did not reliably beat the simple average of three judges. These are previously examined files. The proposed human study stays sealed.
 

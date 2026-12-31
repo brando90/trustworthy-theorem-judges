@@ -1,0 +1,43 @@
+%% title: Changing the source cohort within seven training families (12-30-2026)
+%% result-date: 12-30-2026
+%% result-time: 23:16
+%% experiment: 95_swap_training_cohorts_within_seven_shared_families_start_30Dec2026_end_30Dec2026
+%% headline: Training on the opposite cohort increased loss on both targets. Mixing cohorts helped on older files and hurt on newer ones.
+
+\subsection*{What does holding the family names fixed change?}
+Following Experiment~94 we chose the distributional model because it converged throughout.
+We froze this separate analysis before fitting.
+From each shared family we sampled one older and one newer task with three files each.
+Each fit used $21$ files, taking one block from each family.
+We evaluated every one of the $128$ assignments for each of $20$ draws.
+All $2{,}560$ fits converged.
+The $18$ remaining families contain $67$ files with $175$ ratings, drawn from the earlier $445$-rating panel.
+
+\subsection*{The two target cohorts respond differently}
+Lower ranked probability score is better.
+We average individual losses within file, then files within family and families within target.
+The mixed row averages losses over the $70$ assignments with three or four newer blocks.
+
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Training examples & Older target & Newer target\\
+& $8$ families, $27$ files & $10$ families, $40$ files\\
+\midrule
+Only older & $0.09523$ & $0.06767$\\
+Mixed & $0.11143$ & $0.04142$\\
+Only newer & $0.12565$ & $0.03283$\\
+Unfitted average & $0.12895$ & $0.03409$\\
+\bottomrule
+\end{tabular}
+
+\medskip
+Switching from the same to the opposite source raises loss by $0.03041$ on the older target and $0.03484$ on the newer one.
+With equal cohort weights the increase is $0.03263$ ($97.5\%$ interval $[0.01538,0.05224]$).
+Relative to simple averaging, mixed training changes loss by $-0.01752$ and $+0.00733$, respectively.
+The mean difference of $-0.00509$ remains unresolved ($[-0.01822,0.00753]$).
+
+The two Bonferroni intervals use $50{,}000$ paired resamples of target families within each cohort.
+They condition on the training families and fitted models.
+The assignments reuse files, and the historical data motivated the comparison.
+The task, solver and rater mix can still vary within the broad family labels.
+This evidence supports a transfer penalty on the observed panel without establishing that averaging always wins or that a new cohort will behave similarly.

@@ -3,13 +3,13 @@
 **Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/94_test_two_judges_across_cohorts_with_12_training_families_start_30Dec2026/results.md>
 
 **Status:** RUNNING (started 12-30-2026 23:09 CST)
-**Last updated:** 12-30-2026 23:14 CST
+**Last updated:** 12-30-2026 23:23 CST
 
 | Phase | Status | Evidence |
 |---|---|---|
 | Design | DONE | [Plan committed before fits](https://github.com/brando90/trustworthy-theorem-judges/commit/7cbfa4fe) |
 | Matched fits and full-source checks | DONE | [2,150 optimizer outcomes](fits.csv) and [7,525 prediction rows](predictions.csv) |
-| Paper and verification | IN PROGRESS | See [checkpoint](CKPT_wave4.md) |
+| Paper and verification | IN PROGRESS | Isolated replay passed. See [checkpoint](CKPT_wave4.md) |
 
 The distributional judge had a lower family-weighted ranked probability score (RPS) than averaging when fitted within the cohort (0.07009 versus 0.07955) but a higher one after transfer (0.11259). The same-cohort advantage reverses with file weighting (0.08351 versus 0.07797). Neither proposed recipe cleared the historical screen. All decisions are **provisional** under the registered convergence rule. The prospective human study remains sealed.
 
