@@ -1,6 +1,6 @@
 # Training on seven shared families (12-30-2026)
 Created: 12-30-2026 23:15 CST
-Last updated: 12-30-2026 23:15 CST
+Last updated: 12-30-2026 23:17 CST
 
 ## Goal
 Separate training family composition from the cohort comparison.
@@ -9,16 +9,17 @@ Separate training family composition from the cohort comparison.
 Reviewed the matched-count findings at e5166d1f. Codex owns this follow-up in the Wave 4 checkout with the same single review, notification and cleanup. One local CPU thread, 2,560 small fits, no cluster calls or cost. Allow ten minutes.
 
 ## Results
-None yet.
+2,560/2,560 converged. Transfer penalty +0.03263 [0.01538, 0.05224] and balanced minus average −0.00509 [−0.01822, 0.00753], 18 target families, corrected intervals.
 
 ## Stuck / blocked
 Nothing for these historical data. Prospective collection remains sealed.
 
 ## Next steps
-Run the preregistered swaps on the seven common families.
+Run python3 swaps.py in an empty output directory supplied as the first argument. Check receipts and PDFs.
 
 ## Brando to-do
 None for this diagnostic.
 
 ## Log
 12-30-2026 23:15 CST -- Froze the family-matched design after Experiment 94 and before swap calculations.
+12-30-2026 23:17 CST -- Preregistration 4865820f on main before all swaps. Both tests complete. No pending jobs.
