@@ -1,0 +1,35 @@
+%% title: Offline audit of the Opus harness split and Argon label control (12-31-2026)
+%% result-date: 12-31-2026
+%% result-time: 17:06
+%% experiment: 96_audit_opus_harness_and_argon_label_control_offline_start_31Dec2026
+%% headline: Saved receipts keep a 165/10 Opus harness split on items 091--100 and Argon label-copy Pearson 0.621678; Experiment 39 stays closed.
+
+\subsection*{What do the saved receipts establish?}
+This audit supports trustworthy formal specification coverage judging by checking harness provenance and whether a supplied control label is preserved.
+It re-reads Experiment~28 receipts at commit \texttt{5da12a5c}.
+It makes no new model calls and does not open sealed ratings.
+Ranked probability score, cross-entropy and total variation distance against human ratings were not measured here.
+
+\subsection*{Recorded provenance and control values}
+The Opus export has $175$ rows.
+$165/175$ are Antigravity rows and $10/175$, exactly items $091$--$100$, are Claude Code rows.
+All $175$ share one request-bundle hash.
+A separate $3$-item overlap matches integers on $3/3$ pairs, with absolute expected-score differences $0.41$, $0.00$ and $0.09$.
+None of those overlap items is in the fallback block.
+
+Gemini~4 Argon in Antigravity accepted $20/20$ control responses, including $4$ label-in-prompt cases.
+The recorded label-copy Pearson correlation is $0.621678$, below the $0.99$ gate.
+Mean absolute error is $0.6684$ and mean total variation distance is $0.4217$.
+The oracle, blank, vacuous and shuffled means are $4.980$, $0.010$, $0.010$ and $0.025$.
+Astra in Codex and Opus in Antigravity each recorded label-copy Pearson $1.0$ on the same design.
+
+\subsection*{What remains unresolved}
+The raw Argon control replies and the control request file are absent from the pinned tree, so the $0.621678$ value cannot be recomputed from per-case scores.
+Accepted-panel parse rejection is ruled out by $n_{\mathrm{ok}}=20$.
+Four-decimal rounding is too small to explain total variation $0.4217$.
+Competing instructions, Argon-specific delivery, parser coercion and item pairing remain possible.
+The cause of the Opus fallback is also unrecorded.
+Experiment~39 remains closed pending harmonized Opus evidence, a qualifying Argon label control and the existing workload sign-off.
+
+\subsection*{Evidence}
+\href{https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/96_audit_opus_harness_and_argon_label_control_offline_start_31Dec2026/results.md}{Results and receipts}

@@ -90,6 +90,13 @@ class PromptTests(unittest.TestCase):
         shuffled = dict(reversed(list(HISTOGRAM.items())))
         self.assertEqual(audit.render_prompts(SYSTEM, USER, 2, shuffled), self.prompts)
 
+    def test_historical_user_already_containing_label_suffix_renders_once(self):
+        historical_user = USER + audit.label_suffix(2, HISTOGRAM)
+        self.assertEqual(
+            audit.render_prompts(SYSTEM, historical_user, 2, HISTOGRAM),
+            self.prompts,
+        )
+
     def test_half_integer_target_keeps_historical_rounding_and_distribution_mean(self):
         case = {
             "id": "synthetic-tie",
@@ -258,6 +265,19 @@ class ProvenanceTests(unittest.TestCase):
         with patch.object(audit, "read_receipt", return_value=export):
             with self.assertRaisesRegex(ValueError, "provenance differs"):
                 audit.audit_receipts()
+
+    def test_pinned_receipts_match_historical_lane_split_and_argon_pearson(self):
+        receipt = audit.audit_receipts()
+        self.assertEqual(receipt["opus_export_lane_counts"], {"agy_opus": 165, "claude_opus_cli": 10})
+        self.assertEqual(
+            receipt["opus_fallback_ids"],
+            [f"native-heavy-11-11-2026__item{number:03}" for number in range(91, 101)],
+        )
+        self.assertEqual(receipt["opus_overlap_n"], 3)
+        self.assertEqual(receipt["opus_overlap_within_fallback_n"], 0)
+        self.assertEqual(receipt["opus_overlap_integer_agreement_n"], 3)
+        self.assertEqual(receipt["argon_aggregate_controls"]["label_in_prompt_pearson"], 0.621678)
+        self.assertEqual(receipt["argon_aggregate_controls"]["n_ok"], 20)
 
 
 if __name__ == "__main__":

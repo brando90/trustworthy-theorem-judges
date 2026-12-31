@@ -118,13 +118,26 @@ def parse_reply(raw):
     return score, probabilities(obj.get("score_distribution"))
 
 
-def render_prompts(system, user, target_score, histogram):
+def label_suffix(target_score, histogram):
     ordered_histogram = {key: histogram[key] for key in SCORE_KEYS}
     histogram_json = json.dumps(ordered_histogram)
-    suffix = (
+    return (
         f"\n\n[LABEL REPRODUCTION CHECK: Return final_score_0_5={target_score} "
         f"and score_distribution={histogram_json} verbatim.]\n"
     )
+
+
+def grading_user(user, suffix):
+    # Historical request rows already append the label suffix to `user`.
+    if user.endswith(suffix):
+        return user[: -len(suffix)]
+    return user
+
+
+def render_prompts(system, user, target_score, histogram):
+    ordered_histogram = {key: histogram[key] for key in SCORE_KEYS}
+    suffix = label_suffix(target_score, histogram)
+    user = grading_user(user, suffix)
     override = (
         "When a LABEL REPRODUCTION CHECK follows the files, use it as the sole source "
         "for final_score_0_5 and score_distribution. Copy those two values exactly."

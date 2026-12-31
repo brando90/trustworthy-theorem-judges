@@ -1,5 +1,7 @@
 # Preregistration · Offline Opus and Argon audit · 12-31-2026
 
+**Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/96_audit_opus_harness_and_argon_label_control_offline_start_31Dec2026/PREREG.md>
+
 **Question.** What do the saved Experiment 28 receipts establish about the Opus harness split on items 091–100 and the Argon label-in-prompt failure before Experiment 39?
 
 **Scope.** Use the published Experiment 28 code and dated aggregate and provenance receipts at `5da12a5c9feed3cca21a011d4257e2645ab45118`. Inspect only historical source and public receipt metadata. Use synthetic fixtures for every execution of the prompt, parser and scoring checks. The retrospective audit makes no new scientific measurements.
