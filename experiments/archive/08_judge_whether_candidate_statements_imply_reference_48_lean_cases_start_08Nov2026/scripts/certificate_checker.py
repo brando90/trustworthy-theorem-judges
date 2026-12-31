@@ -12,6 +12,7 @@ import os
 import re
 import secrets
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,10 +56,11 @@ class CertificateChecker:
         build = self.compile(self.support, output=True)
         if build['exit_code'] != 0:
             raise RuntimeError(build['output'])
+        library = 'libleanshared.dylib' if sys.platform == 'darwin' else 'libleanshared.so'
         self.pins = {
             'lean_toolchain': VERSION, 'lean_version': self.version,
             'lean_executable_sha256': sha(self.lean.read_bytes()),
-            'lean_shared_library_sha256': sha((self.lean.parents[1] / 'lib/lean/libleanshared.so').read_bytes()),
+            'lean_shared_library_sha256': sha((self.lean.parents[1] / 'lib/lean' / library).read_bytes()),
             'checker_sha256': sha(Path(__file__).read_bytes()),
             'audit_source_sha256': sha(self.support.read_bytes()),
             'audit_olean_sha256': sha(self.support.with_suffix('.olean').read_bytes()),

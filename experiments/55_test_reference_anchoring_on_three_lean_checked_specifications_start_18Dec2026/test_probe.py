@@ -6,7 +6,14 @@ import subprocess
 
 import pytest
 
-from analyze import load, report
+# Several experiment directories contain an unrelated analyze.py.
+from importlib.util import module_from_spec, spec_from_file_location
+from pathlib import Path
+
+_spec = spec_from_file_location("analysis55", Path(__file__).with_name("analyze.py"))
+analysis = module_from_spec(_spec)
+_spec.loader.exec_module(analysis)
+load, report = analysis.load, analysis.report
 from probe import ARMS, CANDIDATES, HERE, ROWS, TASKS, checked_cases, parse, render
 
 

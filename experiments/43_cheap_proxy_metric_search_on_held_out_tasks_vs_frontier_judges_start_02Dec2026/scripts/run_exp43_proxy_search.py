@@ -20,6 +20,7 @@ import json
 import math
 import re
 import sys
+import os
 from pathlib import Path
 
 import matplotlib
@@ -31,7 +32,11 @@ HERE = Path(__file__).resolve().parent
 EXP_DIR = HERE.parent
 ROOT = EXP_DIR.parents[1]
 
-VB100_DIR = Path("/lfs/skampere1/0/brando9/vb100/experiments/100_karpathy_recipe_tc_judge_search_human_train_val_test")
+# A clean, pinned VeriBench export can also be used outside SNAP.
+VB100_DIR = Path(os.environ.get(
+    "TTJ_VB100_DIR",
+    "/lfs/skampere1/0/brando9/vb100/experiments/100_karpathy_recipe_tc_judge_search_human_train_val_test",
+))
 EXP09_DIR = ROOT / "experiments/09_prepare_packets_and_collect_human_ratings_start_28Sep2026"
 EXP28_DIR = ROOT / "experiments/28_multi_family_distributional_judge_and_open_weight_lora_on_new_ratings_start_26Nov2026"
 EXP29_DIR = ROOT / "experiments/29_refit_cumulative_logit_heads_ce_versus_rps_on_445_ratings_start_27Nov2026"

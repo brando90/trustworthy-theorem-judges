@@ -14,7 +14,11 @@ import os
 import sys
 from pathlib import Path
 
-VB100_DIR = Path("/lfs/skampere1/0/brando9/vb100/experiments/100_karpathy_recipe_tc_judge_search_human_train_val_test")
+# A clean, pinned VeriBench export can also be used outside SNAP.
+VB100_DIR = Path(os.environ.get(
+    "TTJ_VB100_DIR",
+    "/lfs/skampere1/0/brando9/vb100/experiments/100_karpathy_recipe_tc_judge_search_human_train_val_test",
+))
 EXPECTED_ITEMS_SHA = "ad9ed552fc2ffac6328e6010bf6be82215dd74f1eddd791622d433126877a96c"
 EXPECTED_RENDERED_SHA = "d21eade724a02c042823d1d638089410e5181623846907d79604ea47442f4483"
 DEFAULT_OUT = Path("/tmp/exp45_requests_h2_old75_r3.jsonl")

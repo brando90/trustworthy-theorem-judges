@@ -5,6 +5,7 @@ import hashlib
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import numpy as np
@@ -21,7 +22,11 @@ class TestExp45OpenWeight(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as td:
             out_p = Path(td) / "requests_h2_old75_r3.jsonl"
-            info = rmod.render_requests(out_p)
+            # VeriBench and Experiment 49 both import a top-level module named common.
+            with patch.dict(sys.modules), patch.object(sys, "path", sys.path.copy()):
+                sys.modules.pop("common", None)
+                sys.modules.pop("prompts", None)
+                info = rmod.render_requests(out_p)
             self.assertEqual(info["n_requests"], 225)
             self.assertEqual(
                 info["rendered_sha256"],
