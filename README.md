@@ -12,6 +12,8 @@
 
 [Review and corrections](paper_latex/ICML_2027_Trustworthy_Judges/qa/qa_12-30-2026_grok.md) · [ICML statistical analysis disclosure](paper_latex/ICML_2027_Trustworthy_Judges/README_11-24-2026.md)
 
+**Wave 4 design · 12-30-2026.** [Matched training cohorts](experiments/94_test_two_judges_across_cohorts_with_12_training_families_start_30Dec2026/PREREG.md) will test whether the proposed specification judges predict human coverage ratings better than simple averaging when trained on a different cohort. The prospective study stays sealed.
+
 ## Ranked evidence · 12-30-2026
 
 Ranked by contribution to the submission. Each row links the experiment and a revision with its evidence. RPS is better when lower. Brackets denote 95% intervals. The new [sensitivity plan](https://github.com/brando90/trustworthy-theorem-judges/commit/d01b45eb) and [proof plan](https://github.com/brando90/trustworthy-theorem-judges/commit/edb38494) preceded their respective checks on previously examined material. Neither is an independent replication.
