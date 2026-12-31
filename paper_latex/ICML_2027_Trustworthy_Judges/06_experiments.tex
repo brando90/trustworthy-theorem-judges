@@ -110,11 +110,12 @@ Argon failed a prompt check and Opus used two clients (\cref{app:robust}).
 
 % Provenance: Experiments 94 and 95 summary.json. Separate 445-rating snapshot.
 \paragraph{Does the training cohort matter for the same families?}
-On an earlier snapshot, we train a distributional judge on three files from each of the seven shared families.
-We vary which cohort supplies each family and evaluate on the other $18$ families ($67$ files, $175$ ratings).
-Switching all seven sources from the target cohort to the opposite one increases RPS by $0.0304$ on older and $0.0348$ on newer files.
-The mean increase is $0.0326$ (paired $97.5\%$ interval $[0.0154,0.0522]$).
-Mixing sources improves on averaging for older files but hurts for newer ones, leaving the mean difference unresolved (supplement, Experiments~94--95).
+On an earlier snapshot ($445$ ratings), $453/1{,}075$ ordinal fits failed to converge, making Experiment~94 provisional.
+In Experiment~95 we use the distributional judge, which always converged.
+Each of seven shared families supplies three training files.
+On the other $18$ families ($67$ files, $175$ ratings), switching to the opposite training cohort raises RPS by $0.0304$ on older and $0.0348$ on newer files.
+The mean increase is $0.0326$ (conditional $97.5\%$ interval $[0.0154,0.0522]$).
+Mixing sources beats averaging on older files but loses on newer ones, leaving the mean gap unresolved (supplement, Experiments~94--95).
 
 \begin{figure*}[t]
   \centering

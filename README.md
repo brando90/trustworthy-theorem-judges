@@ -14,7 +14,7 @@
 
 [Main paper](paper_latex/ICML_2027_Trustworthy_Judges/00_main.pdf) · [Supplement](paper_latex/ICML_2027_Trustworthy_Judges/00_main_supplementary.pdf) · [Appendix H code and proofs](paper_latex/ICML_2027_Trustworthy_Judges/appendix_h.zip) · [Technical report](paper_latex/mega_tech_report/mega_tech_report.pdf) · [Wave 3 notes](https://docs.google.com/document/d/1TgQybJdr1_5gZq0szhU2mi1xyD_rhWrx2plfNyoT2jc/edit?tab=t.vky9e2cigzmv)
 
-[Wave 3 review and corrections](paper_latex/ICML_2027_Trustworthy_Judges/qa/qa_12-30-2026_grok.md) · [ICML statistical analysis disclosure](paper_latex/ICML_2027_Trustworthy_Judges/README_11-24-2026.md)
+[Wave 4 Light QA](paper_latex/ICML_2027_Trustworthy_Judges/qa/qa_wave4_12-30-2026.md) · [Wave 3 review and corrections](paper_latex/ICML_2027_Trustworthy_Judges/qa/qa_12-30-2026_grok.md) · [ICML statistical analysis disclosure](paper_latex/ICML_2027_Trustworthy_Judges/README_11-24-2026.md)
 
 ## Ranked evidence · 12-30-2026
 

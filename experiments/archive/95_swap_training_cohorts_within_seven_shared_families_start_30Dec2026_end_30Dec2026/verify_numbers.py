@@ -1,5 +1,6 @@
 """Recompute cohort contrasts independently and check the rendered claims."""
 import csv
+import hashlib
 from pathlib import Path
 import re
 import zipfile
@@ -110,6 +111,8 @@ def check_paper(a,b):
     tech = pages(ROOT/"paper_latex/mega_tech_report/mega_tech_report.pdf")
     assert main[:8] == supp[:8] and len(main) == 14
     assert "7. Conclusion" in main[7] and "Impact Statement" in main[8]
+    body = re.sub(r"\s+", "", "".join(main[:8]))
+    assert "453/1075" in body and "Experiment94provisional" in body
     delta = b["contrasts"]["transfer_minus_same"]
     for v in [delta["mean"],delta["older"],delta["newer"],*delta["interval975"]]:
         assert f"{v:.4f}" in "".join(main[:8])
@@ -142,6 +145,12 @@ def check_paper(a,b):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled")
+    # Preserve the pre-computation records, including their original self-links.
+    for path, pinned in (
+        (PREV, "b6e54707a5a7819ec8579ebbad9ebf96aeee1aa21a0880593e66361ee7d2632e"),
+        (HERE, "9630d2cecd0c1a496101f71392673a471d0dba3a534e72ea591b0270e1fc1265"),
+    ):
+        assert hashlib.sha256((path / "PREREG.md").read_bytes()).hexdigest() == pinned
     data = fit.load()
     a,b = verify_summary(data)
     verify_matched(data,a)

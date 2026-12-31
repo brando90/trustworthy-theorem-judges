@@ -3,7 +3,7 @@
 **Doc link:** <https://github.com/brando90/trustworthy-theorem-judges/blob/main/experiments/archive/94_test_two_judges_across_cohorts_with_12_training_families_start_30Dec2026_end_30Dec2026/results.md>
 
 **Status:** DONE (started 12-30-2026 23:09 CST)
-**Last updated:** 12-30-2026 23:33 CST
+**Last updated:** 12-30-2026 23:38 CST
 
 | Phase | Status | Evidence |
 |---|---|---|
@@ -38,7 +38,7 @@ At 51 independent families, the planning approximation gives detectable gaps of 
 
 ### Reproduction · 12-30-2026
 
-[Original plan](https://github.com/brando90/trustworthy-theorem-judges/blob/7cbfa4fe/experiments/94_test_two_judges_across_cohorts_with_12_training_families_start_30Dec2026/PREREG.md) · [Dated notes](https://docs.google.com/document/d/1GM-v0R-TIqbNKJSktfu-jUbgvT3zsvM3bVm3YezdcwY) · [Technical report](../../../paper_latex/mega_tech_report/mega_tech_report.pdf) · [Numerical package](../../../paper_latex/ICML_2027_Trustworthy_Judges/training_cohorts.zip)
+[Original plan](https://github.com/brando90/trustworthy-theorem-judges/blob/7cbfa4fe/experiments/94_test_two_judges_across_cohorts_with_12_training_families_start_30Dec2026/PREREG.md) · [Light QA](../../../paper_latex/ICML_2027_Trustworthy_Judges/qa/qa_wave4_12-30-2026.md) · [Dated notes](https://docs.google.com/document/d/1GM-v0R-TIqbNKJSktfu-jUbgvT3zsvM3bVm3YezdcwY) · [Technical report](../../../paper_latex/mega_tech_report/mega_tech_report.pdf) · [Numerical package](../../../paper_latex/ICML_2027_Trustworthy_Judges/training_cohorts.zip)
 
 Extract the package into an empty directory. Run `python -I -B verify.py` there with Python 3.11.6, NumPy 2.2.6 and SciPy 1.16.3. The isolated run reproduced all 4,710 fits and six comparisons. In a full checkout, run `python experiments/archive/95_swap_training_cohorts_within_seven_shared_families_start_30Dec2026_end_30Dec2026/verify_numbers.py` from the repository root with PyMuPDF also installed. It independently checks the score, intervals and printed values. No API calls, cluster jobs or new human ratings. Cost $0.00.
 
