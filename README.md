@@ -10,6 +10,8 @@
 
 **Wave 5 · 12-31-2026.** The [offline Opus and Argon audit](experiments/96_audit_opus_harness_and_argon_label_control_offline_start_31Dec2026/README.md) checks whether the formal specification coverage judge's pipeline preserves supplied control labels and records which harness generated each forecast.
 
+**Wave 6 · 01-01-2027.** The [Opus fallback sensitivity study](experiments/97_bound_opus_fallback_forecast_gaps_with_astra_and_argon_start_01Jan2027/README.md) tests whether comparisons between formal specification coverage judges are robust to replacing the ten forecasts recorded under a different Opus harness.
+
 **Wave 4 · 12-30-2026.** Holding seven training family names fixed, fitting on the other cohort raised error on both targets. The mean penalty was **+0.03263** across 18 held-out families. Mixing cohorts helped on the older target and hurt on the newer one. The mean advantage over averaging remains uncertain. The 175 ratings used for this comparison are part of an earlier 445-rating snapshot. The 449-rating analysis uses a different snapshot.
 
 [Dated Wave 4 results](https://docs.google.com/document/d/1GM-v0R-TIqbNKJSktfu-jUbgvT3zsvM3bVm3YezdcwY) · [Reproduce both studies](paper_latex/ICML_2027_Trustworthy_Judges/training_cohorts.zip) · [Matched training budgets](experiments/archive/94_test_two_judges_across_cohorts_with_12_training_families_start_30Dec2026_end_30Dec2026/results.md) · [Seven shared training families](experiments/archive/95_swap_training_cohorts_within_seven_shared_families_start_30Dec2026_end_30Dec2026/results.md)
